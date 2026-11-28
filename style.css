@@ -78,9 +78,10 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .site-header { border-bottom: 1px solid var(--line); }
 .header-row { display: flex; align-items: center; gap: 24px; min-height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-.brand-mark { width: 28px; height: 28px; flex: none; }
-.brand-mark rect { fill: var(--ink); }
-.brand-mark path { fill: none; stroke: var(--bg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand-mark .body { fill: var(--ink); }
+.brand-mark .eye { fill: var(--bg); }
+.brand-mark .beak { fill: #f97316; }
 .site-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .site-nav a, .nav-support { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; color: var(--muted); font-size: 15px; font-weight: 550; text-decoration: none; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current="page"], .nav-support:hover { color: var(--ink); background: var(--sunken); }
