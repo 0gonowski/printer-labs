@@ -2,9 +2,9 @@
 
 The missing buttons for the sites you work on: DocShift (ChatGPT and Gemini chats to Word with real equations), AdPluck (Meta Ad Library downloader and CSV export) and PicShift (save any image as PNG, JPG or WebP).
 
-- Site: https://0gonowski.github.io/printer-labs/
-- Privacy policy: https://0gonowski.github.io/printer-labs/privacy.html
-- Terms and refunds: https://0gonowski.github.io/printer-labs/terms.html
+- Site: https://tabfinch.com/
+- Privacy policy: https://tabfinch.com/privacy.html
+- Terms and refunds: https://tabfinch.com/terms.html
 
 ## Support
 

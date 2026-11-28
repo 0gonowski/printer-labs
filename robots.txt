@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://0gonowski.github.io/printer-labs/sitemap.xml
+Sitemap: https://tabfinch.com/sitemap.xml
