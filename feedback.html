@@ -22,7 +22,7 @@
       <a href="picshift.html"><img src="img/picshift.png" alt="" width="20" height="20">PicShift</a>
       <a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="20" height="20">BubbleBoost</a>
     </nav>
-    <a class="nav-support" href="https://github.com/0gonowski/printer-labs/issues">Support</a>
+    <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
   </div>
 </header>
 <main id="main" class="container">
@@ -35,8 +35,8 @@
 <ul id="fixes"></ul>
 
 <h2>Report a problem</h2>
-<p>The button opens a report on GitHub with the product name filled in; nothing is sent until you submit it there. Please describe what happened without personal details.</p>
-<div class="cta"><a class="btn btn-primary" id="report" href="https://github.com/0gonowski/printer-labs/issues" target="_blank" rel="noopener">Report a problem</a><span class="muted" id="reinstall"></span></div>
+<p>The button opens a new e-mail to support@tabfinch.com in your e-mail app, with the product name already in the subject. Nothing is sent until you press Send.</p>
+<div class="cta"><a class="btn btn-primary" id="report" href="mailto:support@tabfinch.com">Report a problem</a><span class="muted" id="reinstall"></span></div>
 
 <p class="muted">This page sends nothing by itself. Its address only says which extension you came from, so the right tips are shown.</p>
 
@@ -71,7 +71,7 @@
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
-        <li><a href="https://github.com/0gonowski/printer-labs/issues">Support</a></li>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html" aria-current="page">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="terms.html">Terms and refunds</a></li>
@@ -147,11 +147,10 @@
     document.getElementById('lead').textContent = removed
       ? `Sorry it did not work out. If something went wrong, the fixes below may help, and a short report helps us make ${p.name} better.`
       : `Most problems have a quick fix. If yours is not below, report it in one click and we will look at it.`;
-    const report = document.getElementById('report');
-    const url = new URL(report.href.replace(/\/$/, '') + '/new');
-    url.searchParams.set('title', `[${p.name}] `);
-    url.searchParams.set('body', 'What happened:\n\nWhat you expected:\n\nBrowser and version:\n');
-    report.href = url.href;
+    // mailto: wants %20 and CRLF, so encodeURIComponent rather than URLSearchParams (which writes "+").
+    const subject = encodeURIComponent(`${p.name}: something is not working`);
+    const body = encodeURIComponent('What happened:\r\n\r\nWhat you expected:\r\n\r\nBrowser and version:\r\n');
+    document.getElementById('report').href += `?subject=${subject}&body=${body}`;
     if (removed && /^https:\/\/chromewebstore\.google\.com\//.test(p.store)) {
       const a = document.createElement('a');
       a.href = p.store + '?utm_source=tabfinch_site&utm_medium=website&utm_campaign=feedback';
