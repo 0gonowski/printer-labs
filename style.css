@@ -19,6 +19,7 @@
   --accent-text: #17181b;
   --on-accent: #ffffff;
   --tint: var(--sunken);
+  --tab-on: #ddd9cf;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   --max: 1120px;
@@ -41,6 +42,7 @@
     --accent-deep: #2a2c31;
     --accent-text: #ececed;
     --on-accent: #131416;
+    --tab-on: #2b2d32;
   }
 }
 [data-product="docshift"] { --accent: #0f766e; --accent-hover: #134e4a; --accent-deep: #134e4a; --accent-text: #0f766e; --on-accent: #fff; --tint: #e9f1ef; }
@@ -74,28 +76,47 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
 .skip:focus { top: 12px; }
 
-/* Header */
+/* Header: the brand, a tab per section and Support. On a product's pages a second row of tabs holds the section's
+   products, the current one underlined in its colour over the header's bottom line. */
 .site-header { border-bottom: 1px solid var(--line); }
+.site-header:has(.section-nav) { border-bottom: 0; }
 .header-row { display: flex; align-items: center; gap: 24px; min-height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
 .brand-mark { width: 30px; height: 30px; flex: none; }
 .brand-mark .body { fill: var(--ink); }
 .brand-mark .eye { fill: var(--bg); }
 .brand-mark .beak { fill: #f97316; }
-.site-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.site-nav { display: flex; align-items: center; gap: 2px; }
 .site-nav a, .nav-support { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; color: var(--muted); font-size: 15px; font-weight: 550; text-decoration: none; white-space: nowrap; }
-.site-nav a:hover, .site-nav a[aria-current="page"], .nav-support:hover { color: var(--ink); background: var(--sunken); }
-.site-nav img { width: 20px; height: 20px; }
+.site-nav a:hover, .nav-support:hover { color: var(--ink); background: var(--sunken); }
+.site-nav a[aria-current] { color: var(--ink); background: var(--tab-on); }
+.site-nav a[aria-current] .soon { border-color: transparent; }
+.nav-support { margin-left: auto; }
+.soon { padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: 11.5px; font-weight: 600; line-height: 1.45; letter-spacing: .02em; white-space: nowrap; }
+.section-nav { box-shadow: inset 0 1px var(--line), inset 0 -1px var(--line); }
+.section-nav .container { display: flex; gap: 18px; width: min(100% - 32px, var(--max) + 8px); overflow-x: auto; scrollbar-width: none; }
+.section-nav .container::-webkit-scrollbar { display: none; }
+/* The row scrolls sideways on phones and so clips anything drawn outside it: the focus ring goes inside the tab, and
+   the row is 4 px wider on each side than the page, so the tabs' text still lines up with it. */
+.section-nav a { display: inline-flex; flex: none; align-items: center; gap: 8px; padding: 11px 4px 12px; color: var(--muted); font-size: 14.5px; font-weight: 550; text-decoration: none; white-space: nowrap; }
+.section-nav a:focus-visible { outline-offset: -3px; }
+.section-nav a:hover { color: var(--ink); }
+.section-nav a[aria-current] { background: linear-gradient(var(--accent), var(--accent)) 4px 100% / calc(100% - 8px) 2px no-repeat; color: var(--ink); }
+.section-nav img { width: 18px; height: 18px; }
 @media (max-width: 760px) {
   .header-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand support" "nav nav"; gap: 6px 12px; min-height: 0; padding: 12px 0 6px; }
   .brand { grid-area: brand; }
   .nav-support { grid-area: support; }
-  .site-nav { grid-area: nav; justify-content: space-between; margin: 0 -10px; overflow-x: auto; scrollbar-width: none; }
+  .site-nav { grid-area: nav; margin: 0 -12px; overflow-x: auto; scrollbar-width: none; }
   .site-nav::-webkit-scrollbar { display: none; }
-  .site-nav img { display: none; }
-  .site-nav a { padding: 10px; }
+  .site-nav a { flex: none; padding: 10px 12px; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .section-nav .container { gap: 14px; }
+  .section-nav img { display: none; }
 }
-@media (max-width: 370px) { .site-nav a { padding: 10px 6px; font-size: 14px; } }
+/* Phones keep the tabs' full names and shrink "Soon" to the amber dot that marks what is not out yet. */
+@media (max-width: 480px) { .site-nav .soon { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: #d97706; font-size: 0; } }
+@media (max-width: 370px) { .site-nav a { padding: 10px 8px; font-size: 14px; } }
 
 /* Buttons */
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -149,6 +170,30 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .mock-bubbleboost { background: #e41321; color: #fff; border-radius: 17px; }
 @media (max-width: 420px) { .adds a { grid-template-columns: 1fr; } .adds-ui { grid-row: auto; grid-column: 1; margin-top: 8px; } }
 
+/* Product tiles, on the pages of the sections still to come: a short link to each extension. */
+.ptiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ptiles a { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-content: start; gap: 2px 14px; height: 100%; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; }
+.ptiles a:hover { border-color: var(--line-strong); }
+.ptiles a:hover .ptile-name { text-decoration: underline; }
+.ptiles img { grid-row: span 2; width: 40px; height: 40px; }
+.ptile-name { font-weight: 650; }
+.ptile-for { color: var(--muted); font-size: 15px; line-height: 1.45; }
+@media (max-width: 1000px) { .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ptiles { grid-template-columns: 1fr; } }
+
+/* The page of a section with no product yet */
+.soon-page { padding: 64px 0 80px; }
+.soon-page > * { max-width: var(--read); }
+.soon-page h1 { margin-bottom: 18px; font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.2rem); line-height: 1.05; letter-spacing: -.032em; }
+.soon-page .lead { color: var(--muted); font-size: 1.15rem; }
+.soon-page a { color: var(--accent-text); }
+
+/* The line under the extensions about the sections still to come */
+.pgrid:has(+ .next-line) { padding-bottom: 28px; }
+.next-line { margin: 0; padding-bottom: 88px; color: var(--muted); }
+.next-line strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) { .next-line { padding-bottom: 60px; } }
+
 .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 28px; padding-bottom: 96px; }
 .pcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .pcard-shot { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; padding: 24px; background: var(--accent-deep); }
@@ -156,9 +201,9 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .pcard-body { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 24px 26px 22px; }
 .pcard-head { display: flex; align-items: center; gap: 14px; }
 .pcard-head img { width: 46px; height: 46px; }
-.pcard h3 { font-size: 1.45rem; letter-spacing: -.02em; }
-.pcard h3 a { text-decoration: none; }
-.pcard h3 a:hover { text-decoration: underline; }
+.pcard h2 { font-size: 1.45rem; letter-spacing: -.02em; }
+.pcard h2 a { text-decoration: none; }
+.pcard h2 a:hover { text-decoration: underline; }
 .pcard .for { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
 .pcard .pitch { margin: 0; }
 .pcard .price { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
@@ -185,7 +230,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 /* Product pages */
 .phero { --cut: clamp(64px, 16vw, 210px); background: linear-gradient(var(--tint) 0 calc(100% - var(--cut)), var(--bg) 0); }
 .phero:has(.ui-tall) { --cut: 0px; }
-.phero-grid { padding: 30px 0 0; }
+.phero-grid { padding: clamp(40px, 6vw, 56px) 0 0; }
 .phero-text { max-width: var(--read); }
 .phero-media { margin-top: 40px; }
 .phero-grid:has(.ui-tall) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); align-items: center; gap: 64px; padding-bottom: 64px; }
@@ -226,7 +271,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .compare .eq math { padding: 6px 12px; border: 1px solid #b7c4cc; border-radius: 3px; background: #f3f6f8; font-size: 1.3em; }
 .compare .verdict { margin-top: 14px; color: var(--muted); font-size: 15.5px; }
 .compare .good .verdict { color: var(--ink); font-weight: 600; }
-@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .compare .page { padding: 22px 20px; } }
 
 /* Feature rows: a wide picture goes under its text at full width; a tall one stands beside it. */
 .frow + .frow { margin-top: 104px; }
@@ -337,8 +383,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .guide-card .pchip { margin: 0; font-size: 1.1rem; }
 .guide-card .pchip img { width: 32px; height: 32px; }
 .guide-card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.guide-card .pchip { color: var(--ink); }
 .guide-card .stores, .guide-card .btn { width: 100%; }
-.guide-card { border-top: 4px solid var(--accent); }
 @media (max-width: 1000px) {
   .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .guide-layout .prose { padding-bottom: 40px; }
