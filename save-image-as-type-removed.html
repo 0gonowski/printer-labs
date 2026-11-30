@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0390f399b0">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>“Save image as Type” was removed from Chrome: what happened and what to use now</title>
 <meta name="description" content="Google removed the Save image as Type extension in March 2026 after it was found adding affiliate codes to links. What was reported, how to check your browser, and safe ways to save images as PNG or JPG.">
 <link rel="canonical" href="https://tabfinch.com/save-image-as-type-removed.html">
@@ -26,10 +27,13 @@
   <div class="container header-row">
     <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
     <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true">Extensions</a><a href="shopify.html">Shopify apps<span class="soon">Soon</span></a><a href="desktop.html">Desktop apps<span class="soon">Soon</span></a></nav>
-    <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</a><a class="btn btn-ghost phone-only" href="mailto:?subject=PicShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fpicshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>E-mail me the link</a></div></div>
+    </div>
   </div>
-  <nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html" aria-current="true"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
 </header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html" aria-current="true"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
 <main id="main" class="container guide-layout">
 <article class="prose">
 <ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="picshift.html">PicShift</a></li><li aria-current="page">Guide</li></ol>
@@ -65,7 +69,7 @@
 </div>
 <div class="card">
 <h3>Online converters</h3>
-<p>They work in any browser, but the image is uploaded to someone else's server. Keep personal or confidential pictures out of them.</p>
+<p>They work in any browser, but the image is uploaded to someone else’s server. Keep personal or confidential pictures out of them.</p>
 </div>
 <div class="card">
 <h3>Save Image As PNG</h3>
@@ -74,7 +78,7 @@
 <div class="card">
 <h3>PicShift (ours)</h3>
 <p>Right-click any image, open the PicShift menu and choose PNG, JPG or WebP. The image is converted in your browser and never uploaded. It opens WebP, AVIF, PNG, JPG, GIF, SVG, BMP and ICO and keeps the original pixel size. There are no ads, analytics or affiliate links, and the code is not obfuscated. Single images are free with no limit; a one-time Pro upgrade ($6.99) adds converting every image on a page at once, ZIP files and resizing.</p>
-<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed">Add PicShift to Firefox</a></div></div>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Firefox</a><a class="btn btn-ghost phone-only" href="mailto:?subject=PicShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fpicshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>E-mail me the link</a></div></div>
 </div>
 
 <p>Related: <a href="webp-to-png-chrome.html">How to save WebP and AVIF images as PNG or JPG in Chrome</a>.</p>
@@ -85,7 +89,7 @@
   <div class="guide-card-body">
     <p class="pchip"><img src="img/picshift.png" alt="" width="32" height="32">PicShift</p>
     <p>Right-click any image and save it as PNG, JPG or WebP, converted on your computer.</p>
-    <div class="stores stores-one"><a class="btn btn-primary" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed">Add PicShift to Firefox</a></div>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Firefox</a><a class="btn btn-ghost phone-only" href="mailto:?subject=PicShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fpicshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>E-mail me the link</a></div>
     <p>Free: unlimited single images. <a class="arrow-link" href="picshift.html">How it works</a></p>
   </div>
 </aside>
@@ -99,10 +103,10 @@
     <nav aria-label="Extensions">
       <h2 class="footer-h">Extensions</h2>
       <ul>
-        <li><a href="docshift.html">DocShift</a></li>
-        <li><a href="adpluck.html">AdPluck</a></li>
-        <li><a href="picshift.html">PicShift</a></li>
-        <li><a href="bubbleboost.html">BubbleBoost</a></li>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
       </ul>
     </nav>
     <nav aria-label="Guides">

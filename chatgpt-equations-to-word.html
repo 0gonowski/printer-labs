@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0390f399b0">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>How to get ChatGPT and Gemini equations into Word as real, editable equations</title>
 <meta name="description" content="Pasting a ChatGPT or Gemini answer into Word leaves LaTeX code instead of formulas. Three ways to get native Word equations: Word's own LaTeX input, pandoc, or a one-click export.">
 <link rel="canonical" href="https://tabfinch.com/chatgpt-equations-to-word.html">
@@ -26,10 +27,13 @@
   <div class="container header-row">
     <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
     <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true">Extensions</a><a href="shopify.html">Shopify apps<span class="soon">Soon</span></a><a href="desktop.html">Desktop apps<span class="soon">Soon</span></a></nav>
-    <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</a><a class="btn btn-ghost phone-only" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>E-mail me the link</a></div></div>
+    </div>
   </div>
-  <nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
 </header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
 <main id="main" class="container guide-layout">
 <article class="prose">
 <ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Guide</li></ol>
@@ -41,7 +45,7 @@
 <h2>Why the formulas break</h2>
 <p>Chat assistants write math in LaTeX and draw it on the page with a rendering library. Copying takes either the drawn result, which Word sees as loose characters, or the LaTeX source, which Word shows as plain text. Word has its own equation format (OMML), so something has to convert LaTeX into it.</p>
 
-<h2>1. One formula at a time, with Word's LaTeX input</h2>
+<h2>1. One formula at a time, with Word’s LaTeX input</h2>
 <ol>
 <li>Ask the assistant for the LaTeX of the formula, or copy it from the answer.</li>
 <li>In Word, press <strong>Alt+=</strong> to insert an equation.</li>
@@ -54,21 +58,21 @@
 <h2>2. A whole answer, with pandoc</h2>
 <p>Save the copied answer as <code>answer.md</code> and run:</p>
 <pre>pandoc -f markdown+tex_math_single_backslash answer.md -o answer.docx</pre>
-<p>The option makes pandoc read ChatGPT's <code>\( \)</code> and <code>\[ \]</code> as math, so the .docx gets real Word equations. It needs pandoc installed and a terminal, and you have to copy the answer as Markdown first. The same works for answers from Claude.</p>
+<p>The option makes pandoc read ChatGPT’s <code>\( \)</code> and <code>\[ \]</code> as math, so the .docx gets real Word equations. It needs pandoc installed and a terminal, and you have to copy the answer as Markdown first. The same works for answers from Claude.</p>
 
 <h2>3. The whole chat, in one click</h2>
-<p>DocShift adds an Export button to chatgpt.com and gemini.google.com. You choose the whole chat, only the answers, or the messages you tick, and get a .docx in which:</p>
+<p>DocShift adds an Export button to chatgpt.com, gemini.google.com and claude.ai. You choose the whole chat, only the answers, or the messages you tick, and get a .docx in which:</p>
 <ul>
 <li>every formula is a native Word equation: fractions, integrals, sums, matrices, aligned steps;</li>
-<li>tables are real tables, lists keep their nesting, headings use Word's heading styles;</li>
+<li>tables are real tables, lists keep their nesting, headings use Word’s heading styles;</li>
 <li>code keeps its spacing in a monospace font.</li>
 </ul>
 <p>The chat is converted in your browser; nothing is uploaded. PDF, Markdown, HTML and plain text are there too. Five exports a week are free, equations included; Pro is $2.99 a month or $19.99 once.</p>
-<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word">Add DocShift to Chrome</a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word">Add DocShift to Firefox</a></div></div>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</a><a class="btn btn-ghost phone-only" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>E-mail me the link</a></div></div>
 
 <h2>Questions</h2>
 <h3>Can I still edit the equations later?</h3>
-<p>Yes. With all three methods the result is Word's own equation format: double-click a formula to change it, as if you had typed it in Word.</p>
+<p>Yes. With all three methods the result is Word’s own equation format: double-click a formula to change it, as if you had typed it in Word.</p>
 <h3>What about Google Docs?</h3>
 <p>Open the .docx in Google Docs: the equations come across as Google Docs equations.</p>
 <h3>Does the PDF keep the formulas sharp?</h3>
@@ -80,8 +84,8 @@
 <aside class="guide-card" data-product="docshift" aria-label="DocShift">
   <div class="guide-card-body">
     <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
-    <p>Exports ChatGPT and Gemini chats to Word, with every formula as an equation you can edit.</p>
-    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word">Add DocShift to Chrome</a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word">Add DocShift to Firefox</a></div>
+    <p>Exports ChatGPT, Gemini and Claude chats to Word, with every formula as an equation you can edit.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-equations-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</a><a class="btn btn-ghost phone-only" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>E-mail me the link</a></div>
     <p>Free: 5 exports a week. <a class="arrow-link" href="docshift.html">How it works</a></p>
   </div>
 </aside>
@@ -95,10 +99,10 @@
     <nav aria-label="Extensions">
       <h2 class="footer-h">Extensions</h2>
       <ul>
-        <li><a href="docshift.html">DocShift</a></li>
-        <li><a href="adpluck.html">AdPluck</a></li>
-        <li><a href="picshift.html">PicShift</a></li>
-        <li><a href="bubbleboost.html">BubbleBoost</a></li>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
       </ul>
     </nav>
     <nav aria-label="Guides">
