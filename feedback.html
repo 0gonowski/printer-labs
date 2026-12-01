@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=cb40054786">
+<link rel="stylesheet" href="style.css?v=6d51ad0c35">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -83,7 +83,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, Microsoft, Meta, Mozilla, Brave, Redbubble, Shopify or Apple. ChatGPT, Gemini, Claude, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, Shopify and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, Shopify or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, Shopify and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>
@@ -131,6 +131,9 @@
         'No Export button? Reload the chat page once after installing, then open a conversation (not the start page).',
         'It says you are signed out? Sign in to the chat site in the same tab, reload the page and try again.',
         'A long chat looks cut off? Wait until the whole chat has loaded, then export again.',
+        'Pictures missing from the file? Their links may have expired: reload the chat page and export again. An export with missing pictures does not use up a free one.',
+        'Want the model’s reasoning in the file, such as DeepSeek’s thinking? Tick “Include the model’s reasoning” in the export window.',
+        'Used this week’s free Word and PDF exports? Markdown, web page and text stay free: pick one under Format.',
         'A formula came out wrong? Report it with the formula text: those reports get fixed first.',
       ],
     },
@@ -139,7 +142,10 @@
       store: 'https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf',
       fixes: [
         'No buttons on the ads? AdPluck works only on Meta Ad Library (facebook.com/ads/library). Reload that page once after installing.',
-        'Buttons disappeared after a while? Meta sometimes changes the library; report it and we usually fix it within days.',
+        'Buttons disappeared, or the toolbar icon shows “!”? Meta changed the library: copy the diagnostic report from the AdPluck popup into your report, and we usually fix it within days.',
+        'No EU reach on an ad? Meta publishes reach only for ads shown in the European Union, so an ad shown only outside the EU has none.',
+        '“EU reach not loaded”? Meta did not answer, so AdPluck stopped asking: press “Try again” in the AdPluck panel.',
+        'A watched advertiser shows no new ads? The first check only notes what is running; new and stopped ads show from the second check.',
         'A video saved without sound or in low quality? Report the ad’s library ID so we can check that ad.',
       ],
     },
@@ -149,6 +155,8 @@
       fixes: [
         'No PicShift menu? It appears when you right-click an image; on a page with no images, use the toolbar icon.',
         'An image will not save? Some sites block direct downloads; try “Copy image as PNG” instead.',
+        'Saved a smaller copy than the page can show? Click the picture to open its larger view, right-click that one, and report the page so PicShift can find it next time.',
+        'An animation kept only its first frame? Your browser cannot read animations yet: update it and save again.',
         'The saved image looks wrong? Report the image type (WebP, AVIF, SVG…) and the site.',
       ],
     },
