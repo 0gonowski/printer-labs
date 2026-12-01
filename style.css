@@ -41,6 +41,9 @@
   --surface: #ffffff;
   --surface-2: #f7f6f3;
   --seg: #f0eee9;
+  /* The chosen option of a segmented control (the header's tabs, the browser picker). */
+  --thumb: #ffffff;
+  --thumb-ring: #e9e6e0;
   --ink: #111215;
   --muted: #5c6068;
   --line: #e9e6e0;
@@ -81,6 +84,8 @@
     --surface: #17181b;
     --surface-2: #1d1f23;
     --seg: #151619;
+    --thumb: #2a2c31;
+    --thumb-ring: rgb(255 255 255 / .12);
     --ink: #ededef;
     --muted: #a1a5ad;
     --line: #25272c;
@@ -153,8 +158,10 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .site-nav { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: var(--seg); box-shadow: inset 0 0 0 1px var(--line); }
 .site-nav a { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; transition: color .15s, background-color .15s; }
 .site-nav a:hover { color: var(--ink); }
-.site-nav a[aria-current] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(17 18 21 / .08), 0 0 0 1px var(--line); }
+.site-nav a[aria-current] { background: var(--thumb); color: var(--ink); box-shadow: 0 1px 2px rgb(17 18 21 / .08), 0 0 0 1px var(--thumb-ring); }
 .soon { padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); font-size: 11px; font-weight: 560; line-height: 18px; }
+/* Each section's own line icon (no brand logos: see SECTIONS in tools/site.mjs). */
+.tab-icon { flex: none; width: 16px; height: 16px; margin-right: -1px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
 .header-end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .nav-support { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; transition: color .15s, background-color .15s; }
 .nav-support:hover { color: var(--ink); background: var(--seg); }
@@ -184,6 +191,12 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   .site-nav a:focus-visible { outline-offset: -3px; }
   .section-nav img { display: none; }
 }
+/* Below 960 px the header has no room for the install button beside the tabs; the page's own buttons are a short
+   scroll away. */
+@media (max-width: 960px) { .header-cta { display: none; } }
+/* The tabs' icons go where the row has room: not on phones, and not just above 760 px, where the one-row header
+   would overflow with them. */
+@media (max-width: 480px), (min-width: 761px) and (max-width: 800px) { .tab-icon { display: none; } }
 /* Phones keep the tabs' full names, spread them over the width and shrink "Soon" to the orange dot that marks what is
    not out yet. */
 @media (max-width: 480px) {
@@ -302,6 +315,27 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 }
 @media (max-width: 860px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .pcard-body { padding: 22px 20px; } }
+
+/* The browser picker over the cards: a segmented control whose thumb slides to the chosen browser, and a line saying
+   where the buttons lead. It is smaller than the header's tabs, so it does not read as a second menu. The script
+   shows it; touch screens, where the cards offer an e-mail instead, never do. */
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 24px; }
+.picker[hidden] { display: none; }
+.picker-label { color: var(--ink); font-size: 14.5px; font-weight: 560; }
+.seg { position: relative; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; padding: 2px; border-radius: 10px; background: var(--seg); box-shadow: inset 0 0 0 1px var(--line); }
+.seg::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 3); border-radius: 8px; background: var(--thumb); box-shadow: 0 1px 2px rgb(17 18 21 / .08), 0 0 0 1px var(--thumb-ring); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .3s cubic-bezier(.3, .7, .2, 1), opacity .2s; }
+.seg:has(> :nth-child(2) input:checked) { --at: 1; }
+.seg:has(> :nth-child(3) input:checked) { --at: 2; }
+.seg:not(:has(input:checked))::before { opacity: 0; }
+.seg label { position: relative; display: flex; align-items: center; justify-content: center; height: 28px; padding: 0 16px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 560; white-space: nowrap; cursor: pointer; transition: color .15s; }
+.seg label:hover, .seg label:has(input:checked) { color: var(--ink); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picker-note { margin: 0; color: var(--muted); font-size: 14px; }
+.picker-note [hidden] { display: none; }
+@media (hover: none) and (pointer: coarse) { .picker { display: none; } }
+/* The header's button never shows a "coming soon" chip: the page under it says so. */
+.header-cta .status { display: none; }
 
 /* The line under the extensions about the sections still to come */
 .next-line { margin: 32px 0 0; color: var(--muted); font-size: 15px; }
