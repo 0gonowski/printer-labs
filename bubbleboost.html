@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6d51ad0c35">
-<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
-<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<link rel="stylesheet" href="style.css?v=c973cbd141">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>BubbleBoost — copy Redbubble tags and auto-favorite designs</title>
@@ -37,6 +37,25 @@
   </div>
 </header>
 <nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html" aria-current="page"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<script>
+// Opening a product's page from another page of the site, its colour spreads out from its tab in the products' row
+// ("spread" in style.css). A reload, Back or Forward, a visit from another site and reduced motion get no effect. This
+// runs after the row and before the hero, so the hero is never drawn without it.
+(() => {
+  const tab = document.querySelector('.section-nav a[aria-current="page"]');
+  if (!tab || performance.getEntriesByType('navigation')[0]?.type !== 'navigate' || !document.referrer.startsWith(location.origin + '/')
+    || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  const root = document.documentElement, r = tab.getBoundingClientRect();
+  const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth);
+  // The band runs from 0.6 of the radius to the front, so it has left the window once that inner edge passes the
+  // farthest corner.
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(innerHeight - r.bottom, 0)) / .6;
+  root.style.setProperty('--spread-x', `${x}px`);
+  root.style.setProperty('--spread-reach', `${Math.ceil(reach)}px`);
+  root.classList.add('spread');
+  addEventListener('animationend', event => { if (event.animationName === 'spread-fade') root.classList.remove('spread'); });
+})();
+</script>
 <main id="main">
   <section class="phero">
     <div class="container phero-grid">

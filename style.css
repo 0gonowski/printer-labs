@@ -443,6 +443,26 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 1000px) { .phero-grid:has(.ui-tall) { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 @media (max-width: 480px) { .pchip span { display: none; } }
 
+/* Opening a product's page from another page of the site, the product's colour spreads out from its tab in the row
+   above the hero: the hero's tint opens in a circle that grows from the tab's underline, its front a band of the
+   product's colour that fades as it travels. The script in the header partial marks the page (html.spread) and gives
+   the tab's place across the window (--spread-x) and a reach that carries the band past the window's farthest corner
+   (--spread-reach). It is no view transition between pages: Chrome shows a blank window for the whole length of one
+   when a link is followed just after the page has loaded. The animation moves a plain fraction, 0 to 1, that the
+   radius (--r) multiplies by the reach: Firefox does not interpolate a keyframe that refers to a variable. */
+@property --spread { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes spread-grow { to { --spread: 1; } }
+@keyframes spread-fade { 40% { opacity: 1; } to { opacity: 0; } }
+:root { --wave: 28%; }
+@media (prefers-color-scheme: dark) { :root { --wave: 45%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .spread .phero { position: relative; isolation: isolate; }
+  .spread .phero::before, .spread .phero::after { --r: calc(var(--spread) * var(--spread-reach)); content: ""; position: absolute; inset: 0 0 var(--cut); z-index: -1; pointer-events: none; animation: spread-grow 1.1s ease-out both; }
+  /* The page's own background over the tint, with the growing hole. */
+  .spread .phero::before { background: var(--bg); -webkit-mask-image: radial-gradient(circle at var(--spread-x) 0, transparent calc(var(--r) - 24px), #000 var(--r)); mask-image: radial-gradient(circle at var(--spread-x) 0, transparent calc(var(--r) - 24px), #000 var(--r)); }
+  .spread .phero::after { background: radial-gradient(circle at var(--spread-x) 0, transparent calc(var(--r) * .6), color-mix(in srgb, var(--accent) var(--wave), transparent) calc(var(--r) - 24px), transparent var(--r)); animation: spread-grow 1.1s ease-out both, spread-fade 1.1s ease-in both; }
+}
+
 /* DocShift: the same formula pasted by hand and exported */
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; }
 .compare figure { display: flex; flex-direction: column; margin: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 24px; background: var(--band); }
