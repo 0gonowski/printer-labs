@@ -56,15 +56,17 @@
   --shadow-sm: 0 1px 2px rgb(17 18 21 / .04), 0 2px 8px -2px rgb(17 18 21 / .06);
   --shadow-md: 0 1px 2px rgb(17 18 21 / .04), 0 12px 32px -14px rgb(17 18 21 / .18);
   --shadow-lg: 0 2px 4px rgb(17 18 21 / .04), 0 28px 60px -26px rgb(17 18 21 / .32);
-  --glow: .45;
   /* The neutral pages use ink where a product page uses its colour. */
   --accent: #111215;
-  --accent-hover: #2b2d33;
   --accent-deep: #17181c;
   --accent-text: #111215;
   --on-accent: #ffffff;
   --tint: #f1efea;
   --mark: var(--brand);
+  /* Buttons (see Buttons below): the colour a main button's housing is mixed with (black on the products' pages),
+     and the shadow under each button. */
+  --bezel-tone: #fff;
+  --btn-drop: 2px 3px 6px -1px rgb(17 18 21 / .22);
   --font: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   --max: 1200px;
@@ -97,27 +99,36 @@
     --shadow-sm: 0 1px 2px rgb(0 0 0 / .4), 0 2px 8px -2px rgb(0 0 0 / .5);
     --shadow-md: 0 1px 2px rgb(0 0 0 / .4), 0 14px 34px -14px rgb(0 0 0 / .7);
     --shadow-lg: 0 2px 4px rgb(0 0 0 / .4), 0 30px 64px -26px rgb(0 0 0 / .85);
-    --glow: 0;
     --accent: #ededef;
-    --accent-hover: #ffffff;
     --accent-deep: #1b1c20;
     --accent-text: #ededef;
     --on-accent: #0d0e10;
     --tint: #16171a;
+    --bezel-tone: #000;
+    --btn-drop: 2px 3px 6px -1px rgb(0 0 0 / .6);
   }
 }
-[data-product] { --mark: var(--accent); }
-[data-product="docshift"] { --accent: #0f766e; --accent-hover: #115e59; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; }
-[data-product="adpluck"] { --accent: #0866ff; --accent-hover: #0045d0; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; }
-[data-product="picshift"] { --accent: #4f46e5; --accent-hover: #4338ca; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; }
-[data-product="bubbleboost"] { --accent: #e41321; --accent-hover: #c10f1c; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; }
+[data-product] { --mark: var(--accent); --bezel-tone: #000; }
+[data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --relief: .32; }
+[data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --relief: .31; }
+[data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --relief: .29; }
+[data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --relief: .27; }
+/* The Figma plugins and Hourbough: their icons' colours, a shade deeper where white text has to be read on them. */
+[data-product="formshift"] { --accent: #dc2626; --accent-deep: #6b1111; --accent-text: #b91c1c; --on-accent: #fff; --tint: #fdeaea; }
+[data-product="varshift"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; }
+[data-product="tokenshift"] { --accent: #0b7f75; --accent-deep: #0a3b37; --accent-text: #0b7f75; --on-accent: #fff; --tint: #e2f3f1; }
+[data-product="hourbough"] { --accent: #b03828; --accent-deep: #4a1a12; --accent-text: #a1321f; --on-accent: #fff; --tint: #f3ebe1; }
 /* In dark mode the buttons keep the product's own colour with white text (pastel fills read as disabled); links and
    tints take a lighter or deeper tone of it. */
 @media (prefers-color-scheme: dark) {
-  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; }
-  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; }
-  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; }
-  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; }
+  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; --relief: .17; }
+  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; --relief: .21; }
+  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; --relief: .21; }
+  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; --relief: .21; }
+  [data-product="formshift"] { --accent-text: #fca5a5; --tint: #2b1213; }
+  [data-product="varshift"] { --accent-text: #fdba74; --tint: #2b1a0e; }
+  [data-product="tokenshift"] { --accent-text: #5eead4; --tint: #0e2624; }
+  [data-product="hourbough"] { --accent-text: #f0a493; --tint: #2a1813; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -165,7 +176,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .header-end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .nav-support { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; transition: color .15s, background-color .15s; }
 .nav-support:hover { color: var(--ink); background: var(--seg); }
-.header-cta .btn { min-height: 36px; padding: 0 14px; border-radius: 9px; font-size: 14px; }
+.header-cta .btn { --r: 11px; --bezel-w: 3px; --chin: 5px; min-height: 40px; padding: 0 14px; font-size: 14px; }
 .header-cta .btn svg { width: 14px; height: 14px; }
 
 .section-nav { border-bottom: 1px solid var(--line); }
@@ -190,31 +201,42 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   .site-nav a:focus-visible { outline-offset: -3px; }
   .section-nav img { display: none; }
 }
-/* Below 960 px the header has no room for the install button beside the tabs; the page's own buttons are a short
-   scroll away. */
-@media (max-width: 960px) { .header-cta { display: none; } }
-/* The tabs' icons go where the row has room: not on phones, and not just above 760 px, where the one-row header
-   would overflow with them. */
-@media (max-width: 480px), (min-width: 761px) and (max-width: 800px) { .tab-icon { display: none; } }
-/* Phones keep the tabs' full names, spread them over the width and shrink "Soon" to the orange dot that marks what is
-   not out yet. */
+/* Four tabs fill the header: below 1100 px it has no room for the install button beside them (the page's own buttons
+   are a short scroll away), below 930 px the tabs keep only the first word of their names ("Figma", "Shopify",
+   "Desktop") and below 840 px they lose their icons. */
+@media (max-width: 1100px) { .header-cta { display: none; } }
+@media (max-width: 930px) { .tab-rest { display: none; } }
+@media (max-width: 840px) { .tab-icon { display: none; } }
+/* Phones spread the tabs over the width and shrink "Soon" to the orange dot that marks what is not out yet. */
 @media (max-width: 480px) {
   .site-nav { justify-self: stretch; }
-  .site-nav a { flex: 1 0 auto; justify-content: center; gap: 6px; padding: 0 10px; }
+  .site-nav a { flex: 1 0 auto; justify-content: center; gap: 6px; padding: 0 8px; }
   .site-nav .soon { width: 6px; height: 6px; padding: 0; background: var(--brand); font-size: 0; }
 }
-@media (max-width: 370px) { .site-nav a { padding: 0 7px; font-size: 13px; } }
+@media (max-width: 370px) { .site-nav a { padding: 0 5px; font-size: 13px; } }
 
 /* Buttons */
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .stores-one > :not(:first-child) { display: none; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1px solid transparent; border-radius: 11px; font: 560 15px/1.2 var(--font); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s, transform .1s; }
+/* Each button is a small monitor, after "Loading screen on the monitor" by arthur_6104 on uiverse.io: a screen in a
+   housing that is darker along the top and lighter along its deeper chin, mitred at the corners, with a glare in the
+   screen's top left corner. On hover or keyboard focus the opposite colour sweeps across the screen from the left and
+   turns the label as it passes, after the "Loading..." text loader by doniaskima on uiverse.io (both MIT License,
+   notices at the end of this file). The build gives every button a copy of its label (.btn-sweep, hidden from screen
+   readers), which its clip path uncovers. --face and --face-ink colour the screen and the label, --sweep and
+   --sweep-ink what sweeps across, --bezel the housing. A plain button is a light screen in a housing tinted with the
+   product's colour (--plain and --plain-bezel; in dark mode both dark, tinted the same way). The main one
+   (.btn-primary) has a screen of the product's colour in a deeper shade of it, or off the products' pages a black
+   screen in grey, as in the original. */
+.btn { --plain: var(--surface); --plain-bezel: color-mix(in srgb, var(--accent) 14%, var(--surface)); --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); --bezel-w: 4px; --chin: 7px; --r: 13px; --glare: radial-gradient(ellipse 70% 120% at 0 0, rgb(255 255 255 / .12), transparent 60%);
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border: solid; border-width: var(--bezel-w) var(--bezel-w) var(--chin); border-color: color-mix(in srgb, var(--bezel), #000 14%) var(--bezel) color-mix(in srgb, var(--bezel), #fff 26%); border-radius: var(--r); background: var(--glare) padding-box, var(--face) padding-box; color: var(--face-ink); box-shadow: var(--btn-drop); font: 560 15px/1.2 var(--font); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .1s, box-shadow .1s; }
+@media (prefers-color-scheme: dark) { .btn { --plain: color-mix(in srgb, var(--accent-text) 7%, var(--tint)); --plain-bezel: color-mix(in srgb, var(--accent-text) 24%, var(--tint)); } }
 .btn svg { width: 16px; height: 16px; flex: none; }
-.btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 1px 2px rgb(0 0 0 / .14), 0 6px 18px -8px color-mix(in srgb, var(--accent) calc(var(--glow) * 100%), transparent); }
-.btn-primary:hover { background: var(--accent-hover); }
-.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-xs); }
-.btn-ghost:hover { border-color: color-mix(in srgb, var(--ink) 38%, var(--line-strong)); }
+.btn:active { transform: translateY(1px); box-shadow: inset 0 1px 3px rgb(0 0 0 / .28); }
+.btn-sweep { --inner: calc(var(--r) - var(--bezel-w)); position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: inherit; padding: inherit; border-radius: var(--inner) / var(--inner) var(--inner) calc(var(--r) - var(--chin)) calc(var(--r) - var(--chin)); background: var(--glare), var(--sweep); color: var(--sweep-ink); clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.65, 0, .35, 1); pointer-events: none; user-select: none; }
+.btn:focus-visible > .btn-sweep { clip-path: inset(0); }
+@media (hover: hover) { .btn:hover > .btn-sweep { clip-path: inset(0); } }
+.btn-primary { --face: var(--accent); --face-ink: var(--on-accent); --sweep: var(--surface); --sweep-ink: var(--accent-text); --bezel: color-mix(in srgb, var(--accent) 72%, var(--bezel-tone)); }
 .status { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 560; }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d97706; box-shadow: 0 0 0 4px rgb(217 119 6 / .16); }
 .phone-only { display: none; }
@@ -224,11 +246,10 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
    ones, and a single button gives its place to the e-mail one. */
 @media (hover: none) and (pointer: coarse) {
   .stores:not(.stores-one) { flex-direction: column; align-items: stretch; }
-  .stores > .phone-only { order: -1; background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 1px 2px rgb(0 0 0 / .14); }
-  .stores > .btn-primary:not(.phone-only) { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-xs); }
+  .stores > .phone-only { order: -1; --face: var(--accent); --face-ink: var(--on-accent); --sweep: var(--surface); --sweep-ink: var(--accent-text); --bezel: color-mix(in srgb, var(--accent) 72%, var(--bezel-tone)); }
+  .stores > .btn-primary:not(.phone-only), .plan:not(.plan-pro) .stores > .phone-only { --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); }
   .stores-one > :not(.phone-only) { display: none; }
   .stores-one > .phone-only { display: inline-flex; }
-  .plan:not(.plan-pro) .stores > .phone-only { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-xs); }
 }
 .store-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
 .arrow-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent-text); font-weight: 560; text-decoration: none; white-space: nowrap; }
@@ -401,12 +422,16 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 1000px) { .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .ptiles { grid-template-columns: 1fr; } }
 
-/* The page of a section with no product yet */
-.soon-page { padding: clamp(64px, 8vw, 112px) 0; }
-.soon-page > * { max-width: var(--read); }
-.soon-page h1 { margin-bottom: 20px; font-size: clamp(2.4rem, 1.5rem + 3vw, 3.6rem); line-height: 1.05; letter-spacing: -.022em; }
-.soon-page .lead { color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
-.soon-page a { color: var(--accent-text); }
+/* The page of a section with no product yet, and the top of a section's page above its cards (.intro) */
+.soon-page, .intro { padding: clamp(64px, 8vw, 112px) 0; }
+.intro { padding-bottom: clamp(32px, 4vw, 48px); }
+/* The orange dot marks what is still to come (on phones the tabs of such sections carry it); a section with products
+   does not get it. */
+.intro .eyebrow::before { display: none; }
+:is(.soon-page, .intro) > * { max-width: var(--read); }
+:is(.soon-page, .intro) h1 { margin-bottom: 20px; font-size: clamp(2.4rem, 1.5rem + 3vw, 3.6rem); line-height: 1.05; letter-spacing: -.022em; }
+:is(.soon-page, .intro) .lead { color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
+:is(.soon-page, .intro) a { color: var(--accent-text); }
 .soon-page:has(+ .lost-tiles) { padding-bottom: 40px; }
 .lost-tiles { padding-bottom: clamp(72px, 8vw, 112px); }
 
@@ -443,24 +468,27 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 1000px) { .phero-grid:has(.ui-tall) { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 @media (max-width: 480px) { .pchip span { display: none; } }
 
-/* Opening a product's page from another page of the site, the product's colour spreads out from its tab in the row
-   above the hero: the hero's tint opens in a circle that grows from the tab's underline, its front a band of the
-   product's colour that fades as it travels. The script in the header partial marks the page (html.spread) and gives
-   the tab's place across the window (--spread-x) and a reach that carries the band past the window's farthest corner
-   (--spread-reach). It is no view transition between pages: Chrome shows a blank window for the whole length of one
-   when a link is followed just after the page has loaded. The animation moves a plain fraction, 0 to 1, that the
-   radius (--r) multiplies by the reach: Firefox does not interpolate a keyframe that refers to a variable. */
-@property --spread { syntax: "<number>"; inherits: false; initial-value: 0; }
-@keyframes spread-grow { to { --spread: 1; } }
-@keyframes spread-fade { 40% { opacity: 1; } to { opacity: 0; } }
-:root { --wave: 28%; }
-@media (prefers-color-scheme: dark) { :root { --wave: 45%; } }
+/* Behind the hero, a relief map in the product's colour, after "Pattern" by AatreyuShau on uiverse.io (MIT License,
+   notice at the end of this file). tools/site.mjs renders its contour lines once as a mask (img/relief.webp, and a
+   tall one for the tall heroes of narrow screens) that is filled here with the colour. When the page opens the map
+   rises into place, then drifts slowly. Only its transform moves, which the browser does without redrawing it.
+   --relief is the strength of the lines, set per product so that each colour stands out from its tint about as much.
+   Behind the text the map fades to a trace: --calm is the quiet ellipse, which follows the layout. On phones the text
+   fills the width, so there the map shows at the top of the hero only. */
+.phero { position: relative; isolation: isolate; }
+.phero-bg { --calm: ellipse 40% 46% at 50% 36%; position: absolute; inset: 0 0 var(--cut); z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); }
+.phero:has(.ui-tall) .phero-bg { --calm: ellipse 36% 58% at 27% 50%; }
+.phero-bg::before { content: ""; position: absolute; inset: -12% -8%; background: var(--accent); -webkit-mask: url(img/relief.webp) center / cover no-repeat; mask: url(img/relief.webp) center / cover no-repeat; opacity: var(--relief, .3); }
+@media (prefers-color-scheme: dark) { .phero-bg::before { background: var(--accent-text); } }
+@media (max-width: 1000px) {
+  .phero:has(.ui-tall) .phero-bg { --calm: ellipse 80% 36% at 50% 26%; }
+  .phero-bg::before { -webkit-mask-image: url(img/relief-tall.webp); mask-image: url(img/relief-tall.webp); }
+}
+@media (max-width: 760px) { .phero-bg { -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 40%); mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 40%); } }
+@keyframes relief-rise { from { opacity: 0; scale: 1.14; } }
+@keyframes relief-drift { from { translate: -3% -2.4%; rotate: -.8deg; } to { translate: 3% 2.4%; rotate: .8deg; } }
 @media (prefers-reduced-motion: no-preference) {
-  .spread .phero { position: relative; isolation: isolate; }
-  .spread .phero::before, .spread .phero::after { --r: calc(var(--spread) * var(--spread-reach)); content: ""; position: absolute; inset: 0 0 var(--cut); z-index: -1; pointer-events: none; animation: spread-grow 1.1s ease-out both; }
-  /* The page's own background over the tint, with the growing hole. */
-  .spread .phero::before { background: var(--bg); -webkit-mask-image: radial-gradient(circle at var(--spread-x) 0, transparent calc(var(--r) - 24px), #000 var(--r)); mask-image: radial-gradient(circle at var(--spread-x) 0, transparent calc(var(--r) - 24px), #000 var(--r)); }
-  .spread .phero::after { background: radial-gradient(circle at var(--spread-x) 0, transparent calc(var(--r) * .6), color-mix(in srgb, var(--accent) var(--wave), transparent) calc(var(--r) - 24px), transparent var(--r)); animation: spread-grow 1.1s ease-out both, spread-fade 1.1s ease-in both; }
+  .phero-bg::before { animation: relief-rise 1.6s cubic-bezier(.2, .7, .2, 1) both, relief-drift 30s ease-in-out -15s infinite alternate; }
 }
 
 /* DocShift: the same formula pasted by hand and exported */
@@ -533,8 +561,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .plan > .ticks { grid-row: 5; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15.5px; }
 .plan-cta { grid-row: 6; padding-top: 30px; }
 .plan-cta .btn { width: 100%; }
-.plan:not(.plan-pro) .btn-primary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-xs); }
-.plan:not(.plan-pro) .btn-primary:hover { border-color: color-mix(in srgb, var(--ink) 38%, var(--line-strong)); }
+.plan:not(.plan-pro) .btn-primary { --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); }
 .plan-cta .how, .frow-cta .how { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
 .frow-cta { margin-top: 24px; }
 @media (max-width: 760px) { .plans { grid-template-columns: minmax(0, 1fr); } .plan + .plan { margin-top: 20px; } }
@@ -556,16 +583,15 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .cta-icon { width: 64px; height: 64px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .5); }
 .cta-band h2 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.25rem); letter-spacing: -.02em; }
 .cta-band h2 + p { margin-top: 8px; color: rgb(255 255 255 / .8); }
-.cta-band .btn-primary { background: #fff; color: #111215; box-shadow: 0 1px 2px rgb(0 0 0 / .2); }
-.cta-band .btn-primary:hover { background: rgb(255 255 255 / .88); }
-.cta-band .btn-ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / .4); box-shadow: none; }
-.cta-band .btn-ghost:hover { border-color: #fff; }
+.cta-band .btn { --btn-drop: 2px 3px 6px -1px rgb(0 0 0 / .45); }
+.cta-band .btn-primary { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
+.cta-band .btn-ghost { --face: color-mix(in srgb, var(--accent-deep), #fff 8%); --face-ink: #fff; --sweep: #fff; --sweep-ink: #111215; --bezel: color-mix(in srgb, var(--accent-deep), #fff 30%); }
 .cta-band .status { border-color: rgb(255 255 255 / .25); background: rgb(255 255 255 / .08); color: #fff; }
 .cta-band .store-note { max-width: 30em; color: rgb(255 255 255 / .75); }
 .cta-band :focus-visible { outline-color: #fff; }
 @media (hover: none) and (pointer: coarse) {
-  .cta-band .stores > .phone-only { background: #fff; color: #111215; }
-  .cta-band .stores > .btn-primary:not(.phone-only) { background: transparent; color: #fff; border-color: rgb(255 255 255 / .4); box-shadow: none; }
+  .cta-band .stores > .phone-only { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
+  .cta-band .stores > .btn-primary:not(.phone-only) { --face: color-mix(in srgb, var(--accent-deep), #fff 8%); --face-ink: #fff; --sweep: #fff; --sweep-ink: #111215; --bezel: color-mix(in srgb, var(--accent-deep), #fff 30%); }
 }
 @media (max-width: 900px) {
   .cta-band .container { grid-template-columns: auto minmax(0, 1fr); }
@@ -589,8 +615,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .prose .crumbs { padding-left: 0; }
 .prose .crumbs li { margin: 0; padding: 0; }
 .prose a { color: var(--accent-text); }
-.prose a.btn-primary { color: var(--on-accent); }
-.prose a.btn-ghost { color: var(--ink); }
+.prose a.btn { color: var(--face-ink); }
 .prose table { width: 100%; margin: 24px 0; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; line-height: 1.5; }
 .prose th, .prose td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .prose tr:last-child td { border-bottom: 0; }
@@ -633,3 +658,22 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .pcard:hover { transform: none; } }
+
+/* Notices for the elements from uiverse.io that the buttons and the relief map behind a product's hero follow, each
+   published under the MIT License:
+   "Loading screen on the monitor", copyright (c) 2026 arthur_6104 (Arthur Feltz);
+   "Loading..." text loader by doniaskima, copyright (c) 2023 Uiverse.io;
+   "Pattern", copyright (c) 2026 AatreyuShau (Rusty).
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+   rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+   permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+   the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+   WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+   COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
