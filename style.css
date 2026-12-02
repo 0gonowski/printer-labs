@@ -109,10 +109,10 @@
   }
 }
 [data-product] { --mark: var(--accent); --bezel-tone: #000; }
-[data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --relief: .32; }
-[data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --relief: .31; }
-[data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --relief: .29; }
-[data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --relief: .27; }
+[data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --relief: .42; --glow: #14b8a6; }
+[data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --relief: .4; --glow: #3d8bff; }
+[data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --relief: .34; --glow: #6366f1; }
+[data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --relief: .31; --glow: #ef4444; }
 /* The Figma plugins and Hourbough: their icons' colours, a shade deeper where white text has to be read on them. */
 [data-product="formshift"] { --accent: #dc2626; --accent-deep: #6b1111; --accent-text: #b91c1c; --on-accent: #fff; --tint: #fdeaea; }
 [data-product="varshift"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; }
@@ -121,10 +121,10 @@
 /* In dark mode the buttons keep the product's own colour with white text (pastel fills read as disabled); links and
    tints take a lighter or deeper tone of it. */
 @media (prefers-color-scheme: dark) {
-  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; --relief: .17; }
-  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; --relief: .21; }
-  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; --relief: .21; }
-  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; --relief: .21; }
+  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; --relief: .25; }
+  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; --relief: .29; }
+  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; --relief: .26; }
+  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; --relief: .29; }
   [data-product="formshift"] { --accent-text: #fca5a5; --tint: #2b1213; }
   [data-product="varshift"] { --accent-text: #fdba74; --tint: #2b1a0e; }
   [data-product="tokenshift"] { --accent-text: #5eead4; --tint: #0e2624; }
@@ -469,26 +469,33 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 480px) { .pchip span { display: none; } }
 
 /* Behind the hero, a relief map in the product's colour, after "Pattern" by AatreyuShau on uiverse.io (MIT License,
-   notice at the end of this file). tools/site.mjs renders its contour lines once as a mask (img/relief.webp, and a
-   tall one for the tall heroes of narrow screens) that is filled here with the colour. When the page opens the map
-   rises into place, then drifts slowly. Only its transform moves, which the browser does without redrawing it.
-   --relief is the strength of the lines, set per product so that each colour stands out from its tint about as much.
-   Behind the text the map fades to a trace: --calm is the quiet ellipse, which follows the layout. On phones the text
-   fills the width, so there the map shows at the top of the hero only. */
+   notice at the end of this file). tools/site.mjs writes its contour lines as vector paths (img/relief.svg, and a
+   tall one for the tall heroes of narrow screens), a mask that is filled here with the colour, so the lines stay sharp
+   at any size. relief.js sends light along the same lines in --glow, a brighter shade of the colour (the light shade
+   in the dark), and shifts the map a little with the mouse. When the page opens the map rises into place, then
+   drifts slowly; only its transform moves. --relief is the strength of the lines, set per product so that each colour
+   stands out from its tint about as much. Behind the text the map fades to a trace: --calm is the quiet ellipse, which
+   follows the layout and is never narrower than the centred text. On phones the text fills the width, so there the
+   map shows at the top of the hero only. */
 .phero { position: relative; isolation: isolate; }
-.phero-bg { --calm: ellipse 40% 46% at 50% 36%; position: absolute; inset: 0 0 var(--cut); z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); }
+.phero-bg { --calm: ellipse max(40%, 580px) 46% at 50% 36%; position: absolute; inset: 0 0 var(--cut); z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); }
 .phero:has(.ui-tall) .phero-bg { --calm: ellipse 36% 58% at 27% 50%; }
-.phero-bg::before { content: ""; position: absolute; inset: -12% -8%; background: var(--accent); -webkit-mask: url(img/relief.webp) center / cover no-repeat; mask: url(img/relief.webp) center / cover no-repeat; opacity: var(--relief, .3); }
-@media (prefers-color-scheme: dark) { .phero-bg::before { background: var(--accent-text); } }
+.relief { position: absolute; inset: -12% -8%; color: var(--glow); }
+.relief::before { content: ""; position: absolute; inset: 0; background: var(--accent); -webkit-mask: url(img/relief.svg) center / cover no-repeat; mask: url(img/relief.svg) center / cover no-repeat; opacity: var(--relief, .3); }
+.relief canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-color-scheme: dark) {
+  .relief { color: var(--accent-text); }
+  .relief::before { background: var(--accent-text); }
+}
 @media (max-width: 1000px) {
   .phero:has(.ui-tall) .phero-bg { --calm: ellipse 80% 36% at 50% 26%; }
-  .phero-bg::before { -webkit-mask-image: url(img/relief-tall.webp); mask-image: url(img/relief-tall.webp); }
+  .relief::before { -webkit-mask-image: url(img/relief-tall.svg); mask-image: url(img/relief-tall.svg); }
 }
 @media (max-width: 760px) { .phero-bg { -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 40%); mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 40%); } }
 @keyframes relief-rise { from { opacity: 0; scale: 1.14; } }
 @keyframes relief-drift { from { translate: -3% -2.4%; rotate: -.8deg; } to { translate: 3% 2.4%; rotate: .8deg; } }
 @media (prefers-reduced-motion: no-preference) {
-  .phero-bg::before { animation: relief-rise 1.6s cubic-bezier(.2, .7, .2, 1) both, relief-drift 30s ease-in-out -15s infinite alternate; }
+  .relief { animation: relief-rise 1.6s cubic-bezier(.2, .7, .2, 1) both, relief-drift 30s ease-in-out -15s infinite alternate; }
 }
 
 /* DocShift: the same formula pasted by hand and exported */
