@@ -218,6 +218,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 /* Buttons */
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .stores-one > :not(:first-child) { display: none; }
+/* A row's "Add to Edge" that leads to the Chrome Web Store waits hidden until the script shows it in Edge. */
+.stores > [hidden] { display: none; }
 /* Each button is a small monitor, after "Loading screen on the monitor" by arthur_6104 on uiverse.io: a screen in a
    housing that is darker along the top and lighter along its deeper chin, mitred at the corners, with a glare in the
    screen's top left corner. On hover or keyboard focus the opposite colour sweeps across the screen from the left and
@@ -252,9 +254,22 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   .stores-one > .phone-only { display: inline-flex; }
 }
 .store-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+/* On touch screens, where "Send yourself the link" comes first, a line above the buttons says why. */
+.touch-note { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .touch-note, .stores-one > .touch-note { display: block; }
+  .stores > .touch-note { order: -2; flex-basis: 100%; margin: 0 0 2px; color: var(--muted); font-size: 14px; }
+  .picker-touch { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+}
+/* The product's rating in the Chrome Web Store, linking to its reviews there. */
+.rating { margin: 14px 0 0; font-size: 14.5px; }
+.rating a, .plan-sum dd a { color: var(--ink); text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.rating a:hover, .plan-sum dd a:hover { text-decoration-color: currentColor; }
 .arrow-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent-text); font-weight: 560; text-decoration: none; white-space: nowrap; }
 .arrow-link::after { content: ""; flex: none; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; transition: transform .2s; }
 .arrow-link:hover::after { transform: translateX(3px); }
+/* A long link under a feature wraps on narrow phones instead of widening the page; the arrow stays after the text. */
+.frow-text .arrow-link { white-space: normal; }
 
 /* Tick lists: a check in a small disc of the product's colour. */
 .ticks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -462,6 +477,11 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .phero .stores { margin-top: 28px; }
 .price-line { margin: 18px 0 0; color: var(--muted); font-size: 14.5px; }
 .price-line strong { color: var(--ink); }
+/* "New in December": the latest additions, in a line right under a product's hero, outside it, so the hero keeps its
+   own layout. */
+.news { max-width: 46em; margin: 0 auto clamp(30px, 3.5vw, 44px); color: var(--muted); font-size: 15px; text-align: center; }
+.news strong { color: var(--ink); }
+.phero:has(.ui-tall) + .container > .news { margin-top: clamp(26px, 3vw, 36px); }
 .phero .side-link { margin: 14px 0 0; font-size: 15px; }
 .phero-grid:not(:has(.ui-tall)) > .side-link { margin-top: 30px; color: var(--muted); text-align: center; }
 .phero .side-link a { color: var(--accent-text); }
@@ -491,7 +511,9 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   .phero:has(.ui-tall) .phero-bg { --calm: ellipse 80% 36% at 50% 26%; }
   .relief::before { -webkit-mask-image: url(img/relief-tall.svg); mask-image: url(img/relief-tall.svg); }
 }
-@media (max-width: 760px) { .phero-bg { -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 40%); mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 40%); } }
+/* On phones the lines fade from the top; by the lead they are dim enough for its grey text to keep a 4.5:1 contrast
+   over any line, in every product's colour (DocShift's, the strongest, allows at most 35 %). */
+@media (max-width: 760px) { .phero-bg { -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .32) 160px, rgb(0 0 0 / .08) 40%); mask-image: linear-gradient(#000, rgb(0 0 0 / .32) 160px, rgb(0 0 0 / .08) 40%); } }
 @keyframes relief-rise { from { opacity: 0; scale: 1.14; } }
 @keyframes relief-drift { from { translate: -3% -2.4%; rotate: -.8deg; } to { translate: 3% 2.4%; rotate: .8deg; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -517,7 +539,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 /* Feature rows: a wide picture goes under its text at full width; a tall one stands beside it, and a row without a
    picture keeps the wide rows' heading beside its text. Each picture sits on a panel of the product's tint, which runs
    to the screen's edges on phones. */
-.frow + .frow { margin-top: clamp(72px, 9vw, 120px); }
+.frow + .frow, .steps + .frow { margin-top: clamp(72px, 9vw, 120px); }
 .frow-text h3 { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.05rem); line-height: 1.15; letter-spacing: -.018em; }
 .frow-text p { color: var(--muted); font-size: 1.06rem; }
 .frow .ticks { margin-top: 20px; }
@@ -540,14 +562,14 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 600px) {
   .frow-media { margin-inline: -20px; padding: 20px 16px; border-radius: 0; }
   .frow-media::before { display: none; }
-  :is(.frow-media, .phero-media) :is(.fade-right, .fade-left) { position: relative; display: block; }
-  :is(.frow-media, .phero-media) :is(.fade-right, .fade-left)::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; pointer-events: none; }
-  :is(.frow-media, .phero-media) .fade-right::after { right: 0; border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgb(255 255 255 / 0), #fff 88%); }
-  :is(.frow-media, .phero-media) .fade-left::after { left: 0; border-radius: 12px 0 0 12px; background: linear-gradient(270deg, rgb(255 255 255 / 0), #fff 88%); }
+  :is(.frow-media, .phero-media, .prose) :is(.fade-right, .fade-left) { position: relative; display: block; }
+  :is(.frow-media, .phero-media, .prose) :is(.fade-right, .fade-left)::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; pointer-events: none; }
+  :is(.frow-media, .phero-media, .prose) .fade-right::after { right: 0; border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgb(255 255 255 / 0), #fff 88%); }
+  :is(.frow-media, .phero-media, .prose) .fade-left::after { left: 0; border-radius: 12px 0 0 12px; background: linear-gradient(270deg, rgb(255 255 255 / 0), #fff 88%); }
   .shot-note { display: block; margin: 14px 4px 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; text-align: center; }
   .md-sample { padding: 16px 18px; font-size: 13px; }
 }
-@media (max-width: 600px) and (prefers-color-scheme: dark) { :is(.frow-media, .phero-media) :is(.fade-right, .fade-left)::after { filter: brightness(.92); } }
+@media (max-width: 600px) and (prefers-color-scheme: dark) { :is(.frow-media, .phero-media, .prose) :is(.fade-right, .fade-left)::after { filter: brightness(.92); } }
 
 /* DocShift: the start of a Markdown export, as text */
 .md-sample { max-width: 620px; margin: 0 auto; padding: 22px 26px; overflow-x: auto; border-radius: 12px; background: #fff; color: #1f2328; box-shadow: 0 0 0 1px var(--edge), var(--shadow-lg); font: 14.5px/1.65 var(--mono); letter-spacing: 0; white-space: pre; }
@@ -584,6 +606,18 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .guides span { display: block; margin-top: 6px; color: var(--muted); font-size: 15px; font-weight: 400; letter-spacing: -.006em; }
 @media (max-width: 760px) { .guides { grid-template-columns: minmax(0, 1fr); } }
 
+/* PicShift's formats: what each format is good for, as a table that scrolls sideways on a narrow screen. */
+.table-wrap { max-width: 960px; overflow-x: auto; }
+.formats { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; font-size: 15.5px; line-height: 1.5; }
+.formats th, .formats td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.formats tbody tr:last-child > * { border-bottom: 0; }
+.formats thead th { background: var(--surface-2); color: var(--muted); font-size: 14px; font-weight: 560; }
+.formats tbody > tr > * { background: var(--surface); }
+.formats tbody th { color: var(--accent-text); font-weight: 650; white-space: nowrap; }
+.formats td { color: var(--muted); }
+.formats td:nth-child(2) { color: var(--ink); }
+.formats-note { max-width: 960px; margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+
 /* The closing call to action: a panel of the product's deep colour. */
 .cta-band { padding: 0 0 clamp(72px, 8vw, 112px); }
 .cta-band .container { --dot-colour: rgb(255 255 255 / .13); --dots-at: 100% 0%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px 36px; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--accent-deep); color: #fff; box-shadow: var(--shadow-lg); }
@@ -594,7 +628,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .cta-band .btn-primary { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
 .cta-band .btn-ghost { --face: color-mix(in srgb, var(--accent-deep), #fff 8%); --face-ink: #fff; --sweep: #fff; --sweep-ink: #111215; --bezel: color-mix(in srgb, var(--accent-deep), #fff 30%); }
 .cta-band .status { border-color: rgb(255 255 255 / .25); background: rgb(255 255 255 / .08); color: #fff; }
-.cta-band .store-note { max-width: 30em; color: rgb(255 255 255 / .75); }
+.cta-band :is(.store-note, .touch-note) { max-width: 30em; color: rgb(255 255 255 / .75); }
 .cta-band :focus-visible { outline-color: #fff; }
 @media (hover: none) and (pointer: coarse) {
   .cta-band .stores > .phone-only { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
@@ -634,6 +668,12 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .prose .card h3 { margin-top: 0; }
 .prose .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 28px 0; }
 .prose .meta { color: var(--muted); font-size: 15px; }
+/* Interface pictures in a guide, centred between the paragraphs; a caption says what the picture alone cannot. */
+.prose > .ui, .prose > picture, .prose figure { margin: 30px auto; }
+.prose > picture { display: block; }
+.prose picture .ui, .prose figure .ui { margin-inline: auto; }
+.prose figcaption { margin-top: 12px; color: var(--muted); font-size: 14.5px; line-height: 1.5; text-align: center; }
+.prose .cta + .store-note { margin-top: -14px; }
 @media (max-width: 620px) { .prose { font-size: 16.5px; } .prose table { display: block; overflow-x: auto; } }
 
 /* Guides: the article, and beside it the extension it is about */

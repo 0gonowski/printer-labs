@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=d1b2cb4cdb">
+<link rel="stylesheet" href="style.css?v=1ae9aee831">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -40,7 +40,7 @@
   <li data-product="docshift"><a href="docshift.html"><img src="img/docshift.png" alt="" width="40" height="40"><span class="ptile-name">DocShift</span><span class="ptile-for">ChatGPT, Gemini, Claude and DeepSeek chats to Word, with real equations</span></a></li>
   <li data-product="adpluck"><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="40" height="40"><span class="ptile-name">AdPluck</span><span class="ptile-for">Ad downloads, days running, EU reach and CSV for Meta Ad Library</span></a></li>
   <li data-product="picshift"><a href="picshift.html"><img src="img/picshift.png" alt="" width="40" height="40"><span class="ptile-name">PicShift</span><span class="ptile-for">Save any image as PNG, JPG or WebP, at full size</span></a></li>
-  <li data-product="bubbleboost"><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="40" height="40"><span class="ptile-name">BubbleBoost</span><span class="ptile-for">Tag research and auto favorites for Redbubble sellers</span></a></li>
+  <li data-product="bubbleboost"><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="40" height="40"><span class="ptile-name">BubbleBoost</span><span class="ptile-for">Bulk upload and tag research for Redbubble sellers</span></a></li>
 </ul>
   </section>
 </main>
@@ -64,10 +64,15 @@
       <ul>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
         <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
         <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
         <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
         <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -116,7 +121,32 @@
     note(safari ? 'safari' : mine);
     picker.hidden = false;
   }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
   choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
 })();
 </script>
 </body>

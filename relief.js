@@ -1,7 +1,10 @@
 // The relief map behind a product's hero: light that runs along its contour lines, as in optical fibres, and a small
 // shift of the whole map with the mouse. The stylesheet draws the lines (img/relief.svg as a mask, see style.css);
 // this script reads the same file, so the light stays on them. Nothing here runs for visitors who ask for less motion,
-// and the drawing stops while the hero is off screen (and, by the browser, while the tab is hidden).
+// and the drawing stops while the hero is off screen (and, by the browser, while the tab is hidden). The script
+// touches nothing until the page has loaded and the browser has a quiet moment, so it never holds up the page itself;
+// on touch screens, mostly phones, the light is drawn 30 times a second at the screen's CSS resolution, which looks the
+// same at a fraction of the work.
 (() => {
   const map = document.querySelector('.relief');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -9,13 +12,14 @@
   const hero = map.closest('.phero');
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  const canvas = map.appendChild(document.createElement('canvas'));
+  const coarse = matchMedia('(pointer: coarse)');
+  const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   // A tail fades in BANDS steps, each step drawn as one path for all the pulses at once.
   const BANDS = 8;
   let file = '', lines = [], box = { width: 1920, height: 1080 }, blocks = [];
   let width = 0, height = 0, ratio = 1, scale = 1, originX = 0, originY = 0;
-  let pulses = [], glow = '', frame = 0, last = 0, onScreen = true;
+  let pulses = [], glow = '', frame = 0, timer = 0, last = 0, onScreen = true;
   let aimX = 0, aimY = 0, shiftX = 0, shiftY = 0, shift = '', driftX = 0, driftY = 0, drifted = 0, moveX = 0, moveY = 0;
 
   // tools/lib/relief.mjs writes each line as "M x y" followed by relative "l" steps. Lines too short to carry a pulse
@@ -169,9 +173,12 @@
   };
 
   const tick = now => {
-    frame = requestAnimationFrame(tick);
-    // Up to about 100 frames a second: a faster screen would only multiply the work, not the smoothness.
-    if (last && now - last < 10) return;
+    // Up to about 100 frames a second, 30 on touch screens: a faster screen would only multiply the work, not the
+    // smoothness. The pulses move by the time that passed, so their speed stays the same. On touch screens the next
+    // frame is asked for only when it is nearly due, so the browser is not woken up for the frames in between.
+    if (coarse.matches) timer = setTimeout(() => { timer = 0; frame = requestAnimationFrame(tick); }, 24);
+    else frame = requestAnimationFrame(tick);
+    if (!coarse.matches && last && now - last < 10) return;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
     // The map follows the mouse with a little delay, up to about 2.5 % of its size either way.
@@ -206,12 +213,13 @@
 
   const run = () => {
     const go = onScreen && motion.matches;
-    if (go && !frame) {
+    if (go && !frame && !timer) {
       last = 0;
       frame = requestAnimationFrame(tick);
-    } else if (!go && frame) {
+    } else if (!go && (frame || timer)) {
       cancelAnimationFrame(frame);
-      frame = 0;
+      clearTimeout(timer);
+      frame = timer = 0;
     }
     if (!motion.matches) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -232,27 +240,37 @@
     fit();
   };
 
-  // Sizes from the layout, which the map's transforms leave alone. The canvas keeps to about 8 million pixels, so a
-  // large sharp screen does not multiply the work.
-  new ResizeObserver(() => {
-    width = map.clientWidth;
-    height = map.clientHeight;
-    ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(8e6 / Math.max(1, width * height)));
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    fit();
-    load();
-  }).observe(map);
-  new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    run();
-  }).observe(map.parentElement);
-  // The web font changes where the lines of text end.
-  document.fonts.ready.then(measure);
   const paint = () => { glow = getComputedStyle(map).color; };
-  paint();
-  dark.addEventListener('change', paint);
-  motion.addEventListener('change', run);
+
+  // All of it waits for the page's load event and then for an idle moment (Safari has no requestIdleCallback). While
+  // the page is still being built, even asking whether the web font is ready makes the browser lay out the whole page
+  // at once, and again when the font arrives: on a slow phone that blocked the page for over a second before its
+  // first paint.
+  const begin = () => {
+    map.append(canvas);
+    paint();
+    // Sizes from the layout, which the map's transforms leave alone. The canvas keeps to about 8 million pixels, so a
+    // large sharp screen does not multiply the work, and to one pixel per CSS pixel on touch screens.
+    new ResizeObserver(() => {
+      width = map.clientWidth;
+      height = map.clientHeight;
+      ratio = Math.min(coarse.matches ? 1 : devicePixelRatio || 1, 2, Math.sqrt(8e6 / Math.max(1, width * height)));
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      fit();
+      load();
+    }).observe(map);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      run();
+    }).observe(map.parentElement);
+    // The web font changes where the lines of text end.
+    document.fonts.ready.then(measure);
+    dark.addEventListener('change', paint);
+    motion.addEventListener('change', run);
+  };
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(begin, { timeout: 2000 }) : setTimeout(begin, 200));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
   addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
     aimX = event.clientX / innerWidth - 0.5;

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1ae9aee831">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Facebook Ad Library reach and spend: see and estimate them</title>
+<meta name="description" content="Meta Ad Library hides spend for most ads but shows EU reach. Where to find it, what it means, and how to turn it into a spend estimate you can defend.">
+<link rel="canonical" href="https://tabfinch.com/facebook-ad-library-reach-and-spend.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/facebook-ad-library-reach-and-spend.html">
+<meta property="og:title" content="Facebook Ad Library reach and spend: see and estimate them">
+<meta property="og:description" content="Meta Ad Library hides spend for most ads but shows EU reach. Where to find it, what it means, and how to turn it into a spend estimate you can defend.">
+<meta property="og:image" content="https://tabfinch.com/img/og/facebook-ad-library-reach-and-spend.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AdPluck's toolbar on an ad in Meta Ad Library: EU reach 875.6K and Est. EU spend 9.2K euros.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/facebook-ad-library-reach-and-spend.png">
+<meta name="twitter:image:alt" content="AdPluck's toolbar on an ad in Meta Ad Library: EU reach 875.6K and Est. EU spend 9.2K euros.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Facebook Ad Library show how much an advertiser spends?","acceptedAnswer":{"@type":"Answer","text":"Only for ads about social issues, elections or politics, as a range. For other ads it shows no spend, but for ads shown in the EU it shows reach, from which you can estimate spend: reach × frequency × CPM ÷ 1,000."}},{"@type":"Question","name":"Why does an ad have no EU reach?","acceptedAnswer":{"@type":"Answer","text":"Meta publishes reach only for ads delivered in the EU. An ad that ran only in other countries, such as the United States, has no reach figure in the library."}},{"@type":"Question","name":"Is reach the same as impressions?","acceptedAnswer":{"@type":"Answer","text":"No. Reach counts each account that saw the ad once; impressions count every view. Impressions are roughly reach multiplied by frequency, the average number of times one account saw the ad."}},{"@type":"Question","name":"How accurate is a spend estimate from reach?","acceptedAnswer":{"@type":"Answer","text":"It is an order of magnitude, not a figure from Meta. Reach is Meta’s own estimate, and CPM and frequency vary by country, season, placement and audience. Work out a low and a high case with numbers from your own campaigns."}},{"@type":"Question","name":"Can I sort the Ad Library by reach?","acceptedAnswer":{"@type":"Answer","text":"The library can sort by impressions (Impressions: high to low) but does not show the numbers. AdPluck Pro sorts the loaded ads by their EU reach and shows each figure on the ad."}},{"@type":"Question","name":"Who are the advertiser and the payer?","acceptedAnswer":{"@type":"Answer","text":"For ads shown in the EU, the ad details name the advertiser the ad is for and the payer who paid for it. They differ when, for example, an agency pays for a client."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"AdPluck","item":"https://tabfinch.com/adpluck.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/facebook-ad-library-reach-and-spend.html"}]},{"@type":"Article","headline":"Facebook Ad Library reach and spend: how to see and estimate them","description":"Meta Ad Library hides spend for most ads but shows EU reach. Where to find it, what it means, and how to turn it into a spend estimate you can defend.","image":["https://tabfinch.com/img/og/facebook-ad-library-reach-and-spend.png"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/facebook-ad-library-reach-and-spend.html"}]}</script>
+</head>
+<body data-product="adpluck">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span><span class="soon">Soon</span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost" data-store="edge" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html" aria-current="true"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="adpluck.html">AdPluck</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Facebook Ad Library reach and spend: how to see and estimate them</h1>
+<p class="lead">How much is a competitor spending on an ad? Meta Ad Library will not tell you for ordinary ads. But for every ad shown in the European Union it publishes something almost as useful: how many accounts the ad reached. Here is where to find that number, what it means, and how to turn it into a spend estimate with your own numbers.</p>
+<p class="muted">Updated 3 December 2026. By Tabfinch, the maker of AdPluck, which the last section uses. Checked against the public Ad Library on the same day.</p>
+
+<h2>What the library shows, and what it does not</h2>
+<table>
+<thead><tr><th>Ad</th><th>Spend</th><th>Reach</th></tr></thead>
+<tbody>
+<tr><td>Ads about social issues, elections or politics</td><td>Yes, as a range</td><td>Impressions as a range</td></tr>
+<tr><td>Other ads shown in the EU</td><td>No</td><td>Yes: EU reach, with a breakdown by country, age and gender</td></tr>
+<tr><td>Other ads shown only outside the EU</td><td>No</td><td>No</td></tr>
+</tbody>
+</table>
+<p>For most commercial ads, then, EU reach is the only hard number about delivery. It is there because the EU’s Digital Services Act requires large platforms to publish it.</p>
+
+<h2>Find an ad’s EU reach</h2>
+<ol>
+<li>Open Meta Ad Library, choose an EU country (or <strong>All</strong>) and <strong>All ads</strong>, and search for an advertiser or a phrase.</li>
+<li>On any ad, click <strong>See ad details</strong>.</li>
+<li>Open <strong>Transparency by location</strong>. Every ad shown in the EU has a <strong>European Union</strong> part there.</li>
+<li>Under <strong>EU ad delivery</strong>, <strong>Reach</strong> is the number of Meta accounts in the EU that saw the ad at least once; Meta marks it as an estimate.</li>
+<li>Below it, <strong>Reach by location, age and gender</strong> breaks the number down; <strong>EU ad audience</strong> shows the targeting the advertiser chose (countries, age range, gender).</li>
+</ol>
+<p>Further down, <strong>About the advertiser</strong> lists the advertiser and the payer. They can differ, for example when an agency pays for a client’s ads.</p>
+<p>The library’s own <strong>Sort</strong> menu, next to Filters, can order results by impressions: when we checked with Germany selected, it offered <strong>Impressions: high to low</strong> and <strong>Most recent</strong>. It does not show the numbers behind that order, so you still open each ad to see its reach.</p>
+
+<h2>Reach is not impressions</h2>
+<p>Reach counts accounts, once each. Impressions count every time the ad was shown, so one account that saw the ad three times is one unit of reach and three impressions. On average:</p>
+<p><strong>impressions ≈ reach × frequency</strong></p>
+<p>where frequency is how many times one account saw the ad. Meta does not publish frequency for these ads, so you supply it.</p>
+
+<h2>Estimate the spend</h2>
+<p>Ads are priced per thousand impressions (CPM). Put the two together:</p>
+<p><strong>estimated EU spend ≈ EU reach × frequency × CPM ÷ 1,000</strong></p>
+<p>An example with made-up numbers: an ad that reached 80,000 accounts in the EU, with an assumed frequency of 1.5 and a CPM of €8, comes to 80,000 × 1.5 × €8 ÷ 1,000 = <strong>€960</strong>.</p>
+<p>The result is only as good as the CPM and frequency you choose:</p>
+<ul>
+<li><strong>Use your own numbers.</strong> Ads Manager shows the CPM and frequency of your own campaigns; pick ones aimed at a similar audience in the same countries.</li>
+<li><strong>Work with a range, not a point.</strong> Run the formula with a low and a high CPM. With €5 and €12, the example above becomes €600 to €1,440.</li>
+<li><strong>Raise the frequency for long runs.</strong> The longer an ad runs to the same audience, the more often each account sees it.</li>
+<li><strong>Remember what is missing.</strong> The estimate covers the EU only. Spend in the United States or anywhere else is not in it.</li>
+</ul>
+<p>Treat the result as an order of magnitude: enough to tell a €500 test from a €50,000 campaign, not to quote to the cent. For comparing ads with each other, reach alone is often the better number, because it does not depend on your guesses.</p>
+
+<h2>See reach and spend on every ad with AdPluck</h2>
+<p>Opening the details of each ad, one at a time, is the slow part. AdPluck works on Meta Ad Library pages and puts the EU reach on the ad itself, asking Meta for one ad every one to two seconds, with the top countries in its note.</p>
+<picture><source media="(max-width: 600px)" srcset="img/adpluck-detail.webp" width="524" height="275"><img class="ui ui-tall" src="img/adpluck-1.webp" srcset="img/adpluck-1-half.webp 280w, img/adpluck-1.webp 560w" width="560" height="575" alt="An ad in Meta Ad Library with AdPluck’s Download, 256 days, Copy text and Save buttons, its EU reach of 875.6K and an estimated EU spend of €9.2K, with a note that works it out: 875,615 people × 1.5 views × €7.00 CPM ÷ 1,000" sizes="(min-width: 1160px) 690px, 94vw" loading="lazy"></picture>
+<ul>
+<li><strong>Free:</strong> the EU reach of the first 10 ads of each search, and of any ad whose details you open, next to the days-running badge and the download buttons.</li>
+<li><strong>Pro:</strong> EU reach on every ad, sorting the loaded ads by highest EU reach, and an estimated EU spend on each ad, worked out with the formula above from the CPM, currency and views per person you set in AdPluck’s settings.</li>
+<li><strong>Export:</strong> the CSV has columns for EU reach, top EU countries and, with Pro, the estimated spend, next to days running, ad text and landing page. Free exports hold the first 25 ads.</li>
+</ul>
+<p>No account; your settings stay in your browser.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Chrome</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Firefox</span></a><a class="btn btn-ghost" data-store="edge" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Edge</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><span class="muted">Free: EU reach of the first 10 ads of each search</span></div>
+<p class="store-note">EU reach, estimated spend, the watch list, sorting, the new filters and the “!” alert come to the Chrome Web Store version with its next update; Firefox has them now.</p>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Does Facebook Ad Library show how much an advertiser spends?</summary>
+<div class="answer"><p>Only for ads about social issues, elections or politics, as a range. For other ads it shows no spend, but for ads shown in the EU it shows reach, from which you can estimate spend: reach × frequency × CPM ÷ 1,000.</p></div>
+</details>
+<details>
+<summary>Why does an ad have no EU reach?</summary>
+<div class="answer"><p>Meta publishes reach only for ads delivered in the EU. An ad that ran only in other countries, such as the United States, has no reach figure in the library.</p></div>
+</details>
+<details>
+<summary>Is reach the same as impressions?</summary>
+<div class="answer"><p>No. Reach counts each account that saw the ad once; impressions count every view. Impressions are roughly reach multiplied by frequency, the average number of times one account saw the ad.</p></div>
+</details>
+<details>
+<summary>How accurate is a spend estimate from reach?</summary>
+<div class="answer"><p>It is an order of magnitude, not a figure from Meta. Reach is Meta’s own estimate, and CPM and frequency vary by country, season, placement and audience. Work out a low and a high case with numbers from your own campaigns.</p></div>
+</details>
+<details>
+<summary>Can I sort the Ad Library by reach?</summary>
+<div class="answer"><p>The library can sort by impressions (Impressions: high to low) but does not show the numbers. AdPluck Pro sorts the loaded ads by their EU reach and shows each figure on the ad.</p></div>
+</details>
+<details>
+<summary>Who are the advertiser and the payer?</summary>
+<div class="answer"><p>For ads shown in the EU, the ad details name the advertiser the ad is for and the payer who paid for it. They differ when, for example, an agency pays for a client.</p></div>
+</details>
+</div>
+</section>
+
+<p>Related: <a href="meta-ad-library-long-running-ads-csv.html">How to find long-running ads and export them to CSV</a> · <a href="facebook-ad-library-not-showing-ads.html">Facebook Ad Library not showing ads? Nine causes and fixes</a>.</p>
+
+<p class="meta">AdPluck is independent software, not affiliated with Meta. Spend estimates are calculations from your own CPM and frequency, not data from Meta.</p>
+</article>
+<aside class="guide-card" data-product="adpluck" aria-label="AdPluck">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/adpluck.png" alt="" width="32" height="32">AdPluck</p>
+    <p>Download buttons, days-running badges, EU reach and CSV export for Meta Ad Library.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Chrome</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Firefox</span></a><a class="btn btn-ghost" data-store="edge" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=facebook-ad-library-reach-and-spend"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add AdPluck to Edge</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div>
+    <p class="store-note">EU reach, estimated spend, the watch list, sorting, the new filters and the “!” alert come to the Chrome Web Store version with its next update; Firefox has them now.</p>
+    <p>Free: unlimited single downloads. <a class="arrow-link" href="adpluck.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a> and <a href="desktop.html">desktop apps</a>, with <a href="shopify.html">Shopify apps</a> on the way.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html" aria-current="page">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, Shopify, Figma, itch.io or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, Shopify, Figma, itch.io and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

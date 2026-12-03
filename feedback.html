@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=d1b2cb4cdb">
+<link rel="stylesheet" href="style.css?v=1ae9aee831">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>Something not working? — Tabfinch</title>
-<meta name="description" content="Quick fixes for DocShift, AdPluck and PicShift, and a one-click way to report a problem.">
+<meta name="description" content="Quick fixes for DocShift, AdPluck, PicShift and BubbleBoost, and a one-click way to report a problem.">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -35,7 +35,51 @@
 <p class="lead" id="lead">Most problems have a quick fix. If yours is not below, report it in one click and we will look at it.</p>
 
 <h2>Quick fixes</h2>
-<ul id="fixes"></ul>
+<div class="fixes" data-for="docshift">
+<h3>DocShift</h3>
+<ul>
+<li>No Export button? Reload the chat page once after installing, then open a conversation (not the start page).</li>
+<li>It says you are signed out? Sign in to the chat site in the same tab, reload the page and try again.</li>
+<li>A long chat looks cut off? Wait until the whole chat has loaded, then export again.</li>
+<li>Pictures missing from the file? Their links may have expired: reload the chat page and export again. An export with missing pictures does not use up a free one.</li>
+<li>Want the model’s reasoning in the file, such as DeepSeek’s thinking? Tick “Include the model’s reasoning” in the export window.</li>
+<li>Used this week’s free Word and PDF exports? Markdown, web page and text stay free: pick one under Format.</li>
+<li>A formula came out wrong? Report it with the formula text: those reports get fixed first.</li>
+</ul>
+</div>
+<div class="fixes" data-for="adpluck">
+<h3>AdPluck</h3>
+<ul>
+<li>No buttons on the ads? AdPluck works only on Meta Ad Library (facebook.com/ads/library). Reload that page once after installing.</li>
+<li>Buttons disappeared, or the toolbar icon shows “!”? Meta changed the library: copy the diagnostic report from the AdPluck popup into your report, and we usually fix it within days.</li>
+<li>No EU reach on an ad? Meta publishes reach only for ads shown in the European Union, so an ad shown only outside the EU has none.</li>
+<li>“EU reach not loaded”? Meta did not answer, so AdPluck stopped asking: press “Try again” in the AdPluck panel.</li>
+<li>A watched advertiser shows no new ads? The first check only notes what is running; new and stopped ads show from the second check.</li>
+<li>A video saved without sound or in low quality? Report the ad’s library ID so we can check that ad.</li>
+</ul>
+</div>
+<div class="fixes" data-for="picshift">
+<h3>PicShift</h3>
+<ul>
+<li>No PicShift menu? It appears when you right-click an image; on a page with no images, use the toolbar icon.</li>
+<li>An image will not save? Some sites block direct downloads; try “Copy image as PNG” instead.</li>
+<li>Saved a smaller copy than the page can show? Click the picture to open its larger view, right-click that one, and report the page so PicShift can find it next time.</li>
+<li>An animation kept only its first frame? Your browser cannot read animations yet: update it and save again.</li>
+<li>The saved image looks wrong? Report the image type (WebP, AVIF, SVG…) and the site.</li>
+</ul>
+</div>
+<div class="fixes" data-for="bubbleboost">
+<h3>BubbleBoost</h3>
+<ul>
+<li>No Copy tags or Top tags button? Copy tags appears on a design’s page, Top tags on search, tag and artist shop pages. Reload the Redbubble page once after installing.</li>
+<li>Bulk upload stopped? Keep the BubbleBoost tab open, and the Redbubble window open and not minimized, then press Start to go on.</li>
+<li>A design says Redbubble’s upload page has changed? Nothing was saved for that design, so upload it by hand and send us the message.</li>
+<li>Today’s free uploads or favorites are used? The free plan has 3 uploads and 25 favorites a day; the count starts again at midnight.</li>
+<li>Favorites stopped? BubbleBoost stops and says why when you are logged out of Redbubble or favorites stop being confirmed: log in, wait a while and start again.</li>
+<li>Pro on another computer? Choose “Already have Pro? Log in” in the popup.</li>
+<li>BubbleBoost questions and reports go to support@tabfinch.com too, like those for our other extensions.</li>
+</ul>
+</div>
 
 <h2>Report a problem</h2>
 <p>The button opens a new e-mail to support@tabfinch.com in your e-mail app, with the product name already in the subject. Nothing is sent until you press Send.</p>
@@ -65,10 +109,15 @@
       <ul>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
         <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
         <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
         <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
         <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -117,61 +166,51 @@
     note(safari ? 'safari' : mine);
     picker.hidden = false;
   }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
   choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
 })();
 </script>
 <script>
-// Which product sent the visitor (?p=) and from where (?from=uninstall|note) only change the texts on this page.
+// Which product sent the visitor (?p=) and from where (?from=uninstall|note) only change the texts on this page: the
+// title, the report's subject, and which product's fixes show. Without the script every product's fixes stay listed.
 (() => {
   const PRODUCTS = {
-    docshift: {
-      name: 'DocShift',
-      store: 'https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba',
-      fixes: [
-        'No Export button? Reload the chat page once after installing, then open a conversation (not the start page).',
-        'It says you are signed out? Sign in to the chat site in the same tab, reload the page and try again.',
-        'A long chat looks cut off? Wait until the whole chat has loaded, then export again.',
-        'Pictures missing from the file? Their links may have expired: reload the chat page and export again. An export with missing pictures does not use up a free one.',
-        'Want the model’s reasoning in the file, such as DeepSeek’s thinking? Tick “Include the model’s reasoning” in the export window.',
-        'Used this week’s free Word and PDF exports? Markdown, web page and text stay free: pick one under Format.',
-        'A formula came out wrong? Report it with the formula text: those reports get fixed first.',
-      ],
-    },
-    adpluck: {
-      name: 'AdPluck',
-      store: 'https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf',
-      fixes: [
-        'No buttons on the ads? AdPluck works only on Meta Ad Library (facebook.com/ads/library). Reload that page once after installing.',
-        'Buttons disappeared, or the toolbar icon shows “!”? Meta changed the library: copy the diagnostic report from the AdPluck popup into your report, and we usually fix it within days.',
-        'No EU reach on an ad? Meta publishes reach only for ads shown in the European Union, so an ad shown only outside the EU has none.',
-        '“EU reach not loaded”? Meta did not answer, so AdPluck stopped asking: press “Try again” in the AdPluck panel.',
-        'A watched advertiser shows no new ads? The first check only notes what is running; new and stopped ads show from the second check.',
-        'A video saved without sound or in low quality? Report the ad’s library ID so we can check that ad.',
-      ],
-    },
-    picshift: {
-      name: 'PicShift',
-      store: 'https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo',
-      fixes: [
-        'No PicShift menu? It appears when you right-click an image; on a page with no images, use the toolbar icon.',
-        'An image will not save? Some sites block direct downloads; try “Copy image as PNG” instead.',
-        'Saved a smaller copy than the page can show? Click the picture to open its larger view, right-click that one, and report the page so PicShift can find it next time.',
-        'An animation kept only its first frame? Your browser cannot read animations yet: update it and save again.',
-        'The saved image looks wrong? Report the image type (WebP, AVIF, SVG…) and the site.',
-      ],
-    },
+    docshift: { name: 'DocShift', store: 'https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba' },
+    adpluck: { name: 'AdPluck', store: 'https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf' },
+    picshift: { name: 'PicShift', store: 'https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo' },
+    bubbleboost: { name: 'BubbleBoost', store: 'https://chromewebstore.google.com/detail/redbubble-bulk-upload-cop/meecmjdgiakkppbmgbffjhpkhngngnmm' },
   };
   const q = new URLSearchParams(location.search);
-  const p = PRODUCTS[q.get('p')];
+  const id = q.get('p');
+  const p = PRODUCTS[id] && document.querySelector(`.fixes[data-for="${id}"]`) ? PRODUCTS[id] : null;
   const removed = q.get('from') === 'uninstall';
-  const all = p ? [p] : Object.values(PRODUCTS);
-  const list = document.getElementById('fixes');
-  for (const prod of all) for (const fix of prod.fixes) {
-    const li = document.createElement('li');
-    li.textContent = (p ? '' : prod.name + ': ') + fix;
-    list.append(li);
-  }
   if (p) {
+    for (const group of document.querySelectorAll('.fixes')) group.hidden = group.dataset.for !== id;
+    document.querySelector(`.fixes[data-for="${id}"] h3`).hidden = true;
     document.getElementById('title').textContent = removed ? `${p.name} was removed` : `Something not working in ${p.name}?`;
     document.getElementById('lead').textContent = removed
       ? `Sorry it did not work out. If something went wrong, the fixes below may help, and a short report helps us make ${p.name} better.`
