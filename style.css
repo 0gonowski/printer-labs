@@ -117,6 +117,7 @@
 [data-product="formshift"] { --accent: #dc2626; --accent-deep: #6b1111; --accent-text: #b91c1c; --on-accent: #fff; --tint: #fdeaea; }
 [data-product="varshift"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; }
 [data-product="tokenshift"] { --accent: #0b7f75; --accent-deep: #0a3b37; --accent-text: #0b7f75; --on-accent: #fff; --tint: #e2f3f1; }
+[data-product="delivery-date"] { --accent: #15803d; --accent-deep: #0c3d1f; --accent-text: #15803d; --on-accent: #fff; --tint: #e7f5ec; }
 [data-product="hourbough"] { --accent: #b03828; --accent-deep: #4a1a12; --accent-text: #a1321f; --on-accent: #fff; --tint: #f3ebe1; }
 /* In dark mode the buttons keep the product's own colour with white text (pastel fills read as disabled); links and
    tints take a lighter or deeper tone of it. */
@@ -128,6 +129,7 @@
   [data-product="formshift"] { --accent-text: #fca5a5; --tint: #2b1213; }
   [data-product="varshift"] { --accent-text: #fdba74; --tint: #2b1a0e; }
   [data-product="tokenshift"] { --accent-text: #5eead4; --tint: #0e2624; }
+  [data-product="delivery-date"] { --accent-text: #86efac; --tint: #0f2617; }
   [data-product="hourbough"] { --accent-text: #f0a493; --tint: #2a1813; }
 }
 
