@@ -49,7 +49,6 @@
   --line: #e9e6e0;
   --line-strong: #d5d0c6;
   --edge: rgb(17 18 21 / .08);
-  --dot: rgb(17 18 21 / .12);
   --focus: #2563eb;
   --brand: #f97316;
   --shadow-xs: 0 1px 2px rgb(17 18 21 / .05);
@@ -75,9 +74,6 @@
   --i-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
   --i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
   --i-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E");
-  --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9z'/%3E%3C/svg%3E");
-  --i-laptop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='11' rx='2'/%3E%3Cpath d='M2 19.5h20'/%3E%3C/svg%3E");
-  --i-eye-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l18 18M10.6 5.1c.5-.1.9-.1 1.4-.1 5 0 8.5 4.2 9.5 7-.4 1.1-1.1 2.3-2.1 3.4M6.6 6.6C4.6 7.9 3.2 9.9 2.5 12c1 2.8 4.5 7 9.5 7 1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -93,7 +89,6 @@
     --line: #25272c;
     --line-strong: #3a3d44;
     --edge: rgb(255 255 255 / .09);
-    --dot: rgb(255 255 255 / .075);
     --focus: #8ab4ff;
     --shadow-xs: 0 1px 2px rgb(0 0 0 / .4);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / .4), 0 2px 8px -2px rgb(0 0 0 / .5);
@@ -109,10 +104,10 @@
   }
 }
 [data-product] { --mark: var(--accent); --bezel-tone: #000; }
-[data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --relief: .42; --glow: #14b8a6; }
-[data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --relief: .4; --glow: #3d8bff; }
-[data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --relief: .34; --glow: #6366f1; }
-[data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --relief: .31; --glow: #ef4444; }
+[data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --relief: .32; --glow: #14b8a6; }
+[data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --relief: .3; --glow: #3d8bff; }
+[data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --relief: .26; --glow: #6366f1; }
+[data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --relief: .24; --glow: #ef4444; }
 /* The Figma plugins and Hourbough: their icons' colours, a shade deeper where white text has to be read on them. */
 [data-product="formshift"] { --accent: #dc2626; --accent-deep: #6b1111; --accent-text: #b91c1c; --on-accent: #fff; --tint: #fdeaea; }
 [data-product="varshift"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; }
@@ -122,10 +117,10 @@
 /* In dark mode the buttons keep the product's own colour with white text (pastel fills read as disabled); links and
    tints take a lighter or deeper tone of it. */
 @media (prefers-color-scheme: dark) {
-  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; --relief: .25; }
-  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; --relief: .29; }
-  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; --relief: .26; }
-  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; --relief: .29; }
+  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; --relief: .16; }
+  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; --relief: .18; }
+  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; --relief: .17; }
+  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; --relief: .18; }
   [data-product="formshift"] { --accent-text: #fca5a5; --tint: #2b1213; }
   [data-product="varshift"] { --accent-text: #fdba74; --tint: #2b1a0e; }
   [data-product="tokenshift"] { --accent-text: #5eead4; --tint: #0e2624; }
@@ -156,8 +151,6 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .skip:focus { top: 12px; }
 
 /* A small label over a heading; its dot is the finch's orange, or the product's colour on a product's pages. */
-.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 16px; color: var(--muted); font-size: 14px; font-weight: 560; }
-.eyebrow::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--mark); }
 
 /* Header: the brand, a tab per section, Support and, on a product's pages, its install button. It stays at the top of
    the window on larger screens; the products' row under it scrolls away with the page. */
@@ -232,7 +225,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
    product's colour (--plain and --plain-bezel; in dark mode both dark, tinted the same way). The main one
    (.btn-primary) has a screen of the product's colour in a deeper shade of it, or off the products' pages a black
    screen in grey, as in the original. */
-.btn { --plain: var(--surface); --plain-bezel: color-mix(in srgb, var(--accent) 14%, var(--surface)); --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); --bezel-w: 4px; --chin: 7px; --r: 13px; --glare: radial-gradient(ellipse 70% 120% at 0 0, rgb(255 255 255 / .12), transparent 60%);
+.btn { --plain: var(--surface); --plain-bezel: color-mix(in srgb, var(--accent) 14%, var(--surface)); --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); --bezel-w: 3px; --chin: 5px; --r: 13px; --glare: radial-gradient(ellipse 70% 120% at 0 0, rgb(255 255 255 / .12), transparent 60%);
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border: solid; border-width: var(--bezel-w) var(--bezel-w) var(--chin); border-color: color-mix(in srgb, var(--bezel), #000 14%) var(--bezel) color-mix(in srgb, var(--bezel), #fff 26%); border-radius: var(--r); background: var(--glare) padding-box, var(--face) padding-box; color: var(--face-ink); box-shadow: var(--btn-drop); font: 560 15px/1.2 var(--font); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .1s, box-shadow .1s; }
 @media (prefers-color-scheme: dark) { .btn { --plain: color-mix(in srgb, var(--accent-text) 7%, var(--tint)); --plain-bezel: color-mix(in srgb, var(--accent-text) 24%, var(--tint)); } }
 .btn svg { width: 16px; height: 16px; flex: none; }
@@ -267,6 +260,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .rating { margin: 14px 0 0; font-size: 14.5px; }
 .rating a, .plan-sum dd a { color: var(--ink); text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
 .rating a:hover, .plan-sum dd a:hover { text-decoration-color: currentColor; }
+.star { display: inline-block; width: .95em; height: .95em; margin-right: .3em; vertical-align: -.1em; fill: var(--accent-text); }
 .arrow-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent-text); font-weight: 560; text-decoration: none; white-space: nowrap; }
 .arrow-link::after { content: ""; flex: none; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; transition: transform .2s; }
 .arrow-link:hover::after { transform: translateX(3px); }
@@ -285,10 +279,6 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .detail { border-radius: 10px; }
 @media (prefers-color-scheme: dark) { .ui, .detail, .compare .page, .md-sample { filter: brightness(.92); } }
 
-/* A faint grid of dots behind the pictures on a tint, fading out towards the edges. */
-.pcard-shot, .frow-media, .cta-band .container { position: relative; isolation: isolate; }
-:is(.pcard-shot, .frow-media, .cta-band .container)::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(var(--dot-colour, var(--dot)) 1px, transparent 1.4px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 75% 70% at var(--dots-at, 70% 30%), #000 10%, transparent 72%); mask-image: radial-gradient(ellipse 75% 70% at var(--dots-at, 70% 30%), #000 10%, transparent 72%); pointer-events: none; }
-
 /* Home */
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: center; gap: 72px; padding: clamp(56px, 8vw, 104px) 0 clamp(56px, 7vw, 88px); }
 .hero h1 { max-width: 11.5em; font-size: clamp(2.6rem, 1.4rem + 4vw, 4.4rem); line-height: 1.08; letter-spacing: -.022em; }
@@ -304,9 +294,12 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 
 /* "What each extension adds": the real button of each product, sitting in the dashed slot of the site that lacked it. */
 .adds { display: grid; gap: 4px; margin: 0; padding: 8px; list-style: none; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lg); }
-.adds a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px; border-radius: 15px; text-decoration: none; transition: background-color .15s; }
+.adds a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 18px; align-items: center; gap: 14px; padding: 14px; border-radius: 15px; text-decoration: none; transition: background-color .15s; }
 .adds a:hover { background: var(--surface-2); }
 .adds a:hover .adds-name { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+/* An arrow ends each row: the rows are links to the extensions’ pages. */
+.adds a::after { content: ""; grid-area: 1 / -2; width: 18px; height: 18px; background: var(--muted); -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; transition: transform .2s, background-color .15s; }
+.adds a:hover::after { background: var(--accent-text); transform: translateX(3px); }
 .adds-icon { width: 40px; height: 40px; }
 .adds-name { display: block; font-size: 15.5px; font-weight: 650; letter-spacing: -.015em; }
 .adds-site { display: block; margin-top: 1px; color: var(--muted); font-size: 13.5px; }
@@ -320,7 +313,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .mock-picshift img { width: 16px; height: 16px; }
 .mock-bubbleboost { background: #e41321; color: #fff; border-radius: 17px; }
 @media (max-width: 460px) {
-  .adds a { grid-template-columns: 36px minmax(0, 1fr); }
+  .adds a { grid-template-columns: 36px minmax(0, 1fr) 18px; }
   .adds-icon { width: 36px; height: 36px; }
   .adds-ui { grid-column: 1 / -1; justify-self: start; }
 }
@@ -329,7 +322,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .pcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-sm); transition: box-shadow .25s, transform .25s; }
 .pcard:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-.pcard-shot { --dot-colour: color-mix(in srgb, var(--accent) 22%, transparent); --dots-at: 50% 50%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 16 / 9; overflow: hidden; padding: clamp(20px, 3vw, 36px); background: var(--tint); }
+.pcard-shot { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 16 / 9; overflow: hidden; padding: clamp(20px, 3vw, 36px); background: var(--tint); }
 /* The phone crop's <picture> lets the image be the panel's only grid item, so it scales into the panel. */
 .pcard-shot picture { display: contents; }
 .pcard-shot source { display: none; }
@@ -393,21 +386,15 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 /* Principles on the home page, privacy facts and steps on a product's: three columns under a rule, the icon or the
    number hanging beside the title. */
 .principles, .facts, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; margin: 0; padding: 0; list-style: none; }
-.principles li, .facts div { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-content: start; gap: 8px 14px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
-.picon { grid-row: 1; width: 22px; height: 22px; margin-top: 1px; }
-.picon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.facts div::before { content: ""; grid-row: 1; width: 22px; height: 22px; margin-top: 1px; background: var(--accent-text); -webkit-mask: var(--icon, var(--i-globe)) center / contain no-repeat; mask: var(--icon, var(--i-globe)) center / contain no-repeat; }
-.facts div:nth-child(2) { --icon: var(--i-laptop); }
-.facts div:nth-child(3) { --icon: var(--i-eye-off); }
+.principles li, .facts div { display: grid; align-content: start; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
 .principles h3, .facts dt, .steps h3 { font-size: 1.1rem; font-weight: 650; line-height: 1.35; letter-spacing: -.015em; }
-.principles h3, .facts dt { grid-column: 2; }
-.principles p, .facts dd { grid-column: 2; margin: 0; color: var(--muted); font-size: 15.5px; }
+.principles p, .facts dd { margin: 0; color: var(--muted); font-size: 15.5px; }
 .steps { counter-reset: step; }
 .steps li { counter-increment: step; padding-top: 24px; border-top: 1px solid var(--line-strong); }
-.steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 12px; color: var(--accent-text); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.steps li::before { content: counter(step); display: block; margin-bottom: 10px; color: var(--accent-text); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .steps h3 { margin-bottom: 8px; }
 .steps p { color: var(--muted); font-size: 15.5px; }
-.maker { display: flex; align-items: flex-start; gap: 16px; max-width: 76ch; margin-top: 56px; color: var(--muted); font-size: 15.5px; }
+.maker { display: flex; align-items: flex-start; gap: 16px; max-width: 40em; margin-top: 56px; color: var(--muted); font-size: 15.5px; }
 .maker .brand-mark { width: 30px; height: 30px; margin-top: 2px; }
 .maker strong { color: var(--ink); }
 @media (max-width: 860px) { .principles, .facts, .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
@@ -423,6 +410,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .faq details[open] summary::after { background-size: 10px 1.75px, 1.75px 0, auto; }
 .faq summary:hover { color: var(--accent-text); }
 .faq .answer { padding: 0 44px 24px 0; color: var(--muted); }
+.faq .answer > * { max-width: 36em; }
 .faq .answer a { color: var(--accent-text); }
 @media (max-width: 900px) {
   .container:has(> .faq) { grid-template-columns: minmax(0, 1fr); }
@@ -444,7 +432,6 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .intro { padding-bottom: clamp(32px, 4vw, 48px); }
 /* The orange dot marks what is still to come (on phones the tabs of such sections carry it); a section with products
    does not get it. */
-.intro .eyebrow::before { display: none; }
 :is(.soon-page, .intro) > * { max-width: var(--read); }
 :is(.soon-page, .intro) h1 { margin-bottom: 20px; font-size: clamp(2.4rem, 1.5rem + 3vw, 3.6rem); line-height: 1.05; letter-spacing: -.022em; }
 :is(.soon-page, .intro) .lead { color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
@@ -475,10 +462,12 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .pchip img { width: 30px; height: 30px; }
 .pchip span { color: var(--muted); font-weight: 400; }
 .phero h1 { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.06; letter-spacing: -.022em; }
-.phero .lead { max-width: 40em; margin-top: 20px; color: var(--muted); font-size: clamp(1.08rem, 1rem + .3vw, 1.2rem); line-height: 1.6; }
+.phero .lead { max-width: 34em; margin-top: 20px; color: var(--muted); font-size: clamp(1.08rem, 1rem + .3vw, 1.2rem); line-height: 1.6; }
 .phero .stores { margin-top: 28px; }
 .price-line { margin: 18px 0 0; color: var(--muted); font-size: 14.5px; }
 .price-line strong { color: var(--ink); }
+.phero .price-line { max-width: 40em; }
+.phero-grid:not(:has(.ui-tall)) .price-line { margin-inline: auto; }
 /* "New in December": the latest additions, in a line right under a product's hero, outside it, so the hero keeps its
    own layout. */
 .news { max-width: 46em; margin: 0 auto clamp(30px, 3.5vw, 44px); color: var(--muted); font-size: 15px; text-align: center; }
@@ -497,11 +486,13 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
    in the dark), and shifts the map a little with the mouse. When the page opens the map rises into place, then
    drifts slowly; only its transform moves. --relief is the strength of the lines, set per product so that each colour
    stands out from its tint about as much. Behind the text the map fades to a trace: --calm is the quiet ellipse, which
-   follows the layout and is never narrower than the centred text. On phones the text fills the width, so there the
-   map shows at the top of the hero only. */
+   follows the hero’s height and is never narrower than the centred text (its width is in px: Chrome drops a gradient
+   whose size mixes % and px). On phones the text fills the width, so there the map shows at the top of the hero only. */
 .phero { position: relative; isolation: isolate; }
-.phero-bg { --calm: ellipse max(40%, 580px) 46% at 50% 36%; position: absolute; inset: 0 0 var(--cut); z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .12) 58%, #000); }
-.phero:has(.ui-tall) .phero-bg { --calm: ellipse 36% 58% at 27% 50%; }
+.phero-bg { --calm: ellipse 640px 54% at 50% 39%; position: absolute; inset: 0 0 var(--cut); z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .1) 60%, #000); mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .1) 60%, #000); }
+/* Beside a tall picture the quiet part is centred on the text column: half the picture’s 480px and the 72px gap left of
+   the middle. */
+.phero:has(.ui-tall) .phero-bg { --calm: ellipse 700px 58% at calc(50% - 276px) 62%; }
 .relief { position: absolute; inset: -12% -8%; color: var(--glow); }
 .relief::before { content: ""; position: absolute; inset: 0; background: var(--accent); -webkit-mask: url(img/relief.svg) center / cover no-repeat; mask: url(img/relief.svg) center / cover no-repeat; opacity: var(--relief, .3); }
 .relief canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -543,9 +534,9 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
    to the screen's edges on phones. */
 .frow + .frow, .steps + .frow { margin-top: clamp(72px, 9vw, 120px); }
 .frow-text h3 { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.05rem); line-height: 1.15; letter-spacing: -.018em; }
-.frow-text p { color: var(--muted); font-size: 1.06rem; }
+.frow-text p { max-width: 34em; color: var(--muted); font-size: 1.06rem; }
 .frow .ticks { margin-top: 20px; }
-.frow-media { --dot-colour: color-mix(in srgb, var(--accent) 20%, transparent); --dots-at: 50% 0%; padding: clamp(16px, 4vw, 48px); border-radius: 28px; background: var(--tint); }
+.frow-media { padding: clamp(16px, 4vw, 48px); border-radius: 28px; background: var(--tint); }
 .frow-media .ui { margin-inline: auto; }
 .frow:not(:has(.ui-tall)) .frow-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 64px; }
 .frow:not(:has(.ui-tall)) .frow-media { margin-top: 40px; }
@@ -563,7 +554,6 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .shot-note { display: none; }
 @media (max-width: 600px) {
   .frow-media { margin-inline: -20px; padding: 20px 16px; border-radius: 0; }
-  .frow-media::before { display: none; }
   :is(.frow-media, .phero-media, .prose) :is(.fade-right, .fade-left) { position: relative; display: block; }
   :is(.frow-media, .phero-media, .prose) :is(.fade-right, .fade-left)::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; pointer-events: none; }
   :is(.frow-media, .phero-media, .prose) .fade-right::after { right: 0; border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgb(255 255 255 / 0), #fff 88%); }
@@ -589,11 +579,12 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .plan > .alt { grid-row: 3; margin: 0 0 24px; color: var(--muted); font-size: 15px; }
 .plan .alt strong { color: var(--ink); }
 .plan > .trial { grid-row: 4; margin: -6px 0 24px; padding: 11px 14px; border-radius: 12px; background: var(--tint); font-size: 15px; font-weight: 560; }
-.plan > .ticks { grid-row: 5; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15.5px; }
-.plan-cta { grid-row: 6; padding-top: 30px; }
+.plan > .ticks { grid-row: 5; align-content: start; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15.5px; }
+.plan-cta { grid-row: 6; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 30px; }
 .plan-cta .btn { width: 100%; }
 .plan:not(.plan-pro) .btn-primary { --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); }
 .plan-cta .how, .frow-cta .how { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.plan-cta .how { margin: 0 0 14px; color: var(--ink); font-size: 15px; }
 .frow-cta { margin-top: 24px; }
 @media (max-width: 760px) { .plans { grid-template-columns: minmax(0, 1fr); } .plan + .plan { margin-top: 20px; } }
 
@@ -622,7 +613,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 
 /* The closing call to action: a panel of the product's deep colour. */
 .cta-band { padding: 0 0 clamp(72px, 8vw, 112px); }
-.cta-band .container { --dot-colour: rgb(255 255 255 / .13); --dots-at: 100% 0%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px 36px; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--accent-deep); color: #fff; box-shadow: var(--shadow-lg); }
+.cta-band .container { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px 36px; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--accent-deep); color: #fff; box-shadow: var(--shadow-lg); }
 .cta-icon { width: 64px; height: 64px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .5); }
 .cta-band h2 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.25rem); letter-spacing: -.02em; }
 .cta-band h2 + p { margin-top: 8px; color: rgb(255 255 255 / .8); }
@@ -646,7 +637,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 }
 
 /* Text pages: privacy, terms, guides, feedback */
-.prose { max-width: 70ch; padding: clamp(48px, 6vw, 80px) 0 clamp(72px, 8vw, 112px); font-size: 17px; line-height: 1.72; }
+.prose { max-width: 36em; padding: clamp(48px, 6vw, 80px) 0 clamp(72px, 8vw, 112px); font-size: 17px; line-height: 1.72; }
 .prose h1 { margin-bottom: 20px; font-size: clamp(2.05rem, 1.45rem + 2.2vw, 3rem); line-height: 1.08; letter-spacing: -.02em; }
 .prose h2 { margin: 2.6em 0 .55em; font-size: 1.6rem; line-height: 1.2; letter-spacing: -.018em; }
 .prose h3 { margin: 1.9em 0 .4em; font-size: 1.18rem; line-height: 1.3; letter-spacing: -.015em; }
@@ -655,6 +646,13 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose li { margin: 8px 0; padding-left: 4px; }
 .prose li::marker { color: var(--muted); }
+/* A guide’s contents under its byline: a link to each section, in two columns where there is room. */
+.prose .toc { margin: 28px 0 0; padding: 14px 0 16px; border-block: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
+.prose .toc p { margin: 0 0 6px; color: var(--muted); font-size: 14px; font-weight: 560; }
+.prose .toc ul { margin: 0; padding: 0; list-style: none; columns: 2 15em; column-gap: 40px; }
+.prose .toc li { margin: 0; padding: 4px 0; break-inside: avoid; }
+.prose .toc a { color: var(--ink); text-decoration-color: transparent; text-underline-offset: 3px; }
+.prose .toc a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
 .prose .crumbs { padding-left: 0; }
 .prose .crumbs li { margin: 0; padding: 0; }
 .prose a { color: var(--accent-text); }
@@ -679,7 +677,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 620px) { .prose { font-size: 16.5px; } .prose table { display: block; overflow-x: auto; } }
 
 /* Guides: the article, and beside it the extension it is about */
-.guide-layout { display: grid; grid-template-columns: minmax(0, 70ch) 320px; justify-content: space-between; gap: 64px; }
+.guide-layout { display: grid; grid-template-columns: minmax(0, 38rem) 320px; justify-content: space-between; gap: 64px; }
 .guide-card { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; margin: clamp(48px, 6vw, 80px) 0 104px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(var(--tint), var(--surface) 140px); box-shadow: var(--shadow-md); }
 .guide-card-body { display: grid; gap: 14px; padding: 22px; }
 .guide-card .pchip { margin: 0 0 2px; justify-self: start; color: var(--ink); font-size: 15px; }

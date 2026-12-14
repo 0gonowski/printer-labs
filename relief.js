@@ -1,6 +1,7 @@
-// The relief map behind a product's hero: light that runs along its contour lines, as in optical fibres, and a small
-// shift of the whole map with the mouse. The stylesheet draws the lines (img/relief.svg as a mask, see style.css);
-// this script reads the same file, so the light stays on them. Nothing here runs for visitors who ask for less motion,
+// The relief map behind a product's hero: light that runs along its contour lines, as in optical fibres, for the first
+// LIGHT_FOR seconds the hero is on screen, and a small shift of the whole map with the mouse. The stylesheet draws the
+// lines (img/relief.svg as a mask, see style.css); this script reads the same file, so the light stays on them.
+// Nothing here runs for visitors who ask for less motion,
 // and the drawing stops while the hero is off screen (and, by the browser, while the tab is hidden). The script
 // touches nothing until the page has loaded and the browser has a quiet moment, so it never holds up the page itself;
 // on touch screens, mostly phones, the light is drawn 30 times a second at the screen's CSS resolution, which looks the
@@ -17,9 +18,12 @@
   const ctx = canvas.getContext('2d');
   // A tail fades in BANDS steps, each step drawn as one path for all the pulses at once.
   const BANDS = 8;
+  // The light is the page’s entrance: after this many seconds on screen a pulse that ends is not replaced, and once
+  // the last one has faded the canvas stays clear and nothing more is drawn.
+  const LIGHT_FOR = 15;
   let file = '', lines = [], box = { width: 1920, height: 1080 }, blocks = [];
   let width = 0, height = 0, ratio = 1, scale = 1, originX = 0, originY = 0;
-  let pulses = [], glow = '', frame = 0, timer = 0, last = 0, onScreen = true;
+  let pulses = [], glow = '', frame = 0, timer = 0, last = 0, onScreen = true, lit = 0;
   let aimX = 0, aimY = 0, shiftX = 0, shiftY = 0, shift = '', driftX = 0, driftY = 0, drifted = 0, moveX = 0, moveY = 0;
 
   // tools/lib/relief.mjs writes each line as "M x y" followed by relative "l" steps. Lines too short to carry a pulse
@@ -83,15 +87,15 @@
   const place = ([x, y]) => [originX + x * scale + moveX, originY + y * scale + moveY];
 
   // The stylesheet fills the box with the map ("cover", centred); the canvas uses the same fit. The number of pulses
-  // follows the part of the hero a window shows: about one per 245 × 245 px.
+  // follows the part of the hero a window shows: about one per 350 × 350 px, from 3 to 8.
   const fit = () => {
     scale = Math.max(width / box.width, height / box.height);
     originX = (width - box.width * scale) / 2;
     originY = (height - box.height * scale) / 2;
     measure();
     const bg = map.parentElement;
-    const count = Math.round(Math.min(20, Math.max(4, (Math.min(bg.clientWidth, innerWidth) * Math.min(bg.clientHeight, innerHeight)) / 60000)));
-    while (pulses.length < count && lines.length) pulses.push(spawn(true));
+    const count = Math.round(Math.min(8, Math.max(3, (Math.min(bg.clientWidth, innerWidth) * Math.min(bg.clientHeight, innerHeight)) / 120000)));
+    while (lit < LIGHT_FOR && pulses.length < count && lines.length) pulses.push(spawn(true));
     pulses.length = Math.min(pulses.length, count);
   };
 
@@ -145,9 +149,8 @@
       }
     }
     // A white thread runs through the middle of the coloured light, its hottest part, so the light is brighter than
-    // the line it runs on. In the dark a wide faint stroke and a narrower one glow around it; on a light page a glow
-    // would only darken and blur, so there the light keeps its sharp edge.
-    const layers = dark.matches ? [[glow, 9, 0.1], [glow, 4.5, 0.22], [glow, 1.9, 1], ['#fff', 0.9, 0.7]]
+    // the line it runs on. It keeps a sharp edge with no glow around it, in the dark too, where a halo reads as neon.
+    const layers = dark.matches ? [[glow, 1.6, 0.7], ['#fff', 0.7, 0.45]]
       : [[glow, 3, 1], ['#fff', 1.8, 0.45], ['#fff', 0.8, 0.9]];
     ctx.lineCap = 'butt';
     ctx.lineJoin = 'round';
@@ -159,7 +162,7 @@
         ctx.stroke(bands[b]);
       }
     }
-    const spots = dark.matches ? [[glow, 3, 0.12], ['#fff', 1.2, 1]] : [[glow, 1.5, 1], ['#fff', 0.9, 0.45], ['#fff', 0.4, 0.9]];
+    const spots = dark.matches ? [[glow, 1.2, 0.7], ['#fff', 0.6, 0.6]] : [[glow, 1.5, 1], ['#fff', 0.9, 0.45], ['#fff', 0.4, 0.9]];
     for (const [[x, y], strength] of heads) {
       if (!strength) continue;
       for (const [colour, radius, alpha] of spots) {
@@ -170,6 +173,12 @@
         ctx.fill();
       }
     }
+  };
+
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    frame = timer = 0;
   };
 
   const tick = now => {
@@ -203,10 +212,17 @@
     }
     moveX = driftX + followX;
     moveY = driftY + followY;
-    if (!pulses.length) return;
-    for (let i = 0; i < pulses.length; i++) {
+    // Once the light is over, the loop runs only while the map still eases towards the mouse; a move starts it again.
+    if (!pulses.length) {
+      if (lit >= LIGHT_FOR && Math.abs(aimX - shiftX) < 1e-3 && Math.abs(aimY - shiftY) < 1e-3) stop();
+      return;
+    }
+    lit += dt;
+    for (let i = pulses.length - 1; i >= 0; i--) {
       pulses[i].age += dt;
-      if (pulses[i].age * pulses[i].speed >= pulses[i].span) pulses[i] = spawn(false);
+      if (pulses[i].age * pulses[i].speed < pulses[i].span) continue;
+      if (lit < LIGHT_FOR) pulses[i] = spawn(false);
+      else pulses.splice(i, 1);
     }
     draw();
   };
@@ -217,9 +233,7 @@
       last = 0;
       frame = requestAnimationFrame(tick);
     } else if (!go && (frame || timer)) {
-      cancelAnimationFrame(frame);
-      clearTimeout(timer);
-      frame = timer = 0;
+      stop();
     }
     if (!motion.matches) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -275,6 +289,10 @@
     if (event.pointerType !== 'mouse') return;
     aimX = event.clientX / innerWidth - 0.5;
     aimY = event.clientY / innerHeight - 0.5;
+    if (!frame && !timer && canvas.isConnected) run();
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { aimX = aimY = 0; });
+  document.documentElement.addEventListener('pointerleave', () => {
+    aimX = aimY = 0;
+    if (!frame && !timer && canvas.isConnected) run();
+  });
 })();
