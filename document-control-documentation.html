@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=9dd5e9e6c8">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Tabfinch Document Control: documentation — Tabfinch</title>
+<meta name="description" content="How to set up and use Tabfinch Document Control in Confluence: document numbers, approvals, read confirmations, periodic reviews, the register, CSV exports and PDF copies.">
+<link rel="canonical" href="https://tabfinch.com/document-control-documentation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/document-control-documentation.html">
+<meta property="og:title" content="Tabfinch Document Control: documentation — Tabfinch">
+<meta property="og:description" content="How to set up and use Tabfinch Document Control in Confluence: document numbers, approvals, read confirmations, periodic reviews, the register, CSV exports and PDF copies.">
+<meta property="og:image" content="https://tabfinch.com/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
+<meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+<article class="prose">
+<h1>Tabfinch Document Control: documentation</h1>
+<p class="lead">Tabfinch Document Control turns Confluence pages into controlled documents: each gets a number and a revision, is approved by the people you name, is confirmed by its readers and comes up for periodic review. Every step is recorded in a history you can export for an audit.</p>
+
+<h2>Set up</h2>
+<ol>
+<li>A Confluence administrator installs Tabfinch Document Control from the Atlassian Marketplace and approves the permissions it asks for.</li>
+<li>In Confluence administration, under Apps, open <strong>Tabfinch Document Control</strong>. Add your <strong>document types</strong>: a prefix and a name, such as SOP for standard operating procedures or QM for the quality manual. Choose the <strong>default periodic review interval</strong> and whether the app should <strong>notify people with page comments</strong>.</li>
+</ol>
+
+<h2>Place a page under control</h2>
+<p>The app works on Confluence pages; blog posts and other kinds of content cannot be placed under control. Open the page’s ••• menu and choose <strong>Document Control</strong> under Apps. Once the page is a controlled document, Document Control also appears under the page title. Choose the document type and leave the number empty to get the next one (SOP-001, SOP-002…) or type your own. Name the owner, the approvers, how many approvals are needed (all approvers, or a number of them), the readers who confirm each revision and the review interval. Then select <strong>Place under document control</strong>. The page shows its number under the title, for example “SOP-003 · draft”.</p>
+
+<h2>Pages with restrictions</h2>
+<p>The app writes the line under the title as the person who takes a step, so on a page whose editing is restricted an allowed editor writes it, and approvers and readers who can only view the page still find the document there. Everyone who can open a page also finds <strong>Document Control</strong> in its ••• menu under Apps. When a page’s restrictions leave the app out, Document Control says what the app cannot do there: post its notices to approvers and readers, when the app may not view the page, or update the line under the title after a step by someone who may not edit the page. To lift both limits, share the page with Tabfinch Document Control as <strong>Can edit</strong>.</p>
+
+<h2>Send a revision for approval</h2>
+<p>Edit the page as usual. When it is ready, open Document Control, select <strong>Send for approval</strong> and give the reason for the change. The app records which page version was sent, with a fingerprint of its content, and mentions the approvers in a comment so that Confluence notifies them. A document can have up to 20 approvers.</p>
+<p>If someone edits the page while it waits for approval, it can no longer be approved: the review shows <strong>Edited during review</strong>, and the author sends the new version again.</p>
+
+<h2>Approve or reject</h2>
+<p>Approvers open Document Control on the page and approve, or reject with a comment, which is required. When enough approvers have approved, the revision is in effect: the page shows a banner with its number, revision, the date it took effect and the next review. A rejection leaves the previous revision in effect, and the app asks the author to read the approver’s comment in History.</p>
+<p>If an approved page is edited later, the banner says that the page has changes that are not approved and links to the approved version, until the next revision is approved.</p>
+
+<h2>Read confirmations</h2>
+<p>When a revision takes effect, the app mentions its readers. Each reader sees a request on the page and confirms with <strong>I have read and understood</strong>. The <strong>Readers</strong> tab shows who has confirmed and when, and who has not yet.</p>
+<p>Readers are chosen one by one, up to 500 per document; Confluence groups cannot be chosen. A comment mentions at most 50 people, and it says how many more are listed in Document Control.</p>
+
+<h2>Periodic reviews and obsolete documents</h2>
+<p>The app checks every day for documents whose periodic review is overdue and reminds their owners, at most once a week per document and at most 50 reminders a day; the rest follow on the next days. The owner either selects <strong>Record review without changes</strong> or sends a new revision for approval. <strong>Make obsolete</strong> withdraws a document; its page then tells readers not to use it.</p>
+
+<h2>History</h2>
+<p>The <strong>History</strong> tab lists every step with its time (UTC), who took it and the details, such as the reason, the comment or the page version. Each entry is sealed with the SHA-256 fingerprint of the one before it, and the tab says whether this chain is intact, so a record changed later shows up. If sending for approval, an approval or a read confirmation stops part-way, for example on a network error, Document Control finishes it the next time someone opens Document Control on that page, at least two minutes later: the missing entries are added with that time and marked “added later: the step was interrupted”, and nothing already in the history changes. Export the history to CSV regularly and keep the files: comparing a later export with them shows that the history up to that date has not changed.</p>
+
+<h2>The register and exports</h2>
+<p>In Confluence’s Apps menu, <strong>Controlled documents</strong> lists the controlled documents you can open, with their status, revision, owner, next review and read confirmations, and flags what needs attention: changes that are not approved, pages edited during review, overdue reviews and documents that need an owner or approvers. Filter it to <strong>Needs attention</strong>, and export the list, the history or the read confirmations to CSV files for an auditor. Exporting the history also checks each document’s record chain and names any chain that is broken.</p>
+
+<h2>PDF copies</h2>
+<p>On an approved page, choose <strong>•••</strong> › <strong>Apps</strong> › <strong>PDF copy of approved revision</strong>, or the PDF button of its row in the register. The app writes the revision in effect, from the page version that was approved, into a PDF in your browser, and the file downloads. The first page shows the document’s record: number, revision, owner, who sent it and who approved it and when, the effective date, the next review and the fingerprint of the approved content. Every page is marked “Uncontrolled copy” with the time and the person who exported it. If the page version no longer matches the fingerprint recorded at approval, the app makes no copy. Embedded content such as videos, and images from other websites, are not included; the copy marks where they were and counts them on the first page. Text in scripts the PDF font does not cover, such as Chinese, Japanese, Korean, Arabic or Hebrew, stops the copy rather than leave words out. Making copies needs an active licence.</p>
+
+<h2>When someone’s Atlassian account is closed</h2>
+<p>Once a week the app asks Atlassian which of the accounts in its records were closed. Such an account is removed from approver and reader lists, and its place in the records and the history is taken by “Former user”, so the history keeps every step without leading back to the person. A document they owned shows <strong>Owner needed</strong> in the register until someone who can edit the page chooses a new owner under Settings; a document left without approvers shows <strong>Approvers needed</strong>. A review waiting for that person’s approval is cancelled, so that it can be sent again to the approvers you choose.</p>
+
+<h2>Price</h2>
+<p>The app is free for Confluence sites of up to 10 users. Larger sites pay per user, monthly or yearly, at the prices on its page in the Atlassian Marketplace, after Atlassian’s 30-day free trial. Atlassian bills the subscription.</p>
+
+<h2>When the subscription ends</h2>
+<p>Without an active licence, the app keeps showing your records and lets you export them to CSV, but records nothing new, makes no PDF copies and sends no review reminders. Only closed Atlassian accounts are still replaced by “Former user”, as described above, because that cannot wait for a renewed subscription.</p>
+
+<h2 id="cancel">Cancel or uninstall</h2>
+<p>To stop paying, an organization admin, site admin or billing contact cancels the Tabfinch Document Control subscription in Atlassian Administration (admin.atlassian.com) under Billing › Subscriptions; Atlassian ends it at the end of the billing cycle and handles any refund. Before you uninstall the app, export the list, the history and the read confirmations from the register to CSV. When the app is uninstalled, Atlassian keeps its data for 28 days and then deletes it. A reinstall starts with empty records: within 21 days of the uninstall, the earlier data can be recovered only on request to Atlassian. We keep no copy.</p>
+
+<h2>What the app writes into your pages</h2>
+<p>Besides its own records, the app writes two things into Confluence: a content property of each controlled page, which holds the number and status shown under the page title, and the comments that mention approvers, the author of a rejected revision, readers or owners so that Confluence notifies them. These comments are visible to everyone who can view the page, and a Confluence administrator can turn them off in the app’s settings. The app never changes the content of a page, and it does not delete its comments when it is uninstalled: they stay on the pages like other comments.</p>
+
+<h2 id="data-residency">Data residency</h2>
+<p>The app keeps its records only in Forge SQL, Atlassian’s storage for Forge apps, which follows your site’s data residency location and moves with it.</p>
+<ul>
+<li><strong>In scope</strong>, stored by the app in Forge SQL: the records of controlled documents (page ID, space key, document number, page title, owner, approvers and readers as Atlassian account IDs, status, revisions, approved page versions with their SHA-256 fingerprints, review dates and the open approval round with its reason); approval decisions with their comments; read confirmations; the hash-chained history with reasons and notes; numbering counters; the app’s settings; the steps the app keeps in order to finish an interrupted step; and, for each account the records name, the random value behind its pseudonym and the dates of its reports to Atlassian.</li>
+<li><strong>Out of scope</strong>: the content property behind the line under the page title and the comments the app posts, which are Confluence page content and stay wherever Confluence keeps your pages; CSV exports and PDF copies, which are made in the person’s browser and saved on their device; and licence and billing data, which the Atlassian Marketplace holds. The app’s logs hold no End-User Data.</li>
+</ul>
+
+<h2>Data and support</h2>
+<p>The app stores its records in your Confluence site, in Atlassian’s cloud, and sends nothing outside Atlassian. PDF copies are made in your browser. See our <a href="privacy.html#document-control">privacy policy</a>, <a href="document-control-terms.html">provider-specific terms</a> and <a href="document-control-dpa.html">data processing agreement</a>. The app helps you keep document control records; it does not by itself make you compliant with a standard or regulation.</p>
+<p>Questions and problems: <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>. We answer within two business days for paid subscriptions and within five business days for sites on the free tier; an issue that Atlassian flags to us as critical gets an answer within 24 hours. To report a security issue, write to the same address with “Security” in the subject. We fix security issues within the deadlines of Atlassian’s security bug fix policy for Marketplace apps: 10 days for a critical issue.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a> and <a href="desktop.html">desktop apps</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
