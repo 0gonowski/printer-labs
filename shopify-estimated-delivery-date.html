@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=9dd5e9e6c8">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>How to show an estimated delivery date on Shopify product pages</title>
+<meta name="description" content="Three ways to tell shoppers when an order will arrive: Shopify's automated delivery dates, theme code, or an app with a cutoff countdown and holidays.">
+<link rel="canonical" href="https://tabfinch.com/shopify-estimated-delivery-date.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/shopify-estimated-delivery-date.html">
+<meta property="og:title" content="How to show an estimated delivery date on Shopify product pages">
+<meta property="og:description" content="Three ways to tell shoppers when an order will arrive: Shopify's automated delivery dates, theme code, or an app with a cutoff countdown and holidays.">
+<meta property="og:image" content="https://tabfinch.com/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
+<meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Shopify show an estimated delivery date without an app?","acceptedAnswer":{"@type":"Answer","text":"Yes, with conditions. Automated delivery dates on the Basic plan and up show predicted dates at checkout and in order confirmation e-mails. On product pages they appear only when Shop Promise is on and the product qualifies, and only for supported regions."}},{"@type":"Question","name":"Why did my delivery date jump by two days?","acceptedAnswer":{"@type":"Answer","text":"Usually the cutoff passed. An order after the cutoff counts from the next working day, and if that pushes shipping past a weekend or a holiday, the date moves further than one day."}},{"@type":"Question","name":"Can I show different dates for different countries?","acceptedAnswer":{"@type":"Answer","text":"With theme code you write that logic yourself. In Finch, a delivery zone sets other transit days for the countries you choose, based on the country your store shows the shopper. The Free plan includes one zone; Pro has no limit."}},{"@type":"Question","name":"What about pre-orders and backorders?","acceptedAnswer":{"@type":"Answer","text":"Shopify’s automated dates leave out pre-orders taken by an app. In Finch Pro, variants sold while out of stock get the extra days you set, so the date stays honest."}},{"@type":"Question","name":"Is an estimated delivery date a promise?","acceptedAnswer":{"@type":"Answer","text":"No, and the wording should say so: “estimated” or “arrives between”. Carriers can be late, so keep your transit times realistic and update them before peak seasons."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/shopify-estimated-delivery-date.html"}]},{"@type":"Article","headline":"How to show an estimated delivery date on Shopify product pages","description":"Three ways to tell shoppers when an order will arrive: Shopify's automated delivery dates, theme code, or an app with a cutoff countdown and holidays.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-14","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/shopify-estimated-delivery-date.html"}]}</script>
+</head>
+<body data-section="shopify">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="shopify.html">Shopify apps</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>How to show an estimated delivery date on Shopify product pages</h1>
+<p class="lead">Shoppers want to know when an order will arrive before they buy, and a product page is where they decide. Shopify can predict delivery dates on its own, but only on some plans, in some regions and mostly at checkout. Theme code and apps fill the gaps. Here is how the date is worked out, what each way covers, and how to set one up.</p>
+<p class="muted">Updated 15 December 2026. By Tabfinch, the maker of Finch Estimated Delivery Date (way 3).</p>
+
+<h2>How an estimated delivery date is worked out</h2>
+<p>Whatever shows the date, it follows the same steps:</p>
+<ol>
+<li><strong>Cutoff.</strong> An order placed before your daily cutoff, in your shop’s time zone, starts processing that day. After the cutoff it counts from the next day you work.</li>
+<li><strong>Processing.</strong> Add the days you need to pick and pack.</li>
+<li><strong>Shipping day.</strong> The parcel leaves on the next day you ship.</li>
+<li><strong>Transit.</strong> Add the carrier’s transit time, counting only the days it delivers.</li>
+<li><strong>Holidays and closed days.</strong> Skip public holidays and the days your shop is closed.</li>
+</ol>
+<p>Because transit times vary, show a range rather than one day. An example with a 14:00 cutoff, one processing day, shipping Monday to Friday and 2–3 days in transit: an order on Tuesday at 10:00 ships on Wednesday and arrives Friday to Monday. The same order at 15:00 ships on Thursday and arrives Monday to Tuesday. That hour is why a countdown such as “Order within 2 h 15 min” helps a shopper decide.</p>
+
+<h2>1. Shopify’s automated delivery dates (no app)</h2>
+<p>On the Basic, Grow, Advanced and Plus plans, Shopify can show predicted delivery dates. Turn it on in <strong>Settings › Shipping and delivery › Delivery estimates</strong>: choose <strong>Automated</strong>, pick your fulfillment time and save.</p>
+<ul>
+<li>The dates show at checkout and in order confirmation e-mails. If you edited the confirmation template, add them to it yourself.</li>
+<li>On product pages in your online store they show only when Shop Promise is on and the product qualifies for it.</li>
+<li>They cover Australia, Canada, New Zealand, the United States and some European countries, and only when the order ships from and to the same region.</li>
+<li>Digital products, pre-orders taken by an app, subscriptions, try-before-you-buy products and items that are out of stock or cannot be fulfilled right away get no date.</li>
+<li>Shopify’s help article does not mention a cutoff time or a countdown. For holidays it describes only a Christmas delivery message.</li>
+</ul>
+<p>If this covers your store and your products, start here: it costs nothing. Check Shopify’s help article on automated delivery dates for the current list of countries and conditions.</p>
+
+<h2>2. Theme code</h2>
+<p>You can add a snippet of Liquid and JavaScript to your product template and work the date out yourself. It is free, but you own the maintenance. The code has to handle:</p>
+<ul>
+<li>your shop’s time zone, not the shopper’s, for the cutoff;</li>
+<li>weekends, public holidays and closed days, with a new holiday list every year;</li>
+<li>a shopper switching to a sold-out variant, which should not get a date;</li>
+<li>the shopper’s language and date format;</li>
+<li>a new theme or a theme update, which may not carry your edits over.</li>
+</ul>
+<p>Do the date arithmetic in the shopper’s browser, at the moment they look at the page. A time printed into the page by the theme is the time the page was rendered, which can be well before the shopper sees it.</p>
+
+<h2>3. A delivery date app</h2>
+<p>An app does the arithmetic for you and adds a block you place in the theme editor, with no code. Before you install one, check:</p>
+<ul>
+<li>whether the free plan limits views, products or rules;</li>
+<li>whether it has a cutoff and a countdown;</li>
+<li>whether it knows your country’s public holidays and lets you add closed days;</li>
+<li>whether it shows the date in your shoppers’ languages;</li>
+<li>what it does with sold-out and pre-order variants;</li>
+<li>whether it can show the date in the cart too;</li>
+<li>what data it asks for: showing a date needs no access to your orders or customers.</li>
+</ul>
+
+<h2>The three ways side by side</h2>
+<table>
+<caption class="muted">“Not mentioned”: Shopify’s help article on automated delivery dates says nothing about it (read 14 December 2026).</caption>
+<thead><tr><th>Way</th><th>Product page</th><th>Countdown</th><th>Holidays</th><th>Also shows in</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Shopify’s automated dates</td><td>With Shop Promise</td><td>Not mentioned</td><td>Christmas message only</td><td>Checkout, e-mail</td><td>Free, Basic plan and up</td></tr>
+<tr><td>Theme code</td><td>Yes</td><td>If you code it</td><td>If you code and update them</td><td>Cart, if you code it</td><td>Free, your time</td></tr>
+<tr><td>Finch Estimated Delivery Date</td><td>Yes</td><td>Yes, free</td><td>9 national calendars, your closed days</td><td>Cart, checkout, order (Pro)</td><td>Free; Pro $6.99 a month</td></tr>
+</tbody>
+</table>
+
+<h2>Set it up with Finch Estimated Delivery Date</h2>
+<ol>
+<li>Install Finch Estimated Delivery Date from the Shopify App Store. Its page opens with defaults already saved: a 14:00 cutoff, shipping Monday to Friday and 2–4 days in transit.</li>
+<li>Click <strong>Add to product page</strong>. The theme editor opens with the Delivery date block on your product template. Click <strong>Save</strong>.</li>
+<li>Back in the app, set your cutoff, processing days, the days you ship, the transit time, the days your carrier delivers, your country’s public holidays and the days you are closed. Save.</li>
+<li>In the theme editor, choose a style (plain text, box, filled or accent bar), the alignment and colours, and whether to show the countdown and the icon.</li>
+</ol>
+<img src="img/delivery-date.webp" srcset="img/delivery-date-half.webp 388w, img/delivery-date.webp 776w" sizes="(min-width: 1160px) 560px, (min-width: 820px) 46vw, 92vw" width="776" height="538" alt="A product page in a Shopify store with “Order within 2 h 15 min” and an estimated delivery range under its buy buttons" loading="lazy">
+<p>Shoppers then see the countdown to your cutoff and the delivery range under the buy button, in their language: the block speaks 12, including English, German, French, Spanish, Italian and Polish. Variants that cannot be bought get no date. The holiday calendars cover Poland, Germany, Czechia, France, Italy, Spain, the Netherlands, England and Wales, and the United States (federal holidays).</p>
+<p>The Free plan has no view limit and includes one delivery zone or one product rule. Pro is $6.99 a month or $59 a year, with 14 days free, on your Shopify bill. It adds unlimited delivery zones by country, product rules by tag, collection or vendor, extra days for pre-order and backorder variants, the order’s delivery date on the cart page and in cart drawers, and, with one switch, each item’s delivery date at checkout and in the order. The app reads no customer or order data; its settings are saved in your store.</p>
+<div class="cta"><a class="btn btn-primary" href="https://apps.shopify.com/finch-estimated-delivery-date">Get it on the Shopify App Store<span class="btn-sweep" aria-hidden="true">Get it on the Shopify App Store</span></a><span class="muted">Free plan with no view limit</span></div>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Can Shopify show an estimated delivery date without an app?</summary>
+<div class="answer"><p>Yes, with conditions. Automated delivery dates on the Basic plan and up show predicted dates at checkout and in order confirmation e-mails. On product pages they appear only when Shop Promise is on and the product qualifies, and only for supported regions.</p></div>
+</details>
+<details>
+<summary>Why did my delivery date jump by two days?</summary>
+<div class="answer"><p>Usually the cutoff passed. An order after the cutoff counts from the next working day, and if that pushes shipping past a weekend or a holiday, the date moves further than one day.</p></div>
+</details>
+<details>
+<summary>Can I show different dates for different countries?</summary>
+<div class="answer"><p>With theme code you write that logic yourself. In Finch, a delivery zone sets other transit days for the countries you choose, based on the country your store shows the shopper. The Free plan includes one zone; Pro has no limit.</p></div>
+</details>
+<details>
+<summary>What about pre-orders and backorders?</summary>
+<div class="answer"><p>Shopify’s automated dates leave out pre-orders taken by an app. In Finch Pro, variants sold while out of stock get the extra days you set, so the date stays honest.</p></div>
+</details>
+<details>
+<summary>Is an estimated delivery date a promise?</summary>
+<div class="answer"><p>No, and the wording should say so: “estimated” or “arrives between”. Carriers can be late, so keep your transit times realistic and update them before peak seasons.</p></div>
+</details>
+</div>
+</section>
+
+<p>More: <a href="shopify.html">Tabfinch apps for Shopify stores</a>.</p>
+
+<p class="meta">Shopify is a trademark of Shopify Inc. Tabfinch is independent and not affiliated with or endorsed by Shopify.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a> and <a href="desktop.html">desktop apps</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="shopify-estimated-delivery-date.html" aria-current="page">Delivery dates on Shopify</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
