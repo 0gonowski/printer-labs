@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=9dd5e9e6c8">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Metal stud framing in SketchUp: the material list for a drywall partition</title>
+<meta name="description" content="How to count the studs, tracks, boards, screws, anchors, tape and compound of a metal stud partition drawn in SketchUp: one wall worked by hand, then with an extension.">
+<style>
+/* The colour of Wall Framing, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="wall-framing"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; }
+@media (prefers-color-scheme: dark) { [data-product="wall-framing"] { --accent-text: #fdba74; --tint: #2b1a0e; } }
+.prose td.num, .prose th.num { text-align: right; white-space: nowrap; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/sketchup-metal-stud-framing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/sketchup-metal-stud-framing.html">
+<meta property="og:title" content="Metal stud framing in SketchUp: the material list for a drywall partition">
+<meta property="og:description" content="How to count the studs, tracks, boards, screws, anchors, tape and compound of a metal stud partition drawn in SketchUp: one wall worked by hand, then with an extension.">
+<meta property="og:image" content="https://tabfinch.com/img/og/sketchup-metal-stud-framing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wall Framing's material list for one partition with a door: 7 CW75 studs of 2,600 mm, 3 UW75 tracks of 4,000 mm, 2 UA75 door jamb profiles and 8 plasterboard sheets of 1,200 × 2,600 mm.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/sketchup-metal-stud-framing.png">
+<meta name="twitter:image:alt" content="Wall Framing's material list for one partition with a door: 7 CW75 studs of 2,600 mm, 3 UW75 tracks of 4,000 mm, 2 UA75 door jamb profiles and 8 plasterboard sheets of 1,200 × 2,600 mm.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many metal studs do I need for a wall?","acceptedAnswer":{"@type":"Answer","text":"One for every stud spacing along the wall, plus one at the far end. A 4.00 m wall at 600 mm takes studs at 0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6 and 4.0 m: eight. A door takes out the studs inside it and adds two jambs and short studs over it."}},{"@type":"Question","name":"What stud spacing should I use?","acceptedAnswer":{"@type":"Answer","text":"One that divides the board width, so that every board edge lands on a stud: 600 mm with boards 1,200 mm wide in most partitions, or 400 or 300 mm where the system’s data sheet asks for it, for a higher wall for example."}},{"@type":"Question","name":"How do I count plasterboard for a wall with a door?","acceptedAnswer":{"@type":"Answer","text":"Count the sheets along the wall, side by side: divide the length by the board width and round up, for each side and each layer, then take off any whole sheet a wide opening saves. Dividing the wall’s area by a sheet’s area undercounts, because the boards cut round a door still use whole sheets."}},{"@type":"Question","name":"Can SketchUp make a material list?","acceptedAnswer":{"@type":"Answer","text":"It can count components: Generate Report, with its Component Quantities template, lists how many of each there are and saves the list as CSV. It does not know what a stud or a board is, so it does not turn pieces into bars and sheets or add the screws, tape and compound. That takes a count by hand or an extension."}},{"@type":"Question","name":"Does Wall Framing work with timber studs or US sizes?","acceptedAnswer":{"@type":"Answer","text":"Not in this version. Its systems are metric, with CW and UW steel profiles and plasterboard 1,200 mm wide."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wall Framing","item":"https://tabfinch.com/wall-framing.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/sketchup-metal-stud-framing.html"}]},{"@type":"Article","headline":"Metal stud framing in SketchUp: the material list for a partition","description":"How to count the studs, tracks, boards, screws, anchors, tape and compound of a metal stud partition drawn in SketchUp: one wall worked by hand, then with an extension.","image":["https://tabfinch.com/img/og/sketchup-metal-stud-framing.png"],"datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/sketchup-metal-stud-framing.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="wall-framing">
+<article class="prose">
+<ol class="crumbs"><li><a href="wall-framing.html">Wall Framing</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Metal stud framing in SketchUp: the material list for a partition</h1>
+<p class="lead">SketchUp draws a wall as a box. It does not know that a drywall partition is tracks, studs, door jambs and plasterboard, and it does not count them for an order. This guide counts one wall by hand, part by part, then shows how to draw the framing in SketchUp and what an extension does instead. The numbers come out the same each way, so you can check one against the other.</p>
+<p class="muted">Updated 15 December 2026. By Tabfinch, which makes Wall Framing (the last part).</p>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#parts">The parts of a partition</a></li>
+<li><a href="#by-hand">One wall counted by hand</a></li>
+<li><a href="#drawing">Drawing the framing in SketchUp</a></li>
+<li><a href="#wall-framing">With Wall Framing</a></li>
+<li><a href="#order">Before you order</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="parts">The parts of a metal stud partition</h2>
+<p>The names below are the ones European suppliers use: CW, UW and UA for steel profiles made to EN 14195, and plasterboard made to EN 520.</p>
+<ul>
+<li><strong>UW tracks</strong>, U-shaped, fixed to the floor and the ceiling with anchors, on sealing tape.</li>
+<li><strong>CW studs</strong>, C-shaped, standing in the tracks at a fixed spacing and cut a little shorter than the wall is high. The spacing divides the board width, so that every board edge lands on a stud: 600 mm for boards 1,200 mm wide in most partitions, 400 or 300 mm where the system’s data sheet asks for it.</li>
+<li><strong>Door jambs</strong>: UA profiles, of thicker steel, fixed to the floor and the ceiling with angle brackets, or one or two CW studs for a light door.</li>
+<li><strong>Over a door</strong>, a piece of track as the lintel, with its ends bent down, and short studs above it at the stud spacing. A window gets the same above and below it.</li>
+<li><strong>Plasterboard</strong> on both sides, standing on end, its joints on studs and staggered between the two sides.</li>
+<li><strong>Mineral wool</strong> between the studs, for sound.</li>
+<li><strong>Screws, tape and compound</strong>: drywall screws through the boards into the studs, joint tape and compound over the joints, and a thin finishing coat.</li>
+</ul>
+
+<h2 id="by-hand">One wall counted by hand</h2>
+<p>The example: a partition 4.00 m long and 2.60 m high, CW 75 with one 12.5 mm board on each side (100 mm in all), studs every 600 mm from the left end, and one door 0.90 m wide and 2.10 m high, starting 1.50 m from the left end. Both ends meet existing walls. The supplier sells CW and UA profiles in bars of 2.60 m and UW in bars of 4.00 m.</p>
+
+<h3>Studs</h3>
+<p>Mark a stud every 600 mm from the left end, and one at the right end: 0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6 and 4.0 m. The door runs from 1.50 to 2.40 m, so the stud at 1.8 m falls inside it and the one at 2.4 m is where a door jamb goes. That leaves six full studs. Each is cut 10 mm shorter than the wall is high, 2.59 m, so each takes a 2.60 m bar. Over the door, the stud at 1.8 m becomes a short one, 2.59 − 2.10 = 0.49 m, from a seventh bar: <strong>7 CW bars</strong>.</p>
+
+<h3>Door jambs</h3>
+<p>One UA profile on each side of the door, 2.59 m each: <strong>2 UA bars</strong> of 2.60 m. Each is fixed with an angle bracket at the floor and another at the ceiling: <strong>4 angle brackets</strong>.</p>
+
+<h3>Tracks</h3>
+<p>The top track runs the full 4.00 m. The bottom track stops at the door: 1.50 m on the left and 1.60 m on the right. Over the door goes a piece as wide as the door plus 100 mm at each end to bend down: 0.90 + 0.20 = 1.10 m. Cut the longest pieces first, each from the bar it fits best: 4.00 m from one bar, 1.60 and 1.50 m from a second, 1.10 m from a third: <strong>3 UW bars</strong> of 4.00 m.</p>
+
+<h3>Boards</h3>
+<p>Boards are 1.20 m wide and stand on end, so count them along the wall, side by side: 4.00 / 1.20 = 3.33, so 4 boards on each side, <strong>8 sheets</strong> of 1.20 × 2.60 m. Dividing the area instead undercounts: the boards cover 2 × (4.00 × 2.60 − 0.90 × 2.10) = 17.02 m², which is only 5.5 sheets of 3.12 m², but the boards cut round the door still use whole sheets.</p>
+
+<h3>Mineral wool</h3>
+<p>The wall’s area less the door: 4.00 × 2.60 − 0.90 × 2.10 = <strong>8.51 m²</strong> of 50 mm wool.</p>
+
+<h3>Anchors and sealing tape</h3>
+<p>Every piece fixed to the building gets an anchor at each end and no more than 1.00 m between anchors. The top track (4.00 m) takes 5, each bottom piece (1.50 and 1.60 m) 3, and each end stud fixed to the wall it meets (2.59 m) 4: <strong>19 anchors</strong>. The sealing tape runs under the same pieces: 4.00 + 1.50 + 1.60 + 2 × 2.59 = <strong>12.28 m</strong> of 70 mm tape.</p>
+
+<h3>Screws, tape and compound</h3>
+<p>Data sheets give these per square metre of wall. The one used here, for CW 75 with one 12.5 mm board on each side, gives 24 screws (TN 3.5 × 25, every 250 mm), 0.50 kg of joint compound, 2.80 m of joint tape and 0.20 kg of finishing compound per m² of wall boarded on both sides. For 8.51 m²: <strong>205 screws</strong>, <strong>4.26 kg</strong> of joint compound, <strong>23.83 m</strong> of joint tape and <strong>1.70 kg</strong> of finishing compound. These rates are approximate and differ between products, so check them on the bags and boxes you buy.</p>
+
+<h3>The list</h3>
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Size</th><th scope="col" class="num">Quantity</th></tr></thead>
+<tbody>
+<tr><td>CW75 stud</td><td>2,600 mm bar</td><td class="num">7</td></tr>
+<tr><td>UW75 track</td><td>4,000 mm bar</td><td class="num">3</td></tr>
+<tr><td>UA75 door jamb profile</td><td>2,600 mm bar</td><td class="num">2</td></tr>
+<tr><td>Plasterboard type A, 12.5 mm</td><td>1,200 × 2,600 mm</td><td class="num">8 sheets</td></tr>
+<tr><td>Mineral wool, 50 mm</td><td></td><td class="num">8.51 m²</td></tr>
+<tr><td>Anchor, 6 mm</td><td></td><td class="num">19</td></tr>
+<tr><td>Angle bracket for UA75</td><td></td><td class="num">4</td></tr>
+<tr><td>Drywall screw TN 3.5 × 25</td><td></td><td class="num">205</td></tr>
+<tr><td>Sealing tape, 70 mm</td><td></td><td class="num">12.28 m</td></tr>
+<tr><td>Joint compound</td><td></td><td class="num">4.26 kg</td></tr>
+<tr><td>Joint tape</td><td></td><td class="num">23.83 m</td></tr>
+<tr><td>Finishing compound</td><td></td><td class="num">1.70 kg</td></tr>
+</tbody>
+</table>
+<p>Net quantities for one wall, without waste.</p>
+
+<h2 id="drawing">Drawing the framing in SketchUp</h2>
+<p>To show the framing to a client or to check a detail, it can be drawn in the model with components:</p>
+<ol>
+<li>Draw one stud as a component, as long as it is cut (2.59 m), and name it by profile and length, such as “CW75 2590”.</li>
+<li>Copy it along the wall: move one copy 600 mm with the Move tool’s copy option, then type how many copies you want and an x, such as 4x, to space them all the same.</li>
+<li>Draw the tracks, the jambs, the short stud over the door and the boards the same way, each size a component of its own.</li>
+<li>Put the framing and the boards on tags of their own, so that the boards can be hidden to show the studs.</li>
+</ol>
+<p>SketchUp can then count the parts: <a href="https://help.sketchup.com/en/sketchup/generate-report">Generate Report</a>, with its Component Quantities template, lists how many of each component the model or the selection holds and saves the list as CSV. It counts pieces, not what to buy. Fitting the pieces into bars and sheets and adding the screws, anchors, tape and compound is still the count above, and a door that moves means drawing and counting that wall again.</p>
+
+<h2 id="wall-framing">With Wall Framing</h2>
+<p>Wall Framing, which we make, is a SketchUp extension that does both for walls already in the model. Draw the wall as a group, a box 4.00 m long, 100 mm thick and 2.60 m high, with the door Push/Pulled right through it. Select it and open <strong>Extensions › Wall Framing…</strong>. Before anything is built, the window lists the same materials as the count above:</p>
+<figure>
+<img class="ui" src="files/wall-framing/dialog-en-office-1-half.webp" srcset="files/wall-framing/dialog-en-office-1-half.webp 440w, files/wall-framing/dialog-en-office-1.webp 880w" sizes="(max-width: 500px) 92vw, 440px" width="440" height="776" alt="Wall Framing’s materials for the example wall: 7 CW75 studs of 2,600 mm, 3 UW75 tracks of 4,000 mm, 2 UA75 door jamb profiles, 8 plasterboard sheets of 1,200 × 2,600 mm, 8.51 m² of mineral wool, 19 anchors, 4 angle brackets, 205 screws, 12.28 m of sealing tape, 4.26 kg of joint compound, 23.83 m of joint tape and 1.7 kg of finishing compound, with Pro buttons to export them as CSV." loading="lazy">
+<figcaption>The example wall, named Office 1, in Wall Framing’s window.</figcaption>
+</figure>
+<p><strong>Build framing</strong> then draws every stud, track piece, jamb and board into the model as components named by size, such as “CW75 2590 mm”, with the framing and the boards on tags of their own. Select a room or a whole floor, and the list covers every wall in it.</p>
+<p>It frames upright walls with rectangular openings, with four metric systems: CW 50, CW 75 and CW 100 with one 12.5 mm board on each side, and CW 75 with two. It does not do timber studs, ceilings, or curved or sloping walls.</p>
+<p>Free for any number of walls, with the list in the window. Pro, at $5.99 a month or $49 a year once on sale, saves the list and a cut list as CSV files for Excel and keeps wall systems with your supplier’s stock lengths and rates.</p>
+<div class="cta"><a class="btn btn-primary" href="wall-framing.html">See Wall Framing<span class="btn-sweep" aria-hidden="true">See Wall Framing</span></a></div>
+
+<h2 id="order">Before you order</h2>
+<ul>
+<li><strong>Add waste.</strong> Both counts are net. Add what your site loses to cutting and damage.</li>
+<li><strong>Check the system.</strong> The maximum height of a wall, the stud spacing it needs and its fire and sound ratings come from the manufacturer’s data sheet for the system you build.</li>
+<li><strong>Check the rates.</strong> Screws, compound and tape per square metre differ between products; take them from the data sheets of what you buy.</li>
+<li><strong>Add what neither list counts:</strong> fixings for the angle brackets, screws for the lintel’s bent ends, door frame fixings, corner and edge beads, and primer.</li>
+</ul>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>How many metal studs do I need for a wall?</summary>
+<div class="answer"><p>One for every stud spacing along the wall, plus one at the far end. A 4.00 m wall at 600 mm takes studs at 0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6 and 4.0 m: eight. A door takes out the studs inside it and adds two jambs and short studs over it.</p></div>
+</details>
+<details>
+<summary>What stud spacing should I use?</summary>
+<div class="answer"><p>One that divides the board width, so that every board edge lands on a stud: 600 mm with boards 1,200 mm wide in most partitions, or 400 or 300 mm where the system’s data sheet asks for it, for a higher wall for example.</p></div>
+</details>
+<details>
+<summary>How do I count plasterboard for a wall with a door?</summary>
+<div class="answer"><p>Count the sheets along the wall, side by side: divide the length by the board width and round up, for each side and each layer, then take off any whole sheet a wide opening saves. Dividing the wall’s area by a sheet’s area undercounts, because the boards cut round a door still use whole sheets.</p></div>
+</details>
+<details>
+<summary>Can SketchUp make a material list?</summary>
+<div class="answer"><p>It can count components: Generate Report, with its Component Quantities template, lists how many of each there are and saves the list as CSV. It does not know what a stud or a board is, so it does not turn pieces into bars and sheets or add the screws, tape and compound. That takes a count by hand or an extension.</p></div>
+</details>
+<details>
+<summary>Does Wall Framing work with timber studs or US sizes?</summary>
+<div class="answer"><p>Not in this version. Its systems are metric, with CW and UW steel profiles and plasterboard 1,200 mm wide.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">SketchUp is a trademark of Trimble Inc. Tabfinch is independent and not affiliated with or endorsed by Trimble. The rates in the example are those of one manufacturer’s published data sheet for this system, approximate and without waste; other products’ rates differ.</p>
+</article>
+<aside class="guide-card" aria-label="Wall Framing">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/wall-framing/icon.svg" alt="" width="32" height="32">Wall Framing</p>
+    <p>Frames the drywall walls already in your SketchUp model with metal studs and plasterboard, and lists the materials to order.</p>
+    <a class="btn btn-primary" href="wall-framing.html">See Wall Framing<span class="btn-sweep" aria-hidden="true">See Wall Framing</span></a>
+    <p>Free for any number of walls. Pro: $5.99 a month, on sale soon. <a class="arrow-link" href="wall-framing.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a> and <a href="desktop.html">desktop apps</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li><li><a href="sketchup-metal-stud-framing.html" aria-current="page">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

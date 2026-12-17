@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=9dd5e9e6c8">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Wall Framing for SketchUp — metal stud framing and the material list for your walls</title>
+<meta name="description" content="A SketchUp extension that frames the drywall walls already in your model with metal studs, tracks and plasterboard, and lists the materials to order.">
+<script src="relief.js?v=9dd5e9e6c8" defer></script>
+<style>
+/* This page's colour, the orange of Wall Framing's toolbar icon and window, here rather than in style.css, so that
+   nothing of it goes live before the page does. */
+[data-product="wall-framing"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; --relief: .26; --glow: #f97316; }
+@media (prefers-color-scheme: dark) { [data-product="wall-framing"] { --accent-text: #fdba74; --tint: #2b1a0e; --relief: .18; } }
+.wf-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 28px; }
+.wf-facts code, .faq code { padding: .1em .35em; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); font: .86em var(--mono); }
+.wf-mark { max-width: var(--read); margin: 0 auto clamp(48px, 6vw, 72px); color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { .wf-actions .btn { width: 100%; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/wall-framing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/wall-framing.html">
+<meta property="og:title" content="Wall Framing for SketchUp — metal stud framing and the material list for your walls">
+<meta property="og:description" content="A SketchUp extension that frames the drywall walls already in your model with metal studs, tracks and plasterboard, and lists the materials to order.">
+<meta property="og:image" content="https://tabfinch.com/img/og/wall-framing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wall Framing's material list for three office partitions: 24 CW75 studs of 2,600 mm, 9 UW75 tracks of 4,000 mm, 6 UA75 door jamb profiles and 26 plasterboard sheets of 1,200 × 2,600 mm.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/wall-framing.png">
+<meta name="twitter:image:alt" content="Wall Framing's material list for three office partitions: 24 CW75 studs of 2,600 mm, 9 UW75 tracks of 4,000 mm, 6 UA75 door jamb profiles and 26 plasterboard sheets of 1,200 × 2,600 mm.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which SketchUp does it need?","acceptedAnswer":{"@type":"Answer","text":"SketchUp Pro or Studio for the desktop, version 2024 or newer, on Windows. SketchUp for the web and SketchUp for iPad do not run extensions."}},{"@type":"Question","name":"How do I have to draw the walls?","acceptedAnswer":{"@type":"Answer","text":"Each wall as a group or component shaped as an upright box, as long, high and thick as the finished wall, with doors and windows cut right through it as rectangles. Loose faces in the selection are skipped. Sloping tops, curved walls and steps are not framed in this version; the window says what stops a wall."}},{"@type":"Question","name":"Where do the quantities come from?","acceptedAnswer":{"@type":"Answer","text":"From the parts Wall Framing lays out in each wall, with the rates of published system data sheets for screws, anchors, sealing tape, mineral wool, joint tape and compound. The quantities are net, without waste, so add your own allowance and check them against your supplier’s data before you order. Not counted: fixings for the angle brackets, screws for the bent tabs, door frame fixings, edge beads and primer."}},{"@type":"Question","name":"Does it check that the wall will stand?","acceptedAnswer":{"@type":"Answer","text":"No. Wall Framing counts materials for the system you choose. It does not design or check a structure: the maximum height of a wall, its fire and sound ratings and fixings for heavy loads come from the system’s manufacturer and the building rules where the wall is built."}},{"@type":"Question","name":"Can I use timber studs, or US stud sizes and 4 × 8 sheets?","acceptedAnswer":{"@type":"Answer","text":"Not in this version. Its wall systems are metric: CW and UW steel profiles and plasterboard 1,200 mm wide."}},{"@type":"Question","name":"What happens to the wall I drew?","acceptedAnswer":{"@type":"Answer","text":"It stays in the model, hidden while it is framed. The framing goes in a group beside it. Remove framing erases that group and shows your wall again, and one Undo takes a whole build back."}},{"@type":"Question","name":"How do I install the file?","acceptedAnswer":{"@type":"Answer","text":"In SketchUp, open Extensions › Extension Manager, click Install Extension and choose the .rbz file you downloaded. Wall Framing then appears in the Extensions menu. New versions are posted here, and the extension is in review at SketchUp’s Extension Warehouse too."}},{"@type":"Question","name":"What does Wall Framing send over the internet?","acceptedAnswer":{"@type":"Answer","text":"Without a Pro key, nothing. With a key, it asks Polar once a day, while you use it, whether the key is still valid. Your models never leave SketchUp. More in the privacy policy."}},{"@type":"Question","name":"On how many computers can I use Pro?","acceptedAnswer":{"@type":"Answer","text":"One key is active on two computers at a time. Deactivating it in the extension’s window frees a computer for another."}},{"@type":"Question","name":"How do I cancel Pro?","acceptedAnswer":{"@type":"Answer","text":"In Polar’s customer portal, where you sign in with the e-mail address you paid with, or by writing to us. Pro stays on until the end of the month or year you paid for, then Wall Framing goes back to the free plan. Your models, the framing already built and your saved wall systems stay."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" data-product="wall-framing">
+  <section class="phero">
+    <div class="phero-bg" aria-hidden="true"><div class="relief"></div></div>
+    <div class="container phero-grid">
+      <div class="phero-text">
+        <p class="pchip"><img src="files/wall-framing/icon.svg" alt="" width="40" height="40">Wall Framing <span>for SketchUp</span></p>
+        <h1>Metal stud framing for the walls already in your SketchUp model</h1>
+        <p class="lead">Select the drywall walls you have drawn and click <strong>Build framing</strong>. Wall Framing puts in the studs, tracks, door jambs and plasterboard, cut round doors and windows, and lists the profiles, sheets, screws and everything else to order.</p>
+        <div class="wf-actions">
+          <a class="btn btn-primary" href="files/wall-framing/tabfinch-wall-framing-0.3.0.rbz" download>Download for SketchUp<span class="btn-sweep" aria-hidden="true">Download for SketchUp</span></a>
+          <a class="btn btn-ghost" href="sketchup-metal-stud-framing.html">See one wall counted by hand<span class="btn-sweep" aria-hidden="true">See one wall counted by hand</span></a>
+        </div>
+        <p class="price-line"><strong>Free:</strong> frame any number of walls and see their materials. <strong>Pro:</strong> $5.99 a month or $49 a year, on sale soon. For SketchUp Pro or Studio 2024 and newer, on Windows.</p>
+      </div>
+      <div class="phero-media"><img class="ui ui-wide" src="files/wall-framing/model-framed-half.webp" srcset="files/wall-framing/model-framed-half.webp 1118w, files/wall-framing/model-framed.webp 2236w" sizes="(max-width: 1200px) 92vw, 1118px" width="1118" height="699" alt="SketchUp with an invented office fit-out: three metal-stud partitions framed and boarded, and the Wall Framing window beside them listing the profiles, boards, mineral wool, fixings, screws, tape and compound they need." fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>What it does</h2>
+        <p>The pictures show an invented office fit-out: three partitions 2.60 m high, CW 75 with one 12.5 mm board on each side, studs at 600 mm.</p>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>Studs, tracks and boards, in the model</h3>
+          <div>
+            <p>Each wall gets its framing as a group beside it, in the wall’s own axes: CW studs at the spacing you choose, UW tracks at the floor and the ceiling, UA profiles or CW studs at the door jambs, short studs over doors and under windows, and plasterboard on both sides, standing on end with its joints on studs.</p>
+            <ul class="ticks">
+              <li>Track pieces over and under openings, 100 mm longer at each end to bend down</li>
+              <li>Board joints staggered between the two sides, boards cut round the openings</li>
+              <li>Every profile and board a component named by its size, such as “CW75 2590 mm”, on the tags Framing and Boards</li>
+              <li>One undo step takes a build back; <strong>Remove framing</strong> shows your wall again</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><img class="ui ui-wide" src="files/wall-framing/model-door-half.webp" srcset="files/wall-framing/model-door-half.webp 940w, files/wall-framing/model-door.webp 1880w" sizes="(max-width: 1000px) 92vw, 940px" width="940" height="588" alt="A partition framed round a door, with its boards hidden: CW studs every 600 mm, UW tracks at the floor and the ceiling, UA door jamb profiles, and over the door a short stud and a track piece with its ends bent down." loading="lazy"></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>The materials for what you select</h3>
+          <div>
+            <p>Select one wall, a room or a whole floor. Before anything is built, the window lists what those walls need, counted the way you order it: profiles as stock bars, boards as whole sheets, then mineral wool, anchors, angle brackets, screws, sealing tape, joint tape and compound.</p>
+            <ul class="ticks">
+              <li>Profile pieces cut from the bars longest first; board offcuts used again on the same side of a wall</li>
+              <li>Rates from published system data sheets, net of waste, so you add your own allowance</li>
+              <li>Sizes in millimetres, whatever units the model uses</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><img class="ui ui-tall" src="files/wall-framing/dialog-en-materials-half.webp" srcset="files/wall-framing/dialog-en-materials-half.webp 440w, files/wall-framing/dialog-en-materials.webp 880w" sizes="(max-width: 600px) 92vw, 440px" width="440" height="776" alt="Wall Framing’s materials for the three partitions: 24 CW75 studs and 9 UW75 tracks, 6 UA75 door jamb profiles, 26 plasterboard sheets of 1,200 × 2,600 mm, 28.44 m² of mineral wool, 61 anchors, 12 angle brackets, 683 screws, 39.14 m of sealing tape, 14.22 kg of joint compound, 79.63 m of joint tape and 5.69 kg of finishing compound, then Pro buttons to export the materials and the cut list as CSV, and Build framing." loading="lazy"></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>Four wall systems, set wall by wall</h3>
+          <div>
+            <p>CW 50, CW 75 and CW 100 with one 12.5 mm board on each side, and CW 75 with two. Choose the stud spacing, the door jambs, mineral wool between the studs and which ends meet another wall. Each wall keeps the settings it was framed with, and they come back when you select it again.</p>
+            <ul class="ticks">
+              <li>Stud spacings that suit the boards: 300, 400 or 600 mm</li>
+              <li>Door jambs of UA profile, or of one or two CW studs</li>
+              <li>A note when a wall is thicker or thinner than the system</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><img class="ui ui-tall" src="files/wall-framing/dialog-en-settings-half.webp" srcset="files/wall-framing/dialog-en-settings-half.webp 440w, files/wall-framing/dialog-en-settings.webp 880w" sizes="(max-width: 600px) 92vw, 440px" width="440" height="507" alt="Wall Framing’s window with three walls selected, Office 1, Office 2 and Meeting room, each with its size and door, and the settings: CW 75 with one 12.5 mm board on each side and a Pro link to save it as your own system, studs at 600 mm, UA door jambs, mineral wool, spacing from the left end and both ends meeting a wall." loading="lazy"></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>The list in your spreadsheet, with Pro</h3>
+          <div>
+            <p>Pro saves the material list as a CSV file, with each item’s group, name, code, size, quantity and unit, ready for a quote or an order. It also saves a cut list: every profile and board piece of each wall, with its length, width and number of pieces. Both open in Excel.</p>
+            <p>And Pro keeps wall systems of your own: one of the four with your supplier’s stock lengths, your screw and consumable rates and your anchor spacing, saved with the stud spacing, jambs and insulation you use.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head"><h2>How it works</h2></div>
+      <ol class="steps">
+        <li><h3>Draw the walls</h3><p>Each wall a group or component: a box as long, high and thick as the finished wall, with doors and windows cut right through with Push/Pull. Walls drawn as boxes for a plan usually are already.</p></li>
+        <li><h3>Select them</h3><p>Select one wall or many and open <strong>Extensions › Wall Framing…</strong>. The window shows the walls, their settings and the materials they need.</p></li>
+        <li><h3>Build the framing</h3><p>Click <strong>Build framing</strong>. Each wall gets its studs, tracks, jambs and boards. Your wall is hidden while it is framed, and <strong>Remove framing</strong> shows it again.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>What it needs</h2></div>
+      <dl class="facts wf-facts">
+        <div><dt>SketchUp Pro or Studio 2024 or newer</dt><dd>SketchUp for the desktop, on Windows. SketchUp for the web and for iPad do not run extensions.</dd></div>
+        <div><dt>Walls drawn as boxes</dt><dd>Upright boxes with rectangular openings cut right through. Sloping, curved and stepped walls are not framed in this version; the window says why a wall cannot be.</dd></div>
+        <div><dt>A metric wall system</dt><dd>CW and UW profiles made to EN 14195 and plasterboard to EN 520, 1,200 mm wide. Timber studs, ceilings and imperial sizes are not part of this version.</dd></div>
+        <div><dt>For Pro: a licence key</dt><dd>Checked with Polar once a day while you use Wall Framing. If Polar cannot be reached, Pro keeps working for 14 days. One key works on two computers at a time.</dd></div>
+        <div><dt>Your models stay in SketchUp</dt><dd>No account and no telemetry. Without a key, Wall Framing connects to nothing; with one, only to <code>api.polar.sh</code> for that check. <a href="privacy.html#wall-framing">Privacy policy</a>.</dd></div>
+        <div><dt>Quantities, not structural design</dt><dd>It counts materials for the system you choose. The maximum height of a wall, its fire and sound ratings and fixings for heavy loads come from the system’s manufacturer and your building rules.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Free and Pro</h2>
+        <p>The free plan has no time limit. Pro is a subscription with a licence key, sold by Polar.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="amount">$0</p>
+          <p class="alt">For as long as you like.</p>
+          <ul class="ticks">
+            <li>Framing for any number of walls</li>
+            <li>The material list for what you select, in the window</li>
+            <li>Four wall systems, each wall with its own settings</li>
+          </ul>
+          <div class="plan-cta"><p class="how">A file you add in SketchUp’s Extension Manager. No key, no account.</p><a class="btn btn-primary" href="files/wall-framing/tabfinch-wall-framing-0.3.0.rbz" download>Download free<span class="btn-sweep" aria-hidden="true">Download free</span></a></div>
+        </div>
+        <div class="plan plan-pro">
+          <h3>Pro</h3>
+          <p class="amount">$5.99<small>a month</small></p>
+          <p class="alt">or <strong>$49 a year</strong>, on two computers</p>
+          <ul class="ticks">
+            <li>The material list as a CSV file, for Excel or an order</li>
+            <li>A cut list of every profile and board piece, wall by wall</li>
+            <li>Your own wall systems, with your supplier’s stock lengths and your rates</li>
+          </ul>
+          <div class="plan-cta"><p class="how">Pro goes on sale soon. Write to us and we will tell you when.</p><a class="btn btn-primary" href="mailto:support@tabfinch.com?subject=Wall%20Framing%20Pro">Ask about Pro<span class="btn-sweep" aria-hidden="true">Ask about Pro</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Questions about Wall Framing</h2><p>Something else? Write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>.</p></div>
+      <div class="faq" data-faq>
+        <details>
+          <summary>Which SketchUp does it need?</summary>
+          <div class="answer"><p>SketchUp Pro or Studio for the desktop, version 2024 or newer, on Windows. SketchUp for the web and SketchUp for iPad do not run extensions.</p></div>
+        </details>
+        <details>
+          <summary>How do I have to draw the walls?</summary>
+          <div class="answer"><p>Each wall as a group or component shaped as an upright box, as long, high and thick as the finished wall, with doors and windows cut right through it as rectangles. Loose faces in the selection are skipped. Sloping tops, curved walls and steps are not framed in this version; the window says what stops a wall.</p></div>
+        </details>
+        <details>
+          <summary>Where do the quantities come from?</summary>
+          <div class="answer"><p>From the parts Wall Framing lays out in each wall, with the rates of published system data sheets for screws, anchors, sealing tape, mineral wool, joint tape and compound. The quantities are net, without waste, so add your own allowance and check them against your supplier’s data before you order. Not counted: fixings for the angle brackets, screws for the bent tabs, door frame fixings, edge beads and primer.</p></div>
+        </details>
+        <details>
+          <summary>Does it check that the wall will stand?</summary>
+          <div class="answer"><p>No. Wall Framing counts materials for the system you choose. It does not design or check a structure: the maximum height of a wall, its fire and sound ratings and fixings for heavy loads come from the system’s manufacturer and the building rules where the wall is built.</p></div>
+        </details>
+        <details>
+          <summary>Can I use timber studs, or US stud sizes and 4 × 8 sheets?</summary>
+          <div class="answer"><p>Not in this version. Its wall systems are metric: CW and UW steel profiles and plasterboard 1,200 mm wide.</p></div>
+        </details>
+        <details>
+          <summary>What happens to the wall I drew?</summary>
+          <div class="answer"><p>It stays in the model, hidden while it is framed. The framing goes in a group beside it. <strong>Remove framing</strong> erases that group and shows your wall again, and one Undo takes a whole build back.</p></div>
+        </details>
+        <details>
+          <summary>How do I install the file?</summary>
+          <div class="answer"><p>In SketchUp, open Extensions › Extension Manager, click Install Extension and choose the .rbz file you downloaded. Wall Framing then appears in the Extensions menu. New versions are posted here, and the extension is in review at SketchUp’s Extension Warehouse too.</p></div>
+        </details>
+        
+        <details>
+          <summary>What does Wall Framing send over the internet?</summary>
+          <div class="answer"><p>Without a Pro key, nothing. With a key, it asks Polar once a day, while you use it, whether the key is still valid. Your models never leave SketchUp. <a href="privacy.html#wall-framing">More in the privacy policy</a>.</p></div>
+        </details>
+        <details>
+          <summary>On how many computers can I use Pro?</summary>
+          <div class="answer"><p>One key is active on two computers at a time. Deactivating it in the extension’s window frees a computer for another.</p></div>
+        </details>
+        <details>
+          <summary>How do I cancel Pro?</summary>
+          <div class="answer"><p>In Polar’s customer portal, where you sign in with the e-mail address you paid with, or by writing to us. Pro stays on until the end of the month or year you paid for, then Wall Framing goes back to the free plan. Your models, the framing already built and your saved wall systems stay.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <img class="cta-icon" src="files/wall-framing/icon.svg" alt="" width="64" height="64" loading="lazy">
+      <div>
+        <h2>Your next partition, framed and counted</h2>
+        <p>Free for any number of walls. Pro: $5.99 a month or $49 a year, on sale soon.</p>
+      </div>
+      <div class="wf-actions">
+        <a class="btn btn-primary" href="files/wall-framing/tabfinch-wall-framing-0.3.0.rbz" download>Download for SketchUp<span class="btn-sweep" aria-hidden="true">Download for SketchUp</span></a>
+      </div>
+    </div>
+  </section>
+  <p class="wf-mark">SketchUp is a trademark of Trimble Inc. Wall Framing is independent software by Tabfinch, not affiliated with or endorsed by Trimble. The project and walls in the pictures are invented. One wall counted by hand, step by step: <a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html" aria-current="page">a SketchUp extension</a> and <a href="desktop.html">desktop apps</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

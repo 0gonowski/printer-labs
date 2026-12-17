@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=9dd5e9e6c8">
-<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
-<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>Privacy policy — Tabfinch</title>
@@ -46,8 +46,8 @@
 <main id="main" class="container">
 <article class="prose">
 <h1>Privacy policy</h1>
-<p class="lead">Our extensions do their work inside your browser, our Figma plugins inside Figma and Hourbough on your own computer, while our Shopify app keeps its settings in the merchant’s own store and Tabfinch Document Control keeps its records in the customer’s own Confluence site, in Atlassian’s cloud. We keep none of your data on our servers, and neither our products nor this website contain analytics, tracking, ads or cookies.</p>
-<p class="meta">Effective date: 15 December 2026. Applies to our browser extensions DocShift, AdPluck, PicShift and BubbleBoost, to our Shopify app Finch Estimated Delivery Date, to our Figma plugins PicShift, VarShift, TokenShift and FormShift, to our desktop app Hourbough, to our Confluence app Tabfinch Document Control, and to this website. <a href="polityka-prywatnosci.html" hreflang="pl" lang="pl">Polska wersja</a></p>
+<p class="lead">Our extensions do their work inside your browser, our Figma plugins inside Figma, Wall Framing inside SketchUp and Hourbough on your own computer, while our Shopify app keeps its settings in the merchant’s own store and Tabfinch Document Control keeps its records in the customer’s own Confluence site, in Atlassian’s cloud. We keep none of your data on our servers, and neither our products nor this website contain analytics, tracking, ads or cookies.</p>
+<p class="meta">Effective date: 15 December 2026. Applies to our browser extensions DocShift, AdPluck, PicShift and BubbleBoost, to our Shopify app Finch Estimated Delivery Date, to our Figma plugins PicShift, VarShift, TokenShift and FormShift, to our desktop app Hourbough, to our Confluence app Tabfinch Document Control, to our SketchUp extension Wall Framing, and to this website. <a href="polityka-prywatnosci.html" hreflang="pl" lang="pl">Polska wersja</a></p>
 
 <h2>Who is responsible for your data</h2>
 <p>The controller of your personal data is Piotr Ogonowski, Mazowiecka 7/1, 05-300 Wólka Mińska, who makes and sells the products named above under the name Tabfinch (“we”). For anything about your data, write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>.</p>
@@ -109,15 +109,24 @@
 <li><strong>Buying.</strong> The app is sold through the Atlassian Marketplace: Atlassian takes the payment, sends the invoice and handles taxes and refunds, under <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian’s privacy policy</a>. From Atlassian we receive, for each licence, the customer’s name and contact e-mail address, the licence number and the details of the sale.</li>
 </ul>
 
+<h2 id="wall-framing">Wall Framing for SketchUp</h2>
+<p>Wall Framing frames metal-stud drywall walls in SketchUp models and lists their materials. It runs inside SketchUp on your own computer. We run no server for it, and it contains no analytics or telemetry.</p>
+<ul>
+<li><strong>What it keeps.</strong> In your model: the framing it builds, and on each framed wall the settings it was framed with. In SketchUp’s preferences on your computer: the settings you last used, the wall systems you saved and, with a Pro key, the key and the result of its last check. A CSV file goes only where you save it. Your models never leave SketchUp, and we have no access to any of this.</li>
+<li><strong>Where it connects.</strong> Without a key, nowhere. With a Pro key, it asks Polar’s licence service (api.polar.sh) once a day, while you use it, whether the key is still valid. That request carries the key, the number of its activation on your computer and our organization number at Polar; when a key is first entered, it also carries a label made of the versions of Wall Framing and SketchUp and the operating system, such as “Wall Framing 0.3.0, SketchUp 2024, Windows”, never the name of your computer or your own. When you deactivate the key, the extension tells Polar, with the same key and activation number. Polar receives the request’s IP address, as any server does, and shows us how often and when a key was last checked and the labels of its activations. The links to these terms, this policy and Polar’s checkout open in your browser.</li>
+<li><strong>Buying Pro.</strong> Polar (Polar Software, Inc., United States) sells Wall Framing Pro as the merchant of record: it runs the checkout, takes the payment, sends the invoice and handles sales tax and VAT. <a href="https://polar.sh/legal/privacy">Polar’s privacy policy</a> applies to the purchase, and your card details go to Polar and its payment processor, never to us. From Polar we receive the buyer’s name and e-mail address, the billing name and address, a tax ID if one was given, what was bought, the amounts, tax and dates, the state of the subscription, and the licence key with its checks and activations as described above.</li>
+</ul>
+
 <h2>Why we use your data, and for how long</h2>
 <table>
 <tr><th>What for</th><th>Legal basis (GDPR)</th><th>How long</th></tr>
 <tr><td>Running the Shopify app for a merchant’s shop and checking its plan</td><td>Art. 6(1)(b): the contract with the merchant</td><td>Not stored; the plan answer is kept in memory for at most a minute</td></tr>
 <tr><td>Giving you Pro or the trial, restoring it in another browser, refunds, withdrawals and complaints</td><td>Art. 6(1)(b): the contract with you</td><td>While you have Pro, and afterwards until claims about the purchase expire</td></tr>
-<tr><td>Accounting and tax records of payments, including the sales that Figma, Atlassian and itch.io report to us</td><td>Art. 6(1)(c): our duties under tax and accounting law</td><td>5 years from the end of the year of the payment</td></tr>
+<tr><td>Accounting and tax records of payments, including the sales that Figma, Atlassian, Polar and itch.io report to us</td><td>Art. 6(1)(c): our duties under tax and accounting law</td><td>5 years from the end of the year of the payment</td></tr>
 <tr><td>Answering your messages</td><td>Art. 6(1)(f): our legitimate interest in answering you; Art. 6(1)(b) when it is about your purchase</td><td>Until your request is settled, and afterwards until claims linked to it expire</td></tr>
 <tr><td>Licensing Tabfinch Document Control and helping its customers: the customer’s name and contact e-mail address that Atlassian gives us</td><td>Art. 6(1)(b): the contract with the customer; for a contact person acting for an organisation, Art. 6(1)(f): our legitimate interest in performing that contract</td><td>While the licence lasts, and afterwards until claims about it expire</td></tr>
 <tr><td>The records Tabfinch Document Control keeps in a customer’s Confluence site</td><td>Processed on the customer’s behalf (Art. 28 GDPR); the customer decides why and on what basis</td><td>While the app is installed, then Atlassian’s retention period after it is uninstalled</td></tr>
+<tr><td>Selling and licensing Wall Framing Pro: the buyer’s details from Polar, the key’s checks and activations, support, refunds and withdrawals</td><td>Art. 6(1)(b): the contract with the customer; for a person who buys on a company’s behalf, Art. 6(1)(f): our legitimate interest in performing that contract</td><td>While the licence lasts, and afterwards until claims about it expire; payment records as for accounting above</td></tr>
 </table>
 
 <h2>Who receives it</h2>
@@ -130,6 +139,7 @@
 <li>Figma, which sells our Figma plugins and tells them whether you have paid (United States).</li>
 <li>itch.io, which sells Hourbough (United States).</li>
 <li>Atlassian, which sells Tabfinch Document Control, hosts it and its records on its Forge platform and tells us about each sale (Australia and the United States; a customer’s records of the app stay in the region of its Confluence site).</li>
+<li>Polar, which sells Wall Framing Pro as the merchant of record, tells us about each sale and checks Wall Framing’s licence keys (United States).</li>
 
 <li>Our e-mail provider, when you write to us.</li>
 <li>Public authorities, such as the tax office, where the law requires it.</li>
@@ -165,7 +175,7 @@
   <div class="container footer-grid">
     <div class="footer-about">
       <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
-      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a> and <a href="desktop.html">desktop apps</a>.</p>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a> and <a href="desktop.html">desktop apps</a>.</p>
     </div>
     <nav aria-label="Extensions">
       <h2 class="footer-h">Extensions</h2>
@@ -192,7 +202,7 @@
         <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
-        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -207,7 +217,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>
