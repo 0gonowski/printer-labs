@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=e314658624">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Order cutoff time on Shopify: holiday cutoffs and delivery zones</title>
+<meta name="description" content="Shopify’s manual delivery dates use a 12 pm cutoff. How to choose your own, find your last order day before a holiday and set delivery zones.">
+<link rel="canonical" href="https://tabfinch.com/order-cutoff-time.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/order-cutoff-time.html">
+<meta property="og:title" content="Order cutoff time on Shopify: holiday cutoffs and delivery zones">
+<meta property="og:description" content="Shopify’s manual delivery dates use a 12 pm cutoff. How to choose your own, find your last order day before a holiday and set delivery zones.">
+<meta property="og:image" content="https://tabfinch.com/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
+<meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if my carrier collects earlier on some days?","acceptedAnswer":{"@type":"Answer","text":"Finch has one cutoff for every day you ship, so set it for the earliest collection of the week. If there is a day you can’t meet it at all, leave that day out of the days you ship."}},{"@type":"Question","name":"Which time zone does the cutoff use?","acceptedAnswer":{"@type":"Answer","text":"Your shop’s. Finch reads the time in your shop’s time zone, so every shopper’s countdown ends at the same moment, wherever they are."}},{"@type":"Question","name":"What happens to an order placed on a weekend or a holiday?","acceptedAnswer":{"@type":"Answer","text":"It starts on your next dispatch day, whatever the time. There is no countdown on days you don’t ship, because no order goes out that day."}},{"@type":"Question","name":"How do I stop same-day dates while my shop is closed?","acceptedAnswer":{"@type":"Answer","text":"Add each day as a closed day. Orders placed then start on your next dispatch day, and deliveries already on their way are not held up."}},{"@type":"Question","name":"Can each country have its own delivery time?","acceptedAnswer":{"@type":"Answer","text":"Yes, with delivery zones. Each zone has its own delivery time and can skip its own country’s public holidays. In Finch, the Free plan includes three zones or product rules in total; Pro has no limit and adds zones by postal code."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/order-cutoff-time.html"}]},{"@type":"Article","headline":"Order cutoff time, holiday cutoffs and delivery zones in a Shopify store","description":"Shopify’s manual delivery dates use a 12 pm cutoff. How to choose your own, find your last order day before a holiday and set delivery zones.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/order-cutoff-time.html"}]}</script>
+</head>
+<body data-section="shopify">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="shopify.html">Shopify apps</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Order cutoff time, holiday cutoffs and delivery zones in a Shopify store</h1>
+<p class="lead">Your order cutoff time is the hour after which a new order no longer goes out with today’s orders. Before it, on a day you ship, an order starts processing that day. At or after it, the order waits for the next day you ship. With your processing days, your holidays and the carrier’s delivery days, it decides the date a shopper sees. Shopify’s own manual delivery dates use 12 pm. This guide shows how to choose your own hour, find your last order day before a holiday and give other countries their own dates.</p>
+<p class="muted">Updated 17 December 2026. By Tabfinch, the maker of Finch Estimated Delivery Date. Every example is counted with Finch’s date rules, which you can try with your own numbers in the <a href="estimated-delivery-date-calculator.html">delivery date calculator</a>.</p>
+
+<h2>What a cutoff time changes</h2>
+<p>Take a shop with a 14:00 cutoff and same-day shipping, Monday to Friday, and a carrier that delivers in 2–3 days on weekdays:</p>
+<table>
+<thead><tr><th>Order placed</th><th>Ships</th><th>Arrives</th></tr></thead>
+<tbody>
+<tr><td>Thursday 13:00</td><td>Thursday</td><td>Monday or Tuesday</td></tr>
+<tr><td>Thursday 15:00</td><td>Friday</td><td>Tuesday or Wednesday</td></tr>
+<tr><td>Friday 15:00</td><td>Monday</td><td>Wednesday or Thursday</td></tr>
+<tr><td>Saturday 11:00</td><td>Monday</td><td>Wednesday or Thursday</td></tr>
+</tbody>
+</table>
+<p>Two hours later on a Thursday, the same order arrives a day later. After the cutoff on a Friday, dispatch moves to Monday, so every order from then until Monday’s cutoff gets the same dates. A countdown such as “Order within 1 h” shows the shopper what waiting would cost.</p>
+<p>The cutoff counts in your shop’s time zone. A shopper in another time zone sees the same countdown, ending at your cutoff.</p>
+
+<h2>Does Shopify have an order cutoff time?</h2>
+<p>Its manual delivery dates use 12 pm. <a href="https://www.shopify.com/">Shopify</a>’s help page on <a href="https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/manual-delivery-dates">manual delivery dates</a>, which every plan can use, says they add your fulfillment time to the carrier’s transit time, with a business day cutoff of 12 pm in the local time zone of the location the order ships from. It describes no setting to change that hour. Its page on <a href="https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/automated-delivery-dates">automated delivery dates</a>, for the Basic, Grow, Advanced and Plus plans, names no cutoff. Both pages were read on 17 December 2026.</p>
+<p>To set your own hour, show a countdown on product pages and skip your own closed days, use theme code or an app, such as our <a href="https://apps.shopify.com/finch-estimated-delivery-date?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=order-cutoff-time">Finch Estimated Delivery Date</a>. <a href="shopify-estimated-delivery-date.html">How to show an estimated delivery date on Shopify product pages</a> compares the ways.</p>
+
+<h2>How to choose your cutoff time</h2>
+<ul>
+<li>Start from the time your carrier collects, or the last time you can drop parcels off.</li>
+<li>Take away the time it takes to pick, pack and label the last order of the day. If you print labels in batches, start from your last batch.</li>
+<li>Leave a margin for your busiest day. A cutoff you can meet every day is safer than a later one you sometimes miss.</li>
+<li>If you need a day to pack, keep the cutoff and add a processing day. With a 14:00 cutoff and 1 processing day, an order before 14:00 ships on the next day you ship.</li>
+</ul>
+<p>Finch uses one cutoff for every day you ship. If you don’t ship on Saturdays, leave Saturday out of the days you ship instead of moving the cutoff.</p>
+
+<h2>Weekends, public holidays and closed days</h2>
+<p>Three kinds of days stop the count:</p>
+<ul>
+<li><strong>Days you don’t ship or the carrier doesn’t deliver.</strong> You set them separately, so a shop that packs on Saturdays with a carrier that delivers Monday to Friday counts Saturday for dispatch only.</li>
+<li><strong>Public holidays.</strong> No dispatch and no deliveries.</li>
+<li><strong>Days your shop is closed</strong>, for a stocktake or time off. No dispatch, but parcels already on their way keep moving.</li>
+</ul>
+<p>Around a holiday, one hour can cost days. Take a shop in England with a 14:00 cutoff, same-day dispatch and 2–3 delivery days, on the Thursday before Easter 2027, 25 March:</p>
+<ul>
+<li>An order at 13:00 ships that day and arrives on Wednesday 31 March or Thursday 1 April, because the carrier doesn’t deliver on Good Friday, the weekend or Easter Monday.</li>
+<li>An order at 15:00 ships on Tuesday 30 March and arrives on Thursday 1 or Friday 2 April.</li>
+</ul>
+<p>Missing the cutoff by an hour moves dispatch by five days.</p>
+<p>Finch has the national public holidays of 11 countries built in: Poland, Germany, Czechia, France, Italy, Spain, the Netherlands, the United Kingdom (England and Wales), the United States (federal), Canada (federal) and Australia (national). Regional holidays are left out: add the days you close as closed days.</p>
+
+<h2>Holiday cutoffs: your last order day before a date</h2>
+<p>A holiday cutoff is the last moment an order can come in and still arrive before a date, such as Christmas. Count back from the day the parcel must arrive:</p>
+<ol>
+<li>Count back the longest delivery time, on the days the carrier delivers. That gives the latest day the parcel can ship.</li>
+<li>Count back your processing days from there, on the days you ship. That gives the day the order has to start.</li>
+<li>An order starts on that day only if it comes in before your cutoff. After the cutoff, it starts on the next day you ship.</li>
+</ol>
+<p>An example with a 14:00 cutoff, 1 processing day and 2–3 delivery days, all Monday to Friday. For delivery by Friday at the latest, the last order is on Monday before 14:00: it ships on Tuesday and arrives on Thursday or Friday. An order at 14:00 ships on Wednesday and may not arrive until the next Monday. If the Wednesday of that week is a public holiday, the last order moves back to the Friday before, again before 14:00.</p>
+<p>Count with the longest delivery time, not the shortest: a holiday cutoff is a promise, and the short end of the range is the best case. Carriers publish their own holiday deadlines and can take longer in peak weeks. Where their deadline comes earlier than your count, theirs is the one to use.</p>
+<p>The <a href="estimated-delivery-date-calculator.html">delivery date calculator</a> does this count for any date: enter it in <strong>Needs to arrive by</strong>.</p>
+<p>Finch has no separate holiday deadline message. Its dates follow your settings: once the last order day for a date has passed, the range a shopper sees ends after that date.</p>
+
+<h2>Delivery zones: different dates for other countries</h2>
+<p>A delivery zone gives shoppers in some countries a delivery time of their own. Dispatch stays the same for everyone: your cutoff, processing days, days you ship, holidays and closed days. The zone changes only the carrier’s part: how many days delivery takes and, if you choose, whose public holidays the carrier skips.</p>
+<p>An example: a shop in the United States with a 14:00 cutoff, 0–1 processing days, 2–4 delivery days and US federal holidays, and a Canada zone of 4–7 days that skips Canada’s holidays. An order on Tuesday 12 January 2027 at 10:00 ships on the 12th or the 13th.</p>
+<ul>
+<li>A shopper in the United States sees Thursday 14 to Wednesday 20 January. Martin Luther King Jr. Day, Monday 18 January, is skipped.</li>
+<li>A shopper in Canada sees Monday 18 to Friday 22 January: 4–7 days, and the 18th is not a holiday there.</li>
+</ul>
+<p>Finch picks the zone from the country of the Shopify market the shopper is browsing in, and shoppers outside every zone get your default delivery time. Each zone can skip its own country’s public holidays. The Free plan includes three delivery zones or product rules in total. Pro has no limit and adds zones by postal code: shoppers in such a zone’s countries enter their postal code under the date, and it stays in their browser.</p>
+<p>Add a zone only where delivery really takes a different time. Every zone is one more delivery time to keep up to date.</p>
+
+<h2>Set it up in Finch</h2>
+<ol>
+<li>Install Finch Estimated Delivery Date and add its block to your product page. <a href="shopify-estimated-delivery-date.html">How to show an estimated delivery date on Shopify product pages</a> walks through it.</li>
+<li>Under <strong>Order processing</strong>, set the <strong>Order cutoff time</strong>, the processing time and the <strong>Days you ship orders</strong>. Choose your country under <strong>Public holidays</strong> and list the <strong>Days your shop is closed</strong>, one date per line.</li>
+<li>Under <strong>Shipping</strong>, set the delivery time and the <strong>Days the carrier delivers</strong>.</li>
+<li>Under <strong>Delivery zones</strong>, click <strong>Add zone</strong>, enter the two-letter country codes, the delivery time and the <strong>Delivery holidays</strong>. Save.</li>
+</ol>
+<p>The preview in the app shows the line a shopper sees right now. To check another day and time, use the <a href="estimated-delivery-date-calculator.html">calculator</a>.</p>
+<div class="cta"><a class="btn btn-primary" href="https://apps.shopify.com/finch-estimated-delivery-date?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=order-cutoff-time">Get it on the Shopify App Store<span class="btn-sweep" aria-hidden="true">Get it on the Shopify App Store</span></a><span class="muted">Free plan, no limit on views or orders</span></div>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>What if my carrier collects earlier on some days?</summary>
+<div class="answer"><p>Finch has one cutoff for every day you ship, so set it for the earliest collection of the week. If there is a day you can’t meet it at all, leave that day out of the days you ship.</p></div>
+</details>
+<details>
+<summary>Which time zone does the cutoff use?</summary>
+<div class="answer"><p>Your shop’s. Finch reads the time in your shop’s time zone, so every shopper’s countdown ends at the same moment, wherever they are.</p></div>
+</details>
+<details>
+<summary>What happens to an order placed on a weekend or a holiday?</summary>
+<div class="answer"><p>It starts on your next dispatch day, whatever the time. There is no countdown on days you don’t ship, because no order goes out that day.</p></div>
+</details>
+<details>
+<summary>How do I stop same-day dates while my shop is closed?</summary>
+<div class="answer"><p>Add each day as a closed day. Orders placed then start on your next dispatch day, and deliveries already on their way are not held up.</p></div>
+</details>
+<details>
+<summary>Can each country have its own delivery time?</summary>
+<div class="answer"><p>Yes, with delivery zones. Each zone has its own delivery time and can skip its own country’s public holidays. In Finch, the Free plan includes three zones or product rules in total; Pro has no limit and adds zones by postal code.</p></div>
+</details>
+</div>
+</section>
+
+<p>More: <a href="estimated-delivery-date-calculator.html">Estimated delivery date calculator</a> · <a href="shopify-estimated-delivery-date.html">How to show an estimated delivery date on Shopify product pages</a> · <a href="shopify.html">Tabfinch apps for Shopify stores</a>.</p>
+
+<p class="meta">Shopify is a trademark of Shopify Inc. Tabfinch is independent and not affiliated with or endorsed by Shopify.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a> and <a href="desktop.html">desktop apps</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html" aria-current="page">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

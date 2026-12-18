@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=e314658624">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Estimated delivery date calculator for online orders</title>
+<meta name="description" content="See when an online order ships and arrives, from your cutoff time, processing days and carrier days, skipping weekends, holidays and closed days.">
+<link rel="canonical" href="https://tabfinch.com/estimated-delivery-date-calculator.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/estimated-delivery-date-calculator.html">
+<meta property="og:title" content="Estimated delivery date calculator for online orders">
+<meta property="og:description" content="See when an online order ships and arrives, from your cutoff time, processing days and carrier days, skipping weekends, holidays and closed days.">
+<meta property="og:image" content="https://tabfinch.com/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
+<meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is an estimated delivery date a guarantee?","acceptedAnswer":{"@type":"Answer","text":"No. It is the date your settings predict. Carriers can be late, so word it as an estimate, such as “Estimated delivery” or “arrives between”, and keep your delivery times realistic."}},{"@type":"Question","name":"Which time zone does the cutoff use?","acceptedAnswer":{"@type":"Answer","text":"Your shop’s, wherever the shopper is. Enter the order time here as your shop’s local time. Finch reads the time in your shop’s time zone too."}},{"@type":"Question","name":"Does an order on a Saturday count from Monday?","acceptedAnswer":{"@type":"Answer","text":"If you don’t ship on Saturdays and Sundays, yes. An order placed on a day you don’t ship starts on your next dispatch day, whatever the time."}},{"@type":"Question","name":"Which public holidays are included?","acceptedAnswer":{"@type":"Answer","text":"The national public holidays of Poland, Germany, Czechia, France, Italy, Spain, the Netherlands, the United Kingdom (England and Wales), the United States (federal), Canada (federal) and Australia (national), the same calendars Finch uses. Regional holidays are left out: add the days your shop closes as closed days."}},{"@type":"Question","name":"Is what I type saved or sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator runs in your browser. Nothing you enter leaves the page, and it is gone when you close it."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Delivery date calculator","item":"https://tabfinch.com/estimated-delivery-date-calculator.html"}]},{"@type":"Article","headline":"Estimated delivery date calculator for online orders","description":"See when an online order ships and arrives, from your cutoff time, processing days and carrier days, skipping weekends, holidays and closed days.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/estimated-delivery-date-calculator.html"}]}</script>
+</head>
+<body data-section="shopify">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="container calc-page">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="shopify.html">Shopify apps</a></li><li aria-current="page">Delivery date calculator</li></ol>
+<h1>Estimated delivery date calculator for online orders</h1>
+<p class="lead">Enter your shop’s order cutoff time, how long you take to process an order and how long the carrier takes. The calculator shows when an order placed at any moment ships and arrives, skipping weekends, public holidays and the days your shop is closed.</p>
+<p class="muted">Updated 17 December 2026. By Tabfinch, the maker of <a href="#finch">Finch Estimated Delivery Date</a>, whose date rules the calculator runs. It counts in your browser and sends nothing anywhere.</p>
+</header>
+
+<p id="calc-js" class="calc-js">The calculator needs JavaScript. How it counts is explained below.</p>
+<div class="calc" id="calc-wrap" data-product="delivery-date" hidden>
+<form id="calc" class="calc-form" aria-label="Your shipping settings">
+<fieldset>
+<legend>The order</legend>
+<div class="field">
+<span class="field-label" id="order-label">Order placed</span>
+<div class="row">
+<input type="date" id="order-date" name="order-date" aria-labelledby="order-label" aria-describedby="order-help" required>
+<input type="time" id="order-time" name="order-time" aria-label="Time of the order" aria-describedby="order-help" required>
+<button type="button" class="mini" id="order-now">Now</button>
+</div>
+<p class="help" id="order-help">Your shop’s local day and time. “Now” uses your device’s clock.</p>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Your shop</legend>
+<div class="field">
+<label for="cutoff" class="field-label">Order cutoff time</label>
+<select id="cutoff" name="cutoff" aria-describedby="cutoff-help"></select>
+<p class="help" id="cutoff-help">Before this time on a dispatch day, an order starts that day. At or after it, the order waits for your next dispatch day.</p>
+</div>
+<div class="field">
+<span class="field-label" id="proc-label">Processing time</span>
+<div class="row range">
+<label>from <input type="number" name="proc-min" min="0" max="60" inputmode="numeric" aria-describedby="proc-help"></label>
+<label>to <input type="number" name="proc-max" min="0" max="60" inputmode="numeric" aria-describedby="proc-help"></label>
+<span>days</span>
+</div>
+<p class="help" id="proc-help">Counted on dispatch days. With 0, an order before the cutoff ships the same day.</p>
+</div>
+<fieldset class="field days">
+<legend class="field-label">Days you ship orders</legend>
+<div class="week">
+<label><input type="checkbox" name="ship" value="1"><span>Mon</span></label>
+<label><input type="checkbox" name="ship" value="2"><span>Tue</span></label>
+<label><input type="checkbox" name="ship" value="3"><span>Wed</span></label>
+<label><input type="checkbox" name="ship" value="4"><span>Thu</span></label>
+<label><input type="checkbox" name="ship" value="5"><span>Fri</span></label>
+<label><input type="checkbox" name="ship" value="6"><span>Sat</span></label>
+<label><input type="checkbox" name="ship" value="0"><span>Sun</span></label>
+</div>
+</fieldset>
+<div class="field">
+<label for="holidays" class="field-label">Public holidays</label>
+<select id="holidays" name="holidays" aria-describedby="holidays-help">
+<option value="">None</option>
+<option value="PL">Poland</option>
+<option value="DE">Germany</option>
+<option value="CZ">Czechia</option>
+<option value="FR">France</option>
+<option value="IT">Italy</option>
+<option value="ES">Spain</option>
+<option value="NL">Netherlands</option>
+<option value="GB">United Kingdom (England and Wales)</option>
+<option value="US">United States (federal)</option>
+<option value="CA">Canada (federal)</option>
+<option value="AU">Australia (national)</option>
+</select>
+<p class="help" id="holidays-help">No dispatch and no deliveries on these days. National holidays only, preset from your device’s time zone.</p>
+</div>
+<div class="field">
+<label for="closed-date" class="field-label">Days your shop is closed</label>
+<div class="row">
+<input type="date" id="closed-date" name="closed-date" aria-describedby="closed-help">
+<button type="button" class="mini" id="closed-add">Add</button>
+</div>
+<ul class="chips" id="closed-list" aria-label="Closed days" hidden></ul>
+<p class="help" id="closed-help">No dispatch on these days. The carrier still delivers.</p>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>The carrier</legend>
+<div class="field">
+<span class="field-label" id="transit-label">Delivery time</span>
+<div class="row range">
+<label>from <input type="number" name="transit-min" min="0" max="90" inputmode="numeric" aria-describedby="transit-help"></label>
+<label>to <input type="number" name="transit-max" min="0" max="90" inputmode="numeric" aria-describedby="transit-help"></label>
+<span>days</span>
+</div>
+<p class="help" id="transit-help">Counted from the day the parcel ships, on the days the carrier delivers.</p>
+</div>
+<fieldset class="field days">
+<legend class="field-label">Days the carrier delivers</legend>
+<div class="week">
+<label><input type="checkbox" name="deliver" value="1"><span>Mon</span></label>
+<label><input type="checkbox" name="deliver" value="2"><span>Tue</span></label>
+<label><input type="checkbox" name="deliver" value="3"><span>Wed</span></label>
+<label><input type="checkbox" name="deliver" value="4"><span>Thu</span></label>
+<label><input type="checkbox" name="deliver" value="5"><span>Fri</span></label>
+<label><input type="checkbox" name="deliver" value="6"><span>Sat</span></label>
+<label><input type="checkbox" name="deliver" value="0"><span>Sun</span></label>
+</div>
+</fieldset>
+</fieldset>
+
+<fieldset>
+<legend>Holiday deadline <span class="optional">optional</span></legend>
+<div class="field">
+<label for="by-date" class="field-label">Needs to arrive by</label>
+<input type="date" id="by-date" name="by-date" aria-describedby="by-help">
+<p class="help" id="by-help">Shows the last moment to order so the parcel arrives by this date, even at the longest delivery time.</p>
+</div>
+</fieldset>
+</form>
+
+<section class="calc-result" aria-labelledby="result-h">
+<h2 id="result-h" class="vh">Result</h2>
+<p class="calc-error" id="calc-error" role="alert" hidden></p>
+<div id="result">
+<dl class="calc-answer" aria-live="polite">
+<div class="answer-main"><dt>Estimated delivery</dt><dd id="out-arrives"></dd></div>
+<div class="answer-ships"><dt>Ships</dt><dd id="out-ships"></dd></div>
+</dl>
+<p class="by-answer" id="out-by" aria-live="polite"></p>
+<div class="shopper">
+<p class="shopper-label">What a shopper sees with Finch at that time</p>
+<p class="shopper-line"><span id="out-countdown"></span><span id="out-delivery"></span></p>
+<p class="shopper-more"><a href="https://apps.shopify.com/finch-estimated-delivery-date?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=estimated-delivery-date-calculator">Get Finch on the Shopify App Store</a> to show this line on your product pages. It has a free plan.</p>
+</div>
+<p class="other" id="out-other" hidden></p>
+<div class="cal-wrap" id="cal">
+<div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<ol class="cal-days" id="cal-days" aria-label="Day by day"></ol>
+<ul class="cal-key" aria-hidden="true"><li class="order">Order</li><li class="ship">Ships</li><li class="arrive">Can arrive</li><li class="off">No dispatch or delivery</li></ul>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+<div class="container">
+<article class="prose calc-prose">
+<h2>How the date is counted</h2>
+<ol>
+<li><strong>Cutoff.</strong> An order placed before your cutoff on a dispatch day starts that day. A dispatch day is a day you ship that isn’t a public holiday or a day your shop is closed. At or after the cutoff, or on any other day, the order starts on your next dispatch day.</li>
+<li><strong>Processing.</strong> From the day the order starts, your processing days are counted forward on dispatch days, and the parcel ships on the last one. With 0 days, it ships the day the order starts.</li>
+<li><strong>Delivery.</strong> From the day the parcel ships, the delivery days are counted forward on the days the carrier delivers, minus public holidays. Days your shop is closed don’t stop deliveries.</li>
+<li><strong>Range.</strong> The shortest processing and delivery times give the first date, the longest give the last. Carriers vary, so the date is a range.</li>
+</ol>
+<p>An example with the calculator’s starting settings: a 14:00 cutoff, 0–1 processing days, shipping Monday to Friday and 2–4 delivery days. An order on a Tuesday at 10:00 ships on Tuesday or Wednesday and arrives between Thursday and the next Tuesday. The same order at 15:00 ships on Wednesday or Thursday and arrives between Friday and the next Wednesday.</p>
+
+<h2>Finding your last order day before a holiday</h2>
+<p>Enter the date the parcel has to arrive by in <strong>Needs to arrive by</strong>. The calculator goes back day by day from that date and shows the last moment an order still arrives in time on the latest day of its range, so the answer holds even when the carrier takes the longest time you entered.</p>
+<p>Carriers often take longer and collect less in peak weeks. If your carrier doesn’t collect on a day that isn’t a public holiday, add that day as a closed day, and use the delivery times your carrier gives for that period.</p>
+
+<h2 id="finch">Show the date on your Shopify product pages</h2>
+<p>Finch Estimated Delivery Date shows this date on the product pages of a <a href="https://www.shopify.com/">Shopify</a> store, counted with the same rules at the moment the shopper looks. Before your cutoff on a dispatch day, it can count down: “Order within 2 h 15 min”. It skips the public holidays of the country you choose, holds dispatch on the days you are closed and words the date in 12 languages.</p>
+<p>Free has no limit on views or orders. It includes three delivery zones or product rules in total, and can show the order’s date in the cart. Pro costs $6.99 a month or $59 a year, billed by Shopify, with a 14-day free trial. It removes that limit, adds zones by postal code, and can add each item’s date to the order, where it shows at checkout.</p>
+<div class="cta"><a class="btn btn-primary" href="https://apps.shopify.com/finch-estimated-delivery-date?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=estimated-delivery-date-calculator">Get it on the Shopify App Store<span class="btn-sweep" aria-hidden="true">Get it on the Shopify App Store</span></a><span class="muted">Free plan, no limit on views or orders</span></div>
+<p>More on setting a cutoff, holiday deadlines and delivery zones: <a href="order-cutoff-time.html">Order cutoff time, holiday cutoffs and delivery zones</a>.</p>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Is an estimated delivery date a guarantee?</summary>
+<div class="answer"><p>No. It is the date your settings predict. Carriers can be late, so word it as an estimate, such as “Estimated delivery” or “arrives between”, and keep your delivery times realistic.</p></div>
+</details>
+<details>
+<summary>Which time zone does the cutoff use?</summary>
+<div class="answer"><p>Your shop’s, wherever the shopper is. Enter the order time here as your shop’s local time. Finch reads the time in your shop’s time zone too.</p></div>
+</details>
+<details>
+<summary>Does an order on a Saturday count from Monday?</summary>
+<div class="answer"><p>If you don’t ship on Saturdays and Sundays, yes. An order placed on a day you don’t ship starts on your next dispatch day, whatever the time.</p></div>
+</details>
+<details>
+<summary>Which public holidays are included?</summary>
+<div class="answer"><p>The national public holidays of Poland, Germany, Czechia, France, Italy, Spain, the Netherlands, the United Kingdom (England and Wales), the United States (federal), Canada (federal) and Australia (national), the same calendars Finch uses. Regional holidays are left out: add the days your shop closes as closed days.</p></div>
+</details>
+<details>
+<summary>Is what I type saved or sent anywhere?</summary>
+<div class="answer"><p>No. The calculator runs in your browser. Nothing you enter leaves the page, and it is gone when you close it.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Shopify is a trademark of Shopify Inc. Tabfinch is independent and not affiliated with or endorsed by Shopify.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a> and <a href="desktop.html">desktop apps</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html" aria-current="page">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<script src="files/estimated-delivery-date-calculator/edd-core.js?v=e314658624"></script>
+<script src="files/estimated-delivery-date-calculator/edd-message.js?v=e314658624"></script>
+<script src="files/estimated-delivery-date-calculator/edd-holidays.js?v=e314658624"></script>
+<script src="files/estimated-delivery-date-calculator/calculator.js?v=e314658624"></script>
+</body>
+</html>
