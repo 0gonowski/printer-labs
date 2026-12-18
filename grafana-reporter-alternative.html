@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=53c28738f8">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>grafana-reporter on Grafana 11, 12 and 13: what still works</title>
+<meta name="description" content="We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank on 13, and what can replace it.">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+/* Names of settings are long: on a narrow phone they break instead of widening the page. */
+.prose li code { overflow-wrap: anywhere; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/grafana-reporter-alternative.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/grafana-reporter-alternative.html">
+<meta property="og:title" content="grafana-reporter on Grafana 11, 12 and 13: what still works">
+<meta property="og:description" content="We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank on 13, and what can replace it.">
+<meta property="og:image" content="https://tabfinch.com/img/og/grafana-reporter-alternative.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A panel of a dashboard in a PDF report: the response time of five services as bars, from 96 to 318 milliseconds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-reporter-alternative.png">
+<meta name="twitter:image:alt" content="A panel of a dashboard in a PDF report: the response time of five services as bars, from 96 to 318 milliseconds.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does grafana-reporter work with Grafana 12 and 13?","acceptedAnswer":{"@type":"Answer","text":"Yes. Version 2.3.1 made PDFs on Grafana 12.4.17 and 13.4.0 in our tests, with the image renderer as a separate service and a service account token. On Grafana 13 change two settings of the renderer first, or some panels come out blank."}},{"@type":"Question","name":"Is grafana-reporter still maintained?","acceptedAnswer":{"@type":"Answer","text":"There is no sign of it. The last release, 2.3.1, is from 19 November 2019 and the last commit from 6 April 2021. On 18 December 2026 it had 98 open issues."}},{"@type":"Question","name":"Why does my PDF say “Loading…” instead of showing a panel?","acceptedAnswer":{"@type":"Answer","text":"The image renderer took the picture before the panel had loaded. Raise BROWSER_READINESS_GIVE_UP_ON_FIRST_QUERY to 10s and BROWSER_READINESS_WAIT_FOR_N_QUERY_CYCLES to 10 in the renderer’s environment, then create its container again."}},{"@type":"Question","name":"Can grafana-reporter e-mail a report on a schedule?","acceptedAnswer":{"@type":"Answer","text":"No. It returns a PDF when its address is opened, so you add a cron job that fetches the file and a script that mails it. ReportShift and Grafana’s own reporting in Enterprise and Cloud send reports on a schedule."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reporter-alternative.html"}]},{"@type":"Article","headline":"grafana-reporter on Grafana 11, 12 and 13","description":"We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank on 13, and what can replace it.","image":["https://tabfinch.com/img/og/grafana-reporter-alternative.png"],"datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reporter-alternative.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>grafana-reporter on Grafana 11, 12 and 13</h1>
+<p class="lead">The free <a href="https://github.com/IzakMarais/reporter">grafana-reporter</a> had its last release in November 2019, and it still turns dashboards into PDFs on today’s Grafana. We ran it on Grafana OSS 11.6, 12.4 and 13.4 to see what it needs now, what it leaves out, and why panels come out blank on Grafana 13.</p>
+<p class="muted">Updated 18 December 2026. By Tabfinch, which makes ReportShift, one of the replacements at the end.</p>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#tests">What we ran</a></li>
+<li><a href="#setup">Set it up on a current Grafana</a></li>
+<li><a href="#blank">Blank panels and “Loading…”</a></li>
+<li><a href="#errors">Other errors and what they mean</a></li>
+<li><a href="#left-out">What it leaves out</a></li>
+<li><a href="#replace">Keep it or replace it</a></li>
+<li><a href="#move">From grafana-reporter to ReportShift</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2>The short answer</h2>
+<ul>
+<li><strong>It works on all three</strong>, once the image renderer runs as its own service and the reporter gets a service account token.</li>
+<li><strong>On Grafana 13.4 with the current renderer, most of our reports had gaps:</strong> 13 of 18 had a panel that was blank or said only “Loading…”, and nothing reported an error. Two settings of the renderer stopped it.</li>
+<li><strong>On every version it skips</strong> panels in collapsed rows, all but one copy of a repeated panel, and table rows that do not fit in their panel.</li>
+<li><strong>It has stood still since 2021.</strong> The last commit is from April of that year, and its Docker image is built on Debian 9, which <a href="https://wiki.debian.org/LTS">Debian supported until June 2022</a>.</li>
+</ul>
+
+<h2 id="tests">What we ran</h2>
+<p>We used the Docker image of version 2.3.1 and the image renderer as a separate service, on a machine with 2 CPU cores. The dashboard has 13 panels: stats, graphs, a bar gauge and tables, with one panel repeated for three regions and two in a collapsed row. The reporter asks Grafana for 9 of the 13. We then checked the picture of every panel: one that was empty or still said “Loading…” counts as blank.</p>
+<table>
+<thead><tr><th scope="col">Grafana OSS</th><th scope="col">Image renderer</th><th scope="col">Reports with a blank panel</th></tr></thead>
+<tbody>
+<tr><th scope="row">11.6.16</th><td>5.12.15 and 3.12.9</td><td>0 of 8</td></tr>
+<tr><th scope="row">12.4.17</th><td>5.12.15, 4.1.5 and 3.12.9</td><td>0 of 24</td></tr>
+<tr><th scope="row">13.4.0</th><td>5.12.15 with its default settings</td><td>13 of 18</td></tr>
+<tr><th scope="row">13.4.0</th><td>5.12.15 with the settings below</td><td>0 of 24</td></tr>
+<tr><th scope="row">13.4.0</th><td>4.1.5 and 3.12.9</td><td>0 of 18</td></tr>
+</tbody>
+</table>
+<p>The old renderers do well here, but Grafana Labs supports only the latest version of the renderer, so we would not go back to them.</p>
+
+<h2 id="setup">Set it up on a current Grafana</h2>
+<p>Three things have changed since most instructions for the reporter were written:</p>
+<ul>
+<li><strong>The image renderer is a service.</strong> The renderer <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">as a Grafana plugin</a> is deprecated and gets no more updates.</li>
+<li><strong>The renderer needs a token of its own.</strong> Grafana 13 does not start if a renderer is set up with the default one.</li>
+<li><strong>Tokens come from service accounts.</strong> <a href="https://grafana.com/docs/grafana/latest/administration/service-accounts/">Service accounts</a> have replaced API keys. Their tokens work in the reporter’s <code>apitoken</code> just the same.</li>
+</ul>
+<p>This Docker Compose file has all of it. If you already run Grafana, add the three <code>GF_RENDERING</code> lines to your own service, take the other two services as they are, and use your service’s name instead of <code>grafana</code> in the addresses.</p>
+<pre id="compose">services:
+  grafana:
+    image: grafana/grafana:13.4.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: ${RENDERER_TOKEN:?}
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+  renderer:
+    image: grafana/grafana-image-renderer:v5.12.15
+    environment:
+      AUTH_TOKEN: ${RENDERER_TOKEN:?}
+      BROWSER_READINESS_GIVE_UP_ON_FIRST_QUERY: 10s
+      BROWSER_READINESS_WAIT_FOR_N_QUERY_CYCLES: 10
+      BROWSER_MIN_WIDTH: 100
+      BROWSER_MIN_HEIGHT: 100
+
+  reporter:
+    image: izakmarais/grafana-reporter:2.3.1
+    command: ["-ip", "grafana:3000", "-grid-layout=1"]
+    ports:
+      - "127.0.0.1:8686:8686"
+
+volumes:
+  grafana-data:</pre>
+<ol>
+<li>Put a long random value, such as the output of <code>openssl rand -hex 32</code>, in a file named <code>.env</code> beside it, as <code>RENDERER_TOKEN=…</code>, and run <code>docker compose up -d</code>.</li>
+<li>Sign in to Grafana (a new one starts with <code>admin</code> as both name and password), open <strong>Administration → Users and access → Service accounts</strong>, add one with the <strong>Viewer</strong> role and create a token for it.</li>
+<li>Take the dashboard’s UID from its address, the part after <code>/d/</code>, and ask for the report. This one covers the whole previous month, for one value of a variable named <code>client</code>:</li>
+</ol>
+<pre id="request">curl -G -o report.pdf http://localhost:8686/api/v5/report/YOUR_UID \
+  -d apitoken=YOUR_TOKEN \
+  -d from=now-1M/M -d to=now-1M/M \
+  -d var-client=Halden</pre>
+<p>We ran the file and this request as they stand on a clean machine. Without <code>-grid-layout=1</code> each panel gets half a page, a single number included. With it, the PDF follows the dashboard’s layout.</p>
+<p>Keep port 8686 closed to other machines, as the file above does, or behind a proxy with a sign-in. The reporter has no sign-in of its own, the token travels in the address, and the reporter also writes it to its log.</p>
+
+<h2 id="blank">Blank panels and “Loading…” on Grafana 13</h2>
+<p>The reporter makes no pictures itself. It asks Grafana for an image of each panel, five at a time, and puts whatever comes back into the PDF. The renderer opens the panel in Chromium and waits for its first query. If none has started after three seconds, the default, it stops waiting for one. On our machine Grafana 13 often needed longer, so the picture showed an empty frame or the word “Loading…”. The reply was still HTTP 200, so a script that checks only for errors sends such a report on.</p>
+<p>Two <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/flags/">settings of the renderer</a> make it wait longer:</p>
+<ul>
+<li><code>BROWSER_READINESS_GIVE_UP_ON_FIRST_QUERY</code>: 10s instead of 3s</li>
+<li><code>BROWSER_READINESS_WAIT_FOR_N_QUERY_CYCLES</code>: 10 instead of 1</li>
+</ul>
+<p>In a run of ten reports for each setting, 5 had a gap with the defaults and none with either setting alone. The file above has both: the first gives a query more time to start, the second wants ten quiet checks in a row instead of one. None of the 24 reports we made that way had a gap. They took 32 to 64 seconds each, against 30 to 37 with the defaults. Panels that run no query, such as text, wait the full ten seconds.</p>
+<p>Do not set the first value to 30 seconds or more. That is also the renderer’s default limit for a whole picture, and one of our eight reports with that value failed.</p>
+<p>After a change, run <code>docker compose up -d</code> again, which creates the renderer’s container anew. Then look through the first few PDFs page by page, because HTTP 200 does not tell you, and a slower machine may need more than ours did. The <a href="#replace">plugin below</a> takes its pictures with the same renderer, so the same settings should help there too; we have not tested that.</p>
+
+<h2 id="errors">Other errors and what they mean</h2>
+<h3>Got Status 401 Unauthorized</h3>
+<p>The address has no token, or one that no longer works. Add <code>apitoken=</code> with a service account token.</p>
+<h3>Got Status 403 Forbidden</h3>
+<p>The service account may not see this dashboard, for example because its folder is restricted. Give the account access there.</p>
+<h3>Error obtaining render: 500 Internal Server Error</h3>
+<p>The renderer failed or ran out of time, three times in a row. The reason is in Grafana’s log, in the lines with <code>logger=rendering</code>. If they say “File path should not include directories”, Grafana still uses <a href="https://github.com/IzakMarais/reporter/issues/376">the old renderer plugin</a>: remove it and run the renderer as a service.</p>
+<h3>“No image renderer available/installed” in every picture</h3>
+<p>Grafana has no renderer to ask, yet the PDF arrives with HTTP 200. Add the renderer service and the three <code>GF_RENDERING</code> lines.</p>
+<h3>Grafana 13 stops at start</h3>
+<p>Its log says that using the default <code>renderer_token</code> is not allowed. Set the same new token in both services, as <code>GF_RENDERING_RENDERER_TOKEN</code> and <code>AUTH_TOKEN</code>.</p>
+<h3>Tiny text in small panels</h3>
+<p>With <code>-grid-layout=1</code> the reporter asks for small pictures, but renderer 5 draws every panel at least 1000 × 500 pixels large and the PDF shrinks it. Set <code>BROWSER_MIN_WIDTH</code> and <code>BROWSER_MIN_HEIGHT</code> to 100, as above.</p>
+
+<h2 id="left-out">What it leaves out on every version</h2>
+<ul>
+<li><strong>Panels in collapsed rows.</strong> They are missing without any message (<a href="https://github.com/IzakMarais/reporter/issues/124">reported in 2019</a>). Save the dashboard with the rows open.</li>
+<li><strong>Repeated panels.</strong> You get one picture instead of <a href="https://github.com/IzakMarais/reporter/issues/364">one for each value</a>.</li>
+<li><strong>Row titles.</strong> The panels of all rows run together.</li>
+<li><strong>The rest of a table.</strong> Only the rows and columns that fit in the panel are printed.</li>
+<li><strong>Delivery.</strong> It answers requests. Schedules, e-mail, and data as CSV or Excel are up to you.</li>
+</ul>
+<p>On Grafana 12.4 and 13.4 each picture also carries a “Powered by Grafana” badge at the top right, which covers part of the title in small panels. Grafana has an option that hides it, <code>hideLogo</code>, but the reporter cannot pass it on.</p>
+
+<h2 id="replace">Keep it or replace it</h2>
+<h3>Keep it</h3>
+<p>If somebody fetches the PDF from an address, the dashboard has no collapsed rows or repeated panels, and the service stays inside your network, the setup above is enough.</p>
+<h3>Dashboard Reporter, the free plugin that took over</h3>
+<p>Mahendra Paipuri used grafana-reporter, found the project quiet and <a href="https://github.com/IzakMarais/reporter/issues/366">wrote a new one in 2024</a>. <a href="https://github.com/mahendrapaipuri/grafana-dashboard-reporter-app">Grafana Dashboard Reporter</a> is the closest replacement: you still ask for a PDF at an address, with the time range and the variables in it. A link on the dashboard needs only the new address; a cron job also sends its token as a header. It includes repeated panels, and collapsed rows when you add <code>dashboardMode=full</code>. It needs Grafana 10 or newer, the same image renderer, and Chromium beside Grafana or on another host. It is an unsigned plugin, so Grafana has to be told to load it, and it does not schedule or mail reports.</p>
+<h3>ReportShift, if reports go out by e-mail</h3>
+<p>ReportShift, which we make, is a container beside Grafana OSS 11.3 or newer. It opens the dashboard in its own Chromium, with no image renderer and no plugin, waits until every panel has finished, for up to 90 seconds, and e-mails the PDF on a schedule. On the same test dashboard it printed all 13 panels on Grafana 11.6, 12.4 and 13.4, with the row titles, and it adds the full rows of tables that are cut off. With Pro, one report can go out as a separate PDF for each client, to each client’s own addresses.</p>
+<p>It does not fit everywhere. There is no address that returns a PDF, so it cannot sit behind a link on a dashboard. And on Grafana 13, version 1.0 prints only the open tab of a dashboard that uses tabs.</p>
+<p>It is free for one scheduled report, as a PDF with a small “Made with ReportShift” line at the foot of each page. Pro is $49 a month or $490 a year per installation.</p>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift and a sample report<span class="btn-sweep" aria-hidden="true">See ReportShift and a sample report</span></a></div>
+<p>Grafana Enterprise and Cloud have reporting built in, and a script of your own is possible too. <a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a> compares all four ways.</p>
+
+<h2 id="move">From grafana-reporter to ReportShift</h2>
+<table>
+<thead><tr><th scope="col">In grafana-reporter</th><th scope="col">In ReportShift</th></tr></thead>
+<tbody>
+<tr><td><code>apitoken</code> in every address</td><td>The same Viewer token, saved once in Settings</td></tr>
+<tr><td>The dashboard’s UID</td><td>Chosen from a list of your dashboards</td></tr>
+<tr><td><code>from</code> and <code>to</code></td><td>A period, such as the previous month, worked out at each run</td></tr>
+<tr><td><code>var-client=…</code></td><td>The report’s filters, or one PDF for each value (Pro)</td></tr>
+<tr><td><code>-grid-layout=1</code></td><td>Always the dashboard’s own layout</td></tr>
+<tr><td>A LaTeX template</td><td>A cover, your logo and your colour; no templates of your own</td></tr>
+<tr><td>cron, <code>curl</code> and a mail script</td><td>A schedule, recipients and your SMTP server</td></tr>
+<tr><td>Port 8686</td><td>Also port 8686: while both run on one host, start ReportShift with <code>-p 8687:8686</code></td></tr>
+</tbody>
+</table>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Does grafana-reporter work with Grafana 12 and 13?</summary>
+<div class="answer"><p>Yes. Version 2.3.1 made PDFs on Grafana 12.4.17 and 13.4.0 in our tests, with the image renderer as a separate service and a service account token. On Grafana 13 change two settings of the renderer first, or some panels come out blank.</p></div>
+</details>
+<details>
+<summary>Is grafana-reporter still maintained?</summary>
+<div class="answer"><p>There is no sign of it. The last release, 2.3.1, is from 19 November 2019 and the last commit from 6 April 2021. On 18 December 2026 it had 98 open issues.</p></div>
+</details>
+<details>
+<summary>Why does my PDF say “Loading…” instead of showing a panel?</summary>
+<div class="answer"><p>The image renderer took the picture before the panel had loaded. Raise <code>BROWSER_READINESS_GIVE_UP_ON_FIRST_QUERY</code> to 10s and <code>BROWSER_READINESS_WAIT_FOR_N_QUERY_CYCLES</code> to 10 in the renderer’s environment, then create its container again.</p></div>
+</details>
+<details>
+<summary>Can grafana-reporter e-mail a report on a schedule?</summary>
+<div class="answer"><p>No. It returns a PDF when its address is opened, so you add a cron job that fetches the file and a script that mails it. ReportShift and Grafana’s own reporting in Enterprise and Cloud send reports on a schedule.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs. Tabfinch is independent and not affiliated with or endorsed by Grafana Labs. grafana-reporter is by Izak Marais and its contributors, Grafana Dashboard Reporter by Mahendra Paipuri; neither is ours.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>E-mails Grafana OSS dashboards as PDF reports on a schedule, one for each client, through your own mail server.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html" aria-current="page">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

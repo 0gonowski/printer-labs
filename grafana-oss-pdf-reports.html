@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e314658624">
+<link rel="stylesheet" href="style.css?v=53c28738f8">
 <link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
@@ -76,6 +76,7 @@
 <li>It is not in Grafana’s plugin catalog. You install it with <code>grafana cli --pluginUrl</code> from the project’s GitHub releases and allow it as an unsigned plugin (<code>allow_loading_unsigned_plugins</code>).</li>
 <li>It makes a PDF on request and sends nothing. For a monthly report you add a cron job that fetches the PDF and a script that mails it, and for one PDF per client a loop over the variable’s values. Its README itself points people who need reports generated and sent automatically to Grafana’s official reporting.</li>
 </ul>
+<p>If you still run the older <strong>grafana-reporter</strong> by Izak Marais, which inspired this plugin, see our test of it on current versions: <a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 11, 12 and 13</a>.</p>
 <p><strong>When it fits:</strong> people who use Grafana want a PDF button, or you are happy to script the schedule and the mail yourself.</p>
 
 <h2>Way 3: your own script with a headless browser</h2>
@@ -172,6 +173,7 @@
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
         <li><a href="grafana-oss-pdf-reports.html" aria-current="page">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
