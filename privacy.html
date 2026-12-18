@@ -46,8 +46,8 @@
 <main id="main" class="container">
 <article class="prose">
 <h1>Privacy policy</h1>
-<p class="lead">Our extensions do their work inside your browser, our Figma plugins inside Figma, Wall Framing inside SketchUp and Hourbough on your own computer, while our Shopify app keeps its settings in the merchant’s own store and Tabfinch Document Control keeps its records in the customer’s own Confluence site, in Atlassian’s cloud. We keep none of your data on our servers, and neither our products nor this website contain analytics, tracking, ads or cookies.</p>
-<p class="meta">Effective date: 17 December 2026. Applies to our browser extensions DocShift, AdPluck, PicShift and BubbleBoost, to our Shopify app Finch Estimated Delivery Date, to our Figma plugins PicShift, VarShift, TokenShift and FormShift, to our desktop app Hourbough, to our Confluence app Tabfinch Document Control, to our SketchUp extension Wall Framing, and to this website. <a href="polityka-prywatnosci.html" hreflang="pl" lang="pl">Polska wersja</a></p>
+<p class="lead">Our extensions do their work inside your browser, our Figma plugins inside Figma, Wall Framing inside SketchUp and Hourbough on your own computer, while our Shopify app keeps its settings in the merchant’s own store and Tabfinch Document Control keeps its records in the customer’s own Confluence site, in Atlassian’s cloud. ReportShift runs on the customer’s own server, next to their Grafana. We keep none of your data on our servers, and neither our products nor this website contain analytics, tracking, ads or cookies.</p>
+<p class="meta">Effective date: 18 December 2026. Applies to our browser extensions DocShift, AdPluck, PicShift and BubbleBoost, to our Shopify app Finch Estimated Delivery Date, to our Figma plugins PicShift, VarShift, TokenShift and FormShift, to our desktop app Hourbough, to our Confluence app Tabfinch Document Control, to ReportShift, which sends reports from Grafana OSS dashboards, to our SketchUp extension Wall Framing, and to this website. <a href="polityka-prywatnosci.html" hreflang="pl" lang="pl">Polska wersja</a></p>
 
 <h2>Who is responsible for your data</h2>
 <p>The controller of your personal data is Piotr Ogonowski, Mazowiecka 7/1, 05-300 Wólka Mińska, who makes and sells the products named above under the name Tabfinch (“we”). For anything about your data, write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>.</p>
@@ -109,6 +109,14 @@
 <li><strong>Buying.</strong> The app is sold through the Atlassian Marketplace: Atlassian takes the payment, sends the invoice and handles taxes and refunds, under <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian’s privacy policy</a>. From Atlassian we receive, for each licence, the customer’s name and contact e-mail address, the licence number and the details of the sale.</li>
 </ul>
 
+<h2 id="reportshift">ReportShift</h2>
+<p>ReportShift makes scheduled PDF, CSV and Excel reports from Grafana OSS dashboards. The customer runs it as a container on their own server, next to their Grafana. We run no server for it, and it contains no analytics or telemetry.</p>
+<ul>
+<li><strong>What it keeps.</strong> In the container’s data folder (<code>/data</code>), on the customer’s server: Grafana’s address and token, the mail server’s settings and password, the reports set up in it with their recipients’ e-mail addresses, the history of each run (when, to whom, which files, any error), the logo and the licence key. The PDF, CSV and Excel files are made in the container’s memory and sent by e-mail; ReportShift keeps no copy of them. We have no access to any of this. The customer decides what the reports contain and whom they go to. The window keeps you signed in with a session cookie (<code>rs_session</code>), which the customer’s own installation sets and reads; it serves nothing else.</li>
+<li><strong>Where it connects.</strong> To the customer’s Grafana, to read and render dashboards, and to the customer’s mail server, to send the reports and alerts. With a Pro key, it also asks Polar’s licence service (api.polar.sh) once a day whether the key is still valid. That request carries the key, the number of its activation on that installation and our organization number at Polar; when a key is first entered, it also carries a label made of “ReportShift on” and the host name of the server or container. Polar receives the request’s IP address, as any server does, and shows us how often and when a key was last checked and the labels of its activations. Without a key, ReportShift connects only to the customer’s Grafana and mail server. A dashboard may load map tiles or pictures from other websites, as it would in a browser; those requests are made without the Grafana token.</li>
+<li><strong>Buying Pro.</strong> Polar (Polar Software, Inc., United States) sells ReportShift Pro as the merchant of record: it runs the checkout, takes the payment, sends the invoice and handles sales tax and VAT. <a href="https://polar.sh/legal/privacy">Polar’s privacy policy</a> applies to the purchase, and your card details go to Polar and its payment processor, never to us. From Polar we receive the buyer’s name and e-mail address, the billing name and address, a tax ID if one was given, what was bought, the amounts, tax and dates, the state of the subscription, and the licence key with its checks and activations as described above.</li>
+</ul>
+
 <h2 id="wall-framing">Wall Framing for SketchUp</h2>
 <p>Wall Framing frames metal-stud drywall walls in SketchUp models and lists their materials. It runs inside SketchUp on your own computer. We run no server for it, and it contains no analytics or telemetry.</p>
 <ul>
@@ -126,6 +134,7 @@
 <tr><td>Answering your messages</td><td>Art. 6(1)(f): our legitimate interest in answering you; Art. 6(1)(b) when it is about your purchase</td><td>Until your request is settled, and afterwards until claims linked to it expire</td></tr>
 <tr><td>Licensing Tabfinch Document Control and helping its customers: the customer’s name and contact e-mail address that Atlassian gives us</td><td>Art. 6(1)(b): the contract with the customer; for a contact person acting for an organisation, Art. 6(1)(f): our legitimate interest in performing that contract</td><td>While the licence lasts, and afterwards until claims about it expire</td></tr>
 <tr><td>The records Tabfinch Document Control keeps in a customer’s Confluence site</td><td>Processed on the customer’s behalf (Art. 28 GDPR); the customer decides why and on what basis</td><td>While the app is installed, then Atlassian’s retention period after it is uninstalled</td></tr>
+<tr><td>Selling and licensing ReportShift Pro: the buyer’s details from Polar, the key’s checks and activations, support, refunds and withdrawals</td><td>Art. 6(1)(b): the contract with the customer; for a person who buys on a company’s behalf, Art. 6(1)(f): our legitimate interest in performing that contract</td><td>While the licence lasts, and afterwards until claims about it expire; payment records as for accounting above</td></tr>
 <tr><td>Selling and licensing Wall Framing Pro: the buyer’s details from Polar, the key’s checks and activations, support, refunds and withdrawals</td><td>Art. 6(1)(b): the contract with the customer; for a person who buys on a company’s behalf, Art. 6(1)(f): our legitimate interest in performing that contract</td><td>While the licence lasts, and afterwards until claims about it expire; payment records as for accounting above</td></tr>
 </table>
 
@@ -139,6 +148,7 @@
 <li>Figma, which sells our Figma plugins and tells them whether you have paid (United States).</li>
 <li>itch.io, which sells Hourbough (United States).</li>
 <li>Atlassian, which sells Tabfinch Document Control, hosts it and its records on its Forge platform and tells us about each sale (Australia and the United States; a customer’s records of the app stay in the region of its Confluence site).</li>
+<li>Polar, which sells ReportShift Pro as the merchant of record, tells us about each sale and checks ReportShift’s licence keys (United States).</li>
 <li>Polar, which sells Wall Framing Pro as the merchant of record, tells us about each sale and checks Wall Framing’s licence keys (United States).</li>
 
 <li>Our e-mail provider, when you write to us.</li>
@@ -147,19 +157,19 @@
 <p>We do not sell your data and do not share it for advertising.</p>
 
 <h2>Transfers outside the European Union</h2>
-<p>ExtensionPay, Stripe and GitHub process data in the United States. Stripe and GitHub are certified under the EU–US Data Privacy Framework, so their transfers rely on the European Commission’s adequacy decision of 10 July 2023. The transfer to ExtensionPay is necessary to perform the contract you ask for (Art. 49(1)(b) GDPR). Cloudflare is also certified under the EU–US Data Privacy Framework, and Canada, where Shopify is based, is covered by an adequacy decision of the European Commission. Figma and itch.io collect the data of a purchase themselves, on their own pages and under their own privacy policies. The records of Tabfinch Document Control stay in Atlassian’s cloud under Atlassian’s agreement with the customer, and we receive the details of its sales in the European Union.</p>
+<p>ExtensionPay, Stripe and GitHub process data in the United States. Stripe and GitHub are certified under the EU–US Data Privacy Framework, so their transfers rely on the European Commission’s adequacy decision of 10 July 2023. The transfer to ExtensionPay is necessary to perform the contract you ask for (Art. 49(1)(b) GDPR). Cloudflare is also certified under the EU–US Data Privacy Framework, and Canada, where Shopify is based, is covered by an adequacy decision of the European Commission. Figma and itch.io collect the data of a purchase themselves, on their own pages and under their own privacy policies. The records of Tabfinch Document Control stay in Atlassian’s cloud under Atlassian’s agreement with the customer, and we receive the details of its sales in the European Union. Polar collects the data of a ReportShift purchase itself, on its own checkout and under its own privacy policy, and processes it in the United States, where the daily check of a ReportShift licence key also goes; that check is necessary to perform the licence the customer asks for (Art. 49(1)(b) GDPR).</p>
 
 <h2>This website</h2>
 <p>This website is a set of static pages hosted on GitHub Pages. It sets no cookies, stores nothing on your device, loads nothing from other websites and has no analytics, which is why it does not ask for cookie consent. Like any web host, GitHub receives your IP address and browser details when a page loads, and its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> says it may keep logs of visitors’ IP addresses to keep its service secure; GitHub decides on those logs itself.</p>
-<p>Store buttons take you to the store’s own page, where the store’s privacy policy applies; their address carries a tag naming the page of this site you came from, which says nothing about you. “E-mail me the link” opens your own e-mail app with the page’s address, and nothing passes through us. “Report a problem” on the “Something not working?” page opens your own e-mail app with a message to us, and nothing is sent until you send it.</p>
+<p>Store buttons take you to the store’s own page, where the store’s privacy policy applies; their address carries a tag naming the page of this site you came from, which says nothing about you. “E-mail me the link” opens your own e-mail app with the page’s address, and nothing passes through us. “Report a problem” on the “Something not working?” page opens your own e-mail app with a message to us, and nothing is sent until you send it. On the ReportShift page, the Pro button opens either your e-mail app or Polar’s checkout, where Polar’s privacy policy applies.</p>
 
 <h2>Your rights</h2>
-<p>You have the right to access your data, to have it corrected or deleted, to restrict its use, to receive a copy of it and to object to its use based on our legitimate interest. Write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>; we reply within one month. For data that ExtensionPay, Stripe, Figma, Atlassian or itch.io hold about your purchase, you can write to us and we will pass the request on, or contact them directly.</p>
+<p>You have the right to access your data, to have it corrected or deleted, to restrict its use, to receive a copy of it and to object to its use based on our legitimate interest. Write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>; we reply within one month. For data that ExtensionPay, Stripe, Figma, Atlassian, Polar or itch.io hold about your purchase, you can write to us and we will pass the request on, or contact them directly.</p>
 <p>You can also complain to a data protection authority: in Poland the President of the Personal Data Protection Office (Prezes UODO, ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl), or the authority of the EU country where you live or work.</p>
 <p>Giving your e-mail address is voluntary, but without it you cannot buy Pro or start the trial. We make no automated decisions about you and do no profiling.</p>
 
 <h2>Permissions</h2>
-<p>Each extension asks only for access to the sites it works on, plus the browser features its job needs, such as storage and downloads. PicShift is the exception: it can read images on any site, because that is the only way to fetch and convert an image you right-click. It reads an image only when you ask it to. The Shopify app asks for no access scopes: it writes only its own settings and reads the shop’s time zone and its myshopify.com address. The Figma plugins ask Figma only for its payments feature and have no network access. Hourbough needs no administrator rights: it keeps its data in its own folder, saves pictures where you choose and, if you let it start with Windows, adds itself to your account’s list of startup programs.</p>
+<p>Each extension asks only for access to the sites it works on, plus the browser features its job needs, such as storage and downloads. PicShift is the exception: it can read images on any site, because that is the only way to fetch and convert an image you right-click. It reads an image only when you ask it to. The Shopify app asks for no access scopes: it writes only its own settings and reads the shop’s time zone and its myshopify.com address. The Figma plugins ask Figma only for its payments feature and have no network access. Hourbough needs no administrator rights: it keeps its data in its own folder, saves pictures where you choose and, if you let it start with Windows, adds itself to your account’s list of startup programs. ReportShift needs only a Grafana token with the Viewer role, and warns when it is given one that can do more.</p>
 
 <h2>When you remove an extension</h2>
 <p>Removing DocShift, AdPluck or PicShift opens a page on this site with quick fixes and a way to report a problem. Its address carries only the name of the extension, and the page sends nothing unless you choose to report a problem.</p>
@@ -175,7 +185,7 @@
   <div class="container footer-grid">
     <div class="footer-about">
       <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
-      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a> and <a href="desktop.html">desktop apps</a>.</p>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
     </div>
     <nav aria-label="Extensions">
       <h2 class="footer-h">Extensions</h2>
@@ -202,6 +212,7 @@
         <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
@@ -219,7 +230,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>

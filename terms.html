@@ -47,7 +47,7 @@
 <article class="prose">
 <h1>Terms of sale</h1>
 <p class="lead">Short version: the free plan is free for good, and Pro is paid monthly or once, whichever you choose (Pro sold through Polar: monthly or yearly). Pro starts the moment you pay, so try the free plan first.</p>
-<p class="meta">Effective date: 14 December 2026. Applies to DocShift, AdPluck, PicShift and BubbleBoost, to Wall Framing for SketchUp, and to this website. <a href="regulamin.html" hreflang="pl" lang="pl">Polska wersja: Regulamin</a></p>
+<p class="meta">Effective date: 18 December 2026. Applies to DocShift, AdPluck, PicShift and BubbleBoost, to ReportShift, to Wall Framing for SketchUp, and to this website. <a href="regulamin.html" hreflang="pl" lang="pl">Polska wersja: Regulamin</a></p>
 
 <h2>Who sells what</h2>
 <p>The extensions are made and sold by Piotr Ogonowski, Mazowiecka 7/1, 05-300 Wólka Mińska, under the name Tabfinch (“we”). E-mail: <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>.</p>
@@ -106,6 +106,22 @@
 <h2 id="document-control">Tabfinch Document Control for Confluence</h2>
 <p>Tabfinch Document Control is sold through the Atlassian Marketplace, not on this website. Atlassian takes the payment, sends the invoice and handles taxes and refunds under its own Marketplace terms. Using the app is governed by Atlassian’s standard <a href="https://www.atlassian.com/licensing/marketplace/end-user-agreement-v1">End User Agreement</a> for Marketplace apps together with our <a href="document-control-terms.html">provider-specific terms for Tabfinch Document Control</a> and our <a href="document-control-dpa.html">data processing agreement</a>. The other sections of this page, including those about Pro, refunds, withdrawal and liability, do not apply to the app: liability for it is set by section 14 of that End User Agreement.</p>
 
+<h2 id="reportshift">ReportShift</h2>
+<p>ReportShift sends scheduled reports from Grafana OSS dashboards. You run it as a container on your own server, so its terms differ from the extensions’ in the points below.</p>
+<ul>
+<li><strong>Who sells it.</strong> We make ReportShift and license it to you. ReportShift Pro is sold by Polar (Polar Software, Inc.) as the merchant of record: you buy it from Polar, on Polar’s checkout, under Polar’s <a href="https://polar.sh/legal/checkout-buyer-terms">terms for buyers</a>. Polar takes the payment, sends the invoice and handles sales tax and VAT. Your right to use ReportShift comes from us, under this section and the licence (LICENSE.md) that comes with it.</li>
+<li><strong>Free plan.</strong> Free for good, for your own organization or for your clients: one active scheduled report, as a PDF, with “Made with ReportShift” in the footer of the report and of the e-mail.</li>
+<li><strong>Pro.</strong> Pro removes those limits: any number of scheduled reports, one report per value of a variable, CSV and Excel attachments, and no footer line. It is a subscription at $49 a month or $490 a year that renews until you cancel it; Polar’s checkout shows the total you pay, including any tax. One key is for one installation of ReportShift, that is one running container with its data folder, and may also be used on one test installation; moving or rebuilding an installation is fine.</li>
+<li><strong>The key’s check.</strong> With a key, ReportShift asks Polar once a day whether the key is still valid (what the check sends is in the <a href="privacy.html#reportshift">privacy policy</a>). If it cannot reach Polar, Pro keeps working for 14 days after the last successful check, and from the third day your alert address gets an e-mail each day. When the subscription ends or the key is revoked, ReportShift returns to the free plan at the next check: your reports and settings stay, the oldest report that fits the free plan keeps going out, and the others are not sent, with an e-mail to your alert address for each one missed.</li>
+<li><strong>You may not</strong> remove, disable or work around the key’s check or the free plan’s limits; sell, rent, sublicense or redistribute ReportShift, changed or not, other than by pointing people to the official image; or remove its licence notices.</li>
+<li><strong>Cancelling.</strong> In Polar’s customer portal, which your receipt links to, or by writing to us or to Polar. Pro stays on until the end of the period already paid for.</li>
+<li><strong>Refunds and withdrawal.</strong> Pro starts as soon as you have the key, so a purchase is not refunded when you change your mind, and a period already paid for is not refunded when you cancel. If you are a consumer in the EU or the UK, the law gives you 14 days from the purchase to withdraw from it. If, before paying, you asked for Pro to start at once and confirmed that you then lose the right of withdrawal, the right ends when you receive the key. Otherwise, write to us or to Polar within the 14 days; you may use the model form under “Refunds” above. We refund the full amount through Polar, to the payment method you used, within 14 days of receiving your withdrawal, and the key is revoked.</li>
+<li><strong>Updates and support.</strong> New versions are published as the image ghcr.io/tabfinch/reportshift, which you update when you choose. We provide the updates needed to keep Pro working as described while your subscription lasts. A new Grafana release can change what ReportShift relies on, and a report may then fail until ReportShift is updated; we fix such breakages as quickly as we can. Write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>; we reply within 14 days.</li>
+<li><strong>If something does not work.</strong> As in “If something does not work” above: we fix the problem first, and if we cannot, a consumer can have the price reduced or end the contract and get the money back, refunded through Polar.</li>
+<li><strong>Liability.</strong> ReportShift is provided as is. To the extent the law allows, we are not liable for indirect or consequential losses, and our total liability is limited to what you paid for ReportShift in the 12 months before the claim. Nothing here limits the rights that consumer law gives you and that cannot be waived.</li>
+</ul>
+<p>“Who sells what”, “What you need”, “Free and Pro”, “Buying Pro” and “Your license” above are about the extensions and do not apply to ReportShift; “Changes to these terms”, “Law and disputes” and “Contact” do.</p>
+
 <h2 id="wall-framing">Wall Framing for SketchUp</h2>
 <p>Wall Framing frames metal-stud drywall walls already in a SketchUp model and lists their materials. It runs inside SketchUp on your own computer, so its terms differ from the extensions’ in the points below.</p>
 <ul>
@@ -140,7 +156,7 @@
   <div class="container footer-grid">
     <div class="footer-about">
       <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
-      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a> and <a href="desktop.html">desktop apps</a>.</p>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
     </div>
     <nav aria-label="Extensions">
       <h2 class="footer-h">Extensions</h2>
@@ -167,6 +183,7 @@
         <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
@@ -184,7 +201,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>

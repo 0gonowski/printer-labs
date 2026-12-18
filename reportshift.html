@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=e314658624">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>ReportShift — scheduled PDF reports from Grafana OSS, one per client</title>
+<meta name="description" content="A container next to your Grafana OSS that e-mails dashboards as PDF, Excel and CSV on a schedule, one report per client, through your own mail server.">
+<script src="relief.js?v=e314658624" defer></script>
+<style>
+/* This page's colour, the accent of ReportShift's window and PDF, here rather than in style.css, so that nothing of it
+   goes live before the page does. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; --relief: .3; --glow: #5b8ac0; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; --relief: .34; } }
+.rs-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.rs-sample { display: block; border-radius: 12px; }
+.rs-sample:focus-visible { outline-offset: 14px; }
+.rs-code { max-width: 860px; margin: 0 0 18px; overflow-x: auto; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); font: 14px/1.65 var(--mono); }
+.rs-compose { max-width: 860px; margin: 0 0 clamp(40px, 5vw, 56px); color: var(--muted); font-size: 15.5px; }
+.rs-compose summary { cursor: pointer; color: var(--ink); font-weight: 560; }
+.rs-compose .rs-code { margin-top: 14px; }
+.rs-facts code, .steps code, .faq code, .plan code { padding: .1em .35em; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); font: .86em var(--mono); }
+.rs-mark { max-width: var(--read); margin: 0 auto clamp(48px, 6vw, 72px); color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { .rs-actions .btn { width: 100%; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/reportshift.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/reportshift.html">
+<meta property="og:title" content="ReportShift — scheduled PDF reports from Grafana OSS, one per client">
+<meta property="og:description" content="A container next to your Grafana OSS that e-mails dashboards as PDF, Excel and CSV on a schedule, one report per client, through your own mail server.">
+<meta property="og:image" content="https://tabfinch.com/img/og/reportshift.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The recipients of a monthly report split by client in ReportShift: two invented clients, Halden &amp; Moss and Oakline Dental, each with its own e-mail addresses.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/reportshift.png">
+<meta name="twitter:image:alt" content="The recipients of a monthly report split by client in ReportShift: two invented clients, Halden &amp; Moss and Oakline Dental, each with its own e-mail addresses.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work in a network without internet access?","acceptedAnswer":{"@type":"Answer","text":"The free plan does: ReportShift needs only your Grafana and your mail server. Pro checks its key with Polar once a day, so the container must reach https://api.polar.sh, directly or through a proxy. If the check cannot get through, Pro keeps working for 14 days after the last good check. If your network has no way out at all, write to us before buying."}},{"@type":"Question","name":"Can the licence check go through our proxy?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set HTTPS_PROXY in the container’s environment and list Grafana and your mail server in NO_PROXY, so that only the licence check goes through the proxy."}},{"@type":"Question","name":"Where is my data, and what does Polar see?","acceptedAnswer":{"@type":"Answer","text":"Your settings, schedules, recipients and history are in the container’s /data volume, and the reports go out through your mail server. Polar, which sells Pro, knows who bought a key. The daily check sends Polar the key and the number of its activation. When a key is first entered, ReportShift also sends a label with the container’s host name, so that the installations using a key can be told apart. More in the privacy policy."}},{"@type":"Question","name":"Which Grafana versions does it work with?","acceptedAnswer":{"@type":"Answer","text":"Grafana OSS 11.3 and newer. We test it on 11.6, 12.4 and 13.4. It opens dashboards the way a person does, in its own Chromium, so Grafana needs no plugin and no image renderer."}},{"@type":"Question","name":"Which panels come out in the PDF?","acceptedAnswer":{"@type":"Answer","text":"Each panel is captured as it appears in the browser: graphs, stats, gauges, bar charts and tables. Repeated panels come out once for each value, and collapsed rows are opened for the report."}},{"@type":"Question","name":"What happens to a table that is cut off on the dashboard?","acceptedAnswer":{"@type":"Answer","text":"If its rows run past the panel’s edge or its text is cut short, the PDF ends with an appendix, Table data, holding every row of that table in full. With Pro, the dashboard’s tables can also go with the e-mail as an Excel workbook or CSV files."}},{"@type":"Question","name":"Can each client get a report in another language?","acceptedAnswer":{"@type":"Answer","text":"Each report has its own language for dates and labels, its own time zone and its own paper size. A report split by client uses one language for all its clients; for a client who needs another, make a separate report. The panels’ titles stay as they are in Grafana."}},{"@type":"Question","name":"Is ReportShift open source?","acceptedAnswer":{"@type":"Answer","text":"No. It is commercial software with a free plan. You can read its code on GitHub to check what runs in your network."}},{"@type":"Question","name":"How do I cancel Pro?","acceptedAnswer":{"@type":"Answer","text":"In Polar’s customer portal, where you sign in with the e-mail address you paid with, or by writing to us. Pro stays on until the end of the month or year you paid for, then ReportShift goes back to the free plan."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" data-product="reportshift">
+  <section class="phero">
+    <div class="phero-bg" aria-hidden="true"><div class="relief"></div></div>
+    <div class="container phero-grid">
+      <div class="phero-text">
+        <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="40" height="40">ReportShift <span>for MSPs and IT teams</span></p>
+        <h1>Monthly PDF reports from Grafana OSS, one for each client</h1>
+        <p class="lead">ReportShift runs as a container next to your Grafana. On the day you choose, it opens a dashboard with a read-only token, lays every panel out in a PDF, and e-mails each client the report with only their data, through your own mail server.</p>
+        <div class="rs-actions">
+          <a class="btn btn-primary" href="#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+          <a class="btn btn-ghost" href="files/reportshift/sample-report.pdf">See a sample report (PDF)<span class="btn-sweep" aria-hidden="true">See a sample report (PDF)</span></a>
+        </div>
+        <p class="price-line"><strong>Free:</strong> 1 scheduled report, as a PDF. <strong>Pro:</strong> $49 a month or $490 a year per installation. Works with Grafana OSS 11.3 and newer.</p>
+      </div>
+      <div class="phero-media"><a class="rs-sample" href="files/reportshift/sample-report.pdf"><img class="ui ui-wide" src="files/reportshift/report-overview-half.webp" srcset="files/reportshift/report-overview-half.webp 1118w, files/reportshift/report-overview.webp 2236w" sizes="(max-width: 1200px) 92vw, 1118px" width="1118" height="790" alt="Open the sample report (PDF). Page two of a monthly service report for an invented client, Oakline Dental: availability, requests served, response time and open incidents, a chart of requests per minute, response time by service and the client’s incidents of the month." fetchpriority="high"></a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>What your clients get</h2>
+        <p>The pictures come from a sample set up for an invented provider, Northpeak Managed IT, and its clients.</p>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>One PDF per client, each to their own people</h3>
+          <div>
+            <p>Point a report at a dashboard variable, such as client, site or team. ReportShift renders the dashboard once for each value and sends each PDF only to that value’s recipients, so a client never sees another client’s numbers.</p>
+            <ul class="ticks">
+              <li>A client added to the dashboard shows up in the list, ready for an address</li>
+              <li>A value without recipients is skipped, or goes to your main recipients</li>
+              <li>By default, the e-mail’s subject names the client and the period</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><img class="ui ui-wide" src="files/reportshift/split-half.webp" srcset="files/reportshift/split-half.webp 940w, files/reportshift/split.webp 1880w" sizes="(max-width: 1000px) 92vw, 940px" width="940" height="685" alt="ReportShift’s Recipients section for a monthly report: one report per value of the variable Client, with Halden &amp; Moss, Oakline Dental and Brightwater Logistics each sent to their own addresses, and Kestrel Foods ticked but without recipients, so it is skipped." loading="lazy"></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>A report, not a screenshot</h3>
+          <div>
+            <p>A cover with the period, the client’s name, the filters and the time zone, and contents with page numbers. Then every panel in the dashboard’s own layout, with rows as headings, repeated panels and collapsed rows included, your name or logo in the header and the page number in the footer.</p>
+            <ul class="ticks">
+              <li>Your logo and colour</li>
+              <li>A4 or Letter, landscape or portrait</li>
+              <li>Dates and labels in English (US or UK), German, French, Spanish or Polish</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><img class="ui ui-wide" src="files/reportshift/report-cover-half.webp" srcset="files/reportshift/report-cover-half.webp 940w, files/reportshift/report-cover.webp 1880w" sizes="(max-width: 1000px) 92vw, 940px" width="940" height="664" alt="The cover of the sample report: Northpeak Managed IT, Monthly service report, the period, prepared for Oakline Dental, the dashboard, the filter Region: All, the time zone and the contents with page numbers." loading="lazy"></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>Tables in full, and as Excel or CSV</h3>
+          <div>
+            <p>A table panel shows only the rows that fit in it. When rows run past its edge or text is cut short, the PDF adds an appendix with every row of that table in full. With Pro, the e-mail can also carry the dashboard’s tables as one Excel workbook or as a CSV file per table.</p>
+            <ul class="ticks">
+              <li>Full rows for tables cut off on the dashboard</li>
+              <li>Excel workbook or CSV files, with a comma or semicolon (Pro)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><img class="ui ui-wide" src="files/reportshift/report-tables-half.webp" srcset="files/reportshift/report-tables-half.webp 940w, files/reportshift/report-tables.webp 1880w" sizes="(max-width: 1000px) 92vw, 940px" width="940" height="461" alt="The table data pages of the sample report: the client’s incidents of the month and the tickets closed, with every row and the full summary of each." loading="lazy"></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>Sent on time, with a record of every e-mail</h3>
+          <div>
+            <p>Every hour, every day, Monday to Friday, on chosen days of the week or once a month, at the time and in the time zone you set, for a period worked out when it runs: the previous month, the previous week, yesterday and more. A render or a mail that fails is tried again; if a report still cannot go out, your alert address gets an e-mail.</p>
+            <ul class="ticks">
+              <li>History of every run: who got which files, and what went wrong</li>
+              <li><strong>Preview PDF</strong> and a test send to yourself before the first run</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><img class="ui ui-wide" src="files/reportshift/history-half.webp" srcset="files/reportshift/history-half.webp 940w, files/reportshift/history.webp 1880w" sizes="(max-width: 1000px) 92vw, 940px" width="940" height="458" alt="ReportShift’s history: one run of the monthly service report, 3 of 4 sent, listing for each client the addresses, the PDF and Excel files with their sizes, and Kestrel Foods skipped for having no recipients." loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>What it needs</h2></div>
+      <dl class="facts rs-facts">
+        <div><dt>Docker</dt><dd>A host that runs Linux containers, on amd64 or arm64. The window and its API listen on port 8686.</dd></div>
+        <div><dt>Grafana OSS 11.3 or newer</dt><dd>Tested on 11.6, 12.4 and 13.4. No Grafana plugin and no image renderer: ReportShift opens dashboards in its own Chromium.</dd></div>
+        <div><dt>A Viewer token</dt><dd>A Grafana service account with the Viewer role and a token for it. ReportShift warns when a token can do more than view.</dd></div>
+        <div><dt>A mail server</dt><dd>Your SMTP server or mail service, with STARTTLS, TLS or no encryption, with or without a login.</dd></div>
+        <div><dt>For Pro: HTTPS to Polar, once a day</dt><dd>The key is checked with <code>api.polar.sh</code> daily, directly or through your HTTPS proxy. If the check cannot get through, Pro keeps working for 14 days, and from the third day your alert address gets a daily e-mail about it.</dd></div>
+        <div><dt>One volume to back up</dt><dd>Settings, reports, the run history and your logo are in <code>/data</code>: two small JSON files and the logo.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-head"><h2>Install</h2><p>One container, next to your Grafana. With Docker:</p></div>
+      <pre class="rs-code"><code>docker run -d --name reportshift --restart unless-stopped \
+  -p 8686:8686 -e TZ=Europe/London -v reportshift-data:/data \
+  ghcr.io/tabfinch/reportshift:1</code></pre>
+      <details class="rs-compose">
+        <summary>Or with Docker Compose</summary>
+        <pre class="rs-code"><code>services:
+  reportshift:
+    image: ghcr.io/tabfinch/reportshift:1
+    restart: unless-stopped
+    ports:
+      - "8686:8686"
+    environment:
+      TZ: Europe/London
+    volumes:
+      - reportshift-data:/data
+
+volumes:
+  reportshift-data:</code></pre>
+        <p>Grafana’s address, the token, the mail server, the password and the licence key can also be given as environment variables, which then show as locked in the window.</p>
+      </details>
+      <ol class="steps">
+        <li><h3>Choose a password</h3><p>Open <code>http://your-host:8686</code> and choose the administrator password. Put the window behind your HTTPS reverse proxy if it is reachable from outside a trusted network.</p></li>
+        <li><h3>Connect Grafana and your mail</h3><p>In Grafana, add a service account with the Viewer role and create a token. In ReportShift, enter Grafana’s address as the container sees it, paste the token, enter your SMTP server and send a test.</p></li>
+        <li><h3>Make a report</h3><p>Choose the dashboard, its filters, the period, the recipients and when it goes out. <strong>Preview PDF</strong> shows exactly what will be sent.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Your data stays in your network</h2><p>We run no server for ReportShift and never see your dashboards, your recipients or your reports.</p></div>
+      <dl class="facts rs-facts">
+        <div><dt>Everything in your container</dt><dd>Dashboards are read and rendered inside the container. The Grafana token, the mail password, the schedules, the recipients and the history stay in its <code>/data</code> volume, and reports go out through your mail server.</dd></div>
+        <div><dt>Three connections, no more</dt><dd>Your Grafana, your mail server and, with a Pro key, <code>api.polar.sh</code> once a day. No telemetry, no account, no update check.</dd></div>
+        <div><dt>The token goes only to Grafana</dt><dd>Chromium sends the token only with requests to Grafana’s own address. Map tiles or pictures that a dashboard loads from other sites are fetched as any browser would, without it.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Free and Pro</h2>
+        <p>The free plan has no time limit. Pro is a licence key for one installation, sold by Polar.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="amount">$0</p>
+          <p class="alt">One report on a schedule, for as long as you like.</p>
+          <ul class="ticks">
+            <li>1 active scheduled report</li>
+            <li>PDF with cover, contents, your logo and colour</li>
+            <li>Tables cut off on the dashboard, in full in the appendix</li>
+            <li>“Made with ReportShift” in the PDF and e-mail footer</li>
+          </ul>
+          <div class="plan-cta"><p class="how">No key, no account.</p><a class="btn btn-primary" href="#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a></div>
+        </div>
+        <div class="plan plan-pro">
+          <h3>Pro</h3>
+          <p class="amount">$49<small>a month</small></p>
+          <p class="alt">or <strong>$490 a year</strong>, per installation</p>
+          <ul class="ticks">
+            <li>As many scheduled reports as you need</li>
+            <li>One PDF per client, site or team, each to its own recipients</li>
+            <li>The dashboard’s tables as an Excel workbook or CSV files</li>
+            <li>No “Made with ReportShift” line</li>
+          </ul>
+          <div class="plan-cta"><p class="how">Polar takes the payment and sends the invoice; cancel any time. <a href="terms.html#reportshift">Terms</a>.</p><a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_DeC5o5EjiWMFbkbIAvtLlrF6EhT2tdUeJpjYG3a73bQ">Buy Pro<span class="btn-sweep" aria-hidden="true">Buy Pro</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Questions about ReportShift</h2><p>Something else? Write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>.</p></div>
+      <div class="faq" data-faq>
+        <details>
+          <summary>Does it work in a network without internet access?</summary>
+          <div class="answer"><p>The free plan does: ReportShift needs only your Grafana and your mail server. Pro checks its key with Polar once a day, so the container must reach <code>https://api.polar.sh</code>, directly or through a proxy. If the check cannot get through, Pro keeps working for 14 days after the last good check. If your network has no way out at all, write to us before buying.</p></div>
+        </details>
+        <details>
+          <summary>Can the licence check go through our proxy?</summary>
+          <div class="answer"><p>Yes. Set <code>HTTPS_PROXY</code> in the container’s environment and list Grafana and your mail server in <code>NO_PROXY</code>, so that only the licence check goes through the proxy.</p></div>
+        </details>
+        <details>
+          <summary>Where is my data, and what does Polar see?</summary>
+          <div class="answer"><p>Your settings, schedules, recipients and history are in the container’s <code>/data</code> volume, and the reports go out through your mail server. Polar, which sells Pro, knows who bought a key. The daily check sends Polar the key and the number of its activation. When a key is first entered, ReportShift also sends a label with the container’s host name, so that the installations using a key can be told apart. <a href="privacy.html#reportshift">More in the privacy policy</a>.</p></div>
+        </details>
+        <details>
+          <summary>Which Grafana versions does it work with?</summary>
+          <div class="answer"><p>Grafana OSS 11.3 and newer. We test it on 11.6, 12.4 and 13.4. It opens dashboards the way a person does, in its own Chromium, so Grafana needs no plugin and no image renderer.</p></div>
+        </details>
+        <details>
+          <summary>Which panels come out in the PDF?</summary>
+          <div class="answer"><p>Each panel is captured as it appears in the browser: graphs, stats, gauges, bar charts and tables. Repeated panels come out once for each value, and collapsed rows are opened for the report.</p></div>
+        </details>
+        <details>
+          <summary>What happens to a table that is cut off on the dashboard?</summary>
+          <div class="answer"><p>If its rows run past the panel’s edge or its text is cut short, the PDF ends with an appendix, Table data, holding every row of that table in full. With Pro, the dashboard’s tables can also go with the e-mail as an Excel workbook or CSV files.</p></div>
+        </details>
+        <details>
+          <summary>Can each client get a report in another language?</summary>
+          <div class="answer"><p>Each report has its own language for dates and labels, its own time zone and its own paper size. A report split by client uses one language for all its clients; for a client who needs another, make a separate report. The panels’ titles stay as they are in Grafana.</p></div>
+        </details>
+        <details>
+          <summary>Is ReportShift open source?</summary>
+          <div class="answer"><p>No. It is commercial software with a free plan. You can read its code <a href="https://github.com/tabfinch/reportshift">on GitHub</a> to check what runs in your network.</p></div>
+        </details>
+        <details>
+          <summary>How do I cancel Pro?</summary>
+          <div class="answer"><p>In Polar’s customer portal, where you sign in with the e-mail address you paid with, or by writing to us. Pro stays on until the end of the month or year you paid for, then ReportShift goes back to the free plan.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <img class="cta-icon" src="files/reportshift/icon.svg" alt="" width="64" height="64" loading="lazy">
+      <div>
+        <h2>Next month’s reports, sent on the&nbsp;1st</h2>
+        <p>Free for one scheduled report. Pro: $49 a month or $490 a year per installation.</p>
+      </div>
+      <div class="rs-actions">
+        <a class="btn btn-primary" href="#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+        <a class="btn btn-ghost" href="files/reportshift/sample-report.pdf">See a sample report (PDF)<span class="btn-sweep" aria-hidden="true">See a sample report (PDF)</span></a>
+      </div>
+    </div>
+  </section>
+  <p class="rs-mark">Grafana is a trademark of Grafana Labs. ReportShift is independent software by Tabfinch, not affiliated with or endorsed by Grafana Labs. The provider, clients and data in the pictures and the sample report are invented. More on the other ways to get PDF reports from Grafana OSS: <a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html" aria-current="page">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

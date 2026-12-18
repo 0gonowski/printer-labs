@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=e314658624">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>PDF reports in Grafana OSS: four ways, and when each fits</title>
+<meta name="description" content="Grafana OSS has no PDF export and no scheduled reports. Four ways to get them: Enterprise or Cloud reporting, the Dashboard Reporter plugin, your own script, or ReportShift.">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/grafana-oss-pdf-reports.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/grafana-oss-pdf-reports.html">
+<meta property="og:title" content="PDF reports in Grafana OSS: four ways, and when each fits">
+<meta property="og:description" content="Grafana OSS has no PDF export and no scheduled reports. Four ways to get them: Enterprise or Cloud reporting, the Dashboard Reporter plugin, your own script, or ReportShift.">
+<meta property="og:image" content="https://tabfinch.com/img/og/grafana-oss-pdf-reports.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The cover of a sample monthly service report from ReportShift for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-oss-pdf-reports.png">
+<meta name="twitter:image:alt" content="The cover of a sample monthly service report from ReportShift for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Grafana OSS export a dashboard to PDF?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Export as PDF is a Grafana Enterprise feature. In OSS you can print the browser page, add the Dashboard Reporter plugin, write a headless browser script or run a tool such as ReportShift next to Grafana."}},{"@type":"Question","name":"Can Grafana OSS e-mail a dashboard on a schedule?","acceptedAnswer":{"@type":"Answer","text":"No. Scheduled reports are part of Grafana Enterprise and Grafana Cloud. Alerting in OSS e-mails notifications, which can carry a panel image once the image renderer is set up, but not reports."}},{"@type":"Question","name":"Do I need the Grafana Image Renderer?","acceptedAnswer":{"@type":"Answer","text":"For reporting in Grafana Enterprise and for the Dashboard Reporter plugin, yes. A headless browser script or ReportShift opens the dashboard in its own Chromium and does not need it."}},{"@type":"Question","name":"How do I send each client only their own data?","acceptedAnswer":{"@type":"Answer","text":"Give the dashboard a variable for the client and make sure every panel’s query filters by it. Then render the dashboard once per value: one report per client in Enterprise or Cloud, one call per value with the plugin or a script, or one report split by the variable in ReportShift Pro."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-oss-pdf-reports.html"}]},{"@type":"Article","headline":"PDF reports in Grafana OSS","description":"Grafana OSS has no PDF export and no scheduled reports. Four ways to get them: Enterprise or Cloud reporting, the Dashboard Reporter plugin, your own script, or ReportShift.","image":["https://tabfinch.com/img/og/grafana-oss-pdf-reports.png"],"datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-oss-pdf-reports.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>PDF reports in Grafana OSS</h1>
+<p class="lead">Grafana OSS has no button that saves a dashboard as a PDF and no way to e-mail one on a schedule: both belong to Grafana Enterprise and Grafana Cloud. If you run the open-source edition and a client or a manager wants a monthly PDF, these are the ways to get one, what each needs and where each stops.</p>
+<p class="muted">Updated 15 December 2026. By Tabfinch, which makes ReportShift (the last way).</p>
+
+<h2>What Grafana OSS does and does not do</h2>
+<ul>
+<li><strong>Export as PDF</strong> in the dashboard’s share menu is marked “only available on Grafana Enterprise” in <a href="https://grafana.com/docs/grafana/latest/dashboards/share-dashboards-panels/">Grafana’s sharing documentation</a>, and so are <strong>scheduled reports</strong>.</li>
+<li><strong>Export as image</strong> gives a PNG of a dashboard or a panel, one at a time, and only once the Grafana Image Renderer service is set up. The <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">image renderer</a> works with OSS too; running it as a Grafana plugin is deprecated.</li>
+<li><strong>Printing the page</strong> from the browser makes a PDF in a pinch, but panels below the fold are drawn only when they scroll into view, page breaks fall wherever the paper ends, and a table panel prints only the rows that fit in it.</li>
+</ul>
+<p>Documentation read on 15 December 2026.</p>
+
+<h2>Way 1: reporting in Grafana Enterprise or Grafana Cloud</h2>
+<p>Grafana’s own <a href="https://grafana.com/docs/grafana/latest/dashboards/create-reports/">reporting</a> e-mails a dashboard as a PDF once, hourly, daily, weekly, monthly or at custom intervals. A report can set the dashboard’s variables, attach the data of table panels as CSV (adding that data to the PDF itself is in public preview) and embed an image of the dashboard in the e-mail. It needs an SMTP server, and on Enterprise the image renderer service. Attachments are limited to 10 MB unless an administrator raises the limit.</p>
+<p>Everyone on a report gets the same PDF. The documentation describes no way to send each recipient a version filtered to them, so one PDF per client means one report per client, each with its variable set to that client.</p>
+<p>Price: Grafana’s <a href="https://grafana.com/pricing/">pricing page</a> shows no public price for self-managed Enterprise (“Contact us”), lists Grafana Cloud Pro from $19 a month plus usage, and Cloud Enterprise from a yearly spend commitment of $25,000. It does not say which plans include reporting, so ask Grafana for your case. Moving to Cloud also moves the dashboards: data sources inside your network are then reached through an agent you run for Grafana’s <a href="https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/">private data source connect</a>.</p>
+<p><strong>When it fits:</strong> you already pay for Enterprise or Cloud, or a move there is planned anyway.</p>
+
+<h2>Way 2: the free Dashboard Reporter plugin</h2>
+<p><a href="https://github.com/mahendrapaipuri/grafana-dashboard-reporter-app">Grafana Dashboard Reporter</a>, by Mahendra Paipuri under the Apache 2.0 licence (version 1.14.0 of 16 November 2026), is an app plugin that makes a PDF of a dashboard when its address is opened. Add that address as a dashboard link and people get a Report button; with a service account token, <code>curl</code> can fetch the same PDF. It passes on the time range and the variables, offers a simple or grid layout in portrait or landscape, and can add the data of chosen table panels at the end.</p>
+<ul>
+<li>It needs Grafana 10 or newer and the Grafana Image Renderer; with renderer 4 or newer, Chromium must also be installed where Grafana runs, or a remote Chrome set up.</li>
+<li>It is not in Grafana’s plugin catalog. You install it with <code>grafana cli --pluginUrl</code> from the project’s GitHub releases and allow it as an unsigned plugin (<code>allow_loading_unsigned_plugins</code>).</li>
+<li>It makes a PDF on request and sends nothing. For a monthly report you add a cron job that fetches the PDF and a script that mails it, and for one PDF per client a loop over the variable’s values. Its README itself points people who need reports generated and sent automatically to Grafana’s official reporting.</li>
+</ul>
+<p><strong>When it fits:</strong> people who use Grafana want a PDF button, or you are happy to script the schedule and the mail yourself.</p>
+
+<h2>Way 3: your own script with a headless browser</h2>
+<p>Open the dashboard in headless Chromium with Playwright or Puppeteer, send a Viewer service account token with the requests, wait until it has loaded, print the page to PDF, then mail the file from cron. It works for a fixed report or two. What takes the time:</p>
+<ul>
+<li><strong>Lazy panels.</strong> Grafana draws panels as they scroll into view, so the script has to bring each into view and wait until every query has finished, not just for the page to load.</li>
+<li><strong>Collapsed rows.</strong> Their panels are not drawn at all until the row is opened.</li>
+<li><strong>Tables.</strong> A table panel shows only the rows that fit; the rest has to be fetched from Grafana’s API and laid out separately.</li>
+<li><strong>Page breaks.</strong> Printing cuts through panels; laying panels out on pages means measuring them.</li>
+<li><strong>The token.</strong> A header added to every request also goes to map tiles and pictures from other sites, so limit it to Grafana’s own address.</li>
+<li><strong>Upgrades.</strong> Grafana’s page structure changes between major versions (11, 12 and 13 differ in how rows are marked, for example), so a script that reads it needs care after each upgrade.</li>
+</ul>
+<p><strong>When it fits:</strong> one or two fixed reports, and someone who will keep the script working.</p>
+
+<h2>Way 4: ReportShift</h2>
+<p>ReportShift, which we make, is a container you run next to Grafana OSS 11.3 or newer. It does what the script above does, with those problems handled, and adds a window for setting reports up: a cover and contents, every panel in the dashboard’s layout with rows, repeated panels and collapsed rows, an appendix with the full rows of tables cut off on screen, schedules with retries, an alert e-mail when a report cannot go out, and one report per value of a variable, each to its own recipients. It sends through your mail server and needs no Grafana plugin and no image renderer.</p>
+<p>Free for one scheduled report, as a PDF. Pro, for any number of reports, one PDF per client and the tables as Excel or CSV, is $49 a month or $490 a year per installation. Pro checks its key with Polar once a day, so the container needs outgoing HTTPS for that, directly or through a proxy.</p>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift and a sample report<span class="btn-sweep" aria-hidden="true">See ReportShift and a sample report</span></a></div>
+<p><strong>When it fits:</strong> reports go to clients or managers every month, and nobody should have to script or babysit them.</p>
+
+<h2>Side by side</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Scheduled e-mail</th><th scope="col">One PDF per client</th><th scope="col">Table data</th><th scope="col">Cost</th></tr></thead>
+<tbody>
+<tr><th scope="row">Enterprise or Cloud reporting</th><td>Yes</td><td>One report per client</td><td>CSV attachment; in the PDF in preview</td><td>An Enterprise or Cloud plan</td></tr>
+<tr><th scope="row">Dashboard Reporter</th><td>Your cron job and mail script</td><td>One call per client</td><td>Chosen tables at the end of the PDF</td><td>Free</td></tr>
+<tr><th scope="row">Your own script</th><td>You build it</td><td>You build it</td><td>You build it</td><td>Your time</td></tr>
+<tr><th scope="row">ReportShift</th><td>Yes</td><td>One report split by a variable (Pro)</td><td>Full rows in the PDF; Excel or CSV (Pro)</td><td>Free for 1 report; Pro $49 a month</td></tr>
+</tbody>
+</table>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Can Grafana OSS export a dashboard to PDF?</summary>
+<div class="answer"><p>Not by itself. Export as PDF is a Grafana Enterprise feature. In OSS you can print the browser page, add the Dashboard Reporter plugin, write a headless browser script or run a tool such as ReportShift next to Grafana.</p></div>
+</details>
+<details>
+<summary>Can Grafana OSS e-mail a dashboard on a schedule?</summary>
+<div class="answer"><p>No. Scheduled reports are part of Grafana Enterprise and Grafana Cloud. Alerting in OSS e-mails notifications, which can carry a panel image once the image renderer is set up, but not reports.</p></div>
+</details>
+<details>
+<summary>Do I need the Grafana Image Renderer?</summary>
+<div class="answer"><p>For reporting in Grafana Enterprise and for the Dashboard Reporter plugin, yes. A headless browser script or ReportShift opens the dashboard in its own Chromium and does not need it.</p></div>
+</details>
+<details>
+<summary>How do I send each client only their own data?</summary>
+<div class="answer"><p>Give the dashboard a variable for the client and make sure every panel’s query filters by it. Then render the dashboard once per value: one report per client in Enterprise or Cloud, one call per value with the plugin or a script, or one report split by the variable in ReportShift Pro.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs. Tabfinch is independent and not affiliated with or endorsed by Grafana Labs. Grafana Dashboard Reporter is made by its own authors, not by us.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>E-mails Grafana OSS dashboards as PDF reports on a schedule, one for each client, through your own mail server.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html" aria-current="page">PDF reports in Grafana OSS</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
