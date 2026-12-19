@@ -72,6 +72,7 @@
   --read: 720px;
   --header-h: 64px;
   --i-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
+  --i-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2.4v11.2L13.2 8z' fill='%2317181b' stroke='%2317181b' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");
   --i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
   --i-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E");
 }
@@ -277,6 +278,12 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .ui { border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--edge), var(--shadow-lg); }
 .ui-wide { width: 100%; max-width: 1118px; }
 .detail { border-radius: 10px; }
+/* A film: a frame of it with a play sign until it starts. Phones draw a sign of their own. */
+.film { position: relative; max-width: 940px; margin-inline: auto; overflow: hidden; border-radius: 12px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--edge), var(--shadow-lg); }
+.film video { display: block; width: 100%; height: auto; }
+.film::after { content: ""; position: absolute; inset: 0; width: 76px; height: 76px; margin: auto; border-radius: 50%; background: #fff var(--i-play) 56% center / 30px no-repeat; box-shadow: var(--shadow-lg); pointer-events: none; }
+.film.started::after { display: none; }
+@media (hover: none) and (pointer: coarse) { .film::after { display: none; } }
 @media (prefers-color-scheme: dark) { .ui, .detail, .compare .page, .md-sample { filter: brightness(.92); } }
 
 /* Home */
@@ -778,6 +785,17 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .cal-key .ship::before { background: var(--ink); border-color: var(--ink); }
 .cal-key .arrive::before { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: color-mix(in srgb, var(--tint) 60%, var(--surface)); }
 .cal-key .off::before { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--line-strong) 3px 4px), var(--surface); }
+/* The code generator next to the same settings form: the preview stands on white in both themes, because a shop page
+   does, and the code scrolls inside its box, so the whole answer stays in view beside the form. */
+.shop-preview { padding: 16px 20px; border: 1px dashed var(--line-strong); border-radius: 16px; }
+.shop-preview .shopper-label { margin-bottom: 8px; }
+.shop-preview iframe { display: block; width: 100%; height: 148px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.code-box { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); }
+.code-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
+.code-head h3 { flex: 1; margin: 0; font-size: 1.08rem; font-weight: 650; }
+#copied { color: var(--accent-text); font-size: 14px; font-weight: 560; }
+#code { max-height: 420px; margin: 0; padding: 16px 20px; overflow: auto; background: var(--surface-2); font: 13px/1.6 var(--mono); white-space: pre; tab-size: 2; }
+#code:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .calc-prose { max-width: 40em; padding-top: clamp(56px, 7vw, 96px); }
 /* One column: the answer first, then the settings, then the days, so the answer is the first thing on a phone and the
    long list of days doesn't come between it and the settings. */
@@ -787,6 +805,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   .calc-result > *, #result > * { order: -1; }
   .calc-result #cal { order: 1; margin-top: 16px; }
   .calc-form { margin-top: 16px; }
+  .codegen .calc-form { order: -2; margin-top: 0; }
 }
 @media (max-width: 600px) {
   .calc-form { padding: 0 18px 6px; border-radius: 18px; }

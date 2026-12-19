@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=fafdb8835f">
+<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Free estimated delivery date code for Shopify (no app)</title>
+<meta name="description" content="Make a free code that shows the estimated delivery date and an order-by countdown on your Shopify product pages. It skips weekends and holidays.">
+<link rel="canonical" href="https://tabfinch.com/estimated-delivery-date-code.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/estimated-delivery-date-code.html">
+<meta property="og:title" content="Free estimated delivery date code for Shopify (no app)">
+<meta property="og:description" content="Make a free code that shows the estimated delivery date and an order-by countdown on your Shopify product pages. It skips weekends and holidays.">
+<meta property="og:image" content="https://tabfinch.com/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
+<meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I change the text or the look?","acceptedAnswer":{"@type":"Answer","text":"The text is in the lines countdown and delivery of the settings at the top of the script. Keep {time} and {dates}, where the code puts the values. The look is in the lines between <style> and </style>: for a smaller green line, add color: #15803d; font-size: 14px; to the first one."}},{"@type":"Question","name":"How long do the holidays last?","acceptedAnswer":{"@type":"Answer","text":"The code lists the public holidays you chose up to the last date in the list. After that it skips only weekends and the days you don’t ship. Make the code again before then, or add dates to the holidays line yourself."}},{"@type":"Question","name":"Can it show different dates for different countries or products?","acceptedAnswer":{"@type":"Answer","text":"No. The code has one processing time and one delivery time. For one product with a longer processing time, you can make a second product template with its own code. For delivery times by country, use an app."}},{"@type":"Question","name":"Can shoppers see the date in the cart or at checkout?","acceptedAnswer":{"@type":"Answer","text":"Not with this code: it shows the date on the product page. Shopify’s own automated delivery dates can appear at checkout, under conditions listed in our guide to delivery dates on Shopify."}},{"@type":"Question","name":"May I use the code in a client’s store?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use and change it in any store, yours or a client’s, and remove the comment at the top if you like. It comes as it is, without a guarantee, so check the dates it shows before you rely on them."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Delivery date code","item":"https://tabfinch.com/estimated-delivery-date-code.html"}]},{"@type":"Article","headline":"Free estimated delivery date code for Shopify product pages","description":"Make a free code that shows the estimated delivery date and an order-by countdown on your Shopify product pages. It skips weekends and holidays.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/estimated-delivery-date-code.html"}]}</script>
+</head>
+<body data-section="shopify">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="container calc-page">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="shopify.html">Shopify apps</a></li><li aria-current="page">Delivery date code</li></ol>
+<h1>Free estimated delivery date code for Shopify product pages</h1>
+<p class="lead">Choose your cutoff, processing and delivery days, copy the code and paste it under your buy button. Shoppers see when an order placed now should arrive and, before your cutoff, how long they have left to order. You need no app and no account.</p>
+<p class="muted">Updated 19 December 2026. By Tabfinch, the maker of <a href="#app">Finch Estimated Delivery Date</a>, whose date rules the code follows. The page sends nothing you choose anywhere.</p>
+</header>
+
+<p id="calc-js" class="calc-js">The form that fills in your settings needs JavaScript. Without it, change the settings at the top of the script yourself.</p>
+<div class="calc codegen" data-product="delivery-date">
+<form id="calc" class="calc-form" aria-label="Your shipping settings" data-script hidden>
+<fieldset>
+<legend>Language and time zone</legend>
+<div class="field">
+<label for="language" class="field-label">Language of the text</label>
+<select id="language" name="language">
+<option value="en-US">English, dates like Dec 17</option>
+<option value="en-GB">English, dates like 17 Dec</option>
+<option value="cs" lang="cs">Čeština</option>
+<option value="da" lang="da">Dansk</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="es" lang="es">Español</option>
+<option value="fr" lang="fr">Français</option>
+<option value="it" lang="it">Italiano</option>
+<option value="nl" lang="nl">Nederlands</option>
+<option value="pl" lang="pl">Polski</option>
+<option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+<option value="pt-PT" lang="pt-PT">Português (Portugal)</option>
+<option value="sv" lang="sv">Svenska</option>
+</select>
+</div>
+<div class="field">
+<label for="zone" class="field-label">Your shop’s time zone</label>
+<select id="zone" name="zone" aria-describedby="zone-help"></select>
+<p class="help" id="zone-help">The cutoff counts in this zone, wherever the shopper is.</p>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Your shop</legend>
+<div class="field">
+<label for="cutoff" class="field-label">Order cutoff time</label>
+<select id="cutoff" name="cutoff" aria-describedby="cutoff-help"></select>
+<p class="help" id="cutoff-help">Before this time on a dispatch day, an order starts that day. At or after it, the order waits for your next dispatch day.</p>
+</div>
+<div class="field">
+<span class="field-label" id="proc-label">Processing time</span>
+<div class="row range">
+<label>from <input type="number" name="proc-min" min="0" max="60" inputmode="numeric" aria-describedby="proc-help"></label>
+<label>to <input type="number" name="proc-max" min="0" max="60" inputmode="numeric" aria-describedby="proc-help"></label>
+<span>days</span>
+</div>
+<p class="help" id="proc-help">Counted on dispatch days. With 0, an order before the cutoff ships the same day.</p>
+</div>
+<fieldset class="field days">
+<legend class="field-label">Days you ship orders</legend>
+<div class="week">
+<label><input type="checkbox" name="ship" value="1"><span>Mon</span></label>
+<label><input type="checkbox" name="ship" value="2"><span>Tue</span></label>
+<label><input type="checkbox" name="ship" value="3"><span>Wed</span></label>
+<label><input type="checkbox" name="ship" value="4"><span>Thu</span></label>
+<label><input type="checkbox" name="ship" value="5"><span>Fri</span></label>
+<label><input type="checkbox" name="ship" value="6"><span>Sat</span></label>
+<label><input type="checkbox" name="ship" value="0"><span>Sun</span></label>
+</div>
+</fieldset>
+<div class="field">
+<label for="holidays" class="field-label">Public holidays</label>
+<select id="holidays" name="holidays" aria-describedby="holidays-help">
+<option value="">None</option>
+<option value="PL">Poland</option>
+<option value="DE">Germany</option>
+<option value="CZ">Czechia</option>
+<option value="FR">France</option>
+<option value="IT">Italy</option>
+<option value="ES">Spain</option>
+<option value="NL">Netherlands</option>
+<option value="GB">United Kingdom (England and Wales)</option>
+<option value="US">United States (federal)</option>
+<option value="CA">Canada (federal)</option>
+<option value="AU">Australia (national)</option>
+</select>
+<p class="help" id="holidays-help">No dispatch and no deliveries on these days. National holidays only, preset from your device’s time zone.</p>
+</div>
+<div class="field">
+<label for="closed-date" class="field-label">Days your shop is closed</label>
+<div class="row">
+<input type="date" id="closed-date" name="closed-date" aria-describedby="closed-help">
+<button type="button" class="mini" id="closed-add">Add</button>
+</div>
+<ul class="chips" id="closed-list" aria-label="Closed days" hidden></ul>
+<p class="help" id="closed-help">No dispatch on these days. The carrier still delivers.</p>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>The carrier</legend>
+<div class="field">
+<span class="field-label" id="transit-label">Delivery time</span>
+<div class="row range">
+<label>from <input type="number" name="transit-min" min="0" max="90" inputmode="numeric" aria-describedby="transit-help"></label>
+<label>to <input type="number" name="transit-max" min="0" max="90" inputmode="numeric" aria-describedby="transit-help"></label>
+<span>days</span>
+</div>
+<p class="help" id="transit-help">Counted from the day the parcel ships, on the days the carrier delivers.</p>
+</div>
+<fieldset class="field days">
+<legend class="field-label">Days the carrier delivers</legend>
+<div class="week">
+<label><input type="checkbox" name="deliver" value="1"><span>Mon</span></label>
+<label><input type="checkbox" name="deliver" value="2"><span>Tue</span></label>
+<label><input type="checkbox" name="deliver" value="3"><span>Wed</span></label>
+<label><input type="checkbox" name="deliver" value="4"><span>Thu</span></label>
+<label><input type="checkbox" name="deliver" value="5"><span>Fri</span></label>
+<label><input type="checkbox" name="deliver" value="6"><span>Sat</span></label>
+<label><input type="checkbox" name="deliver" value="0"><span>Sun</span></label>
+</div>
+</fieldset>
+</fieldset>
+</form>
+
+<section class="calc-result" aria-labelledby="result-h">
+<h2 id="result-h" class="vh">Your code</h2>
+<p class="calc-error" id="calc-error" role="alert" hidden></p>
+<div id="result">
+<div class="shop-preview" data-script hidden>
+<p class="shopper-label">What a shopper sees now</p>
+<iframe id="preview" title="Preview of the delivery date on a product page" sandbox="allow-scripts"></iframe>
+<p class="help" id="preview-note"></p>
+</div>
+<div class="code-box">
+<div class="code-head"><h3>Your code</h3><span id="copied" role="status"></span><button type="button" class="btn btn-primary" id="copy" data-script hidden>Copy code</button></div>
+<pre id="code" tabindex="0" aria-label="Delivery date code">&lt;!-- Estimated delivery date: https://tabfinch.com/estimated-delivery-date-code.html (free to use and change) --&gt;
+&lt;delivery-estimate
+  data-variant="{{ product.selected_or_first_available_variant.id }}"
+  data-no-date="{% for variant in product.variants %}{% unless variant.available and variant.requires_shipping %}{{ variant.id }} {% endunless %}{% endfor %}"
+&gt;&lt;/delivery-estimate&gt;
+
+&lt;style&gt;
+  delivery-estimate { display: block; margin: 12px 0; line-height: 1.5; }
+  delivery-estimate:empty { display: none; }
+  delivery-estimate strong { display: block; }
+&lt;/style&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  // Your settings. Days of the week run from 0 (Sunday) to 6 (Saturday).
+  const shop = {
+    timeZone: 'America/New_York',
+    // On a day you ship, an order before this time starts that day.
+    cutoff: '14:00',
+    // Days to process an order, then days in transit: from, to.
+    processing: [0, 1],
+    transit: [2, 4],
+    shipDays: [1, 2, 3, 4, 5],
+    deliveryDays: [1, 2, 3, 4, 5],
+    // No dispatch and no deliveries. Add later dates before this list runs out.
+    holidays: [],
+    // No dispatch, but the carrier still delivers.
+    closed: [],
+    // The language of the dates and your wording in it. Keep {time} and {dates}.
+    language: 'en-US',
+    countdown: 'Order within {time}',
+    delivery: 'Estimated delivery: {dates}',
+    units: ['h', 'min']
+  };
+
+  // A day is a whole number counted from 1 January 1970, a Thursday, so no time zone can move a date.
+  const DAY = 24 * 60 * 60 * 1000;
+  const toDay = date =&gt; Date.parse(date) / DAY;
+  const holidays = shop.holidays.map(toDay);
+  const closed = shop.closed.map(toDay);
+  const works = (days, day) =&gt; days.includes((day + 4) % 7) &amp;&amp; !holidays.includes(day);
+  const ships = day =&gt; works(shop.shipDays, day) &amp;&amp; !closed.includes(day);
+  const delivers = day =&gt; works(shop.deliveryDays, day);
+  const clock = new Intl.DateTimeFormat('en', {
+    timeZone: shop.timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+
+  // The day on which `count` days that pass `test` have gone by after `day`.
+  function after(day, count, test) {
+    for (let guard = 0; count &gt; 0 &amp;&amp; guard &lt; 1000; guard++) {
+      day++;
+      if (test(day)) count--;
+    }
+    return day;
+  }
+
+  // Minutes left to order today, and the first and last day the order can arrive.
+  function estimate() {
+    const now = {};
+    for (const part of clock.formatToParts(new Date())) now[part.type] = part.value;
+    const today = toDay(now.year + '-' + now.month + '-' + now.day);
+    const [hours, minutes] = shop.cutoff.split(':').map(Number);
+    const left = ships(today) ? (hours - now.hour) * 60 + minutes - now.minute : 0;
+    const start = left &gt; 0 ? today : after(today, 1, ships);
+    const arrives = i =&gt; after(after(start, shop.processing[i], ships), shop.transit[i], delivers);
+    return { left, from: arrives(0), to: arrives(1) };
+  }
+
+  function dates(from, to) {
+    const first = new Date(from * DAY);
+    const last = new Date(to * DAY);
+    const length = from === to ? 'long' : 'short';
+    const text = new Intl.DateTimeFormat(shop.language, { weekday: length, day: 'numeric', month: length, timeZone: 'UTC' });
+    if (from === to) return text.format(first);
+    // formatRange adds the years to a range across New Year, so that one is written as two dates.
+    if (first.getUTCFullYear() !== last.getUTCFullYear()) return text.format(first) + ' – ' + text.format(last);
+    return text.formatRange(first, last);
+  }
+
+  if (customElements.get('delivery-estimate')) return;
+  customElements.define('delivery-estimate', class extends HTMLElement {
+    connectedCallback() {
+      this.update();
+      // Keeps the countdown and the chosen variant up to date.
+      this.timer = setInterval(() =&gt; this.update(), 1000);
+      // Some themes redraw this block when the shopper picks another variant.
+      this.redrawn = new MutationObserver(() =&gt; this.update());
+      this.redrawn.observe(this, { childList: true });
+    }
+
+    disconnectedCallback() {
+      clearInterval(this.timer);
+      this.redrawn.disconnect();
+    }
+
+    update() {
+      // Themes keep the chosen variant in the product form's "id" field.
+      const form = (this.closest('.shopify-section') || document).querySelector('form[action*="/cart/add"]');
+      const field = form &amp;&amp; form.elements.namedItem('id');
+      const variant = (field &amp;&amp; field.value) || this.dataset.variant;
+      let countdown = '';
+      let delivery = '';
+      // A variant that is sold out or needs no shipping gets no date.
+      if (!this.dataset.noDate.split(' ').includes(variant)) {
+        const { left, from, to } = estimate();
+        const time = [[Math.floor(left / 60), shop.units[0]], [left % 60, shop.units[1]]]
+          .filter(part =&gt; part[0] &gt; 0).map(part =&gt; part.join(' ')).join(' ');
+        if (time) countdown = shop.countdown.replace('{time}', time);
+        delivery = shop.delivery.replace('{dates}', dates(from, to));
+      }
+      if (this.textContent === countdown + delivery) return;
+      const strong = document.createElement('strong');
+      strong.textContent = countdown;
+      this.replaceChildren(...(delivery ? [strong, delivery] : []));
+    }
+  });
+})();
+&lt;/script&gt;</pre>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+<div class="container">
+<article class="prose calc-prose">
+<h2>Add the code to your product page</h2>
+<ol>
+<li>In your Shopify admin, open <strong>Online Store</strong> and click <strong>Edit theme</strong>.</li>
+<li>In the template menu at the top, open your default product template.</li>
+<li>Under <strong>Product information</strong>, click <strong>Add block</strong> and choose <strong>Custom Liquid</strong>.</li>
+<li>Paste the code into the block and drag the block below <strong>Buy buttons</strong>.</li>
+<li>Click <strong>Save</strong>, then open a product in your store and check the date.</li>
+</ol>
+<p>Shopify’s free themes Dawn and Horizon have this block, but not every theme does. Without it, paste the code into the theme’s product template with <strong>Edit code</strong>, below the form with the add-to-cart button. Duplicate the theme first, so that you can go back.</p>
+
+<h2>What the code does</h2>
+<ul>
+<li>It reads the time in your shop’s time zone. An order before the cutoff on a day you ship starts that day; a later one waits for your next dispatch day.</li>
+<li>It counts processing on the days you ship and delivery on the days the carrier delivers, and skips the public holidays. The days your shop is closed stop only the dispatch.</li>
+<li>It works the date out in the shopper’s browser, so a product page kept in a cache can’t show yesterday’s date.</li>
+<li>It shows no date for a variant that is sold out or needs no shipping, such as a download or a gift card.</li>
+<li>It takes your theme’s font and colour, makes no requests and stores nothing.</li>
+</ul>
+<p>The steps from the order to the delivery are on the <a href="estimated-delivery-date-calculator.html">delivery date calculator</a>, which counts the same way and shows any order day you pick.</p>
+
+<h2 id="app">The code or the app</h2>
+<p>The code is enough for one language and one delivery time. Finch Estimated Delivery Date is our app for the same job. Its free plan covers what a piece of code in a theme can’t do well:</p>
+<table>
+<thead><tr><th></th><th>This code</th><th>Finch, free plan</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td>Free</td><td>Free, no limit on views or orders</td></tr>
+<tr><td>Changing a setting</td><td>Make the code again and paste it in</td><td>Save it in the app</td></tr>
+<tr><td>Delivery times</td><td>One for every country</td><td>Up to three delivery zones or product rules in total</td></tr>
+<tr><td>Languages</td><td>One</td><td>12, in the language the shopper browses in</td></tr>
+<tr><td>Cart</td><td>No date</td><td>The order’s date, if you turn it on</td></tr>
+<tr><td>Look</td><td>Two lines of text</td><td>Seven styles, such as a timeline from order to delivery</td></tr>
+</tbody>
+</table>
+<p>Pro costs $6.99 a month or $59 a year, billed by Shopify, with a 14-day free trial. It removes the limit on zones and rules, adds zones by postal code and dates on product cards, and can add each item’s date to the order, where it shows at checkout.</p>
+<div class="cta"><a class="btn btn-primary" href="https://apps.shopify.com/finch-estimated-delivery-date?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=estimated-delivery-date-code">Get Finch on the Shopify App Store<span class="btn-sweep" aria-hidden="true">Get Finch on the Shopify App Store</span></a><span class="muted">Free plan, no limit on views or orders</span></div>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>How do I change the text or the look?</summary>
+<div class="answer"><p>The text is in the lines <code>countdown</code> and <code>delivery</code> of the settings at the top of the script. Keep <code>{time}</code> and <code>{dates}</code>, where the code puts the values. The look is in the lines between <code>&lt;style&gt;</code> and <code>&lt;/style&gt;</code>: for a smaller green line, add <code>color: #15803d; font-size: 14px;</code> to the first one.</p></div>
+</details>
+<details>
+<summary>How long do the holidays last?</summary>
+<div class="answer"><p>The code lists the public holidays you chose up to <span id="until">the last date in the list</span>. After that it skips only weekends and the days you don’t ship. Make the code again before then, or add dates to the <code>holidays</code> line yourself.</p></div>
+</details>
+<details>
+<summary>Can it show different dates for different countries or products?</summary>
+<div class="answer"><p>No. The code has one processing time and one delivery time. For one product with a longer processing time, you can make a second product template with its own code. For delivery times by country, use an app.</p></div>
+</details>
+<details>
+<summary>Can shoppers see the date in the cart or at checkout?</summary>
+<div class="answer"><p>Not with this code: it shows the date on the product page. Shopify’s own automated delivery dates can appear at checkout, under conditions listed in <a href="shopify-estimated-delivery-date.html">our guide to delivery dates on Shopify</a>.</p></div>
+</details>
+<details>
+<summary>May I use the code in a client’s store?</summary>
+<div class="answer"><p>Yes. Use and change it in any store, yours or a client’s, and remove the comment at the top if you like. It comes as it is, without a guarantee, so check the dates it shows before you rely on them.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Shopify is a trademark of Shopify Inc. Tabfinch is independent and not affiliated with or endorsed by Shopify.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html" aria-current="page">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<script src="files/estimated-delivery-date-code/edd-core.js?v=fafdb8835f"></script>
+<script src="files/estimated-delivery-date-code/edd-holidays.js?v=fafdb8835f"></script>
+<script src="files/estimated-delivery-date-code/shipping-form.js?v=fafdb8835f"></script>
+<script src="files/estimated-delivery-date-code/generator.js?v=fafdb8835f"></script>
+</body>
+</html>

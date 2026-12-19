@@ -1,67 +1,31 @@
 /*
  * The estimated delivery date calculator (estimated-delivery-date-calculator.html). It counts with the date rules of
  * Finch Estimated Delivery Date: edd-core.js, edd-message.js and edd-holidays.js beside this file are the app's own
- * sources, copied by tools/site.mjs, so the page cannot count differently from the app. Everything happens in this
- * page: nothing typed is sent anywhere or kept after the page closes.
+ * sources, copied by tools/site.mjs, so the page cannot count differently from the app. The shipping fields are in
+ * shipping-form.js. Everything happens in this page: nothing typed is sent anywhere or kept after the page closes.
  */
 (() => {
   'use strict';
 
   const E = window.TabfinchEdd;
-  const H = window.TabfinchHolidays;
   const DAY_MS = 86400000;
   const $ = id => document.getElementById(id);
   const form = $('calc');
   const field = name => form.elements[name];
   // The product block's English shopper lines (the theme extension's en locale), so the preview reads as the block does.
   const STRINGS = { delivery: 'Estimated delivery: {dates}', countdown: 'Order within {time}', time_hm: '{hours} h {minutes} min', time_h: '{hours} h', time_m: '{minutes} min' };
-  // Dates in the visitor's English, else American English: the page itself is in English.
-  const locale = /^en-[a-z]{2}$/i.test(navigator.language) ? navigator.language : 'en';
-  // The calendar the app picks for a new shop from its time zone (home.js, guessCalendar).
-  const TZ_CALENDAR = {
-    'Europe/Warsaw': 'PL', 'Europe/Berlin': 'DE', 'Europe/Prague': 'CZ', 'Europe/Paris': 'FR',
-    'Europe/Rome': 'IT', 'Europe/Madrid': 'ES', 'Europe/Amsterdam': 'NL', 'Europe/London': 'GB'
-  };
-  const closed = new Set();
+  const { start: startFields, locale, format, shortDate, longDate, hhmm, pad, element } = window.ShippingForm;
 
-  function guessCalendar(tz) {
-    if (TZ_CALENDAR[tz]) return TZ_CALENDAR[tz];
-    if (/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Halifax|Moncton|St_Johns|Whitehorse|Yellowknife|Iqaluit)$/.test(tz)) return 'CA';
-    if (/^Australia\//.test(tz)) return 'AU';
-    return /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky)/.test(tz) ||
-      tz === 'Pacific/Honolulu' ? 'US' : '';
-  }
-
-  const pad = n => String(n).padStart(2, '0');
-  const hhmm = minutes => pad(Math.floor(minutes / 60)) + ':' + pad(minutes % 60);
   const yearOf = day => new Date(day * DAY_MS).getUTCFullYear();
-  const format = (day, options) => new Intl.DateTimeFormat(locale, Object.assign({ timeZone: 'UTC' }, options)).format(new Date(day * DAY_MS));
-  const shortDate = day => format(day, { weekday: 'short', day: 'numeric', month: 'short' });
-  const longDate = day => format(day, { weekday: 'long', day: 'numeric', month: 'long' });
   const dates = (from, to) => E.formatDates(from, to, locale);
   // The settings count in UTC, so an order typed as a day and a time in the shop's own zone is that moment in UTC.
   const moment = (day, minutes) => new Date(day * DAY_MS + minutes * 60000);
 
-  function checkedDays(name) {
-    return [...form.querySelectorAll('input[name="' + name + '"]:checked')].map(input => Number(input.value));
-  }
-
-  // The settings as the app saves them, with the holidays of every year the counting may touch.
+  // The shop's settings, with the holidays of every year the counting may touch.
   function settings(days) {
     const years = days.map(yearOf);
     const first = Math.min(...years) - 1;
-    const code = field('holidays').value;
-    return E.normalize({
-      tz: 'UTC',
-      cutoff: field('cutoff').value,
-      processing: [field('proc-min').value, field('proc-max').value],
-      shipDays: checkedDays('ship'),
-      transit: [field('transit-min').value, field('transit-max').value],
-      deliveryDays: checkedDays('deliver'),
-      holidays: code,
-      holidayDates: code ? H.holidayDates(code, first, Math.max(...years) - first + 2) : [],
-      closed: [...closed]
-    });
+    return shipping.settings('UTC', first, Math.max(...years) - first + 2);
   }
 
   function order() {
@@ -80,13 +44,6 @@
       ships: d => s.shipDays.indexOf(E.weekday(d)) !== -1 && !holidays.has(d) && !shut.has(d),
       delivers: d => s.deliveryDays.indexOf(E.weekday(d)) !== -1 && !holidays.has(d)
     };
-  }
-
-  function element(tag, className, text) {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
-    return el;
   }
 
   // Monday to Sunday rows from the order's week to the delivery's: each day of the order says what happens on it.
@@ -161,8 +118,7 @@
   function render() {
     const o = order();
     if (!o) return showError('Enter the day and time of the order.');
-    if (!checkedDays('ship').length) return showError('Choose at least one day you ship orders.');
-    if (!checkedDays('deliver').length) return showError('Choose at least one day the carrier delivers.');
+    if (shipping.problem()) return showError(shipping.problem());
     showError('');
     const byDay = E.parseIso(field('by-date').value);
     const s = settings(byDay === null ? [o.day] : [o.day, byDay]);
@@ -203,93 +159,19 @@
     }
   }
 
-  // Shows the number the engine counts with once a field is left: a number past the app's limit is brought back to
-  // it. A range typed backwards stays as typed (the engine counts it the right way round), because the other end may
-  // be the next field the visitor changes.
-  function tidyNumber(input) {
-    const key = input.name.startsWith('proc') ? 'processing' : 'transit';
-    input.value = String(E.normalize({ [key]: [input.value, input.value] })[key][0]);
-  }
-
-  function renderClosed() {
-    const list = $('closed-list');
-    list.replaceChildren(...[...closed].sort().map(iso => {
-      const item = element('li');
-      const remove = element('button', 'chip-remove');
-      remove.type = 'button';
-      remove.setAttribute('aria-label', 'Remove ' + longDate(E.parseIso(iso)));
-      remove.dataset.iso = iso;
-      item.append(element('span', '', shortDate(E.parseIso(iso))), remove);
-      return item;
-    }));
-    list.hidden = !closed.size;
-  }
-
-  function addClosed() {
-    const input = field('closed-date');
-    if (E.parseIso(input.value) === null) {
-      input.focus();
-      return;
-    }
-    closed.add(input.value);
-    input.value = '';
-    renderClosed();
-    render();
-  }
-
   function setNow() {
     const now = new Date();
     field('order-date').value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
     field('order-time').value = hhmm(now.getHours() * 60 + now.getMinutes());
   }
 
-  function start() {
-    for (let minutes = 0; minutes < 24 * 60; minutes += 30) field('cutoff').append(new Option(hhmm(minutes), hhmm(minutes)));
-    field('cutoff').value = E.DEFAULTS.cutoff;
-    field('proc-min').value = String(E.DEFAULTS.processing[0]);
-    field('proc-max').value = String(E.DEFAULTS.processing[1]);
-    field('transit-min').value = String(E.DEFAULTS.transit[0]);
-    field('transit-max').value = String(E.DEFAULTS.transit[1]);
-    form.querySelectorAll('input[name="ship"]').forEach(input => { input.checked = E.DEFAULTS.shipDays.indexOf(Number(input.value)) !== -1; });
-    form.querySelectorAll('input[name="deliver"]').forEach(input => { input.checked = E.DEFAULTS.deliveryDays.indexOf(Number(input.value)) !== -1; });
-    let zone = '';
-    try {
-      zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    } catch {
-      zone = '';
-    }
-    field('holidays').value = guessCalendar(zone);
+  const shipping = startFields(form, render);
+  setNow();
+  $('order-now').addEventListener('click', () => {
     setNow();
-
-    form.addEventListener('input', render);
-    form.addEventListener('change', event => {
-      if (/^(proc|transit)-/.test(event.target.name)) tidyNumber(event.target);
-      render();
-    });
-    form.addEventListener('submit', event => event.preventDefault());
-    $('order-now').addEventListener('click', () => {
-      setNow();
-      render();
-    });
-    $('closed-add').addEventListener('click', addClosed);
-    field('closed-date').addEventListener('keydown', event => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        addClosed();
-      }
-    });
-    $('closed-list').addEventListener('click', event => {
-      const button = event.target.closest('button[data-iso]');
-      if (!button) return;
-      closed.delete(button.dataset.iso);
-      renderClosed();
-      render();
-      field('closed-date').focus();
-    });
-    $('calc-js').hidden = true;
-    $('calc-wrap').hidden = false;
     render();
-  }
-
-  start();
+  });
+  $('calc-js').hidden = true;
+  $('calc-wrap').hidden = false;
+  render();
 })();
