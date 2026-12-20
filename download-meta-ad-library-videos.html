@@ -13,6 +13,9 @@
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>Download videos and images from Meta (Facebook) Ad Library</title>
 <meta name="description" content="Meta Ad Library has no download button. How to save an ad's video or image by hand, and how to do it in one click, in HD, carousels included.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/download-meta-ad-library-videos.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/como-baixar-video-da-biblioteca-de-anuncios.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/download-meta-ad-library-videos.html">
 <link rel="canonical" href="https://tabfinch.com/download-meta-ad-library-videos.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
@@ -49,7 +52,7 @@
 
 <h1>How to download videos and images from Meta (Facebook) Ad Library</h1>
 <p class="lead">Meta Ad Library shows every active ad on Facebook and Instagram, but it has no download button. Here is how to save an ad’s creative by hand, and how to do it in one click.</p>
-<p class="muted">Updated 19 December 2026. By Tabfinch, the maker of AdPluck (method 2).</p>
+<p class="muted">Updated 19 December 2026. By Tabfinch, the maker of AdPluck (method 2). <a href="como-baixar-video-da-biblioteca-de-anuncios.html" hreflang="pt-BR" lang="pt-BR">Em português</a></p>
 
 <h2>1. By hand, with the browser’s developer tools</h2>
 <ol>
@@ -128,6 +131,7 @@
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
         <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li><a href="download-meta-ad-library-videos.html" aria-current="page">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
         <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
         <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
         <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
@@ -211,7 +215,7 @@
       if (!navigator.share) return;
       event.preventDefault();
       const name = link.dataset.shareTitle;
-      navigator.share({ title: name, text: `${name}, to install on my computer`, url: link.dataset.share })
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
         .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
     });
   }
