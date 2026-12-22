@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=fafdb8835f">
-<link rel="icon" href="favicon-96.png?v=f57745f57e" type="image/png" sizes="96x96">
-<link rel="icon" href="favicon.svg?v=f57745f57e" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=f57745f57e" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=f57745f57e">
+<link rel="stylesheet" href="style.css?v=5fa70f75e1">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
-<title>Find long-running Meta Ad Library ads and export them to CSV</title>
-<meta name="description" content="Meta Ad Library does not show spend, but how long an ad has been running is a good signal of what works. How to find those ads and get them into a spreadsheet.">
+<title>How to find long-running ads in Meta (Facebook) Ad Library</title>
+<meta name="description" content="One filter in Meta Ad Library hides every ad that started after a date you pick. How to use it, what 543 US ads say about the 30-day rule, and CSV export.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/meta-ad-library-long-running-ads-csv.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/anuncios-escalados-biblioteca-de-anuncios.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/meta-ad-library-long-running-ads-csv.html">
 <link rel="canonical" href="https://tabfinch.com/meta-ad-library-long-running-ads-csv.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/meta-ad-library-long-running-ads-csv.html">
-<meta property="og:title" content="Find long-running Meta Ad Library ads and export them to CSV">
-<meta property="og:description" content="Meta Ad Library does not show spend, but how long an ad has been running is a good signal of what works. How to find those ads and get them into a spreadsheet.">
+<meta property="og:title" content="How to find long-running ads in Meta (Facebook) Ad Library">
+<meta property="og:description" content="One filter in Meta Ad Library hides every ad that started after a date you pick. How to use it, what 543 US ads say about the 30-day rule, and CSV export.">
 <meta property="og:image" content="https://tabfinch.com/img/og/meta-ad-library-long-running-ads-csv.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +30,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/meta-ad-library-long-running-ads-csv.png">
 <meta name="twitter:image:alt" content="A CSV file exported by AdPluck: advertisers and the number of days each ad has run.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is days running the same as profitable?","acceptedAnswer":{"@type":"Answer","text":"Not always: some advertisers forget ads, and big brands keep awareness ads running. Treat it as a shortlist, then judge the creative and the offer."}},{"@type":"Question","name":"Where does the data go?","acceptedAnswer":{"@type":"Answer","text":"Nowhere but your computer. AdPluck reads the ads the library already shows you (for EU reach it asks the library for the same public data), and the CSV is saved to your Downloads folder."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"AdPluck","item":"https://tabfinch.com/adpluck.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/meta-ad-library-long-running-ads-csv.html"}]},{"@type":"Article","headline":"How to find long-running ads in Meta Ad Library and export them to CSV","description":"Meta Ad Library does not show spend, but how long an ad has been running is a good signal of what works. How to find those ads and get them into a spreadsheet.","image":["https://tabfinch.com/img/og/meta-ad-library-long-running-ads-csv.png"],"datePublished":"2026-11-28","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/meta-ad-library-long-running-ads-csv.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"AdPluck","item":"https://tabfinch.com/adpluck.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/meta-ad-library-long-running-ads-csv.html"}]},{"@type":"Article","headline":"How to find long-running ads in Meta Ad Library and export them to CSV","description":"One filter in Meta Ad Library hides every ad that started after a date you pick. How to use it, what 543 US ads say about the 30-day rule, and CSV export.","image":["https://tabfinch.com/img/og/meta-ad-library-long-running-ads-csv.png"],"datePublished":"2026-11-28","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/meta-ad-library-long-running-ads-csv.html"}]}</script>
 </head>
 <body data-product="adpluck">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,18 +50,31 @@
 <ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="adpluck.html">AdPluck</a></li><li aria-current="page">Guide</li></ol>
 
 <h1>How to find long-running ads in Meta Ad Library and export them to CSV</h1>
-<p class="lead">Meta Ad Library does not show spend or results for ordinary ads, but it shows when each ad started. An ad that keeps running is usually an ad that makes money, so the start date is the best free signal you have. Here is how to use it, and how to get the ads into a spreadsheet.</p>
-<p class="muted">Updated 3 December 2026. By Tabfinch, the maker of AdPluck, which the second half of this page uses.</p>
+<p class="lead">Meta Ad Library does not show spend or results for ordinary ads, but it shows when each ad started. An ad that keeps running is usually an ad that makes money, so the start date is the best free signal you have. The library cannot list the oldest ads first, but one of its filters hides every ad that started after a date you choose. Here is how to use it, and how to get the ads into a spreadsheet.</p>
+<p class="muted">Updated 22 December 2026. By Tabfinch, the maker of AdPluck, which the second half of this page uses. <a href="anuncios-escalados-biblioteca-de-anuncios.html" hreflang="pt-BR" lang="pt-BR">Em português</a></p>
 
 <h2>Find the ads that keep running</h2>
 <ol>
 <li>Open Meta Ad Library, pick a country and <strong>All ads</strong>, and search for a competitor or a phrase from your niche. Put a phrase in quotes for exact matches.</li>
-<li>Keep <strong>Active ads</strong> selected: an ad still running after weeks is the interesting kind.</li>
-<li>Read the <strong>Started running on</strong> date on each card. Ads live for 30 days or more go on your shortlist; new ones show what the advertiser is testing.</li>
+<li>Open <strong>Filters</strong> and keep <strong>Active status</strong> on <strong>Active ads</strong>.</li>
+<li>Under <strong>Impressions by date</strong>, fill in only the <strong>To</strong> field, with a date three months ago, and apply the filter. What is left are ads that were already being shown by that date and are still active today.</li>
+<li>Read the <strong>Started running on</strong> date on each card to see how old each one is.</li>
 <li>Open ads marked <strong>multiple versions</strong>: comparing the versions shows which hooks and visuals they are testing.</li>
 <li>Click through to the landing page. The offer behind an ad is often what makes it work.</li>
 </ol>
-<p>By hand this means doing date arithmetic on every card and copying details into a sheet one ad at a time.</p>
+<figure><img class="ui ui-wide" src="files/meta-ad-library-long-running-ads-csv/date-filter-half.webp" srcset="files/meta-ad-library-long-running-ads-csv/date-filter-half.webp 600w, files/meta-ad-library-long-running-ads-csv/date-filter.webp 1200w" sizes="(max-width: 1000px) 92vw, 608px" width="600" height="202" alt="The Filters window of Meta Ad Library: Active status set to Active ads and, under Impressions by date, the To field set to September 22, 2026." loading="lazy"><figcaption>The To field does the work. Leave From as the library fills it in.</figcaption></figure>
+<p>We tried the date filter on 22 December 2026 in nine searches for the United States, Brazil and Mexico. Of the 549 ads we read, none had started after the date we set. You can also add <code>&amp;start_date[max]=2026-09-23</code> to the end of the address of a search without this filter, with your own date, and bookmark it. The date stays fixed, so update it now and then. The filter says nothing about the time in between: an ad may have been paused for a while.</p>
+
+<h2>Why 30 days is too low a bar</h2>
+<p>“If it has run for 30 days, it works” is the usual rule. On the same day we read the first 543 active ads, from 302 advertisers, in six US searches (free shipping, dog, skincare, online course, supplement and jewelry), in the library’s own order:</p>
+<table>
+<tr><th>Signal</th><th>Ads</th><th>Share</th></tr>
+<tr><td>running for 30 days or more</td><td>490 of 543</td><td>90%</td></tr>
+<tr><td>running for 90 days or more</td><td>331 of 543</td><td>61%</td></tr>
+<tr><td>5 or more ads with the same creative and text</td><td>23 of 543</td><td>4%</td></tr>
+</table>
+<p>Half of them had been running for 131 days or longer. The library puts ads with the most impressions first, so nearly everything near the top is already a month old. To tell ads apart, set the bar at 90 days or more, and look for the line “ads use this creative and text”: an advertiser who copies a creative into five ads is often putting more money behind it, though it can also be an audience test.</p>
+<p>By hand this still means date arithmetic on every card and copying details into a sheet one ad at a time.</p>
 
 <h2>Let the browser do the counting and the copying</h2>
 <p>AdPluck works on Meta Ad Library pages and adds:</p>
@@ -128,6 +144,9 @@
         <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
         <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
         <li><a href="meta-ad-library-long-running-ads-csv.html" aria-current="page">Long-running ads to CSV</a></li>
         <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
         <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
