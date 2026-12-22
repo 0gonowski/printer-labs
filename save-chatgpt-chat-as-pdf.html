@@ -13,6 +13,10 @@
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>Save a ChatGPT chat as PDF without cut tables or missing messages</title>
 <meta name="description" content="Printing ChatGPT to PDF cuts code, splits tables and can drop the start of long chats. Five ways to save a chat as PDF, what each keeps, and a print view that keeps the whole chat.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/save-chatgpt-chat-as-pdf.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/exportar-conversa-chatgpt.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/chatgpt-chat-exportieren.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/save-chatgpt-chat-as-pdf.html">
 <link rel="canonical" href="https://tabfinch.com/save-chatgpt-chat-as-pdf.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
@@ -27,7 +31,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/save-chatgpt-chat-as-pdf.png">
 <meta name="twitter:image:alt" content="A chat exported by DocShift, open in Word: the range formula is a real, editable Word equation.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can ChatGPT export a conversation to PDF?","acceptedAnswer":{"@type":"Answer","text":"Not with a button. You can print the page to PDF, paste answers into Word or Google Docs and save from there, ask ChatGPT to write a PDF, open the page in ChatGPT’s data export, or use an extension such as DocShift."}},{"@type":"Question","name":"Why is my ChatGPT PDF missing the start of the chat?","acceptedAnswer":{"@type":"Answer","text":"Printing captures only the messages the page has loaded. Scroll to the very top before printing, or use an export that reads the whole conversation, such as DocShift."}},{"@type":"Question","name":"Why are code blocks cut off in the PDF?","acceptedAnswer":{"@type":"Answer","text":"On the page, code blocks scroll sideways instead of wrapping, and the printer cuts what does not fit. DocShift’s print view wraps long lines so the whole code is on the page."}},{"@type":"Question","name":"How do I keep tables from splitting across pages?","acceptedAnswer":{"@type":"Answer","text":"When printing the page you cannot control it. In Word or Google Docs you can fix breaks by hand before saving as PDF. DocShift’s print view keeps each table, code block and picture on one page when it fits."}},{"@type":"Question","name":"Is the PDF export free?","acceptedAnswer":{"@type":"Answer","text":"Printing the page is free. DocShift gives you five Word or PDF exports a week for free; Pro removes the limit."}},{"@type":"Question","name":"Does DocShift send my chat anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It reads the chat in your browser with your own session, builds the document there and saves it to your computer. Nothing is uploaded."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/save-chatgpt-chat-as-pdf.html"}]},{"@type":"Article","headline":"How to save a ChatGPT chat as PDF without cut tables or missing messages","description":"Printing ChatGPT to PDF cuts code, splits tables and can drop the start of long chats. Five ways to save a chat as PDF, what each keeps, and a print view that keeps the whole chat.","image":["https://tabfinch.com/img/og/save-chatgpt-chat-as-pdf.png"],"datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-chatgpt-chat-as-pdf.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/save-chatgpt-chat-as-pdf.html"}]},{"@type":"Article","headline":"How to save a ChatGPT chat as PDF without cut tables or missing messages","description":"Printing ChatGPT to PDF cuts code, splits tables and can drop the start of long chats. Five ways to save a chat as PDF, what each keeps, and a print view that keeps the whole chat.","image":["https://tabfinch.com/img/og/save-chatgpt-chat-as-pdf.png"],"datePublished":"2026-12-14","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-chatgpt-chat-as-pdf.html"}]}</script>
 </head>
 <body data-product="docshift">
 <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +52,7 @@
 
 <h1>How to save a ChatGPT chat as PDF without cut tables or missing messages</h1>
 <p class="lead">ChatGPT has no button that saves a conversation as a PDF. Printing the page is the usual answer, and it is where the trouble starts: long code lines run off the page, tables break between pages, the sidebar sneaks in, and a long chat can lose its first messages. Here is what each way of saving a chat keeps, and a print view that keeps the whole chat.</p>
-<p class="muted">Updated 14 December 2026. By Tabfinch, the maker of DocShift (method 5).</p>
+<p class="muted">Updated 23 December 2026. By Tabfinch, the maker of DocShift (method 5). <a href="exportar-conversa-chatgpt.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="chatgpt-chat-exportieren.html" hreflang="de" lang="de">Auf Deutsch</a></p>
 
 <h2>Why printing the page goes wrong</h2>
 <p>Ctrl+P prints the web page, not the conversation. The page is built for scrolling on a screen: code blocks scroll sideways instead of wrapping, tables are as wide as the window, and page breaks fall wherever the layout happens to be when the printer cuts it. In a long chat, the page may also not hold every message at once, so the print starts where the loaded part starts. Every method below either works around the page or skips it.</p>
@@ -68,7 +72,7 @@
 <p>ChatGPT can write a PDF file itself when you ask it to put an answer or a summary into one. That suits a short report built from the chat. ChatGPT writes the document anew, so the text and layout may differ from the conversation, and long chats rarely fit in one request.</p>
 
 <h2>4. Use ChatGPT’s data export</h2>
-<p>In <strong>Settings → Data controls → Export data</strong>, ChatGPT e-mails you a download of all your conversations. The archive includes a <code>chat.html</code> page with every chat in plain form, which you can open and print. It is a backup of everything rather than one tidy document: you have to find your chat in it, and math and formatting are basic.</p>
+<p>In <strong>Settings → Data controls → Export data</strong>, ChatGPT prepares a ZIP of all your conversations and sends you a link by e-mail or text message. OpenAI says that can take up to 7 days, and the link works for 24 hours. Unpack the ZIP and open <code>index.html</code> in a browser (<code>chat.html</code> in older exports) to read and search your chats. It is a backup of everything rather than one tidy document: you have to find your chat in it, and math and formatting are basic.</p>
 
 <h2>The methods side by side</h2>
 <table>
@@ -168,6 +172,9 @@
         <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html" aria-current="page">Save a ChatGPT chat as PDF</a></li>
         <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
         <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
         <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
         <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
