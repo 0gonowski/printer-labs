@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1bf81d787f">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Meta広告ライブラリの動画をダウンロード・保存する方法（HD）</title>
+<meta name="description" content="Meta（Facebook）広告ライブラリにはダウンロードボタンがありません。ブラウザだけで動画をHD画質で保存する手順、画像を元のサイズで保存する方法、1クリックで保存する拡張機能、見れないときの確認点をまとめました。">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/download-meta-ad-library-videos.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/como-baixar-video-da-biblioteca-de-anuncios.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/descargar-videos-biblioteca-de-anuncios.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/facebook-werbebibliothek-video-download.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/telecharger-video-bibliotheque-publicitaire-facebook.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/scaricare-video-libreria-inserzioni-facebook.html">
+<link rel="alternate" hreflang="tr" href="https://tabfinch.com/facebook-reklam-kutuphanesi-video-indirme.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/meta-ad-library-video-download-ko.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/tai-video-thu-vien-quang-cao-facebook.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/meta-ad-library-video-download-ja.html">
+<link rel="alternate" hreflang="id" href="https://tabfinch.com/cara-download-video-ads-library.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/download-meta-ad-library-videos.html">
+<style>
+/* The comparison fits a phone's width, so that its last column is not hidden past the edge; the smallest phones scroll it. */
+@media (min-width: 351px) and (max-width: 620px) { .prose table { display: table; } }
+@media (max-width: 620px) { .prose table { font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+.prose td:nth-child(2) { white-space: nowrap; } /* Japanese text may break anywhere: not inside a size */
+</style>
+<link rel="canonical" href="https://tabfinch.com/meta-ad-library-video-download-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/meta-ad-library-video-download-ja.html">
+<meta property="og:title" content="Meta広告ライブラリの動画をダウンロード・保存する方法（HD）">
+<meta property="og:description" content="Meta（Facebook）広告ライブラリにはダウンロードボタンがありません。ブラウザだけで動画をHD画質で保存する手順、画像を元のサイズで保存する方法、1クリックで保存する拡張機能、見れないときの確認点をまとめました。">
+<meta property="og:image" content="https://tabfinch.com/img/og/meta-ad-library-video-download-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meta広告ライブラリの広告に表示された AdPluck のツールバー：ダウンロードボタン、掲載日数、テキストのコピーと保存のボタン。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/meta-ad-library-video-download-ja.png">
+<meta name="twitter:image:alt" content="Meta広告ライブラリの広告に表示された AdPluck のツールバー：ダウンロードボタン、掲載日数、テキストのコピーと保存のボタン。">
+<meta property="og:locale" content="ja_JP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Facebook のアカウントがなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。広告ライブラリは誰でも見られ、AdPluck もログインなしで動きます。Meta がログインを求めるのは、広告を報告するときと、成人向けの内容を見るときだけです。"}},{"@type":"Question","name":"保存した広告を自分の広告に使ってもいいですか？","acceptedAnswer":{"@type":"Answer","text":"広告の動画や画像は、多くの場合、著作権で保護されています。テキストも保護の対象になることがあります。調査や参考のために使い、転載したり自分の広告に使ったりする前に、権利者の許可を得てください。"}},{"@type":"Question","name":"広告のリンクしかありません。それでも保存できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。パソコンでリンクを開き、動画は方法1、画像は方法2で保存します。AdPluck を使う場合は、リンクからではなく検索結果から始めてください。広告主の名前で検索してページを選ぶと、一覧の広告ごとに［ダウンロード］ボタンが表示されます。"}},{"@type":"Question","name":"Instagram の広告も保存できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。同じ広告ライブラリに載っています。 ［フィルター］→［プラットフォーム］ で Instagram だけに絞り込めます。"}},{"@type":"Question","name":"AdPluck は Meta の製品ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。AdPluck は Tabfinch が開発したもので、Meta とは関係ありません。動くのは広告ライブラリのページだけです。保存したものは、お使いのパソコンに残ります。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"AdPluck で Meta広告ライブラリの広告をダウンロードする方法","description":"Meta広告ライブラリにはダウンロードボタンがありません。AdPluck は広告ごとにボタンを追加します。日本語字幕付きの英語の動画で、拡張機能を Chrome、Edge、Firefox に追加する方法、動画や画像を保存する方法、広告の掲載日数の見方、複数の広告をまとめて保存する方法を紹介します。","embedUrl":"https://www.youtube.com/embed/2FHEu53VYhQ","thumbnailUrl":["https://tabfinch.com/film/adpluck.webp"],"uploadDate":"2026-12-19T09:00:00+01:00","duration":"PT1M18S","contentUrl":"https://tabfinch.com/film/adpluck.mp4"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"AdPluck","item":"https://tabfinch.com/adpluck.html"},{"@type":"ListItem","position":3,"name":"ガイド","item":"https://tabfinch.com/meta-ad-library-video-download-ja.html"}]},{"@type":"Article","headline":"Meta広告ライブラリの動画・画像をダウンロードする方法","description":"Meta（Facebook）広告ライブラリにはダウンロードボタンがありません。ブラウザだけで動画をHD画質で保存する手順、画像を元のサイズで保存する方法、1クリックで保存する拡張機能、見れないときの確認点をまとめました。","image":["https://tabfinch.com/img/og/meta-ad-library-video-download-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/meta-ad-library-video-download-ja.html","inLanguage":"ja"}]}</script>
+</head>
+<body data-product="adpluck">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">サポート</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/meta-ad-library-video-download-ja.html" data-share-title="AdPluck" data-share-text="AdPluck（パソコンに入れる拡張機能）" href="mailto:?subject=AdPluck%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fmeta-ad-library-video-download-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html" aria-current="true"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">拡張機能</a></li><li><a href="adpluck.html">AdPluck</a></li><li aria-current="page">ガイド</li></ol>
+
+<h1>Meta広告ライブラリの動画・画像をダウンロードする方法</h1>
+<p class="lead">Meta広告ライブラリ（Facebook 広告ライブラリ）では、Facebook と Instagram に掲載中の広告を見られますが、ダウンロードボタンはありません。画像は右クリックで保存できます。動画は、ブラウザのデベロッパーツールを使えば HD 画質のまま保存できます。ボタンを追加する拡張機能を使う方法もあります。</p>
+<p class="muted">2026年12月23日更新。執筆：Tabfinch（方法3で紹介する AdPluck の開発元）。ほかの言語：<a href="download-meta-ad-library-videos.html" hreflang="en" lang="en">English</a>&nbsp;· <a href="cara-download-video-ads-library.html" hreflang="id" lang="id">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="facebook-werbebibliothek-video-download.html" hreflang="de" lang="de">Deutsch</a>&nbsp;· <a href="descargar-videos-biblioteca-de-anuncios.html" hreflang="es" lang="es">Español</a>&nbsp;· <a href="telecharger-video-bibliotheque-publicitaire-facebook.html" hreflang="fr" lang="fr">Français</a>&nbsp;· <a href="scaricare-video-libreria-inserzioni-facebook.html" hreflang="it" lang="it">Italiano</a>&nbsp;· <a href="como-baixar-video-da-biblioteca-de-anuncios.html" hreflang="pt-BR" lang="pt-BR">Português</a>&nbsp;· <a href="tai-video-thu-vien-quang-cao-facebook.html" hreflang="vi" lang="vi">Tiếng&nbsp;Việt</a>&nbsp;· <a href="facebook-reklam-kutuphanesi-video-indirme.html" hreflang="tr" lang="tr">Türkçe</a>&nbsp;· <a href="meta-ad-library-video-download-ko.html" hreflang="ko" lang="ko">한국어</a></p>
+<nav class="toc" aria-label="目次">
+<p>目次</p>
+<ul>
+<li><a href="#which">どの方法を選ぶか</a></li>
+<li><a href="#login">ログインは必要か</a></li>
+<li><a href="#browser">1. ブラウザで HD 保存</a></li>
+<li><a href="#original">2. 画像を元のサイズで保存</a></li>
+<li><a href="#extension">3. 1クリックで保存</a></li>
+<li><a href="#list">まとめて保存・CSV</a></li>
+<li><a href="#competitors">競合の広告を調べる</a></li>
+<li><a href="#reach">リーチと広告費</a></li>
+<li><a href="#phone">スマホの場合</a></li>
+<li><a href="#not-showing">見れないとき</a></li>
+<li><a href="#problems">保存できないとき</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ul>
+</nav>
+
+<h2 id="which">どの方法を選ぶか</h2>
+<p>動画が1本だけなら、ブラウザで十分です。1分ほどで終わり、インストールも不要です。画像1枚なら右クリックで済みます。画像を元のサイズで保存したいときは、ページのソースから URL を探します。広告をよく保存するなら拡張機能が便利です。最も大きいサイズですぐに保存でき、ファイル名には広告主とライブラリ ID が自動で入ります。複数の広告をまとめて保存することもできます。</p>
+<table>
+<thead><tr><th scope="col">方法</th><th scope="col">縦型動画</th><th scope="col">画像</th><th scope="col">複数の広告</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. ブラウザ</th><td>720&nbsp;×&nbsp;1280</td><td>最大600&nbsp;px</td><td>1件ずつ</td></tr>
+<tr><th scope="row">2. ページのソース</th><td>720&nbsp;×&nbsp;1280</td><td>元のサイズ</td><td>1件ずつ</td></tr>
+<tr><th scope="row">3. AdPluck</th><td>720&nbsp;×&nbsp;1280</td><td>元のサイズ</td><td>まとめて（無料は10件まで）</td></tr>
+</tbody>
+</table>
+<p class="meta">2026年12月23日に、日本を対象に3つのキーワードで検索し、動画48本と画像48枚のサイズを測りました。動画の欄は最も多かったサイズです。48本すべてに HD 版がありました。画像は48枚のうち40枚で、ページに表示されているものより大きい元画像があり、35枚は長辺が1,000&nbsp;px 以上でした。</p>
+
+<h2 id="login">広告ライブラリの開き方（ログイン不要）</h2>
+<p>URL は <strong>facebook.com/ads/library</strong> です。誰でも見られるページで、アカウントもログインも必要ありません。Facebook や Instagram だけでなく、Messenger や Threads など、Meta のほかのサービスに掲載された広告も検索できます。</p>
+<p>まず国を選び、次に<strong>［すべての広告］</strong>を選んでから検索します。特定の企業を調べるときは、検索欄に名前を入力し、下に出る候補の<strong>［広告主］</strong>からその企業を選びます。その企業がその国で掲載中の広告が一覧で表示されます。キーワードで検索した場合は、広告主に関係なく、その言葉を含む広告が表示されます。</p>
+
+<h2 id="browser">1. ブラウザで HD 画質のまま保存する</h2>
+<p><strong>画像：</strong>画像を右クリックし、<strong>［名前を付けて画像を保存…］</strong>を選びます。保存されるのはページに表示されているサイズで、長辺は最大600&nbsp;px です。</p>
+<p><strong>動画：</strong>右クリックでは保存できません。動画の上に透明なレイヤーが重なっているため、Chrome のメニューに<strong>［名前を付けて動画を保存…］</strong>が出ないからです。<strong>［動画のURLを表示］</strong>を選ぶと書いている記事もありますが、広告ライブラリにこの項目はありません（2026年12月23日、ログインせずに確認）。次の手順で保存します。</p>
+<ol>
+<li>パソコンで広告ライブラリの広告を探すか、広告のリンクを開きます。<strong>F12</strong>（Mac は <strong>Option+Command+I</strong>）を押すか、ページを右クリックして<strong>［検証］</strong>を選びます。<strong>［Network］</strong>（日本語表示では<strong>［ネットワーク］</strong>）タブを開き、フィルタで<strong>［Media］</strong>（<strong>［メディア］</strong>）を選びます。</li>
+<li>動画を再生します。次に、Network タブの左上にある丸に斜線のアイコンをクリックして、一覧をいったん消去します。ほかの広告の動画が混ざっていることがあるためです。</li>
+<li>動画にカーソルを合わせ、歯車のアイコンをクリックして<strong>［画質］</strong>、<strong>［hd］</strong>の順に選びます。動画は必ず sd（多くは 360&nbsp;×&nbsp;640）で再生が始まります。hd に切り替えると、一覧のいちばん下に新しい行が出ます。同じ名前の行がいくつか並ぶこともありますが、どれも目的の動画の HD 版です。</li>
+<li>いちばん下の行を右クリックし、<strong>［Open in new tab］</strong>（<strong>［新しいタブで開く］</strong>）を選びます。</li>
+<li>新しいタブで動画を右クリックし、<strong>［名前を付けて動画を保存…］</strong>を選びます。</li>
+</ol>
+<p>12月23日に、日本で掲載中の動画広告5本をログインせずに試したところ、5本とも hd を選んだ時点で大きいファイルが一覧に出ました。カルーセル広告では、カードごとに同じ手順を繰り返します。一覧が空のままのときは、デベロッパーツールを開いたままページを再読み込みし、手順2からやり直してください。</p>
+
+<h2 id="original">2. 画像を元のサイズで保存する（ページのソース）</h2>
+<p>広告ライブラリの画像の多くには、表示されているものより大きい版があります。その URL はページのソースに書かれています。</p>
+<ol>
+<li>広告の<strong>［⋯］</strong>メニューから<strong>［広告リンクをコピー］</strong>を選び、コピーしたリンクを新しいタブで開きます。</li>
+<li><strong>Ctrl+U</strong>（Mac は <strong>Option+Command+U</strong>）を押してページのソースを開き、左上の<strong>［行を折り返す］</strong>にチェックを入れます。</li>
+<li><strong>Ctrl+F</strong>（Mac は <strong>Command+F</strong>）で <code>"original_image_url"</code> を引用符ごと検索し、<strong>Shift+Enter</strong> を押します。最後の検索結果に移動します。それが目的の広告です。手前の結果は、同じ広告主の別の広告のことがあります。</li>
+<li>そのすぐ後ろに、<code>https:</code> で始まる400文字ほどの URL があります。<code>h</code> の直前をクリックし、Shift キーを押したまま、URL を閉じる引用符の直前をクリックします。選択した部分をコピーします。</li>
+<li>テキストエディタに貼り付け、<code>\/</code> をすべて <code>/</code> に置き換えます。置き換えないと開けません。</li>
+<li>直した URL をブラウザで開き、右クリックで保存します。</li>
+</ol>
+<p>URL を探すのが面倒なら、ページのソースをすべてコピーして、無料のオンラインツール <a href="facebook-ad-library-video-downloader.html" hreflang="en" lang="en">Facebook Ad Library Video Downloader</a>（英語）に貼り付けてください。広告の動画と画像を見つけ、最も大きいサイズで保存します。私たちが作ったツールで、拡張機能は不要です。</p>
+<p>カルーセル広告や複数のバージョンがある広告では、最後のいくつかの結果がどれもその広告のものです。Shift+Enter を続けて押し、後ろから順に確認します。プレーヤーに歯車が見当たらないときは、動画もこの方法で保存できます。<code>"video_hd_url"</code> を同じように引用符ごと検索し、最後の結果に移動します。動画の URL は1,000文字を超えることがあり、<code>\u0025</code> が含まれていたら <code>%</code> に置き換えます。URL の代わりに <code>null</code> と書かれていれば、小さい版しかありません。その場合は <code>"video_sd_url"</code> を検索します。</p>
+
+<h2 id="extension">3. 1クリックで保存する拡張機能 AdPluck</h2>
+<p>AdPluck は、広告ライブラリの検索結果に並ぶ広告の上に、ツールバーを1つずつ追加します。<strong>［ダウンロード］</strong>を押すと、動画や画像を広告ライブラリにある最も大きいサイズで保存します。カルーセル広告なら、すべてのカードを保存します。</p>
+<figure><picture><source media="(max-width: 600px)" srcset="files/meta-ad-library-video-download-ja/download-phone-half.webp 368w, files/meta-ad-library-video-download-ja/download-phone.webp 736w" sizes="92vw" width="368" height="582"><img class="ui ui-wide" src="files/meta-ad-library-video-download-ja/download-half.webp" srcset="files/meta-ad-library-video-download-ja/download-half.webp 728w, files/meta-ad-library-video-download-ja/download.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="582" alt="広告ライブラリに並んだ2つの広告。それぞれの上に AdPluck のツールバーがあり、［ダウンロード］ボタン、掲載日数（デスクランプの動画は138日、ランニングシューズの画像は40日）、テキストのコピー、保存、ウォッチのボタンが並ぶ。" loading="lazy"></picture><figcaption>広告ライブラリに表示された AdPluck のツールバー。広告は架空のものです。</figcaption></figure>
+<p>ファイルは「ダウンロード」フォルダの中の AdPluck フォルダに入ります。ファイル名に広告主とライブラリ ID が付くので、数週間後でも元の広告を探せます。ツールバーには広告の掲載日数も表示され、広告のテキストをコピーするボタンもあります。</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>AdPluck を Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>AdPluck を Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>AdPluck を Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>AdPluck を Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>AdPluck を Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>AdPluck を Firefox に追加</span></a><p class="touch-note">拡張機能は、パソコンの Chrome、Edge、Brave、Firefox にインストールします。</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/meta-ad-library-video-download-ja.html" data-share-title="AdPluck" data-share-text="AdPluck（パソコンに入れる拡張機能）" href="mailto:?subject=AdPluck%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fmeta-ad-library-video-download-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div><span class="muted">1件ずつのダウンロードは無料、回数制限もアカウント登録もなし</span></div>
+<figure><div class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="film/adpluck.webp" aria-label="AdPluck で Meta広告ライブラリの広告をダウンロードする方法" onplay="this.parentNode.classList.add('started')"><source src="film/adpluck.mp4" type="video/mp4"><track kind="captions" src="film/adpluck.ja.vtt" srclang="ja" label="日本語" default><track kind="captions" src="film/adpluck.vtt" srclang="en" label="English"></video></div><figcaption>インストールから、保存した広告のフォルダを開くまでを78秒で紹介しています。英語の動画で、日本語字幕付きです。動画の中のボタンは英語ですが、実際にはブラウザの言語で表示されます。広告は架空のものです。</figcaption></figure>
+
+<h2 id="list">複数の広告をまとめて保存し、CSV に書き出す</h2>
+<p>右下の AdPluck パネルでは、読み込み済みの広告のうち、フィルターに合うものだけを対象に、並べ替え・保存・書き出しができます。もっと読み込むには、ページを下にスクロールするか、<strong>［さらに広告を読み込む］</strong>を押します（無料は60件まで）。<strong>［すべてダウンロード］</strong>は一覧の最初の10件を無料で保存し、Pro なら全件を保存します。<strong>［CSVをエクスポート］</strong>で、広告主、開始日、掲載日数、テキスト、リンク先、画像と動画の URL をまとめた表を作れます。無料版の表に入るのは最初の25件です。</p>
+<figure><picture><source media="(max-width: 600px)" srcset="files/meta-ad-library-video-download-ja/panel-phone-half.webp 320w, files/meta-ad-library-video-download-ja/panel-phone.webp 640w" sizes="86vw" width="320" height="437"><img class="ui ui-wide" src="files/meta-ad-library-video-download-ja/panel-half.webp" srcset="files/meta-ad-library-video-download-ja/panel-half.webp 736w, files/meta-ad-library-video-download-ja/panel.webp 1472w" sizes="(max-width: 1000px) 92vw, 608px" width="736" height="523" alt="140件の広告を読み込んだ広告ライブラリに重なる AdPluck パネル。並べ替え、最低掲載日数、バージョン数、メディア、広告を隠すチェックボックスと、CSVをエクスポート、JSONをエクスポート、すべてダウンロード、スワイプファイルを開く、広告主レポートのボタン。" loading="lazy"></picture><figcaption>AdPluck パネルの上部。掲載期間が長い順に並べ替えています。広告は架空のものです。</figcaption></figure>
+<p>表を使うときの注意点が2つあります。</p>
+<ul>
+<li><strong>ライブラリ ID の末尾が 0 になる。</strong>Excel が保持できる数字は15桁までで、ライブラリ ID はそれより長いことがよくあります。正しい ID は <code>ad_library_url</code> 列のリンクに入っています。</li>
+<li><strong>画像と動画の URL には期限がある。</strong>数日たつと開けなくなります。残しておきたい広告は、ファイルとして保存してください。</li>
+</ul>
+
+<h2 id="competitors">競合の広告を調べる：長く掲載されている広告から見る</h2>
+<p>広告ライブラリでは売上や成果は分かりません。手がかりになるのは掲載期間です。成果の出ない広告に何か月も払い続ける広告主は少ないので、長く掲載されている広告は効果が出ている可能性が高いと考えられます。ただし確証ではありません。大きなブランドなら、成果の弱い広告を長く出し続けることもあります。</p>
+<ul>
+<li><strong>新しい広告を除く。</strong><strong>［フィルター］</strong>を開き、いちばん下の<strong>［日付別インプレッション］</strong>で、<strong>［終了日］</strong>に3か月前の日付を入れます。カレンダーがボタンに重なるときは、ウィンドウの何もない所をクリックします。それから<strong>［フィルター2件を適用］</strong>を押します（数字は、オンになっているフィルターの数で変わります）。その日までに表示されたことがあり、今も掲載中の広告だけが残ります。「送料無料」の検索では、12月23日の時点で5万件以上だった結果が約5,100件に減りました。</li>
+<li><strong>掲載期間で並べ替える。</strong>広告ライブラリの<strong>［並び替え］</strong>にあるのは、<strong>［インプレッション: 高い順］</strong>と<strong>［新しい順］</strong>だけです。AdPluck は広告ごとに掲載日数を表示し、パネルでは読み込んだ広告を<strong>［掲載期間が長い順］</strong>に並べ替えたり、<strong>［最低掲載日数］</strong>で30日、60日、90日に満たない広告を隠したりできます。どちらも無料です。</li>
+<li><strong>競合1社に絞る。</strong>検索欄に企業名を入力し、候補の<strong>［広告主］</strong>から選ぶと、その企業の広告だけが表示されます。</li>
+<li><strong>多くの広告で使われているクリエイティブを探す。</strong>「広告3件がこのクリエイティブとテキストを使用」のような表示が目印です。広告主がそのクリエイティブに予算を集中させているのかもしれません。これも手がかりの1つにすぎません。AdPluck の<strong>［バージョンが多い順］</strong>を選ぶと、こうした広告が上に来ます。</li>
+<li><strong>キーワードを重ねて絞り込む。</strong>「送料無料」に商品名を足した「送料無料 マットレス」は、約570件でした。</li>
+</ul>
+<figure><img class="ui ui-wide" src="files/meta-ad-library-video-download-ja/filter-half.webp" srcset="files/meta-ad-library-video-download-ja/filter-half.webp 600w, files/meta-ad-library-video-download-ja/filter.webp 1200w" sizes="(max-width: 1000px) 92vw, 608px" width="600" height="202" alt="広告ライブラリのフィルター画面。オンラインのステータスは「アクティブな広告」、日付別インプレッションの終了日は2026年9月22日。" loading="lazy"><figcaption>変えるのは「終了日」だけです。「開始日」はそのままでかまいません。</figcaption></figure>
+<p>「30日以上掲載されている広告を見るとよい」とよく言われますが、上位の結果ではあまり絞り込めません。広告ライブラリは、インプレッションの多い広告から順に表示するからです。「送料無料」「マットレス」「スキンケア」で検索して最初に出た広告353件のうち、270件が30日以上、166件が90日以上掲載されていました。</p>
+<p>参考にしたい広告は、見つけたときに保存しておきましょう。日本だけで掲載された広告は、終了すると広告ライブラリから消えます。</p>
+
+<h2 id="reach">リーチと広告費</h2>
+<p>Meta がリーチを公開しているのは、EU と英国で表示された広告と、ブラジルの新しい広告だけです。日本だけで掲載された広告にはありません。上の353件のうち、リーチの情報があったのは5件でした。EU で販売している場合や、EU の競合を調べる場合は、国をドイツなどに変え、<strong>［すべての広告］</strong>を選び直して検索します。<strong>［広告の詳細を見る］</strong>をクリックし、<strong>［場所別の追加情報］</strong>を開いて<strong>［リーチ］</strong>まで進みます。数字は EU 全体の推定値で、その下の表に国、年齢、性別ごとの内訳があります。複数の広告が同じクリエイティブを使っている場合は、ボタンの名前が<strong>［概要詳細を見る］</strong>になります。その場合は、先に一覧から広告を1つ選んでください。</p>
+<p>広告費が表示されるのは、社会問題、選挙、政治に関する広告だけです。AdPluck は EU でのリーチを広告の上に直接表示します。検索ごとに最初の10件と、詳細を開いた広告は無料で、Pro ではすべての広告に表示します。</p>
+
+<h2 id="phone">スマホの場合</h2>
+<p>AdPluck もデベロッパーツールも、パソコンでしか使えません。スマホでは、画像は長押しで保存できます。動画は、スマホでも透明なレイヤーが重なっているため、長押しでは保存できません。広告の<strong>［⋯］</strong>メニューで<strong>［広告リンクをコピー］</strong>を選んで自分あてに送り、パソコンで保存してください。</p>
+
+<h2 id="not-showing">広告ライブラリが見れない・検索できないとき</h2>
+<p><strong>ページが真っ白、読み込みが終わらない、またはエラーが表示されるとき。</strong>画面の表示だけでは原因が分からないので、上から順に確認してください。</p>
+<ol>
+<li>ページを再読み込みします。</li>
+<li>シークレット ウィンドウで開きます。URL に <code>/ads/</code> が含まれるため、広告ブロッカーがページの一部を隠すことがあります。シークレット ウィンドウでは、拡張機能は初期設定でオフになっています。そこで見られるなら、原因は広告ブロッカーなどの拡張機能かもしれません。</li>
+<li>右上のメニュー（☰）にある<strong>［システムステータス］</strong>を確認します。Meta 側の障害なら、復旧を待つしかありません。</li>
+</ol>
+<p><strong>ページは開くのに、検索できない、または広告が出ないとき。</strong></p>
+<ul>
+<li><strong>検索欄がグレーで入力できない。</strong>国を変えると、広告カテゴリの選択が外れます。国の隣の<strong>［広告カテゴリ］</strong>で<strong>［すべての広告］</strong>を選び直すと、検索できるようになります。</li>
+<li><strong>国が違う。</strong>広告ライブラリに出るのは、選んだ国で掲載された広告だけです。</li>
+<li><strong>ブランド名をキーワードとして検索した。</strong>広告のテキストに自社名を書かないブランドも多くあります。検索欄に名前を入力し、候補の<strong>［広告主］</strong>から選んでください。</li>
+<li><strong>フィルターが残っている。</strong>検索結果の上に<strong>［すべてクリア］</strong>が出ていれば、それを押すとすぐに外れます。<strong>［フィルター］</strong>の画面の中でクリアした場合は、隣の<strong>［フィルター0件を適用］</strong>も押してください。国の隣が<strong>［すべての広告］</strong>になっているかも確認してください。</li>
+<li><strong>掲載が終わっている。</strong>Meta は、EU と英国で掲載された広告と、ブラジルの新しい広告を最後の表示から1年間、政治広告を7年間保存します。それ以外の広告は、終了すると消えます。保存されている広告を見るには、<strong>［フィルター］</strong>の<strong>［オンラインのステータス］</strong>を<strong>［アクティブ・非アクティブ］</strong>にして適用します。</li>
+<li><strong>始まったばかりの広告。</strong>Meta によると、広告は最初に表示されてから24時間以内に広告ライブラリに載ります。</li>
+</ul>
+
+<h2 id="problems">うまく保存できないとき</h2>
+<ul>
+<li><strong>ソースからコピーした URL が開けない。</strong><code>\/</code> や <code>\u0025</code> が残っていないか確認します。数日前にコピーした URL なら、期限が切れている可能性が高いです。広告のページを再読み込みし、もう一度コピーしてください。</li>
+<li><strong>保存した動画が小さい。</strong>hd を選ぶ前からあった行を開いています。デベロッパーツールを開いたままページを再読み込みし、手順2からやり直してください。</li>
+<li><strong>画像に透かしが入っている。</strong>広告主が、広告ライブラリ用に透かしを設定していることがあります。Meta によると、実際に配信される広告には表示されません。</li>
+</ul>
+
+<h2 id="price">AdPluck の料金</h2>
+<p>1件ずつのダウンロード、掲載日数の表示、すべてのフィルター、掲載期間やバージョン数での並べ替えは、無料で制限なく使えます。Pro は月額 US$9.99、または US$49 の買い切りです。Pro では、読み込んだ広告をすべて保存・書き出しでき、検索ごとに1,000件まで自動で読み込めます（無料版は60件）。すべての広告で EU のリーチも確認できます。</p>
+
+<section>
+<h2 id="faq">よくある質問</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Facebook のアカウントがなくても使えますか？</summary>
+<div class="answer"><p>はい。広告ライブラリは誰でも見られ、AdPluck もログインなしで動きます。Meta がログインを求めるのは、広告を報告するときと、成人向けの内容を見るときだけです。</p></div>
+</details>
+<details>
+<summary>保存した広告を自分の広告に使ってもいいですか？</summary>
+<div class="answer"><p>広告の動画や画像は、多くの場合、著作権で保護されています。テキストも保護の対象になることがあります。調査や参考のために使い、転載したり自分の広告に使ったりする前に、権利者の許可を得てください。</p></div>
+</details>
+<details>
+<summary>広告のリンクしかありません。それでも保存できますか？</summary>
+<div class="answer"><p>はい。パソコンでリンクを開き、動画は方法1、画像は方法2で保存します。AdPluck を使う場合は、リンクからではなく検索結果から始めてください。広告主の名前で検索してページを選ぶと、一覧の広告ごとに［ダウンロード］ボタンが表示されます。</p></div>
+</details>
+<details>
+<summary>Instagram の広告も保存できますか？</summary>
+<div class="answer"><p>はい。同じ広告ライブラリに載っています。<strong>［フィルター］→［プラットフォーム］</strong>で Instagram だけに絞り込めます。</p></div>
+</details>
+<details>
+<summary>AdPluck は Meta の製品ですか？</summary>
+<div class="answer"><p>いいえ。AdPluck は Tabfinch が開発したもので、Meta とは関係ありません。動くのは広告ライブラリのページだけです。保存したものは、お使いのパソコンに残ります。</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">英語のガイド：<a href="meta-ad-library-long-running-ads-csv.html" hreflang="en" lang="en">How to find long-running ads in Meta Ad Library and export them to CSV</a> · <a href="facebook-ad-library-not-showing-ads.html" hreflang="en" lang="en">Facebook Ad Library not showing ads</a></p>
+
+</article>
+<aside class="guide-card" data-product="adpluck" aria-label="AdPluck">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/adpluck.png" alt="" width="32" height="32">AdPluck</p>
+    <p>Meta広告ライブラリに、ダウンロードボタン、掲載日数、CSV エクスポートを追加します。</p>
+    <p class="touch-note">拡張機能は、パソコンの Chrome、Edge、Brave、Firefox にインストールします。</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=meta-ad-library-video-download-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/meta-ad-library-video-download-ja.html" data-share-title="AdPluck" data-share-text="AdPluck（パソコンに入れる拡張機能）" href="mailto:?subject=AdPluck%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fmeta-ad-library-video-download-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div>
+    
+    <p>1件ずつのダウンロードは無料、回数制限なし。 <a class="arrow-link" href="adpluck.html" hreflang="en">AdPluck について（英語）</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

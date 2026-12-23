@@ -166,6 +166,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 :lang(ja) { line-break: strict; overflow-wrap: anywhere; }
 :root:lang(ja) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; word-break: auto-phrase; }
 :root:lang(vi) :is(h1, h2, h3) { line-height: 1.25; }
+.muted a[hreflang][lang] { white-space: nowrap; } /* a language's name in the line of languages, 日本語 included */
 p:last-child { margin-bottom: 0; }
 small { font-size: inherit; }
 strong { font-weight: 650; }
