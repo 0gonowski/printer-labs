@@ -216,13 +216,18 @@
     if (link) done.append($('conv-next').content.cloneNode(true));
   }
 
+  // Calibri has no Chinese, Japanese or Korean letters, and Word would take them from whatever font it finds, often two
+  // in one line. On the pages in these languages they get the font that Windows itself uses for them.
+  const EAST_ASIAN_FONT = { 'zh-TW': 'Microsoft JhengHei', ja: 'Yu Gothic', ko: 'Malgun Gothic' }[document.documentElement.lang];
+  const STYLE = EAST_ASIAN_FONT && { font: { ascii: 'Calibri', hAnsi: 'Calibri', cs: 'Calibri', eastAsia: EAST_ASIAN_FONT } };
+
   // Makes the .docx and hands it to the browser; what it is called comes from the opened file, or from its first heading.
   async function saveWord({ html, images }, given) {
     const title = titleOf(html);
     // Letter paper for the USA, Canada and Mexico. On a page in another language a browser in American English says
     // nothing about the country: in Vietnam, for example, it is common, and the paper there is A4.
     const letter = /^(?:en|es|fr)$/.test(document.documentElement.lang) && /-(US|CA|MX)\b/.test(navigator.language);
-    const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: letter ? 'letter' : 'a4', images });
+    const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: letter ? 'letter' : 'a4', style: STYLE, images });
     const name = given || title.replace(/[\\/:*?"<>|.¿¡]+/g, ' ').replace(/\s+/g, ' ').trim() || say('title');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

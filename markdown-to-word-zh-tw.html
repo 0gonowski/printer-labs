@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=f52aff8019">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Markdown 轉 Word 線上工具：md 檔免費轉成 docx，附轉 PDF 教學</title>
+<meta name="description" content="開啟 md 檔，先看預覽，再下載成 Word 文件（.docx）。標題、清單、表格和公式都會保留。免註冊，檔案不會上傳。也說明 md 檔怎麼開、怎麼轉成 PDF。">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/markdown-to-word-converter.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/markdown-in-word-umwandeln.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/markdown-a-word.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/convertir-markdown-en-word.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/convertire-markdown-in-word.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/converter-markdown-para-word.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-markdown-sang-word.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/markdown-to-word-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/markdown-to-word-ko.html">
+<link rel="alternate" hreflang="zh-TW" href="https://tabfinch.com/markdown-to-word-zh-tw.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/markdown-to-word-converter.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<style>
+/* Short code such as --- stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/markdown-to-word-zh-tw.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/markdown-to-word-zh-tw.html">
+<meta property="og:title" content="Markdown 轉 Word 線上工具：md 檔免費轉成 docx，附轉 PDF 教學">
+<meta property="og:description" content="開啟 md 檔，先看預覽，再下載成 Word 文件（.docx）。標題、清單、表格和公式都會保留。免註冊，檔案不會上傳。也說明 md 檔怎麼開、怎麼轉成 PDF。">
+<meta property="og:image" content="https://tabfinch.com/img/og/markdown-to-word-zh-tw.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Markdown 轉 Word 工具裡的頂樓菜園計畫：標題和菜圃表格，和 Word 檔裡一樣。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/markdown-to-word-zh-tw.png">
+<meta name="twitter:image:alt" content="Markdown 轉 Word 工具裡的頂樓菜園計畫：標題和菜圃表格，和 Word 檔裡一樣。">
+<meta property="og:locale" content="zh_TW">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"檔案會上傳到伺服器嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。瀏覽器只從我們的網站載入轉換用的程式，其他都在你的電腦上完成。這個網頁的安全設定擋掉了上傳和對其他網站的連線，內容也不會留存。"}},{"@type":"Question","name":"可以一次轉換很多個 md 檔嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。一次開啟全部檔案，需要的話逐一檢查，再按全部下載的按鈕。每個 md 檔都會變成一個同名的 Word 檔。瀏覽器可能會先問你，是否允許這個網頁下載多個檔案。"}},{"@type":"Question","name":"為什麼別的工具轉出來還留著 ** 星號？","acceptedAnswer":{"@type":"Answer","text":"Markdown 的規則是照英文訂的：粗體以標點結尾時，後面要有空格或另一個標點，才算粗體。中文不加空格，所以 **「重點」**是這個 常常會原封不動地留著星號，AI 的回答裡尤其常見。這個網頁會認出這種寫法，直接轉成粗體。"}},{"@type":"Question","name":"為什麼我的換行不見了？","acceptedAnswer":{"@type":"Answer","text":"在 Markdown 裡，只換一行仍算同一段，空一行才是新的段落。許多筆記軟體還是會照原樣顯示換行。想保留的話，勾選輸入欄下方的方塊。"}},{"@type":"Question","name":"怎麼加上目錄？","acceptedAnswer":{"@type":"Answer","text":"在 Word 裡把游標放在要插入目錄的位置，選 「參考資料」→「目錄」 。標題已經套用 Word 的樣式，目錄會自動產生。"}},{"@type":"Question","name":"可以反過來，把 Word 轉成 Markdown 嗎？","acceptedAnswer":{"@type":"Answer","text":"這個網頁只能從 Markdown 轉成 Word。要反過來轉，可以用 Google 文件開啟 Word 檔，選 「檔案」→「下載」→「Markdown (.md)」 ，或用 Pandoc，圖片會另外存到一個資料夾： pandoc report.docx -t gfm --extract-media=images -o report.md 這兩個做法都來自官方說明，我們沒有實際試過。"}},{"@type":"Question","name":"手機可以用嗎？","acceptedAnswer":{"@type":"Answer","text":"版面會配合手機螢幕，按「開啟 md 檔」，再選手機裡的檔案就行。目前我們只在電腦上模擬手機螢幕測試過，還沒有用真的手機試過。"}},{"@type":"Question","name":"有什麼限制？","acceptedAnswer":{"@type":"Answer","text":"每個檔案最大 5 MB，以 Markdown 來說，相當於一本很厚的書。檔案數量和轉換次數都沒有限制。UTF-8、UTF-16 和舊的 Big5 編碼都讀得出來。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"擴充功能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Markdown 轉 Word","item":"https://tabfinch.com/markdown-to-word-zh-tw.html"}]},{"@type":"Article","headline":"Markdown 轉 Word","description":"開啟 md 檔，先看預覽，再下載成 Word 文件（.docx）。標題、清單、表格和公式都會保留。免註冊，檔案不會上傳。也說明 md 檔怎麼開、怎麼轉成 PDF。","image":["https://tabfinch.com/img/og/markdown-to-word-zh-tw.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/markdown-to-word-zh-tw.html","inLanguage":"zh-TW"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">支援</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">擴充功能</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Markdown 轉 Word</li></ol>
+<h1>Markdown 轉 Word</h1>
+<p class="lead">開啟 md 檔，看過預覽，再下載成 Word 文件（.docx）。線上直接使用，免費、免註冊，檔案不會離開你的電腦。</p>
+<p class="muted">要的是 PDF，或只想看看檔案內容？請直接跳到 <a href="#pdf">md 檔轉 PDF</a> 或 <a href="#open">md 檔怎麼開</a>。</p>
+</header>
+
+<noscript><p class="calc-js">轉換在瀏覽器裡進行，需要 JavaScript。請為這個網頁開啟 JavaScript，再重新整理。</p></noscript>
+<section class="conv-open" id="drop" aria-label="檔案">
+<button type="button" class="btn btn-primary" id="choose" disabled>開啟 md 檔</button>
+<p>也可以把檔案拖到網頁上的任何位置。內文用到的圖片可以一起拖進來。</p>
+<input type="file" id="file" multiple accept=".md,.markdown,.mdown,.mkd,.mdx,.qmd,.rmd,.txt,text/markdown,text/plain,image/*" hidden>
+<div id="files" role="group" aria-label="已開啟的檔案" hidden></div>
+<button type="button" class="btn btn-ghost" id="all" hidden></button>
+<p id="files-said" role="status"></p>
+</section>
+<div class="conv">
+<section class="conv-in" aria-label="你的 Markdown">
+<div class="conv-bar"><label for="answer" class="field-label">Markdown</label><button type="button" class="mini" id="example" disabled>載入範例</button><button type="button" class="mini" id="clear" disabled>清除</button></div>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="或把 Markdown 貼在這裡：筆記、README、AI 的回答都可以。" disabled></textarea>
+<label class="conv-option"><input type="checkbox" id="breaks" disabled><span>保留每一個換行。Markdown 平常會把相連的幾行併成同一段。</span></label>
+<p class="help" id="conv-private">讀取檔案和產生 Word 文件的，都是你自己的瀏覽器。內容不會傳給我們，也不會傳給別人。</p>
+</section>
+
+<section class="conv-out" aria-label="你的 Word 檔">
+<div class="conv-bar"><p id="conv-status" role="status">還沒有可以轉換的內容</p><button type="button" class="btn btn-primary" id="save" disabled>下載 Word 檔</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Word 檔預覽" tabindex="0"><p class="conv-empty">下載之前，可以先在這裡看文件的樣子：標題、清單、表格、程式碼、圖片和公式。</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2>轉成 Word 之後是什麼樣子</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">md 檔裡</th><th scope="col">Word 文件裡</th></tr></thead>
+<tbody>
+<tr><td>標題 <code>#</code> 到 <code>######</code></td><td>Word 的「標題 1」到「標題 6」樣式，可以直接產生目錄</td></tr>
+<tr><td>粗體、斜體、<code>~~刪除線~~</code></td><td>格式不變。緊貼中文的 <code>**「重點」**</code> 也會變成粗體，不會留下星號</td></tr>
+<tr><td>項目符號、編號、多層清單</td><td>Word 的清單，最多九層</td></tr>
+<tr><td>待辦事項 <code>- [x]</code></td><td>文字前面加上 ☑ 或 ☐</td></tr>
+<tr><td>表格</td><td>Word 表格。跨頁時，標題列會在每一頁重複</td></tr>
+<tr><td><code>`程式碼`</code> 和程式碼區塊</td><td>灰底、Consolas 字型，太長的行會自動換行</td></tr>
+<tr><td>連結，包括 <code>[文字][1]</code></td><td>可以點的連結</td></tr>
+<tr><td>用 <code>$</code> 包起來的公式</td><td>可以編輯的 Word 方程式</td></tr>
+<tr><td>註腳 <code>[^1]</code></td><td>上標數字，註腳內容以編號清單放在文件最後</td></tr>
+<tr><td>引用，以及 <code>&gt; [!NOTE]</code> 這類提示</td><td>縮排的文字，左邊有一條線。提示的標題是粗體</td></tr>
+<tr><td>和文字一起開啟的圖片</td><td>放進文件裡，比頁面寬的會縮小</td></tr>
+<tr><td>兩行 <code>---</code> 之間的 front matter</td><td>移除。內文沒有第一層標題（<code>#</code>）時，會用其中的 <code>title</code> 當標題</td></tr>
+</tbody>
+</table></div>
+<p>只需要表格，而且要放進 Excel？我們另外做了一個免費的 <a href="markdown-table-to-excel-converter.html" hreflang="en">Markdown 表格轉 Excel 工具</a>（英文）。</p>
+
+<h2 id="open">md 檔怎麼開？</h2>
+<p>md 檔是用 Markdown 寫的純文字檔。<code>#</code> 開頭的那一行是標題，<code>**</code> 包住的是粗體，<code>|</code> 隔開的是表格欄位。GitHub 的 README、Obsidian 筆記，還有許多 AI 產生的檔案都是這種格式。</p>
+<ul>
+<li><strong>只想看排好版的內容：</strong>在這個網頁開啟，看預覽就夠了，不必下載，也不必安裝任何東西。</li>
+<li><strong>記事本：</strong>一定打得開。Windows 11 的<a href="https://blogs.windows.com/windows-insider/2025/05/30/text-formatting-in-notepad-begin-rolling-out-to-windows-insiders/" hreflang="en">新版記事本</a>會顯示標題和粗體，舊版則會連同 <code>#</code>、<code>**</code> 等符號照原樣顯示。</li>
+<li><strong>VS Code：</strong>開啟檔案後按 <kbd>Ctrl+Shift+V</kbd>，就會切換到<a href="https://code.visualstudio.com/docs/languages/markdown" hreflang="en">預覽</a>。</li>
+<li><strong>Word：</strong>Windows 版會把 md 檔當成純文字，<a href="#other">符號全部留在內文裡</a>。</li>
+</ul>
+
+<h2 id="pdf">md 檔轉 PDF</h2>
+<p>先在這裡下載 Word 檔，再用 Word 另存成 PDF。這樣在定稿之前，還能調整字型、邊界和分頁。</p>
+<ol>
+<li>用 Word 開啟文件，選<strong>「檔案」→「另存新檔」</strong>，有些版本顯示的是<strong>「儲存複本」</strong>。</li>
+<li>選好資料夾，檔案類型選 <strong>PDF</strong>。</li>
+<li>文件很長的話，按<strong>「其他選項」→「選項」</strong>，勾選<strong>「使用下列項目建立書籤」</strong>，再選<strong>「標題」</strong>。讀者就能從側邊的書籤跳到各個章節。</li>
+<li>按<strong>「儲存」</strong>。</li>
+</ol>
+<p>2026 年 12 月 23 日，我們用 Windows 版的 Microsoft 365 Word（版本 2608）試過一份中文報告：中文字、表格、圖片和公式都正常，標題也變成了書籤。選單名稱出自<a href="https://support.microsoft.com/zh-tw/office/d85416c5-7d77-4fd6-a216-6f4bf7c7c110">微軟的說明</a>。</p>
+<p>沒有 Word 的話，可以把 .docx 上傳到 Google 雲端硬碟，用 Google 文件開啟，再選<strong>「檔案」→「下載」→「PDF 文件 (.pdf)」</strong>。檔案會經過 Google 的伺服器。這個做法我們沒有試過，轉好之後請檢查公式。</p>
+
+<h2 id="font">改成標楷體和 Times New Roman</h2>
+<p>下載的文件是 A4，中文用微軟正黑體，英文和數字用 Calibri，大小 11 點。學校或公司規定別的字型時，請改樣式，不要全選文字再換字型，否則程式碼的字型也會跟著變。</p>
+<ol>
+<li>在<strong>「常用」</strong>索引標籤的樣式裡，用滑鼠右鍵按<strong>「內文」</strong>，選<strong>「修改」</strong>。</li>
+<li>按左下角的<strong>「格式」→「字型」</strong>，「中文字型」選標楷體，「字型」選 Times New Roman，再設定大小。</li>
+<li><strong>「標題 1」</strong>、<strong>「標題 2」</strong>也照樣改一次，因為標題有自己的字型設定。</li>
+</ol>
+<p>我們在 Word 裡改過「內文」樣式：段落、清單和表格一起換了字型，程式碼仍然是 Consolas，公式也還能編輯。</p>
+
+<h2 id="formula">ChatGPT 的公式轉成 Word 方程式</h2>
+<p>公式貼進 Word 後散成一個個字母，或只剩下 <code>\frac{1}{2}</code> 這樣的程式碼？在聊天頁面按回答下方的複製圖示，貼到上面的欄位，再下載 Word 檔。用 <code>$…$</code>、<code>$$…$$</code>、<code>\(…\)</code> 或 <code>\[…\]</code> 寫的公式，都會變成可以編輯的 Word 方程式。轉不了的公式會保留 LaTeX 原文，網頁也會告訴你是哪一個。</p>
+<p>整份文件本來就是 LaTeX（.tex，有 <code>\section</code>、<code>\begin{…}</code>）的話，請用我們的 <a href="latex-to-word-equation-converter.html" hreflang="en">LaTeX 轉 Word 工具</a>（英文）。</p>
+
+<h2 id="notes">HackMD、Notion 和 Obsidian 的筆記</h2>
+<ul>
+<li><strong>HackMD：</strong>從筆記選單把筆記下載成 Markdown，再到這裡開啟。<code>[TOC]</code> 會移除，<code>==標記==</code> 變成一般文字，<code>:::info</code> 區塊變成縮排的文字，開頭會多一個「Info」。</li>
+<li><strong>Notion：</strong>匯出時選 <strong>Markdown &amp; CSV</strong>，拿到 ZIP 就先解壓縮。在這裡開啟 md 檔，再開啟旁邊資料夾裡的圖片。Notion 加在檔名後面的一長串代碼會自動去掉。</li>
+<li><strong>Obsidian：</strong><code>[[連結]]</code> 和 <code>==螢光標記==</code> 變成一般文字，<code>%%註解%%</code> 會移除。</li>
+</ul>
+
+<h2>轉換後會少掉的東西</h2>
+<ul>
+<li><strong>表格各欄的對齊方式。</strong>全部靠左。要靠右的話，在 Word 選取那一欄，按<strong>「常用」</strong>裡的<strong>「靠右對齊」</strong>。</li>
+<li><strong>連到同一份文件或其他檔案的連結</strong>，例如 <code>#install</code> 或 <code>docs/setup.md</code>。文字會保留，連結會拿掉。</li>
+<li><strong>網路上的圖片。</strong>這個網頁不會去下載圖片。README 的徽章、HackMD 上傳的圖片，在文件裡都只剩名稱和連結，需要的話請在 Word 裡自行插入。</li>
+<li><strong>圖表和顏色。</strong>Mermaid 圖表會保留成程式碼，程式碼也沒有語法上色。用 HTML 設定的顏色、字級、置中和合併儲存格會消失。</li>
+<li><strong>各家軟體自己的語法。</strong><code>:tada:</code> 這類表情符號代碼和定義清單會照原樣留著。</li>
+</ul>
+
+<h2 id="images">圖片</h2>
+<p>md 檔裡只有圖片的名稱，沒有圖片本身。開啟文字之後，網頁會列出缺少的圖片，把那些圖片也開啟或拖進來就好，順序不拘。比對只看檔名，所以圖片原本放在哪個資料夾都沒關係。寫在 <code>width="300"</code>、Obsidian 的 <code>![[photo.png|300]]</code> 或 HackMD 的 <code>=300x</code> 裡的寬度會保留。</p>
+
+<h2 id="other">Markdown 轉 Word 的其他方法</h2>
+<h3>用 Word 開啟</h3>
+<p>Windows 版的 Word 打得開 md 檔，但只當成純文字。2026 年 12 月 23 日，我們用 Microsoft 365 Word 版本 2608 試過，<code>#</code>、<code>**</code> 和 <code>|</code> 全都留在內文裡。微軟正在改進：<a href="https://office-watch.com/2026/microsoft-word-markdown-support/" hreflang="en">Office Watch</a>（英文）在 2026 年 11 月測試時，網頁版 Word 已經能把 md 檔轉成有格式的文件，但要用 Microsoft 365 商務版的帳號。</p>
+<h3>Google 文件</h3>
+<p>有 Google 帳號，檔案也可以上傳的話，選<strong>「檔案」→「開啟」→「上傳」</strong>，挑選 md 檔，再選<strong>「檔案」→「下載」→「Microsoft Word (.docx)」</strong>。匯入的步驟寫在 <a href="https://support.google.com/docs/answer/12014036?hl=zh-Hant">Google 的說明</a>裡。</p>
+<h3>LibreOffice</h3>
+<p>免費的 Writer <a href="https://whatsnew.libreoffice.org/26.2/" hreflang="en">從 26.2 版起</a>可以用<strong>「檔案」→「開啟」</strong>直接打開 md 檔（<a href="https://help.libreoffice.org/latest/zh-TW/text/swriter/guide/markdown.html" hreflang="en">說明</a>，英文），再存成 Word 格式（.docx）。</p>
+<h3>Pandoc</h3>
+<p>功能最完整的是 Pandoc，這是在命令列執行的免費程式：</p>
+<pre><code>pandoc notes.md -o notes.docx</code></pre>
+<p>要轉換書稿、論文或上百個檔案，或需要真正的 Word 註腳、表格對齊、學校或公司的範本（<code>--reference-doc=template.docx</code>）時，它比較合適。GitHub 的檔案請加上 <code>-f gfm</code>。所有選項都在<a href="https://pandoc.org/MANUAL.html" hreflang="en">使用手冊</a>（英文）裡。</p>
+<p>以上方法我們只實際試過 Word。Google 文件、LibreOffice 和 Pandoc 的步驟，都來自官方說明。</p>
+
+<h2 id="docshift">把整段 AI 對話存成 Word：DocShift</h2>
+<p>現在很多 Markdown 都來自 AI 的回答。只有一則回答，複製過來貼上就好。要保存整段對話，可以用我們做的瀏覽器擴充功能 DocShift。它會在 ChatGPT、Gemini、Claude 和 DeepSeek 的頁面加上<strong>「匯出」</strong>按鈕，把對話連同公式和表格存成 Word、PDF 或 Markdown，不必一則一則複製。</p>
+<p>Word 和 PDF 每週可以免費匯出 5 次，Markdown 不限次數。Pro 版沒有次數限制，每月 US$3.99，或一次付清 US$19.99。<a href="docshift.html" hreflang="en">DocShift 的詳細介紹（英文）</a>。</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-to-word-zh-tw"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>將 DocShift 加到 Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>將 DocShift 加到 Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-to-word-zh-tw"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>將 DocShift 加到 Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>將 DocShift 加到 Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-to-word-zh-tw"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>將 DocShift 加到 Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>將 DocShift 加到 Firefox</span></a><p class="touch-note">擴充功能要安裝在電腦上的 Chrome、Edge、Brave 或 Firefox。</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/markdown-to-word-zh-tw.html" data-share-title="DocShift" data-share-text="DocShift：安裝在電腦上的擴充功能" href="mailto:?subject=DocShift%EF%BC%9A%E5%AE%89%E8%A3%9D%E5%9C%A8%E9%9B%BB%E8%85%A6%E4%B8%8A%E7%9A%84%E6%93%B4%E5%85%85%E5%8A%9F%E8%83%BD&amp;body=https%3A%2F%2Ftabfinch.com%2Fmarkdown-to-word-zh-tw.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>把連結傳給自己<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>把連結傳給自己</span></a></div></div>
+
+<section>
+<h2>常見問題</h2>
+<div class="faq" data-faq>
+<details>
+<summary>檔案會上傳到伺服器嗎？</summary>
+<div class="answer"><p>不會。瀏覽器只從我們的網站載入轉換用的程式，其他都在你的電腦上完成。這個網頁的安全設定擋掉了上傳和對其他網站的連線，內容也不會留存。</p></div>
+</details>
+<details>
+<summary>可以一次轉換很多個 md 檔嗎？</summary>
+<div class="answer"><p>可以。一次開啟全部檔案，需要的話逐一檢查，再按全部下載的按鈕。每個 md 檔都會變成一個同名的 Word 檔。瀏覽器可能會先問你，是否允許這個網頁下載多個檔案。</p></div>
+</details>
+<details>
+<summary>為什麼別的工具轉出來還留著 ** 星號？</summary>
+<div class="answer"><p>Markdown 的規則是照英文訂的：粗體以標點結尾時，後面要有空格或另一個標點，才算粗體。中文不加空格，所以 <code>**「重點」**是這個</code> 常常會原封不動地留著星號，AI 的回答裡尤其常見。這個網頁會認出這種寫法，直接轉成粗體。</p></div>
+</details>
+<details>
+<summary>為什麼我的換行不見了？</summary>
+<div class="answer"><p>在 Markdown 裡，只換一行仍算同一段，空一行才是新的段落。許多筆記軟體還是會照原樣顯示換行。想保留的話，勾選輸入欄下方的方塊。</p></div>
+</details>
+<details>
+<summary>怎麼加上目錄？</summary>
+<div class="answer"><p>在 Word 裡把游標放在要插入目錄的位置，選<strong>「參考資料」→「目錄」</strong>。標題已經套用 Word 的樣式，目錄會自動產生。</p></div>
+</details>
+<details>
+<summary>可以反過來，把 Word 轉成 Markdown 嗎？</summary>
+<div class="answer"><p>這個網頁只能從 Markdown 轉成 Word。要反過來轉，可以用 Google 文件開啟 Word 檔，選<strong>「檔案」→「下載」→「Markdown (.md)」</strong>，或用 Pandoc，圖片會另外存到一個資料夾：</p>
+<pre><code>pandoc report.docx -t gfm --extract-media=images -o report.md</code></pre>
+<p>這兩個做法都來自官方說明，我們沒有實際試過。</p></div>
+</details>
+<details>
+<summary>手機可以用嗎？</summary>
+<div class="answer"><p>版面會配合手機螢幕，按「開啟 md 檔」，再選手機裡的檔案就行。目前我們只在電腦上模擬手機螢幕測試過，還沒有用真的手機試過。</p></div>
+</details>
+<details>
+<summary>有什麼限制？</summary>
+<div class="answer"><p>每個檔案最大 5 MB，以 Markdown 來說，相當於一本很厚的書。檔案數量和轉換次數都沒有限制。UTF-8、UTF-16 和舊的 Big5 編碼都讀得出來。</p></div>
+</details>
+</div>
+</section>
+
+<p>延伸閱讀（英文）：<a href="chatgpt-equations-to-word.html" hreflang="en">把 ChatGPT 和 Gemini 的公式放進 Word</a> · <a href="export-claude-to-word.html" hreflang="en">把 Claude 對話匯出成 Word</a>。</p>
+<p class="meta">2026 年 12 月 23 日更新。作者：Tabfinch，DocShift 的開發者。<a href="markdown-to-word-converter.html" hreflang="en" lang="en">In English</a> · <a href="markdown-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="markdown-a-word.html" hreflang="es" lang="es">En español</a> · <a href="convertir-markdown-en-word.html" hreflang="fr" lang="fr">En français</a> · <a href="convertire-markdown-in-word.html" hreflang="it" lang="it">In italiano</a> · <a href="converter-markdown-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="chuyen-markdown-sang-word.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="markdown-to-word-ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="markdown-to-word-ko.html" hreflang="ko" lang="ko">한국어</a>。本網頁使用 <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>、<a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a>（含 <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>）和 <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a>（含 <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> 和 <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>）。Microsoft Word 是 Microsoft 的商標，Google 文件是 Google 的商標，ChatGPT 是 OpenAI 的商標，其他名稱屬於各自的擁有者。Tabfinch 是獨立的開發者，與這些公司沒有關係。</p>
+</article>
+</div>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>內容來自 AI 對話？我們的瀏覽器擴充功能 <a href="#docshift">DocShift</a> 可以直接在聊天頁面，把整段對話存下來。</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "還沒有可以轉換的內容",
+  "reading": "正在讀取內容…",
+  "ready": "可以轉成 Word 了",
+  "headings": { "one": "{n} 個標題", "other": "{n} 個標題" },
+  "tables": { "one": "{n} 個表格", "other": "{n} 個表格" },
+  "code": { "one": "{n} 個程式碼區塊", "other": "{n} 個程式碼區塊" },
+  "pictures": { "one": "{n} 張圖片", "other": "{n} 張圖片" },
+  "formulas": { "one": "{n} 個公式", "other": "{n} 個公式" },
+  "missing": { "one": "缺少一張圖片：{names}。把它也開啟或拖進來，就會放進文件裡。", "other": "缺少 {n} 張圖片：{names}。把它們也開啟或拖進來，就會放進文件裡。" },
+  "web": { "one": "有一張圖片在網路上，不會下載。文件裡會放連結。", "other": "有 {n} 張圖片在網路上，不會下載。文件裡會各放一個連結。" },
+  "front": "開頭的 front matter 會移除。",
+  "broken": "這段文字裡的公式已經散成一個個字母。用滑鼠選取回答，中途又貼到純文字的程式裡，就會這樣。請按聊天頁面中回答下方的複製圖示，再直接貼到這裡。",
+  "unmarked": "這段文字裡有 `{latex}` 這樣的 LaTeX，但看不出公式從哪裡開始、到哪裡結束。請在每個公式的前後加上 `$`。",
+  "loose": { "one": "有一行裡的 LaTeX 會保留成文字：`{latex}`。如果它是公式，請在前後加上 `$`。", "other": "有 {n} 行裡的 LaTeX 會保留成文字，例如 `{latex}`。如果它們是公式，請在前後加上 `$`。" },
+  "unknown": { "one": "1 個公式會保留成 LaTeX 文字，因為這個工具不認得 {commands}。", "other": "{n} 個公式會保留成 LaTeX 文字，因為這個工具不認得 {commands}。" },
+  "unreadable": { "one": "1 個公式無法解讀，會保留成 LaTeX 文字：`{latex}`。請檢查是不是少了 `}` 或 `$`。", "other": "{n} 個公式無法解讀，會保留成 LaTeX 文字。第一個是 `{latex}`。請檢查是不是少了 `}` 或 `$`。" },
+  "colours": "公式的顏色不會帶到 Word 裡。",
+  "lines": "在 Word 裡，括號中或較長公式中的 `array` 會少掉水平線，垂直線會保留。",
+  "undo": "復原",
+  "picture": "圖片",
+  "more": "預覽到此為止，Word 檔裡有完整的內容。",
+  "title": "文件",
+  "nothing": "還沒有可以轉換的內容。請開啟檔案、貼上 Markdown，或載入範例。",
+  "making": "正在產生 Word 檔…",
+  "saved": "完成：{name} 已存到「下載」資料夾。",
+  "equations": { "one": "裡面有 {n} 個可以編輯的方程式。", "other": "裡面有 {n} 個可以編輯的方程式。" },
+  "offline": "網頁中負責產生 Word 檔的部分沒有載入。請檢查網路連線，再按一次按鈕。",
+  "failed": "這段內容無法轉成 Word 檔。請分成幾段再試，或寫信到 support@tabfinch.com，告訴我們是什麼樣的內容。",
+  "all": { "one": "下載 {n} 個 Word 檔", "other": "全部下載成 Word（{n} 個）" },
+  "makingAll": "正在產生第 {i} 個，共 {n} 個…",
+  "savedAll": { "one": "完成：{n} 個 Word 檔已存到「下載」資料夾。", "other": "完成：{n} 個 Word 檔已存到「下載」資料夾。" },
+  "notSaved": "無法轉換：{names}。",
+  "large": "{name} 超過 5 MB，請分成幾個檔案。",
+  "notText": "{name} 不是文字檔，裡面沒有 Markdown 可以讀取。"
+}
+</script>
+<script type="text/markdown" id="conv-example">
+---
+title: 頂樓菜園春季計畫
+tags: [菜園, 會議]
+---
+
+3 月 14 日的會議紀錄。下次 **3 月 28 日（下午兩點）**在頂樓開會。
+
+## 菜圃與作物
+
+| 菜圃 | 作物 | 株數 | 費用 |
+|:-----|:-----|-----:|-----:|
+| 北側圍牆 | 四季豆 | 24 | 360 元 |
+| 中央 | 番茄（*聖女*） | 30 | 900 元 |
+| 入口旁 | 九層塔 | 12 | 180 元 |
+
+中央菜圃長 4 m、寬 1.5 m，每株需要 0.2 m²，所以可以種
+
+$$n = \frac{4 \cdot 1.5}{0.2} = 30$$
+
+## 分工
+
+- [x] 訂購培養土（怡君）
+- [ ] 修理雨水桶（志明）
+  - [ ] 換新水龍頭
+  - [ ] 加裝濾網
+- [ ] 每個菜圃插上名牌
+
+> [!TIP] 小提醒
+> 四季豆要在播種**之前**先搭好架子。[^1]
+
+1. 立支柱
+2. 綁網子
+3. 澆水
+
+自動澆水由 `crontab` 裡的這一行控制：
+
+```bash
+0 6 * 4-9 * /home/garden/water.sh --bed north --minutes 12
+```
+
+[^1]: 高度至少 1.8 m，而且要固定好，才不會被風吹倒。
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=f52aff8019" defer></script>
+<script src="files/markdown-to-word-converter/read-markdown.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=f52aff8019" defer></script>
+<script src="files/markdown-to-word-converter/open-files.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=f52aff8019" defer></script>
+</body>
+</html>

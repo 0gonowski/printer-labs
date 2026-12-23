@@ -22,7 +22,7 @@ window.OpenFiles = (() => {
 
   // ---- reading a file ----------------------------------------------------------------------------------------------
   // The encoding of a text without a mark at its start: UTF-8, or else what older programs write in the page's language.
-  const OLDER = { ja: 'shift_jis', ko: 'euc-kr' };
+  const OLDER = { ja: 'shift_jis', ko: 'euc-kr', 'zh-TW': 'big5' };
   // null for a file that is no text, such as a .docx.
   function decode(bytes) {
     if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);

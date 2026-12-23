@@ -93,6 +93,8 @@ window.ReadMarkdown = (() => {
           const words = shown.trim() || [page.split('/').pop(), ...places.filter(place => place && place[0] !== '^')].filter(Boolean).join(' > ');
           return embed ? `*[${words}]*` : words;
         })
+        // ![](photo.png =300x) in HackMD: the width, given as Obsidian gives it.
+        .replace(/!\[([^\]\n]{0,300})\]\((\S{1,2000})((?:[ \t]+"[^"\n]{0,300}")?)[ \t]+=(\d*%?)x\d*%?\)/g, (all, alt, address, title, width) => `![${alt}${/^\d+$/.test(width) ? `|${width}` : ''}](${address}${title})`)
         // ==marked text==
         .replace(/(?<![=\w])==(?=[^\s=])([^=\n]*[^\s=])==(?![=\w])/g, '$1');
       if (notes.size) s = s.replace(/(?:\[\^[^\]\s]+\])+/g, all => {
@@ -104,7 +106,7 @@ window.ReadMarkdown = (() => {
   }
 
   const BLOCK = 'p, h1, h2, h3, h4, h5, h6, ul, ol, table, pre, blockquote, div, section, article, aside, details, figure, dl, center, hr';
-  const WIDE = '[\\u3000-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff\\uff01-\\uff9f]';
+  const WIDE = '[\\u3000-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff\\uff01-\\uff9f]', EAST_ASIAN = new RegExp(`${WIDE}|[\\uac00-\\ud7a3]`);
   const BETWEEN_WIDE = new RegExp(`(${WIDE})\\n(?=${WIDE})`, 'g'), WIDE_START = new RegExp(`^\\n?${WIDE}`), WIDE_END = new RegExp(`${WIDE}\\n?$`);
   // A line break inside a paragraph is a space, but Japanese and Chinese have none between their words.
   function joinLines(content) {
@@ -117,6 +119,28 @@ window.ReadMarkdown = (() => {
       if (n.data.endsWith('\n') && WIDE_END.test(n.data) && WIDE_START.test(n.nextSibling?.textContent || '')) n.data = n.data.slice(0, -1);
     }
   }
+
+  // **「重點」**是: Markdown reads a bold text that ends in a sign only with a space or another sign after it, and one that
+  // starts with a sign only with such a thing before it. Chinese, Japanese and Korean put no space there, and the
+  // answers of AI models are full of such text, so there the two marks make it bold all the same.
+  const LETTER = /[^\s\p{P}\p{S}]/u, SIGN = /[\p{P}\p{S}]/u;
+  window.marked.use({
+    tokenizer: {
+      emStrong(src, masked, before) {
+        // In the masked text the code, links and escaped signs hide their own asterisks.
+        const [all, marks] = /^(\*{2,3})(?![\s*])(?:[^*\n]|\*(?!\*))+(?<!\s)\1(?!\*)/.exec(masked.slice(-src.length)) || [];
+        if (!all) return false;
+        const raw = src.slice(0, all.length), text = raw.slice(marks.length, -marks.length), after = src[raw.length] || '';
+        const lost = (sign, letter) => SIGN.test(sign) && LETTER.test(letter) && EAST_ASIAN.test(sign + letter);
+        if (!lost(text[0], before) && !lost(text.at(-1), after)) return false; // Markdown's own rule
+        // Three marks: italic, with the bold text inside.
+        const inside = marks.length === 3 ? `**${text}**` : text;
+        return { type: marks.length === 3 ? 'em' : 'strong', raw, text: inside, tokens: this.lexer.inlineTokens(inside) };
+      },
+      // 9:00~12:00、13:00~17:00: one ~ is a range in many languages, and only two strike a text out.
+      del(src) { return src.startsWith('~~') ? false : undefined; },
+    },
+  });
 
   // The finished page: what the engine has no form for gets the nearest one it has.
   function finish(content) {

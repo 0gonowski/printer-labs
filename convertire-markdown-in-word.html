@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=f52aff8019">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Convertire Markdown in Word online, gratis: da MD a DOCX</title>
+<meta name="description" content="Apri i file .md, guarda l’anteprima e scarica documenti Word con titoli, elenchi, tabelle e formule. Spieghiamo anche come arrivare al PDF. Senza account.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/markdown-to-word-converter.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/markdown-in-word-umwandeln.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/markdown-a-word.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/convertir-markdown-en-word.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/convertire-markdown-in-word.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/converter-markdown-para-word.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-markdown-sang-word.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/markdown-to-word-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/markdown-to-word-ko.html">
+<link rel="alternate" hreflang="zh-TW" href="https://tabfinch.com/markdown-to-word-zh-tw.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/markdown-to-word-converter.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<style>
+/* Short code such as --- stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/convertire-markdown-in-word.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/convertire-markdown-in-word.html">
+<meta property="og:title" content="Convertire Markdown in Word online, gratis: da MD a DOCX">
+<meta property="og:description" content="Apri i file .md, guarda l’anteprima e scarica documenti Word con titoli, elenchi, tabelle e formule. Spieghiamo anche come arrivare al PDF. Senza account.">
+<meta property="og:image" content="https://tabfinch.com/img/og/convertire-markdown-in-word.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il convertitore da Markdown a Word con il piano di un orto: un titolo e la tabella delle aiuole, come arrivano in Word.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/convertire-markdown-in-word.png">
+<meta name="twitter:image:alt" content="Il convertitore da Markdown a Word con il piano di un orto: un titolo e la tabella delle aiuole, come arrivano in Word.">
+<meta property="og:locale" content="it_IT">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Che cos’è un file .md e come si apre?","acceptedAnswer":{"@type":"Answer","text":"È un file di solo testo scritto in Markdown: un # all’inizio della riga indica un titolo, ** il grassetto, | le colonne di una tabella. Hanno questa estensione i README di GitHub, gli appunti di Obsidian e molti file scritti dall’IA. Lo apre anche il Blocco note: quello nuovo di Windows 11 mostra già titoli e grassetto, nelle versioni precedenti vedi tutti i simboli. Se vuoi solo leggerlo impaginato, aprilo in questa pagina e guarda l’anteprima."}},{"@type":"Question","name":"Posso fare il contrario, da Word a Markdown?","acceptedAnswer":{"@type":"Answer","text":"Non qui: questa pagina converte solo da Markdown a Word. Puoi aprire il documento con Documenti Google e scegliere File → Scarica → Markdown (.md), oppure usare Pandoc, che mette le immagini in una cartella a parte: pandoc tesi.docx -t gfm --extract-media=immagini -o tesi.md Anche LibreOffice, dalla versione 26.2, salva in Markdown. Sono passaggi presi dalla documentazione dei tre programmi, non li abbiamo provati."}},{"@type":"Question","name":"I miei file vengono caricati da qualche parte?","acceptedAnswer":{"@type":"Answer","text":"No. La pagina prende dal nostro sito il codice del convertitore, il resto lo fa il tuo browser. Le regole di sicurezza della pagina stessa bloccano gli invii e qualsiasi connessione ad altri siti, e niente viene conservato."}},{"@type":"Question","name":"Posso convertire più file .md insieme?","acceptedAnswer":{"@type":"Answer","text":"Sì. Aprili tutti insieme, controllali uno per uno se vuoi, e premi il pulsante che li scarica tutti. Per ognuno ottieni un file Word con lo stesso nome. Il browser potrebbe chiederti se la pagina può scaricare più file."}},{"@type":"Question","name":"Perché le mie righe si sono unite?","acceptedAnswer":{"@type":"Answer","text":"In Markdown un semplice a capo vale come uno spazio. Per cominciare un nuovo paragrafo serve una riga vuota. Molte app per appunti mostrano comunque ogni a capo. Se vuoi mantenerli, spunta la casella sotto il testo."}},{"@type":"Question","name":"Come aggiungo il sommario?","acceptedAnswer":{"@type":"Answer","text":"In Word fai clic dove lo vuoi e scegli Riferimenti → Sommario. I titoli hanno già gli stili giusti, quindi si compila da solo. Una riga [TOC] nel Markdown viene tolta."}},{"@type":"Question","name":"Come converto una pagina di Notion?","acceptedAnswer":{"@type":"Answer","text":"Esportala da Notion in formato Markdown & CSV e, se ricevi uno ZIP, estrailo. Apri qui il file .md e poi le immagini della cartella accanto. Il lungo codice che Notion aggiunge al nome viene tolto."}},{"@type":"Question","name":"C’è un limite?","acceptedAnswer":{"@type":"Answer","text":"Un file può arrivare a 5 MB, che in Markdown è un libro molto lungo. Non ci sono limiti al numero di file o di conversioni."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Estensioni","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Markdown in Word","item":"https://tabfinch.com/convertire-markdown-in-word.html"}]},{"@type":"Article","headline":"Convertire Markdown in Word","description":"Apri i file .md, guarda l’anteprima e scarica documenti Word con titoli, elenchi, tabelle e formule. Spieghiamo anche come arrivare al PDF. Senza account.","image":["https://tabfinch.com/img/og/convertire-markdown-in-word.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/convertire-markdown-in-word.html","inLanguage":"it"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Assistenza</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Estensioni</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Markdown in Word</li></ol>
+<h1>Convertire Markdown in Word</h1>
+<p class="lead">Apri i tuoi file .md e scaricali come documenti Word (.docx). È gratis, funziona online e senza account, e i file non escono dal tuo computer.</p>
+<p class="muted">Ti serve un PDF? Lo ricavi dal documento Word: ecco <a href="#pdf">come convertire un file .md in PDF</a>.</p>
+</header>
+
+<noscript><p class="calc-js">Il convertitore funziona nel browser e ha bisogno di JavaScript. Attivalo per questa pagina e ricaricala.</p></noscript>
+<section class="conv-open" id="drop" aria-label="File">
+<button type="button" class="btn btn-primary" id="choose" disabled>Apri i file .md</button>
+<p>oppure trascinali in un punto qualsiasi della pagina, insieme alle immagini del testo se ce ne sono.</p>
+<input type="file" id="file" multiple accept=".md,.markdown,.mdown,.mkd,.mdx,.qmd,.rmd,.txt,text/markdown,text/plain,image/*" hidden>
+<div id="files" role="group" aria-label="File aperti" hidden></div>
+<button type="button" class="btn btn-ghost" id="all" hidden></button>
+<p id="files-said" role="status"></p>
+</section>
+<div class="conv">
+<section class="conv-in" aria-label="Il tuo Markdown">
+<div class="conv-bar"><label for="answer" class="field-label">Markdown</label><button type="button" class="mini" id="example" disabled>Usa un esempio</button><button type="button" class="mini" id="clear" disabled>Cancella</button></div>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="Oppure incolla qui il Markdown: appunti, un README, la risposta di un chatbot." disabled></textarea>
+<label class="conv-option"><input type="checkbox" id="breaks" disabled><span>Mantieni gli a capo del testo. Di norma Markdown unisce le righe vicine in un solo paragrafo.</span></label>
+<p class="help" id="conv-private">È il tuo browser a leggere i file e a creare il documento Word. Niente viene inviato, né a noi né ad altri.</p>
+</section>
+
+<section class="conv-out" aria-label="Il tuo file Word">
+<div class="conv-bar"><p id="conv-status" role="status">Ancora niente da convertire</p><button type="button" class="btn btn-primary" id="save" disabled>Scarica il file Word</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Anteprima del file Word" tabindex="0"><p class="conv-empty">Qui vedrai il documento prima di scaricarlo: titoli, elenchi, tabelle, codice, immagini e formule.</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2>Che cosa diventa il tuo Markdown in Word</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Nel file .md</th><th scope="col">Nel documento Word</th></tr></thead>
+<tbody>
+<tr><td>Titoli, da <code>#</code> a <code>######</code></td><td>Gli stili di Word da Titolo 1 a Titolo 6: il riquadro di spostamento e il sommario automatico funzionano subito</td></tr>
+<tr><td>Grassetto, corsivo, <code>~~barrato~~</code></td><td>Uguali</td></tr>
+<tr><td>Elenchi, anche numerati e annidati</td><td>Elenchi di Word, fino a nove livelli</td></tr>
+<tr><td>Attività <code>- [x]</code></td><td>☑ e ☐ davanti al testo</td></tr>
+<tr><td>Tabelle</td><td>Tabelle di Word. La riga di intestazione si ripete su ogni pagina</td></tr>
+<tr><td><code>`codice`</code> e blocchi di codice</td><td>Consolas su sfondo grigio. Le righe lunghe vanno a capo</td></tr>
+<tr><td>Link, anche <code>[testo][1]</code></td><td>Link cliccabili</td></tr>
+<tr><td>Formule tra due <code>$</code></td><td>Equazioni di Word che puoi modificare</td></tr>
+<tr><td>Note <code>[^1]</code></td><td>Un numero in apice, con le note in un elenco numerato alla fine</td></tr>
+<tr><td>Citazioni e avvisi come <code>&gt; [!NOTE]</code></td><td>Testo rientrato con una linea a sinistra e il titolo dell’avviso in grassetto</td></tr>
+<tr><td>Immagini che apri insieme al testo</td><td>Nel documento, rimpicciolite se sono più larghe della pagina</td></tr>
+<tr><td>Front matter tra due righe <code>---</code></td><td>Tolto. Se il testo non ha un titolo di primo livello (<code>#</code>), viene usato il <code>title</code> del front matter</td></tr>
+</tbody>
+</table></div>
+<p>Dagli appunti di Obsidian, <code>[[link]]</code> e <code>==evidenziazioni==</code> arrivano come testo normale, mentre i <code>%%commenti%%</code> vengono tolti.</p>
+<p>Ti servono solo le tabelle, e in Excel? Usa il nostro <a href="markdown-table-to-excel-converter.html" hreflang="en">convertitore di tabelle Markdown in Excel</a> (in inglese), gratuito anche quello.</p>
+
+<h2 id="pdf">Convertire un file .md in PDF</h2>
+<p>Scarica qui il documento Word e salvalo in PDF da Word. Così puoi sistemare carattere, margini e interruzioni di pagina prima di avere il PDF definitivo.</p>
+<ol>
+<li>Apri il documento in Word e scegli <strong>File → Salva una copia</strong>. Se la voce non c’è, scegli <strong>Salva con nome</strong>.</li>
+<li>Scegli la cartella e, nell’elenco dei tipi di file, <strong>PDF</strong>.</li>
+<li>Per un documento lungo apri <strong>Altre opzioni → Opzioni</strong> e attiva la creazione dei segnalibri a partire dai titoli: chi legge il PDF li trova nel pannello laterale.</li>
+<li>Fai clic su <strong>Salva</strong>.</li>
+</ol>
+<p>Il 23 dicembre 2026 abbiamo fatto la prova con il capitolo di una tesi inventata e con Word per Microsoft 365, versione 2608, su Windows: accenti, tabella, immagine e formula erano al loro posto e i titoli erano diventati segnalibri. I nomi delle voci vengono dalla <a href="https://support.microsoft.com/it-it/office/d85416c5-7d77-4fd6-a216-6f4bf7c7c110">guida di Microsoft</a>.</p>
+<p>Senza Word puoi caricare il .docx su Google Drive, aprirlo con Documenti Google e scegliere <strong>File → Scarica → Documento PDF (.pdf)</strong>. In quel caso il file passa dai server di Google. Questa strada non l’abbiamo provata, quindi ricontrolla le formule.</p>
+
+<h2 id="stili">Cambiare carattere a tutto il documento</h2>
+<p>Il file è in formato A4, con il carattere Calibri da 11 punti. Se l’università o l’azienda ne vuole un altro, cambia gli stili invece di selezionare tutto il testo, altrimenti cambi carattere anche al codice.</p>
+<ol>
+<li>Nella scheda <strong>Home</strong> fai clic con il pulsante destro sullo stile <strong>Normale</strong> e scegli <strong>Modifica</strong>.</li>
+<li>Scegli carattere e dimensione e conferma con <strong>OK</strong>. Cambiano insieme paragrafi, elenchi e tabelle.</li>
+<li>Fai lo stesso con <strong>Titolo 1</strong>, <strong>Titolo 2</strong> e così via: i titoli hanno un carattere proprio.</li>
+</ol>
+<p>Nella nostra prova il codice è rimasto in Consolas e la formula era ancora modificabile.</p>
+
+<h2>Che cosa va perso</h2>
+<ul>
+<li><strong>L’allineamento delle colonne nelle tabelle.</strong> Sono tutte allineate a sinistra. In Word seleziona la colonna e, nella scheda <strong>Home</strong>, fai clic su <strong>Allinea a destra</strong>.</li>
+<li><strong>I link a un altro punto del documento o ad altri file</strong>, come <code>#installazione</code> o <code>docs/setup.md</code>. Il testo resta, il link no.</li>
+<li><strong>Le immagini che stanno sul web.</strong> La pagina non scarica niente. Al loro posto, per esempio per i badge di un README, trovi il nome con un link.</li>
+<li><strong>Diagrammi e colori.</strong> Un diagramma Mermaid resta codice, e il codice ha un colore solo. Colori, dimensioni, testo centrato e celle unite scritti in HTML spariscono.</li>
+<li><strong>La sintassi dei singoli programmi.</strong> I codici delle emoji come <code>:tada:</code> e gli elenchi di definizioni restano come li hai scritti.</li>
+</ul>
+
+<h2 id="immagini">Immagini</h2>
+<p>Un file .md non contiene le immagini, solo i loro nomi. Quando apri il testo, la pagina elenca quelle che mancano. Apri o trascina anche quelle, in qualsiasi ordine. Vengono riconosciute dal nome del file, quindi non importa in quale cartella erano. Una larghezza scritta come <code>width="300"</code> o, in Obsidian, <code>![[foto.png|300]]</code>, viene rispettata.</p>
+
+<h2 id="altri">Altri modi per passare da Markdown a Word</h2>
+<h3>Aprire il file in Word</h3>
+<p>Word per Windows apre un file .md, ma come testo semplice. Il 23 dicembre 2026, con la versione 2608 di Word per Microsoft 365, ogni <code>#</code>, <code>**</code> e <code>|</code> è rimasto nel testo. Microsoft ci sta lavorando: a novembre 2026 <a href="https://office-watch.com/2026/microsoft-word-markdown-support/" hreflang="en">Office Watch ha verificato</a> che Word per il web trasforma un file .md in un documento formattato, se hai un account aziendale.</p>
+<h3>Documenti Google</h3>
+<p>Se hai un account Google e puoi caricare il file, scegli <strong>File → Apri → Carica</strong>, seleziona il .md e poi <strong>File → Scarica → Microsoft Word (.docx)</strong>. L’importazione è descritta nella <a href="https://support.google.com/docs/answer/12014036?hl=it">guida di Google</a>.</p>
+<h3>LibreOffice</h3>
+<p>Writer, il programma di scrittura gratuito, apre i file .md <a href="https://whatsnew.libreoffice.org/26.2/" hreflang="en">dalla versione 26.2</a> con <strong>File → Apri</strong>, come spiega <a href="https://help.libreoffice.org/latest/it/text/swriter/guide/markdown.html">la sua guida</a>. Poi salva il documento in formato Word (.docx).</p>
+<h3>Pandoc</h3>
+<p>Il convertitore più completo è un programma gratuito da riga di comando:</p>
+<pre><code>pandoc appunti.md -o appunti.docx</code></pre>
+<p>Conviene per un libro o una tesi, per centinaia di file, oppure se ti servono le note a piè di pagina di Word, le colonne allineate o il modello della tua università o azienda (<code>--reference-doc=modello.docx</code>). Per un file preso da GitHub aggiungi <code>-f gfm</code>. Tutte le opzioni sono nel <a href="https://pandoc.org/MANUAL.html" hreflang="en">manuale (in inglese)</a>.</p>
+<p>Di questi modi abbiamo provato solo quello con Word. I passaggi per Documenti Google, LibreOffice e Pandoc vengono dalla loro documentazione.</p>
+
+<h2>Testi pieni di formule o file .tex</h2>
+<p>Questa pagina legge le formule scritte tra due <code>$</code>. Se il testo è già in LaTeX, con <code>\section</code> e <code>\begin{…}</code>, o se vuoi sapere quali formule Word riesce a leggere, usa il nostro <a href="latex-to-word-equation-converter.html" hreflang="en">convertitore da LaTeX a Word</a> (in inglese). Controlla ogni formula e ti dice quali restano testo.</p>
+
+<h2 id="docshift">Le risposte di ChatGPT, Gemini e Claude: DocShift</h2>
+<p>Oggi molto Markdown nasce in una chat con l’IA. Una risposta la copi e la incolli qui sopra. Per una conversazione intera c’è DocShift, la nostra estensione per il browser: aggiunge un pulsante <strong>Esporta</strong> a ChatGPT, Gemini, Claude e DeepSeek e salva la chat in Word, in PDF o in Markdown, con formule e tabelle, senza copiare una risposta alla volta. Questa pagina converte con lo stesso codice.</p>
+<p>Cinque esportazioni in Word o PDF a settimana sono gratis, e quelle in Markdown non hanno limiti. Pro toglie il limite e costa 3,99 $ al mese oppure 19,99 $ una tantum. <a href="docshift.html" hreflang="en">Altre informazioni su DocShift (in inglese)</a>.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=convertire-markdown-in-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=convertire-markdown-in-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=convertire-markdown-in-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Firefox</span></a><p class="touch-note">Le estensioni si installano sul computer, in Chrome, Edge, Brave o Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/convertire-markdown-in-word.html" data-share-title="DocShift" data-share-text="DocShift, da installare sul mio computer" href="mailto:?subject=DocShift%2C%20da%20installare%20sul%20mio%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fconvertire-markdown-in-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link</span></a></div></div>
+
+<section>
+<h2>Domande frequenti</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Che cos’è un file .md e come si apre?</summary>
+<div class="answer"><p>È un file di solo testo scritto in Markdown: un <code>#</code> all’inizio della riga indica un titolo, <code>**</code> il grassetto, <code>|</code> le colonne di una tabella. Hanno questa estensione i README di GitHub, gli appunti di Obsidian e molti file scritti dall’IA. Lo apre anche il Blocco note: quello nuovo di Windows 11 mostra già titoli e grassetto, nelle versioni precedenti vedi tutti i simboli. Se vuoi solo leggerlo impaginato, aprilo in questa pagina e guarda l’anteprima.</p></div>
+</details>
+<details>
+<summary>Posso fare il contrario, da Word a Markdown?</summary>
+<div class="answer"><p>Non qui: questa pagina converte solo da Markdown a Word. Puoi aprire il documento con Documenti Google e scegliere <strong>File → Scarica → Markdown (.md)</strong>, oppure usare Pandoc, che mette le immagini in una cartella a parte:</p>
+<pre><code>pandoc tesi.docx -t gfm --extract-media=immagini -o tesi.md</code></pre>
+<p>Anche LibreOffice, dalla versione 26.2, salva in Markdown. Sono passaggi presi dalla documentazione dei tre programmi, non li abbiamo provati.</p></div>
+</details>
+<details>
+<summary>I miei file vengono caricati da qualche parte?</summary>
+<div class="answer"><p>No. La pagina prende dal nostro sito il codice del convertitore, il resto lo fa il tuo browser. Le regole di sicurezza della pagina stessa bloccano gli invii e qualsiasi connessione ad altri siti, e niente viene conservato.</p></div>
+</details>
+<details>
+<summary>Posso convertire più file .md insieme?</summary>
+<div class="answer"><p>Sì. Aprili tutti insieme, controllali uno per uno se vuoi, e premi il pulsante che li scarica tutti. Per ognuno ottieni un file Word con lo stesso nome. Il browser potrebbe chiederti se la pagina può scaricare più file.</p></div>
+</details>
+<details>
+<summary>Perché le mie righe si sono unite?</summary>
+<div class="answer"><p>In Markdown un semplice a capo vale come uno spazio. Per cominciare un nuovo paragrafo serve una riga vuota. Molte app per appunti mostrano comunque ogni a capo. Se vuoi mantenerli, spunta la casella sotto il testo.</p></div>
+</details>
+<details>
+<summary>Come aggiungo il sommario?</summary>
+<div class="answer"><p>In Word fai clic dove lo vuoi e scegli <strong>Riferimenti → Sommario</strong>. I titoli hanno già gli stili giusti, quindi si compila da solo. Una riga <code>[TOC]</code> nel Markdown viene tolta.</p></div>
+</details>
+<details>
+<summary>Come converto una pagina di Notion?</summary>
+<div class="answer"><p>Esportala da Notion in formato <strong>Markdown &amp; CSV</strong> e, se ricevi uno ZIP, estrailo. Apri qui il file .md e poi le immagini della cartella accanto. Il lungo codice che Notion aggiunge al nome viene tolto.</p></div>
+</details>
+<details>
+<summary>C’è un limite?</summary>
+<div class="answer"><p>Un file può arrivare a 5 MB, che in Markdown è un libro molto lungo. Non ci sono limiti al numero di file o di conversioni.</p></div>
+</details>
+</div>
+</section>
+
+<p>Leggi anche: <a href="esportare-chat-chatgpt.html">esportare una chat di ChatGPT in PDF o in Word</a> · <a href="esportare-chat-gemini.html">esportare un’intera chat di Gemini in PDF o in Word</a>.</p>
+<p class="meta">Aggiornato il 23 dicembre 2026. Di Tabfinch, che sviluppa DocShift. <a href="markdown-to-word-converter.html" hreflang="en" lang="en">In English</a> · <a href="markdown-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="markdown-a-word.html" hreflang="es" lang="es">En español</a> · <a href="convertir-markdown-en-word.html" hreflang="fr" lang="fr">En français</a> · <a href="converter-markdown-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="chuyen-markdown-sang-word.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="markdown-to-word-ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="markdown-to-word-ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="markdown-to-word-zh-tw.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a>. La pagina usa <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (con <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) e <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (con <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> e <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). Microsoft Word è un marchio di Microsoft, Documenti Google di Google, ChatGPT di OpenAI; gli altri nomi appartengono ai rispettivi proprietari. Tabfinch è indipendente e non ha alcun legame con queste aziende.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>Il testo viene da una chat con l’IA? <a href="#docshift">DocShift</a>, la nostra estensione per il browser, salva l’intera conversazione dalla pagina della chat.</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "Ancora niente da convertire",
+  "reading": "Lettura del testo…",
+  "ready": "Pronto per Word",
+  "headings": { "one": "{n} titolo", "other": "{n} titoli" },
+  "tables": { "one": "{n} tabella", "other": "{n} tabelle" },
+  "code": { "one": "{n} blocco di codice", "other": "{n} blocchi di codice" },
+  "pictures": { "one": "{n} immagine", "other": "{n} immagini" },
+  "formulas": { "one": "{n} formula", "other": "{n} formule" },
+  "missing": { "one": "Manca un’immagine: {names}. Apri o trascina anche quella e finirà nel documento.", "other": "Mancano {n} immagini: {names}. Apri o trascina anche quelle e finiranno nel documento." },
+  "web": { "one": "Un’immagine che sta sul web non viene scaricata. Nel documento c’è un link.", "other": "{n} immagini che stanno sul web non vengono scaricate. Nel documento c’è un link per ognuna." },
+  "front": "Il front matter all’inizio viene tolto.",
+  "broken": "Le formule di questo testo si sono sbriciolate in singole lettere. Succede quando una risposta selezionata con il mouse passa da un programma di solo testo. Fai clic sul pulsante di copia sotto la risposta nella chat e incolla direttamente qui.",
+  "unmarked": "In questo testo c’è del LaTeX come `{latex}`, ma niente indica dove comincia e dove finisce la formula. Metti `$` prima e dopo ogni formula.",
+  "loose": { "one": "In una riga c’è del LaTeX che resta testo: `{latex}`. Se è una formula, metti `$` prima e dopo.", "other": "In {n} righe c’è del LaTeX che resta testo, per esempio `{latex}`. Se è una formula, metti `$` prima e dopo." },
+  "unknown": { "one": "1 formula resta testo LaTeX, perché il convertitore non conosce {commands}.", "other": "{n} formule restano testo LaTeX, perché il convertitore non conosce {commands}." },
+  "unreadable": { "one": "1 formula resta testo LaTeX, perché non è leggibile: `{latex}`. Controlla se manca un `}` o un `$`.", "other": "{n} formule restano testo LaTeX, perché non sono leggibili. La prima è `{latex}`. Controlla se manca un `}` o un `$`." },
+  "colours": "In Word le formule arrivano senza i colori.",
+  "lines": "In Word un `array` tra parentesi o dentro una formula più lunga perde le linee orizzontali. Quelle verticali restano.",
+  "undo": "Annulla",
+  "picture": "immagine",
+  "more": "L’anteprima finisce qui. Il file Word contiene tutto il testo.",
+  "title": "Documento",
+  "nothing": "Non c’è ancora niente da convertire. Apri un file, incolla del Markdown o usa l’esempio.",
+  "making": "Creazione del file Word…",
+  "saved": "Fatto: {name} è nella cartella Download.",
+  "equations": { "one": "Contiene {n} equazione modificabile.", "other": "Contiene {n} equazioni modificabili." },
+  "offline": "La parte della pagina che crea i file Word non si è caricata. Controlla la connessione e premi di nuovo il pulsante.",
+  "failed": "Da questo testo non è stato possibile creare un file Word. Convertilo in parti più piccole, oppure scrivi a support@tabfinch.com e dicci che tipo di testo era.",
+  "all": { "one": "Scarica {n} file Word", "other": "Scarica tutti e {n} in Word" },
+  "makingAll": "Creazione di {i} su {n}…",
+  "savedAll": { "one": "Fatto: {n} file Word è nella cartella Download.", "other": "Fatto: {n} file Word sono nella cartella Download." },
+  "notSaved": "Non è stato possibile convertire: {names}.",
+  "large": "{name} supera i 5 MB. Dividilo in più parti.",
+  "notText": "{name} non è un file di testo, quindi non contiene Markdown da leggere."
+}
+</script>
+<script type="text/markdown" id="conv-example">
+---
+title: Orto del porto, programma di primavera
+tags: [orto, riunione]
+---
+
+Appunti della riunione del 14 marzo. La prossima è il **28 marzo** alle 18, nella rimessa delle barche.
+
+## Aiuole e piante
+
+| Aiuola | Pianta | Piantine | Costo |
+|:-------|:-------|---------:|------:|
+| Muro nord | Fagiolini rampicanti | 24 | 18 € |
+| Al centro | Pomodori *Roma* | 30 | 45 € |
+| Vicino al cancello | Lavanda | 12 | 54 € |
+
+L’aiuola al centro misura 4 m per 1,5 m. Con una pianta ogni 0,2 m² ce ne stanno
+
+$$n = \frac{4 \cdot 1{,}5}{0{,}2} = 30$$
+
+## Chi fa che cosa
+
+- [x] Ordinare il compost (Ines)
+- [ ] Riparare la cisterna dell’acqua piovana (Tommaso)
+  - [ ] rubinetto nuovo
+  - [ ] rete contro le foglie
+- [ ] Mettere i cartellini alle aiuole
+
+> [!TIP] Consiglio
+> Ai fagiolini serve un sostegno **prima** della semina.[^1]
+
+1. Piantare i pali
+2. Legare la rete
+3. Annaffiare bene
+
+L’irrigazione automatica parte da questa riga di `crontab`:
+
+```bash
+0 6 * 4-9 * /home/orto/acqua.sh --aiuola nord --minuti 12
+```
+
+[^1]: Alto almeno 1,8 m e ben fissato, altrimenti il vento lo butta giù.
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=f52aff8019" defer></script>
+<script src="files/markdown-to-word-converter/read-markdown.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=f52aff8019" defer></script>
+<script src="files/markdown-to-word-converter/open-files.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=f52aff8019" defer></script>
+</body>
+</html>

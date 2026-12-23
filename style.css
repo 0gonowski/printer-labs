@@ -162,9 +162,10 @@ p, li, dd, figcaption { text-wrap: pretty; }
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 :root:lang(ko) :is(h1, h2, h3) { line-height: 1.3; }
 /* Japanese breaks between any two characters: headings where a phrase ends, in browsers that can tell, and with more
-   air. Vietnamese letters carry up to two accents above, which tight headings would run into the line over them. */
-:lang(ja) { line-break: strict; overflow-wrap: anywhere; }
+   air. So does Chinese. Vietnamese letters carry up to two accents above, which tight headings would run into the line over them. */
+:lang(ja), :lang(zh) { line-break: strict; overflow-wrap: anywhere; }
 :root:lang(ja) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; word-break: auto-phrase; }
+:root:lang(zh) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 :root:lang(vi) :is(h1, h2, h3) { line-height: 1.25; }
 .muted a[hreflang][lang] { white-space: nowrap; } /* a language's name in the line of languages, 日本語 included */
 p:last-child { margin-bottom: 0; }

@@ -392,6 +392,8 @@
       const font = o.style?.font || 'Calibri';
       const size = Math.round((o.style?.size || 11) * 2);
       const head = { font, color: '1F2937', bold: true };
+      // Chinese in code: from the same font as in the text, when the caller names one for it.
+      const mono = typeof font === 'object' ? { ...font, ascii: MONO, hAnsi: MONO, cs: MONO } : MONO;
       // A heading never ends a page on its own: it stays with the paragraph after it.
       const keep = { keepNext: true, keepLines: true };
       const section = {
@@ -420,13 +422,13 @@
             heading5: { run: { ...head, size }, paragraph: keep }, heading6: { run: { ...head, size, italics: true }, paragraph: keep },
           },
           paragraphStyles: [
-            { id: 'DSCode', name: 'DocShift Code', basedOn: 'Normal', run: { font: MONO, size: 19 }, paragraph: { spacing: { before: 120, after: 160, line: 240 } } },
+            { id: 'DSCode', name: 'DocShift Code', basedOn: 'Normal', run: { font: mono, size: 19 }, paragraph: { spacing: { before: 120, after: 160, line: 240 } } },
             { id: 'DSQuote', name: 'DocShift Quote', basedOn: 'Normal', run: { color: '475569' } },
             { id: 'DSLabel', name: 'DocShift Turn Label', basedOn: 'Normal', next: 'Normal', run: { bold: true, color: '2563EB', size: Math.max(16, size - 2) }, paragraph: { keepNext: true, spacing: { before: 320, after: 80 } } },
             { id: 'DSMeta', name: 'DocShift Date', basedOn: 'Normal', run: { color: '64748B', size: Math.max(16, size - 2) }, paragraph: { spacing: { after: 240 } } },
           ],
           characterStyles: [
-            { id: 'DSInlineCode', name: 'DocShift Inline Code', basedOn: 'DefaultParagraphFont', run: { font: MONO, size: Math.max(16, size - 3), shading: { type: D.ShadingType.CLEAR, color: 'auto', fill: 'F1F5F9' } } },
+            { id: 'DSInlineCode', name: 'DocShift Inline Code', basedOn: 'DefaultParagraphFont', run: { font: mono, size: Math.max(16, size - 3), shading: { type: D.ShadingType.CLEAR, color: 'auto', fill: 'F1F5F9' } } },
           ],
         },
         numbering: { config: [...this.numbering].map(([reference, levels]) => ({ reference, levels })) },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=fac56ffc68">
+<link rel="stylesheet" href="style.css?v=f52aff8019">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -17,10 +17,12 @@
 <link rel="alternate" hreflang="de" href="https://tabfinch.com/markdown-in-word-umwandeln.html">
 <link rel="alternate" hreflang="es" href="https://tabfinch.com/markdown-a-word.html">
 <link rel="alternate" hreflang="fr" href="https://tabfinch.com/convertir-markdown-en-word.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/convertire-markdown-in-word.html">
 <link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/converter-markdown-para-word.html">
 <link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-markdown-sang-word.html">
 <link rel="alternate" hreflang="ja" href="https://tabfinch.com/markdown-to-word-ja.html">
 <link rel="alternate" hreflang="ko" href="https://tabfinch.com/markdown-to-word-ko.html">
+<link rel="alternate" hreflang="zh-TW" href="https://tabfinch.com/markdown-to-word-zh-tw.html">
 <link rel="alternate" hreflang="x-default" href="https://tabfinch.com/markdown-to-word-converter.html">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
 <style>
@@ -41,7 +43,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/chuyen-markdown-sang-word.png">
 <meta name="twitter:image:alt" content="Công cụ chuyển Markdown sang Word với kế hoạch vườn rau: tiêu đề và bảng các luống, đúng như trong file Word.">
 <meta property="og:locale" content="vi_VN">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"File .md là gì, mở bằng gì?","acceptedAnswer":{"@type":"Answer","text":"File .md là văn bản thuần viết theo quy ước Markdown: dấu # đầu dòng là tiêu đề, ** bao quanh chữ đậm, dấu | chia cột trong bảng. File README trên GitHub, ghi chú Obsidian và nhiều file do AI viết đều có đuôi này. Notepad mở được, nhưng bạn sẽ thấy nguyên các ký hiệu. Muốn đọc ở dạng đã trình bày, hãy mở file trên trang này, bản xem trước hiện ngay mà không cần tải file Word về."}},{"@type":"Question","name":"Có chuyển ngược từ Word sang Markdown được không?","acceptedAnswer":{"@type":"Answer","text":"Trang này chỉ chuyển từ Markdown sang Word. Để chuyển ngược, bạn mở tài liệu trong Google Tài liệu và chọn Tệp → Tải xuống → Markdown (.md), hoặc dùng Pandoc, có lấy cả hình ra một thư mục: pandoc bao-cao.docx -t gfm --extract-media=hinh -o bao-cao.md LibreOffice từ bản 26.2 cũng lưu được file .md. Các cách này lấy từ tài liệu của từng phần mềm, chúng tôi chưa thử."}},{"@type":"Question","name":"File của tôi có bị tải lên mạng không?","acceptedAnswer":{"@type":"Answer","text":"Không. Trang tải mã của công cụ từ website của chúng tôi, phần còn lại trình duyệt của bạn tự làm. Chính sách bảo mật đặt sẵn trong trang chặn việc gửi file đi và mọi kết nối tới website khác. Trang cũng không lưu lại gì."}},{"@type":"Question","name":"Có chuyển nhiều file .md cùng lúc được không?","acceptedAnswer":{"@type":"Answer","text":"Được. Mở tất cả cùng lúc, xem lại từng file nếu cần, rồi bấm nút tải tất cả. Mỗi file .md thành một file Word riêng có cùng tên. Trình duyệt có thể hỏi bạn có cho phép trang này tải xuống nhiều file không."}},{"@type":"Question","name":"Dùng trên điện thoại được không?","acceptedAnswer":{"@type":"Answer","text":"Trang hiển thị vừa màn hình điện thoại, bạn bấm Mở file .md và chọn file trong máy như bình thường. Chúng tôi mới thử với cỡ màn hình điện thoại trong Chrome trên máy tính, chưa thử trên điện thoại thật."}},{"@type":"Question","name":"Vì sao các dòng của tôi bị nối liền nhau?","acceptedAnswer":{"@type":"Answer","text":"Trong Markdown, một lần xuống dòng chỉ tính như dấu cách, phải có một dòng trống mới sang đoạn mới. Nhiều ứng dụng ghi chú vẫn hiện mọi chỗ xuống dòng. Hãy đánh dấu ô bên dưới khung nhập để giữ lại các chỗ đó."}},{"@type":"Question","name":"Thêm mục lục vào file Word thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trong Word, đặt con trỏ vào chỗ cần mục lục rồi chọn Tham khảo → Mục lục (References → Table of Contents). Các tiêu đề đã có kiểu Đầu đề nên mục lục tự điền. Dòng [TOC] trong file Markdown bị bỏ."}},{"@type":"Question","name":"Chuyển trang Notion sang Word thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trong Notion, xuất trang ở dạng Markdown & CSV. Nếu nhận được file ZIP, hãy giải nén. Mở file .md ở đây, rồi mở các hình trong thư mục nằm cạnh file đó. Dãy ký tự dài mà Notion thêm vào tên file được bỏ đi."}},{"@type":"Question","name":"Có giới hạn gì không?","acceptedAnswer":{"@type":"Answer","text":"Mỗi file tối đa 5 MB, với Markdown thì bằng cả một cuốn sách rất dày. Số file và số lần chuyển không bị giới hạn."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"File .md là gì, mở bằng gì?","acceptedAnswer":{"@type":"Answer","text":"File .md là văn bản thuần viết theo quy ước Markdown: dấu # đầu dòng là tiêu đề, ** bao quanh chữ đậm, dấu | chia cột trong bảng. File README trên GitHub, ghi chú Obsidian và nhiều file do AI viết đều có đuôi này. Notepad mở được: bản mới trên Windows 11 hiện sẵn tiêu đề và chữ đậm, còn bản cũ chỉ hiện nguyên các ký hiệu. Muốn đọc ở dạng đã trình bày, hãy mở file trên trang này, bản xem trước hiện ngay mà không cần tải file Word về."}},{"@type":"Question","name":"Có chuyển ngược từ Word sang Markdown được không?","acceptedAnswer":{"@type":"Answer","text":"Trang này chỉ chuyển từ Markdown sang Word. Để chuyển ngược, bạn mở tài liệu trong Google Tài liệu và chọn Tệp → Tải xuống → Markdown (.md), hoặc dùng Pandoc, có lấy cả hình ra một thư mục: pandoc bao-cao.docx -t gfm --extract-media=hinh -o bao-cao.md LibreOffice từ bản 26.2 cũng lưu được file .md. Các cách này lấy từ tài liệu của từng phần mềm, chúng tôi chưa thử."}},{"@type":"Question","name":"File của tôi có bị tải lên mạng không?","acceptedAnswer":{"@type":"Answer","text":"Không. Trang tải mã của công cụ từ website của chúng tôi, phần còn lại trình duyệt của bạn tự làm. Chính sách bảo mật đặt sẵn trong trang chặn việc gửi file đi và mọi kết nối tới website khác. Trang cũng không lưu lại gì."}},{"@type":"Question","name":"Có chuyển nhiều file .md cùng lúc được không?","acceptedAnswer":{"@type":"Answer","text":"Được. Mở tất cả cùng lúc, xem lại từng file nếu cần, rồi bấm nút tải tất cả. Mỗi file .md thành một file Word riêng có cùng tên. Trình duyệt có thể hỏi bạn có cho phép trang này tải xuống nhiều file không."}},{"@type":"Question","name":"Dùng trên điện thoại được không?","acceptedAnswer":{"@type":"Answer","text":"Trang hiển thị vừa màn hình điện thoại, bạn bấm Mở file .md và chọn file trong máy như bình thường. Chúng tôi mới thử với cỡ màn hình điện thoại trong Chrome trên máy tính, chưa thử trên điện thoại thật."}},{"@type":"Question","name":"Vì sao các dòng của tôi bị nối liền nhau?","acceptedAnswer":{"@type":"Answer","text":"Trong Markdown, một lần xuống dòng chỉ tính như dấu cách, phải có một dòng trống mới sang đoạn mới. Nhiều ứng dụng ghi chú vẫn hiện mọi chỗ xuống dòng. Hãy đánh dấu ô bên dưới khung nhập để giữ lại các chỗ đó."}},{"@type":"Question","name":"Thêm mục lục vào file Word thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trong Word, đặt con trỏ vào chỗ cần mục lục rồi chọn Tham khảo → Mục lục (References → Table of Contents). Các tiêu đề đã có kiểu Đầu đề nên mục lục tự điền. Dòng [TOC] trong file Markdown bị bỏ."}},{"@type":"Question","name":"Chuyển trang Notion sang Word thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trong Notion, xuất trang ở dạng Markdown & CSV. Nếu nhận được file ZIP, hãy giải nén. Mở file .md ở đây, rồi mở các hình trong thư mục nằm cạnh file đó. Dãy ký tự dài mà Notion thêm vào tên file được bỏ đi."}},{"@type":"Question","name":"Có giới hạn gì không?","acceptedAnswer":{"@type":"Answer","text":"Mỗi file tối đa 5 MB, với Markdown thì bằng cả một cuốn sách rất dày. Số file và số lần chuyển không bị giới hạn."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiện ích","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Markdown sang Word","item":"https://tabfinch.com/chuyen-markdown-sang-word.html"}]},{"@type":"Article","headline":"Chuyển file Markdown sang Word","description":"Mở file .md, xem trước rồi tải file Word có đủ bảng, danh sách, công thức. Kèm cách chuyển sang PDF và Excel. File không rời khỏi máy, không cần tài khoản.","image":["https://tabfinch.com/img/og/chuyen-markdown-sang-word.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/chuyen-markdown-sang-word.html","inLanguage":"vi"}]}</script>
 </head>
 <body data-section="extensions">
@@ -104,13 +106,13 @@
 <tr><td><code>`code`</code> và khối code</td><td>Font Consolas trên nền xám, dòng dài tự xuống dòng</td></tr>
 <tr><td>Liên kết, kể cả <code>[chữ][1]</code></td><td>Liên kết bấm được</td></tr>
 <tr><td>Công thức giữa hai dấu <code>$</code></td><td>Công thức Word, bấm vào là sửa được</td></tr>
-<tr><td>Chú thích <code>[^1]</code></td><td>Số viết nhỏ phía trên dòng, nội dung chú thích thành danh sách đánh số ở cuối file</td></tr>
+<tr><td>Chú thích <code>[^1]</code></td><td>Số ở dạng chỉ số trên, nội dung chú thích thành danh sách đánh số ở cuối file</td></tr>
 <tr><td>Trích dẫn và khung lưu ý như <code>&gt; [!NOTE]</code></td><td>Đoạn thụt vào, có vạch bên trái, tên khung in đậm</td></tr>
 <tr><td>Hình bạn mở cùng văn bản</td><td>Nằm trong file, tự thu nhỏ nếu rộng hơn trang</td></tr>
-<tr><td>Phần khai báo (front matter) giữa hai dòng <code>---</code></td><td>Bị bỏ. Nếu văn bản chưa có tiêu đề, <code>title</code> trong đó được dùng làm tiêu đề</td></tr>
+<tr><td>Phần khai báo (front matter) giữa hai dòng <code>---</code></td><td>Bị bỏ. Nếu văn bản chưa có tiêu đề cấp 1 (<code>#</code>), <code>title</code> trong đó được dùng làm tiêu đề</td></tr>
 </tbody>
 </table></div>
-<p>Với ghi chú Obsidian, <code>[[liên kết]]</code> và <code>==chữ tô sáng==</code> thành chữ thường, còn <code>%%bình luận%%</code> bị bỏ.</p>
+<p>Với ghi chú Obsidian, <code>[[liên kết]]</code> và <code>==chữ tô sáng==</code> chỉ còn phần chữ, không còn liên kết hay màu tô, còn <code>%%bình luận%%</code> bị bỏ.</p>
 
 <h2 id="font">Đổi font sang Times New Roman 13 hoặc 14</h2>
 <p>File tải về có khổ A4, font Calibri cỡ 11. Đừng bôi đen cả file để đổi font: phần code cũng đổi theo, còn chữ số trong công thức bị nghiêng. Hãy đổi trong kiểu (style) của Word:</p>
@@ -133,7 +135,7 @@
 <p>Máy không có Word thì bạn có thể tải file .docx lên Google Drive, mở bằng Google Tài liệu, chọn <strong>Tệp → Tải xuống</strong> rồi chọn định dạng PDF. Khi đó file nằm trên máy chủ của Google. Chúng tôi chưa thử cách này, nên hãy xem lại công thức trong bản PDF.</p>
 
 <h2 id="excel">Chuyển file Markdown sang Excel</h2>
-<p>Chỉ các bảng trong file .md mới chuyển sang Excel được. Mở file bằng <a href="markdown-table-to-excel-converter.html" hreflang="en">công cụ chuyển bảng Markdown sang Excel</a> của chúng tôi (giao diện tiếng Anh). Công cụ tìm mọi bảng trong văn bản và lưu mỗi bảng thành một trang tính trong file .xlsx, hoặc lưu thành CSV. Mã như 00418 không bị mất số 0 ở đầu. Công cụ này cũng miễn phí và chạy ngay trong trình duyệt.</p>
+<p>Chỉ các bảng trong file .md mới chuyển sang Excel được. Mở file bằng <a href="markdown-table-to-excel-converter.html" hreflang="en">công cụ chuyển bảng Markdown sang Excel</a> của chúng tôi (giao diện tiếng Anh). Công cụ tìm mọi bảng trong văn bản và lưu mỗi bảng thành một trang tính trong file .xlsx, hoặc lưu thành CSV. Trong file .xlsx, mã như 00418 không bị mất số 0 ở đầu. Công cụ này cũng miễn phí và chạy ngay trong trình duyệt.</p>
 
 <h2>Những gì không giữ được</h2>
 <ul>
@@ -148,7 +150,7 @@
 <p>File .md không chứa hình, chỉ ghi tên file hình. Khi bạn mở văn bản, trang liệt kê những hình còn thiếu. Hãy mở hoặc kéo thả các hình đó vào, thứ tự nào cũng được. Trang tìm hình theo tên file, nên hình nằm ở thư mục nào không quan trọng. Kích thước ghi trong văn bản, như <code>width="300"</code> hoặc <code>![[anh.png|300]]</code> của Obsidian, được giữ lại.</p>
 
 <h2 id="docshift">Lưu cả đoạn chat với AI sang Word: DocShift</h2>
-<p>Nhiều file Markdown bây giờ đến từ ChatGPT, Gemini, Claude hoặc DeepSeek. Một câu trả lời thì bạn chỉ cần copy rồi dán vào ô bên trên. Để lưu cả cuộc trò chuyện, bạn có thể dùng DocShift, tiện ích trình duyệt của chúng tôi. Tiện ích thêm nút <strong>Xuất</strong> vào trang chat và lưu cả đoạn chat thành Word, PDF hoặc Markdown, đủ công thức và bảng, không phải copy từng câu. Trang này dùng cùng bộ mã chuyển đổi với DocShift.</p>
+<p>Nhiều file Markdown bây giờ đến từ ChatGPT, Gemini, Claude hoặc DeepSeek. Một câu trả lời thì bạn chỉ cần copy rồi dán vào ô bên trên. Để lưu cả cuộc trò chuyện, bạn có thể dùng DocShift, tiện ích trình duyệt của chúng tôi. Tiện ích thêm nút <strong>Xuất</strong> vào trang chat và lưu cả đoạn chat thành Word, PDF hoặc Markdown, đủ công thức và bảng, không phải copy từng câu. Trang này chuyển đổi bằng chính mã nguồn của DocShift.</p>
 <p>Mỗi tuần bạn có năm lượt xuất Word hoặc PDF miễn phí, xuất Markdown thì không giới hạn. Bản Pro không giới hạn số lượt, giá 3,99 USD mỗi tháng hoặc 19,99 USD mua một lần. <a href="docshift.html" hreflang="en">Xem thêm về DocShift (tiếng Anh)</a>.</p>
 <div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-markdown-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-markdown-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-markdown-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox</span></a><p class="touch-note">Tiện ích được cài trên máy tính, trong Chrome, Edge, Brave hoặc Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/chuyen-markdown-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fchuyen-markdown-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div></div>
 
@@ -160,7 +162,7 @@
 <h3>LibreOffice</h3>
 <p>Writer, phần mềm soạn thảo miễn phí, mở được file .md <a href="https://whatsnew.libreoffice.org/26.2/" hreflang="en">từ phiên bản 26.2</a> bằng <strong>File → Open</strong>, theo <a href="https://help.libreoffice.org/latest/en-US/text/swriter/guide/markdown.html" hreflang="en">hướng dẫn của LibreOffice</a>. Sau đó bạn lưu lại thành file Word (.docx).</p>
 <h3>Pandoc</h3>
-<p>Đây là phần mềm miễn phí, chuyển đổi kỹ nhất, nhưng chạy bằng dòng lệnh:</p>
+<p>Đây là phần mềm miễn phí, chuyển đổi đầy đủ nhất, nhưng chạy bằng dòng lệnh:</p>
 <pre><code>pandoc ghi-chu.md -o ghi-chu.docx</code></pre>
 <p>Hãy dùng Pandoc cho sách, luận văn, cho hàng trăm file, hoặc khi bạn cần chú thích chân trang của Word, cột căn phải hay file mẫu của trường, của công ty (<code>--reference-doc=mau.docx</code>). Với file lấy từ GitHub, thêm <code>-f gfm</code>. Mọi tùy chọn có trong <a href="https://pandoc.org/MANUAL.html" hreflang="en">tài liệu của Pandoc</a>.</p>
 <p>Chúng tôi chỉ tự thử cách dùng Word. Các bước cho Google Tài liệu, LibreOffice và Pandoc lấy từ tài liệu của chính các phần mềm đó.</p>
@@ -173,7 +175,7 @@
 <div class="faq" data-faq>
 <details>
 <summary>File .md là gì, mở bằng gì?</summary>
-<div class="answer"><p>File .md là văn bản thuần viết theo quy ước Markdown: dấu <code>#</code> đầu dòng là tiêu đề, <code>**</code> bao quanh chữ đậm, dấu <code>|</code> chia cột trong bảng. File README trên GitHub, ghi chú Obsidian và nhiều file do AI viết đều có đuôi này. Notepad mở được, nhưng bạn sẽ thấy nguyên các ký hiệu. Muốn đọc ở dạng đã trình bày, hãy mở file trên trang này, bản xem trước hiện ngay mà không cần tải file Word về.</p></div>
+<div class="answer"><p>File .md là văn bản thuần viết theo quy ước Markdown: dấu <code>#</code> đầu dòng là tiêu đề, <code>**</code> bao quanh chữ đậm, dấu <code>|</code> chia cột trong bảng. File README trên GitHub, ghi chú Obsidian và nhiều file do AI viết đều có đuôi này. Notepad mở được: bản mới trên Windows 11 hiện sẵn tiêu đề và chữ đậm, còn bản cũ chỉ hiện nguyên các ký hiệu. Muốn đọc ở dạng đã trình bày, hãy mở file trên trang này, bản xem trước hiện ngay mà không cần tải file Word về.</p></div>
 </details>
 <details>
 <summary>Có chuyển ngược từ Word sang Markdown được không?</summary>
@@ -213,7 +215,7 @@
 </section>
 
 <p>Xem thêm: <a href="copy-tu-chatgpt-sang-word.html">copy từ ChatGPT sang Word không lỗi công thức, bảng và font</a> · <a href="chuyen-gemini-sang-word.html">chuyển công thức toán từ Gemini sang Word</a> · <a href="chuyen-latex-sang-word.html">chuyển LaTeX sang Word</a>.</p>
-<p class="meta">Cập nhật ngày 23 tháng 12 năm 2026. Bài của Tabfinch, nhà phát triển DocShift. <a href="markdown-to-word-converter.html" hreflang="en" lang="en">In English</a> · <a href="markdown-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="markdown-a-word.html" hreflang="es" lang="es">En español</a> · <a href="convertir-markdown-en-word.html" hreflang="fr" lang="fr">En français</a> · <a href="converter-markdown-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="markdown-to-word-ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="markdown-to-word-ko.html" hreflang="ko" lang="ko">한국어</a>. Trang dùng <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (cùng <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) và <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (cùng <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> và <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). Microsoft Word là nhãn hiệu của Microsoft, Google Tài liệu của Google, ChatGPT của OpenAI, các tên khác thuộc về chủ sở hữu của chúng. Tabfinch hoạt động độc lập, không liên kết với công ty nào trong số này.</p>
+<p class="meta">Cập nhật ngày 23 tháng 12 năm 2026. Bài của Tabfinch, nhà phát triển DocShift. <a href="markdown-to-word-converter.html" hreflang="en" lang="en">In English</a> · <a href="markdown-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="markdown-a-word.html" hreflang="es" lang="es">En español</a> · <a href="convertir-markdown-en-word.html" hreflang="fr" lang="fr">En français</a> · <a href="convertire-markdown-in-word.html" hreflang="it" lang="it">In italiano</a> · <a href="converter-markdown-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="markdown-to-word-ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="markdown-to-word-ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="markdown-to-word-zh-tw.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a>. Trang dùng <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (cùng <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) và <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (cùng <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> và <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). Microsoft Word là nhãn hiệu của Microsoft, Google Tài liệu của Google, ChatGPT của OpenAI, các tên khác thuộc về chủ sở hữu của chúng. Tabfinch hoạt động độc lập, không liên kết với công ty nào trong số này.</p>
 </article>
 </div>
 </main>
@@ -372,7 +374,7 @@
   "offline": "Phần tạo file Word của trang chưa tải được. Hãy kiểm tra kết nối mạng rồi bấm nút lần nữa.",
   "failed": "Không tạo được file Word từ văn bản này. Hãy chia nhỏ văn bản, hoặc viết cho support@tabfinch.com và cho chúng tôi biết đó là loại văn bản gì.",
   "all": { "one": "Tải {n} file Word", "other": "Tải tất cả {n} file Word" },
-  "makingAll": "Đang tạo file {i} trên {n}…",
+  "makingAll": "Đang tạo file {i}/{n}…",
   "savedAll": { "one": "Xong: {n} file Word đã nằm trong thư mục tải xuống.", "other": "Xong: {n} file Word đã nằm trong thư mục tải xuống." },
   "notSaved": "Không chuyển được các file này: {names}.",
   "large": "{name} lớn hơn 5 MB. Hãy chia file thành nhiều phần.",
@@ -391,7 +393,7 @@ Ghi chép buổi họp ngày 14 tháng 11. Buổi sau: **28 tháng 11**, 18 gi�
 
 | Luống | Cây trồng | Số cây | Chi phí |
 |:------|:----------|-------:|--------:|
-| Sát tường bắc | Đậu cô ve | 24 | 60.000 đ |
+| Sát tường phía bắc | Đậu cô ve | 24 | 60.000 đ |
 | Ở giữa | Cà chua *bi* | 30 | 150.000 đ |
 | Cạnh cầu thang | Húng quế | 12 | 48.000 đ |
 
@@ -422,17 +424,17 @@ Lịch tưới tự động chạy bằng dòng này trong `crontab`:
 
 [^1]: Giàn cao ít nhất 1,8 m và phải buộc chắc, nếu không gió sẽ làm đổ.
 </script>
-<script src="files/latex-to-word-equation-converter/marked.umd.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/temml.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/mhchem.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/math.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/normalize.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/images.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/formats.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/read-latex.js?v=fac56ffc68" defer></script>
-<script src="files/markdown-to-word-converter/read-markdown.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/read-answer.js?v=fac56ffc68" defer></script>
-<script src="files/markdown-to-word-converter/open-files.js?v=fac56ffc68" defer></script>
-<script src="files/latex-to-word-equation-converter/converter.js?v=fac56ffc68" defer></script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=f52aff8019" defer></script>
+<script src="files/markdown-to-word-converter/read-markdown.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=f52aff8019" defer></script>
+<script src="files/markdown-to-word-converter/open-files.js?v=f52aff8019" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=f52aff8019" defer></script>
 </body>
 </html>
