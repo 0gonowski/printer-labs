@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=ddabb99215">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>WebP als JPG oder PNG speichern in Chrome und Firefox</title>
+<meta name="description" content="Bilder werden nur als WebP gespeichert? So bekommst du JPG oder PNG: mit Paint, über die Bildadresse, mit einer Firefox-Einstellung oder per Rechtsklick.">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/webp-als-jpg-speichern.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/guardar-imagen-como-jpg-png-webp.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/enregistrer-image-webp-en-jpg.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/salvar-imagem-como-tipo.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/save-image-as-type-ja.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/luu-anh-webp-thanh-jpg-png.html">
+<style>
+/* The table of addresses fits the smallest phones, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } .prose td code { white-space: nowrap; } .prose td code:has(wbr) { white-space: normal; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/webp-als-jpg-speichern.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/webp-als-jpg-speichern.html">
+<meta property="og:title" content="WebP als JPG oder PNG speichern in Chrome und Firefox">
+<meta property="og:description" content="Bilder werden nur als WebP gespeichert? So bekommst du JPG oder PNG: mit Paint, über die Bildadresse, mit einer Firefox-Einstellung oder per Rechtsklick.">
+<meta property="og:image" content="https://tabfinch.com/img/og/webp-als-jpg-speichern.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Das Untermenü von PicShift nach einem Rechtsklick auf ein Bild: PNG, JPG, WebP, GIF, PDF und Bild als PNG kopieren.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/webp-als-jpg-speichern.png">
+<meta name="twitter:image:alt" content="Das Untermenü von PicShift nach einem Rechtsklick auf ein Bild: PNG, JPG, WebP, GIF, PDF und Bild als PNG kopieren.">
+<meta property="og:locale" content="de_DE">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich verhindern, dass Bilder als WebP gespeichert werden?","acceptedAnswer":{"@type":"Answer","text":"In Firefox weitgehend: Trage in about:config bei image.http.accept den Wert image/png, image/jpeg, */*;q=0.5 ein, dann schicken viele Server JPG oder PNG. Chrome hat keine solche Einstellung. Dort kopierst du das Bild, wandelst die Datei um, änderst die Bildadresse oder nutzt eine Erweiterung."}},{"@type":"Question","name":"Verliert das Bild Qualität, wenn ich WebP in JPG umwandle?","acceptedAnswer":{"@type":"Answer","text":"Als PNG geht nichts verloren. JPG komprimiert das Bild noch einmal und lässt dabei etwas Detail weg, was bei Fotos kaum auffällt. Für Logos, Bildschirmfotos und Bilder mit durchsichtigem Hintergrund nimm PNG, denn JPG kennt keine Transparenz. Paint unter Windows 10 behält sie auch als PNG nicht und warnt beim Speichern. Soll der Hintergrund durchsichtig bleiben, ändere die Bildadresse auf PNG (Weg 3) oder nimm eine Erweiterung."}},{"@type":"Question","name":"Wie speichere ich alle Bilder einer Seite als JPG?","acceptedAnswer":{"@type":"Answer","text":"Mit PicShift: Klicke mit der rechten Maustaste auf eine freie Stelle der Seite und wähle Alle Bilder dieser Seite speichern… Hake die gewünschten Bilder an, stell das Format auf JPG und klicke auf Auswahl speichern. Kostenlos sind bis zu 5 Bilder auf einmal, mit Pro gibt es keine Grenze."}},{"@type":"Question","name":"Ist die Malware-Warnung zu „Save image as Type“ ein Fehlalarm?","acceptedAnswer":{"@type":"Answer","text":"Nein. XDA hat mehrere Versionen verglichen: Version 1.7.2 öffnete Affiliate-Links in unsichtbaren Frames, die Liste dafür kam von einem Server. Entferne die Erweiterung."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Erweiterungen","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"Anleitung","item":"https://tabfinch.com/webp-als-jpg-speichern.html"}]},{"@type":"Article","headline":"WebP als JPG oder PNG speichern: so geht es in Chrome und Firefox","description":"Bilder werden nur als WebP gespeichert? So bekommst du JPG oder PNG: mit Paint, über die Bildadresse, mit einer Firefox-Einstellung oder per Rechtsklick.","image":["https://tabfinch.com/img/og/webp-als-jpg-speichern.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/webp-als-jpg-speichern.html","inLanguage":"de"}]}</script>
+</head>
+<body data-product="picshift">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/webp-als-jpg-speichern.html" data-share-title="PicShift" data-share-text="PicShift am Computer installieren" href="mailto:?subject=PicShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fwebp-als-jpg-speichern.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html" aria-current="true"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Erweiterungen</a></li><li><a href="picshift.html">PicShift</a></li><li aria-current="page">Anleitung</li></ol>
+
+<h1>WebP als JPG oder PNG speichern: so geht es in Chrome und Firefox</h1>
+<p class="lead">Für ein einzelnes WebP-Bild brauchst du kein Zusatzprogramm: Klicke es mit der rechten Maustaste an, wähle <strong>Bild kopieren</strong>, füge es in Paint ein, schneide mit Strg+Umschalt+X den leeren Rand ab und speichere es als JPG oder PNG. Brauchst du das ständig, spart dir eine Erweiterung den Umweg. Die bekannteste, „Save image as Type“, hat Google im März 2026 wegen Malware abgeschaltet. <a href="#entfernen">Hattest du sie installiert, lies hier weiter.</a></p>
+<p class="muted">Aktualisiert am 23. Dezember 2026. Von Tabfinch, dem Entwickler von PicShift, einer der Erweiterungen auf dieser Seite. In anderen Sprachen: <a href="guardar-imagen-como-jpg-png-webp.html" hreflang="es" lang="es">Español</a> · <a href="enregistrer-image-webp-en-jpg.html" hreflang="fr" lang="fr">Français</a> · <a href="salvar-imagem-como-tipo.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="save-image-as-type-ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="luu-anh-webp-thanh-jpg-png.html" hreflang="vi" lang="vi">Tiếng&nbsp;Việt</a></p>
+<nav class="toc" aria-label="Auf dieser Seite">
+<p>Auf dieser Seite</p>
+<ul>
+<li><a href="#warum">Warum nur WebP?</a></li>
+<li><a href="#kopieren">1. Kopieren und in Paint einfügen</a></li>
+<li><a href="#datei">2. Die WebP-Datei umwandeln</a></li>
+<li><a href="#adresse">3. Die Bildadresse ändern</a></li>
+<li><a href="#firefox">4. Firefox: JPG statt WebP anfordern</a></li>
+<li><a href="#devtools">5. Chrome: WebP in DevTools abschalten</a></li>
+<li><a href="#klappt-nicht">Was nicht hilft</a></li>
+<li><a href="#picshift">Per Rechtsklick: PicShift</a></li>
+<li><a href="#save-image-as-type">Was mit „Save image as Type“ los war</a></li>
+<li><a href="#fragen">Fragen</a></li>
+</ul>
+</nav>
+
+<h2 id="warum">Warum werden Bilder nur als WebP gespeichert?</h2>
+<p>Weil die Website sie so verschickt. WebP- und AVIF-Dateien sind kleiner als JPG und PNG, deshalb laden die Seiten schneller. <strong>Bild speichern unter…</strong> wandelt nichts um, sondern speichert das Format, das die Website liefert. In der Liste der Dateitypen stehen dann nur WebP und „Alle Dateien“, in Chrome genauso wie in Firefox.</p>
+
+<h2 id="ohne-erweiterung">WebP als JPG oder PNG speichern, ohne Erweiterung</h2>
+<p>Diese Wege haben wir am 23. Dezember 2026 unter Windows 10 ausprobiert, mit Paint, Chromium 159 (darauf baut Chrome auf) und Firefox 150. Die Schritte für den Mac stammen aus der Hilfe von Apple, dort haben wir sie nicht getestet.</p>
+
+<h3 id="kopieren">1. Bild kopieren und in Paint oder Vorschau einfügen</h3>
+<ol>
+<li>Klicke mit der rechten Maustaste auf das Bild und wähle <strong>Bild kopieren</strong>. In Firefox heißt der Eintrag <strong>Grafik kopieren</strong>.</li>
+<li>Windows: Öffne Paint und drücke Strg+V, direkt danach Strg+Umschalt+X. Damit schneidest du die leere weiße Fläche um das Bild ab. Mac: Öffne die App Vorschau und wähle <strong>Ablage → Neu aus der Zwischenablage</strong>.</li>
+<li>Wähle in Paint <strong>Datei → Speichern unter</strong> und das Format PNG oder JPEG, in Vorschau <strong>Ablage → Exportieren</strong> und unter <strong>Format</strong> PNG oder JPEG.</li>
+</ol>
+<p>Kopiert wird das Bild in voller Größe, auch wenn es auf der Seite kleiner erscheint: Ein Foto mit 900&nbsp;×&nbsp;1200 Pixeln kam im Test vollständig an. Hat die Seite nur ein Vorschaubild geladen, kopierst du das Vorschaubild. Lässt du das Zuschneiden weg, speichert Paint die weiße Fläche mit. Von einem animierten Bild bleibt nur ein Einzelbild übrig.</p>
+
+<h3 id="datei">2. Eine gespeicherte WebP-Datei in JPG umwandeln</h3>
+<p>Klicke mit der rechten Maustaste auf die Datei, wähle <strong>Öffnen mit → Paint</strong> und dann <strong>Datei → Speichern unter</strong>. Steht Paint nicht in der Liste, starte es und öffne das Bild über <strong>Datei → Öffnen</strong>. Achte vor dem Speichern auf den Dateityp: Paint öffnete im Test WebP und AVIF, schlug zum Speichern aber HEIC vor. Stell den Typ auf JPEG oder PNG um.</p>
+<p>Kann Windows die Datei nicht öffnen, fehlt ein kostenloses Zusatzpaket von Microsoft: die <a href="https://apps.microsoft.com/detail/9pg2dk419drg">WebP-Bilderweiterung</a> oder, für AVIF, die <a href="https://apps.microsoft.com/detail/9mvzqvxjbq9v">AV1-Videoerweiterung</a>. Auf unserem Rechner waren beide schon da. Am Mac öffnest du die Datei mit Vorschau und exportierst sie.</p>
+
+<h3 id="adresse">3. Die Adresse des Bildes ändern</h3>
+<p>Bei vielen Websites steckt das Format in der Bildadresse. Klicke mit der rechten Maustaste auf das Bild und wähle <strong>Bild in neuem Tab öffnen</strong>, in Firefox <strong>Grafik in neuem Tab öffnen</strong>. Suche in der Adressleiste nach einer dieser Stellen, ändere sie, drücke Enter und speichere das Bild per Rechtsklick.</p>
+<table>
+<thead><tr><th scope="col">In der Adresse</th><th scope="col">Änderung</th><th scope="col">Ergebnis</th></tr></thead>
+<tbody>
+<tr><td><code>f_auto</code> (Cloudinary)</td><td>durch <code>f_jpg</code> oder <code>f_png</code> ersetzen</td><td>JPG oder PNG</td></tr>
+<tr><td><code>auto=format</code> (Unsplash und andere Seiten mit imgix)</td><td>löschen</td><td>das Originalformat, oft JPG</td></tr>
+<tr><td><code>cdn.shopify<wbr>.com</code> mit <code>.jpg</code></td><td>am Ende <code>&amp;format=<wbr>pjpg</code> anhängen, ohne <code>?</code> in der Adresse <code>?format=<wbr>pjpg</code></td><td>JPG</td></tr>
+<tr><td><code>-rw</code> am Ende (<code>googleuser<wbr>content.com</code>)</td><td>durch <code>-rj</code> oder <code>-rp</code> ersetzen</td><td>JPG oder PNG</td></tr>
+</tbody>
+</table>
+<p>Geprüft haben wir das mit Bildern von Cloudinary, Unsplash, Google und mehreren Shopify-Shops. War das Original bei Shopify ein PNG, blieb es trotz <code>format=pjpg</code> bei AVIF. Lädt das Bild nach der Änderung nicht mehr, nimm Weg 1. Und verlass dich nicht auf die Endung: Auch hinter einer Adresse mit <code>.jpg</code> kann ein WebP oder AVIF stecken.</p>
+
+<h3 id="firefox">4. In Firefox: JPG statt WebP anfordern</h3>
+<p>Mit einer versteckten Einstellung bittet Firefox die Websites um JPG und PNG statt um WebP und AVIF:</p>
+<ol>
+<li>Gib <code>about:config</code> in die Adressleiste ein, drücke Enter und klicke auf <strong>Risiko akzeptieren und fortfahren</strong>.</li>
+<li>Suche nach <code>image.http.accept</code> und klicke auf den Stift.</li>
+<li>Trage <code>image/png,<wbr>image/jpeg,<wbr>*/*;q=0.5</code> ein und bestätige mit dem Häkchen.</li>
+<li>Geh zurück zur Seite mit dem Bild und lade sie mit Strg+Umschalt+R neu, am Mac mit Cmd+Umschalt+R. Nur F5 reichte im Test nicht.</li>
+<li>Klicke mit der rechten Maustaste auf das Bild und wähle <strong>Grafik speichern unter…</strong></li>
+</ol>
+<p>Danach lieferten Cloudinary, Unsplash und Shopify im Test JPG oder PNG, und so landeten die Bilder auch auf der Festplatte. Gibt es ein Bild auf dem Server nur als WebP, bekommst du weiterhin WebP. Dann hilft Weg 1. Die JPG- und PNG-Dateien sind größer, Seiten mit vielen Bildern laden also langsamer. Zurück geht es mit dem Pfeil in derselben Zeile (<strong>Zurücksetzen</strong>). Aktuell ist Firefox 162; der Programmcode für diese Einstellung ist dort derselbe wie in der getesteten Version 150.</p>
+<p><strong>Speichere direkt auf der Seite, nicht aus einem eigenen Tab.</strong> Ohne diese Einstellung legte Firefox im Test aus dem eigenen Tab Dateien mit der Endung .jpg ab, in denen in Wahrheit ein AVIF steckte, zum Beispiel bei Unsplash. Hast du die Bildadresse wie unter 3 geändert, kannst du aus dem eigenen Tab speichern.</p>
+
+<h3 id="devtools">5. In Chrome: WebP in den Entwicklertools abschalten</h3>
+<p>Eine Einstellung wie in Firefox hat Chrome nicht. Die Entwicklertools (DevTools) können aber so tun, als verstünde der Browser kein WebP und kein AVIF:</p>
+<ol>
+<li>Drücke auf der Seite mit dem Bild F12 und dann Strg+Umschalt+P. Am Mac: Cmd+Option+I, dann Cmd+Umschalt+P.</li>
+<li>Tippe <code>webp</code> ein und wähle <strong>Disable WebP format</strong>. Das Eingabefeld schließt sich danach. Öffne es noch einmal, tippe <code>avif</code> ein und wähle <strong>Disable AVIF format</strong>. Sind die Entwicklertools auf Deutsch gestellt, heißen die Befehle „WebP-Format deaktivieren“ und „AVIF-Format deaktivieren“.</li>
+<li>Lass die Entwicklertools offen, lade die Seite neu und speichere das Bild per Rechtsklick.</li>
+</ol>
+<p>Das klappt nur, wenn die Seite selbst eine zweite Version als JPG oder PNG enthält. Entscheidet der Server bei jedem Abruf neu, siehst du zwar ein JPG, <strong>Bild speichern unter…</strong> ruft die Datei aber noch einmal ab und speichert wieder WebP. Auch dann hilft Weg 1. Sobald du die Entwicklertools schließt und neu lädst, ist alles wie vorher.</p>
+
+<h3 id="klappt-nicht">Was nicht hilft</h3>
+<ul>
+<li><strong>.webp in .jpg umbenennen.</strong> Die Datei bleibt ein WebP. Manche Programme öffnen sie trotzdem, ein Upload-Formular, das JPG verlangt, kann sie ablehnen.</li>
+<li><strong><code>image.webp.enabled</code> in Firefox auf false stellen.</strong> Den Tipp findet man noch oft. Firefox 150 zeigte und speicherte WebP danach wie zuvor.</li>
+<li><strong>Bildschirmfotos.</strong> Firefox speichert sie als PNG, aber nur so groß, wie das Bild gerade zu sehen ist. Von 900&nbsp;×&nbsp;1200 Pixeln blieben bei uns 716&nbsp;×&nbsp;955.</li>
+</ul>
+<p>Online-Konverter wandeln die Datei auch um, viele laden dein Bild dafür aber auf ihren Server. Private Fotos gehören dort nicht hin.</p>
+
+<h2 id="picshift">Bilder per Rechtsklick als JPG oder PNG speichern</h2>
+<p>PicShift ist unsere Erweiterung für Chrome, Edge und Firefox. Sie ergänzt das Rechtsklickmenü um die Formate:</p>
+<ol>
+<li>Klicke mit der rechten Maustaste auf das Bild.</li>
+<li>Öffne <strong>PicShift</strong> und wähle <strong>PNG</strong>, <strong>JPG</strong>, <strong>WebP</strong>, <strong>GIF</strong> oder <strong>PDF</strong>.</li>
+<li>Die Datei liegt danach in deinem Download-Ordner.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/webp-als-jpg-speichern/menu-phone-half.webp 417w, files/webp-als-jpg-speichern/menu-phone.webp 834w" sizes="92vw" width="417" height="321"><img class="ui ui-wide" src="files/webp-als-jpg-speichern/menu-half.webp" srcset="files/webp-als-jpg-speichern/menu-half.webp 993w, files/webp-als-jpg-speichern/menu.webp 1986w" sizes="(min-width: 1160px) 690px, 94vw" width="993" height="509" alt="Das Rechtsklickmenü auf dem Foto einer Vase mit dem Untermenü von PicShift: PNG, JPG, WebP, GIF, PDF, Bild als PNG kopieren und Alle Bilder dieser Seite speichern." loading="lazy"></picture></figure>
+<p>PicShift liest WebP und AVIF und nimmt die größte Version, die die Seite anbietet. Umgewandelt wird auf deinem Computer, hochgeladen wird nichts.</p>
+<p>Einzelne Bilder speicherst du kostenlos, ohne Limit und ohne Konto. Pro kostet einmalig 6,99 $. Damit speicherst du mehr als 5 Bilder auf einmal, packst sie in eine ZIP-Datei oder verkleinerst sie beim Speichern. Komprimieren kann PicShift nicht, und auf dem Handy läuft es nicht.</p>
+<p><strong>Welche Berechtigungen PicShift braucht.</strong> Chrome meldet bei der Installation, dass PicShift „Alle deine Daten auf allen Websites lesen und ändern“ kann, denn ein Bild kann auf jeder beliebigen Domain liegen. Dazu kommt das Verwalten der Downloads, um die Datei zu speichern. PicShift liest ein Bild erst, wenn du einen Eintrag im Menü wählst oder die Bilderliste öffnest. Sonst fragt es nur unseren Zahlungsdienst, ob du Pro hast. Es enthält keine Werbung, keine Nutzungsstatistik und keine Affiliate-Links. Der Code ist nicht minifiziert, du kannst ihn also nachlesen.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift zu Firefox hinzufügen</span></a><p class="touch-note">Erweiterungen installierst du am Computer, in Chrome, Edge, Brave oder Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/webp-als-jpg-speichern.html" data-share-title="PicShift" data-share-text="PicShift am Computer installieren" href="mailto:?subject=PicShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fwebp-als-jpg-speichern.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div><span class="muted">Einzelne Bilder kostenlos, ohne Limit</span></div>
+
+<h2 id="save-image-as-type">Was mit „Save image as Type“ los war</h2>
+<p>Jahrelang war das eine normale Erweiterung. Im November 2025 wechselte sie im Chrome Web Store den Besitzer (PC-WELT nennt August 2024). Ein Update brachte dann Code mit, der heimlich Affiliate-Links von Onlineshops öffnete, um an deinen Einkäufen mitzuverdienen. Gefunden hat das <a href="https://www.xda-developers.com/google-featuring-chrome-extension-months-malicious/" hreflang="en">XDA</a> in Version 1.7.2. Im März 2026 schaltete Google die Erweiterung ab und nahm sie aus dem Store. Sie hatte da <a href="https://9to5google.com/2026/03/16/image-saving-chrome-extension-removed-as-malware/" hreflang="en">mindestens eine Million Nutzer</a>.</p>
+<p>Von gestohlenen Passwörtern berichtet keine der Quellen auf dieser Seite. Ob sie andere Daten gesammelt hat, ist strittig: Laut <a href="https://www.pcwelt.de/article/3091794/in-einem-beliebten-chrome-erweiterung-wurde-schadcode-entdeckt.html">PC-WELT</a> schickte sie besuchte Webadressen an einen Server, die Analyse von XDA beschreibt nur die versteckten Links. Selbst untersucht haben wir die Erweiterung nicht. <a href="save-image-as-type-removed.html" hreflang="en">Den ganzen Ablauf mit Daten und Quellen gibt es auf Englisch.</a></p>
+
+<h3 id="entfernen">Wenn du sie installiert hattest</h3>
+<ol>
+<li>Gib <code>chrome://extensions</code> in die Adressleiste ein und drücke Enter. In Edge ist es <code>edge://extensions</code>.</li>
+<li>Suche „Save image as Type“. Chrome hat die Erweiterung deaktiviert und zeigt den Hinweis „Diese Erweiterung enthält Malware“.</li>
+<li>Siehst du keinen Hinweis, klicke auf <strong>Details</strong> und vergleiche das Ende der Adresse. Die gesperrte Erweiterung hat die ID <code>gabfmnliflodkdaf<wbr>enbcpjdlppllnemd</code>. Es gibt andere mit demselben Namen. Hattest du die Version aus dem Edge-Store, entferne auch die: Microsoft hat sie schon im Februar 2025 als Malware aus dem Store genommen, auch wenn XDA in ihrer letzten Ausgabe nichts Schädliches fand.</li>
+<li>Klicke auf <strong>Entfernen</strong> und bestätige. Sieh auch in deinen anderen Chrome-Profilen nach.</li>
+</ol>
+<p>Mehr ist laut XDA für die meisten nicht nötig. Wieder einschalten lässt sich die Erweiterung in Chrome nicht.</p>
+
+<h3 id="alternativen">Alternativen</h3>
+<ul>
+<li><a href="https://chromewebstore.google.com/detail/nkokmeaibnajheohncaamjggkanfbphi">Save Image As PNG</a> für Chrome speichert nur als PNG. 9to5Google nennt sie als mögliche Alternative. Letztes Update: Juni 2024.</li>
+<li><a href="https://addons.mozilla.org/firefox/addon/save-webp-as-png-or-jpeg/">Save webP as PNG or JPEG (Converter)</a> für Firefox hatte am 23. Dezember 2026 rund 78.000 Nutzer. Letztes Update: Januar 2026.</li>
+<li>Save image as Type v2 für <a href="https://chromewebstore.google.com/detail/pmmiflmbmncomecklllfjplelelcdflf">Chrome</a> und <a href="https://addons.mozilla.org/firefox/addon/save-image-as-type-v2/">Firefox</a> ist eine Kopie des ursprünglichen Projekts, die ein anderer Entwickler pflegt. Der <a href="https://github.com/S4adam/Save-Image-as-Type-2024" hreflang="en">Code liegt auf GitHub</a>.</li>
+<li><a href="#picshift">PicShift</a>, unsere eigene, für Chrome, Edge und Firefox.</li>
+</ul>
+<p>Den Code der ersten drei haben wir nicht geprüft. Wähle nicht nach dem Namen aus: Im Chrome Web Store stehen mehrere Erweiterungen namens „Save image as Type“ von verschiedenen Anbietern, eine davon erscheint auf Deutsch als „Bild als Typ speichern“. Auch das gleichnamige Add-on für Firefox stammt von einem anderen Entwickler. Die Berichte erwähnen es nicht, und wir haben es nicht untersucht. Sieh nach, wer dahintersteht, womit er Geld verdient und welche neuen Berechtigungen ein Update verlangt.</p>
+
+<section>
+<h2 id="fragen">Fragen</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Kann ich verhindern, dass Bilder als WebP gespeichert werden?</summary>
+<div class="answer"><p>In Firefox weitgehend: Trage in <code>about:config</code> bei <code>image.http.accept</code> den Wert <code>image/png,<wbr>image/jpeg,<wbr>*/*;q=0.5</code> ein, dann schicken viele Server JPG oder PNG. Chrome hat keine solche Einstellung. Dort kopierst du das Bild, wandelst die Datei um, änderst die Bildadresse oder nutzt eine Erweiterung.</p></div>
+</details>
+<details>
+<summary>Verliert das Bild Qualität, wenn ich WebP in JPG umwandle?</summary>
+<div class="answer"><p>Als PNG geht nichts verloren. JPG komprimiert das Bild noch einmal und lässt dabei etwas Detail weg, was bei Fotos kaum auffällt. Für Logos, Bildschirmfotos und Bilder mit durchsichtigem Hintergrund nimm PNG, denn JPG kennt keine Transparenz. Paint unter Windows 10 behält sie auch als PNG nicht und warnt beim Speichern. Soll der Hintergrund durchsichtig bleiben, ändere die Bildadresse auf PNG (Weg 3) oder nimm eine Erweiterung.</p></div>
+</details>
+<details>
+<summary>Wie speichere ich alle Bilder einer Seite als JPG?</summary>
+<div class="answer"><p>Mit PicShift: Klicke mit der rechten Maustaste auf eine freie Stelle der Seite und wähle <strong>Alle Bilder dieser Seite speichern…</strong> Hake die gewünschten Bilder an, stell das Format auf JPG und klicke auf <strong>Auswahl speichern</strong>. Kostenlos sind bis zu 5 Bilder auf einmal, mit Pro gibt es keine Grenze.</p></div>
+</details>
+<details>
+<summary>Ist die Malware-Warnung zu „Save image as Type“ ein Fehlalarm?</summary>
+<div class="answer"><p>Nein. XDA hat mehrere Versionen verglichen: Version 1.7.2 öffnete Affiliate-Links in unsichtbaren Frames, die Liste dafür kam von einem Server. Entferne die Erweiterung.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Weitere Anleitungen auf Englisch: <a href="save-image-as-type-removed.html" hreflang="en" lang="en">“Save image as Type” malware: what happened, what to do now</a> · <a href="webp-to-png-chrome.html" hreflang="en" lang="en">How to save WebP and AVIF images as PNG or JPG in Chrome</a>.</p>
+<p class="meta">Unabhängige Software. „Save image as Type“, „Save image as Type v2“, „Save Image As PNG“ und „Save webP as PNG or JPEG (Converter)“ sind Erweiterungen anderer Entwickler und hier nur zur Beschreibung genannt. Stimmt etwas nicht oder ist etwas veraltet? <a href="mailto:support@tabfinch.com">Schreib uns</a>, dann korrigieren wir es.</p>
+
+</article>
+<aside class="guide-card" data-product="picshift" aria-label="PicShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/picshift.png" alt="" width="32" height="32">PicShift</p>
+    <p>Rechtsklick auf ein Bild und als PNG, JPG oder WebP speichern. Umgewandelt wird auf deinem Computer.</p>
+    <p class="touch-note">Erweiterungen installierst du am Computer, in Chrome, Edge, Brave oder Firefox.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=webp-als-jpg-speichern"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/webp-als-jpg-speichern.html" data-share-title="PicShift" data-share-text="PicShift am Computer installieren" href="mailto:?subject=PicShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fwebp-als-jpg-speichern.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div>
+    <p>Kostenlos: einzelne Bilder, ohne Limit. <a class="arrow-link" href="picshift.html" hreflang="en">Mehr über PicShift (auf Englisch)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

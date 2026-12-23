@@ -13,7 +13,9 @@
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>「画像を JPG/PNG/WebP として保存」はマルウェア？代わりの保存方法</title>
 <meta name="description" content="Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（Save image as Type）が無効になった理由と削除方法。WebP 画像を JPG や PNG で保存する方法を、拡張機能なしの手順から紹介します。">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/webp-als-jpg-speichern.html">
 <link rel="alternate" hreflang="es" href="https://tabfinch.com/guardar-imagen-como-jpg-png-webp.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/enregistrer-image-webp-en-jpg.html">
 <link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/salvar-imagem-como-tipo.html">
 <link rel="alternate" hreflang="ja" href="https://tabfinch.com/save-image-as-type-ja.html">
 <link rel="alternate" hreflang="vi" href="https://tabfinch.com/luu-anh-webp-thanh-jpg-png.html">
@@ -57,7 +59,7 @@
 
 <h1>「画像を JPG/PNG/WebP として保存」のマルウェア警告と、代わりの保存方法</h1>
 <p class="lead">Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（英語名 Save image as Type）は、マルウェアとして無効にされました。誤検知ではありません。まず<a href="#remove">削除してください</a>（同じ名前の別の拡張機能もあるため、ID での見分け方も書きました）。WebP の画像を JPG や PNG で保存するだけなら、別の拡張機能は必要ありません。画像を右クリックして<strong>［画像をコピー］</strong>を選び、ペイントに貼り付ければ、JPEG や PNG で保存できます。頻繁に保存するなら、拡張機能を入れると手順が短くなります。</p>
-<p class="muted">2026年12月23日更新。執筆：Tabfinch（このページで紹介する拡張機能のひとつ、PicShift の開発元）。ほかの言語：<a href="guardar-imagen-como-jpg-png-webp.html" hreflang="es" lang="es">Español</a> · <a href="salvar-imagem-como-tipo.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="luu-anh-webp-thanh-jpg-png.html" hreflang="vi" lang="vi">Tiếng Việt</a></p>
+<p class="muted">2026年12月23日更新。執筆：Tabfinch（このページで紹介する拡張機能のひとつ、PicShift の開発元）。ほかの言語：<a href="webp-als-jpg-speichern.html" hreflang="de" lang="de">Deutsch</a> · <a href="guardar-imagen-como-jpg-png-webp.html" hreflang="es" lang="es">Español</a> · <a href="enregistrer-image-webp-en-jpg.html" hreflang="fr" lang="fr">Français</a> · <a href="salvar-imagem-como-tipo.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="luu-anh-webp-thanh-jpg-png.html" hreflang="vi" lang="vi">Tiếng Việt</a></p>
 <nav class="toc" aria-label="目次">
 <p>目次</p>
 <ul>
@@ -95,7 +97,7 @@
 <tbody>
 <tr><td><code>f_auto</code>（Cloudinary）</td><td><code>f_jpg</code> か <code>f_png</code> にする</td><td>JPG か PNG</td></tr>
 <tr><td><code>auto=format</code>（Unsplash など imgix を使うサイト）</td><td>削除する</td><td>元の形式（多くは JPG）</td></tr>
-<tr><td><code>cdn.shopify<wbr>.com</code></td><td>末尾に <code>&amp;format=<wbr>pjpg</code> を付ける（<code>?</code> がない URL なら <code>?format=<wbr>pjpg</code>）</td><td>JPG</td></tr>
+<tr><td><code>cdn.shopify<wbr>.com</code>（<code>.jpg</code> の画像）</td><td>末尾に <code>&amp;format=<wbr>pjpg</code> を付ける（<code>?</code> がない URL なら <code>?format=<wbr>pjpg</code>）</td><td>JPG</td></tr>
 <tr><td>末尾の <code>-rw</code>（<code>googleuser<wbr>content.com</code>）</td><td><code>-rj</code> か <code>-rp</code> にする</td><td>JPG か PNG</td></tr>
 </tbody>
 </table>
