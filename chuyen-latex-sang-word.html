@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8958bb9900">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Chuyển LaTeX sang Word online miễn phí, công thức sửa được</title>
+<meta name="description" content="Dán công thức LaTeX hoặc câu trả lời của ChatGPT, Gemini rồi tải file Word có công thức sửa được. Kèm hướng dẫn chuyển sang MathType. Không cần tài khoản.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/latex-to-word-equation-converter.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/latex-in-word-umwandeln.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/latex-a-word.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/converter-latex-para-word.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-latex-sang-word.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/latex-to-word-equation-converter.html">
+<style>
+/* Short code such as \( \) stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/chuyen-latex-sang-word.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/chuyen-latex-sang-word.html">
+<meta property="og:title" content="Chuyển LaTeX sang Word online miễn phí, công thức sửa được">
+<meta property="og:description" content="Dán công thức LaTeX hoặc câu trả lời của ChatGPT, Gemini rồi tải file Word có công thức sửa được. Kèm hướng dẫn chuyển sang MathType. Không cần tài khoản.">
+<meta property="og:image" content="https://tabfinch.com/img/og/chuyen-latex-sang-word.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Công cụ hiện một bài vật lý: thời gian bay của quả bóng ở dạng công thức, đúng như trong file Word.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/chuyen-latex-sang-word.png">
+<meta name="twitter:image:alt" content="Công cụ hiện một bài vật lý: thời gian bay của quả bóng ở dạng công thức, đúng như trong file Word.">
+<meta property="og:locale" content="vi_VN">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Công cụ có giới hạn không?","acceptedAnswer":{"@type":"Answer","text":"Không. Bạn không cần tài khoản, số file và số công thức không bị giới hạn. Máy của bạn tự xử lý, nên văn bản rất dài sẽ mất thêm chút thời gian."}},{"@type":"Question","name":"Vì sao công thức của tôi bị rời thành từng chữ cái?","acceptedAnswer":{"@type":"Answer","text":"Trang chat vẽ mỗi công thức từ nhiều mảnh nhỏ. Khi bạn bôi đen câu trả lời rồi dán thành văn bản thuần, ví dụ vào Notepad, mỗi mảnh rơi xuống một dòng, và trong đoạn chữ đó không còn gì cho biết công thức ban đầu ra sao. Hãy copy lại câu trả lời và dán thẳng vào đây."}},{"@type":"Question","name":"Đề soạn bằng gói ex_test có chuyển được không?","acceptedAnswer":{"@type":"Answer","text":"Công thức trong đề thì được. Các lệnh của gói như \\choice, \\loigiai, và cả bảng biến thiên vẽ bằng tkz-tab, vẫn là mã trong file, bạn phải xóa hoặc làm lại trong Word. Nếu đề có \\heva và \\hoac, hãy thêm hai dòng này vào đầu văn bản bạn dán: \\newcommand{\\heva}[1]{\\left\\{\\begin{aligned}#1\\end{aligned}\\right.} \\newcommand{\\hoac}[1]{\\left[\\begin{aligned}#1\\end{aligned}\\right.}"}},{"@type":"Question","name":"Đổi font sang Times New Roman thì công thức có hỏng không?","acceptedAnswer":{"@type":"Answer","text":"Công thức vẫn sửa được, nhưng bạn nên đổi font trong kiểu (style) của văn bản thay vì bôi đen cả file. Trên tab Trang đầu (Home), bấm chuột phải vào kiểu Bình thường (Normal), chọn Sửa đổi (Modify) rồi chọn font và cỡ chữ. Tiêu đề có kiểu riêng, bạn sửa tương tự. Chúng tôi thử hai cách bằng Word cho Microsoft 365 ngày 23 tháng 12 năm 2026: đổi trong kiểu thì công thức giữ nguyên, còn đổi font cho cả nội dung thì chữ số trong công thức bị nghiêng."}},{"@type":"Question","name":"Đánh số công thức trong Word thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trong Word, chọn UnicodeMath trên tab Phương trình, đặt con trỏ ở cuối công thức, gõ #(1) rồi nhấn Enter. Từ Word 2016, số nằm ở lề phải. Nếu mã LaTeX đã có \\tag{1} thì số có sẵn trong file."}},{"@type":"Question","name":"Có chuyển ngược từ Word sang LaTeX được không?","acceptedAnswer":{"@type":"Answer","text":"Trang này chỉ chuyển từ LaTeX sang Word. Với cả tài liệu, Overleaf nhập được file .docx và đổi sang LaTeX: bấm New project rồi chọn Word document (.docx). Các bước nằm trong tài liệu của Overleaf, chúng tôi chưa thử."}},{"@type":"Question","name":"Các bạn có thấy nội dung tôi dán không?","acceptedAnswer":{"@type":"Answer","text":"Không. Trang tải mã của công cụ từ website của chúng tôi, sau đó làm việc ngay trong trình duyệt của bạn. Trang không gửi, không lưu văn bản, và cũng không tải những hình ảnh mà văn bản liên kết tới."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiện ích","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"LaTeX sang Word","item":"https://tabfinch.com/chuyen-latex-sang-word.html"}]},{"@type":"Article","headline":"Chuyển LaTeX sang Word","description":"Dán công thức LaTeX hoặc câu trả lời của ChatGPT, Gemini rồi tải file Word có công thức sửa được. Kèm hướng dẫn chuyển sang MathType. Không cần tài khoản.","image":["https://tabfinch.com/img/og/chuyen-latex-sang-word.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/chuyen-latex-sang-word.html","inLanguage":"vi"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Hỗ trợ</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Tiện ích</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">LaTeX sang Word</li></ol>
+<h1>Chuyển LaTeX sang Word</h1>
+<p class="lead">Dán công thức LaTeX hoặc cả câu trả lời của ChatGPT, Gemini vào ô bên dưới rồi tải file Word về. Công thức trong file là công thức Word, bấm vào là sửa được. Công cụ chạy online, miễn phí, không cần tài khoản.</p>
+<p class="muted">Trang này không đọc file PDF và không giữ cách trình bày của cả một <a href="#tex-pdf">file .tex</a>. Bạn cần công thức MathType? Xem <a href="#mathtype">cách chuyển LaTeX sang MathType</a>.</p>
+</header>
+
+<noscript><p class="calc-js">Công cụ chạy trong trình duyệt và cần JavaScript. Hãy bật JavaScript cho trang này rồi tải lại trang.</p></noscript>
+<div class="conv">
+<section class="conv-in" aria-label="Văn bản của bạn">
+<div class="conv-bar"><label for="answer" class="field-label">Văn bản của bạn</label><button type="button" class="mini" id="example" disabled>Dùng ví dụ</button><button type="button" class="mini" id="clear" disabled>Xóa</button></div>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="Dán vào đây một công thức như \frac{a}{b}, văn bản LaTeX hoặc Markdown có công thức giữa hai dấu $, hoặc câu trả lời copy từ đoạn chat." disabled></textarea>
+<p class="help" id="conv-private">Văn bản chỉ nằm trên trang này. File Word được tạo ngay trong trình duyệt của bạn, nội dung bạn dán không được gửi đi đâu cả.</p>
+</section>
+
+<section class="conv-out" aria-label="File Word của bạn">
+<div class="conv-bar"><p id="conv-status" role="status">Chưa có gì để chuyển</p><button type="button" class="btn btn-primary" id="save" disabled>Tải file Word</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Xem trước file Word" tabindex="0"><p class="conv-empty">Tài liệu sẽ hiện ở đây để bạn xem trước khi tải về: tiêu đề, danh sách, bảng và mọi công thức mà công cụ đọc được.</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2 id="word">Khi nào chỉ cần dán thẳng vào Word</h2>
+<p>Nút <strong>Sao chép phản hồi</strong> của ChatGPT copy kèm công thức ở dạng Word đọc được. Tháng 12 năm 2026, chúng tôi copy sáu câu trả lời có công thức rồi mở nội dung đó trong Word cho Microsoft 365, phiên bản 2608 trên Windows: cả 81 công thức đều thành công thức Word. Nếu Word của bạn là bản mới, hãy copy câu trả lời, nhấn <strong>Ctrl+V</strong> trong Word rồi bấm thử vào một công thức. Số phiên bản nằm ở <strong>Tệp → Tài khoản</strong> (File → Account).</p>
+<p>Word này cũng tự đổi mã LaTeX thành công thức khi dán, nếu bạn chỉ copy riêng công thức, kèm dấu <code>$</code> hoặc <code>\[ \]</code> ở hai đầu. <a href="https://learn.microsoft.com/vi-vn/office/math/latex">Theo Microsoft</a>, bạn cần phiên bản 2606 trở lên trên Windows hoặc 16.110 trở lên trên máy Mac.</p>
+
+<h2>Khi nào nên dùng công cụ này</h2>
+<ul>
+<li><strong>Công thức nằm lẫn trong văn bản</strong>: đề bài, lời giải, ghi chú Markdown, một phần của file LaTeX. Khi chúng tôi đưa một văn bản Markdown thử nghiệm vào đúng bản Word trên, các dấu <code>##</code>, <code>**</code> và <code>|</code> vẫn còn nguyên, và không công thức nào thành công thức Word.</li>
+<li><strong>Word của bạn là bản cũ hoặc bản mua một lần</strong>, hay máy ở trường, ở cơ quan cập nhật chậm.</li>
+<li><strong>Máy không có Word</strong> mà bạn cần file .docx để nộp hoặc gửi đi.</li>
+<li><strong>Bạn muốn gộp nhiều câu trả lời vào một file.</strong> Hãy dán lần lượt câu này dưới câu kia. Cả file dùng tiêu đề, danh sách và bảng của Word, không mang theo giao diện của trang web.</li>
+</ul>
+
+<h2 id="mathtype">Chuyển LaTeX sang MathType trong Word</h2>
+<p>File bạn tải ở đây chứa công thức của Word (Equation), không phải của MathType. Loại công thức này sửa được ngay trong Word, không cần cài MathType. Nếu nơi bạn nộp bài yêu cầu MathType, có ba cách theo tài liệu của Wiris, hãng làm MathType:</p>
+<ol>
+<li><strong>Từ mã LaTeX, bằng MathType 7.</strong> Dán mã vào Word, công thức nằm trong dòng để giữa <code>$…$</code>, công thức đứng riêng một dòng để trong <code>\[…\]</code>. Bôi đen cả đoạn, mở tab <strong>MathType</strong> rồi bấm <strong>Toggle TeX</strong>, hoặc nhấn <strong>Alt+\</strong>. <a href="https://docs.wiris.com/en_US/using-mathtype-other-applications-and-websites/mathtype-7-with-microsoft-office-2016-or-later" hreflang="en">Mọi công thức trong vùng chọn được chuyển cùng lúc</a>. Nếu Word tự đổi mã vừa dán thành công thức Word, hãy dùng cách 2.</li>
+<li><strong>Từ file Word tải ở đây, bằng MathType 7.</strong> Trên tab <strong>MathType</strong>, bấm <strong>Convert Equations</strong>, đánh dấu loại công thức <strong>Word 2007 (OMML)</strong> và chọn đích là <strong>MathType equations (OLE objects)</strong>, rồi bấm <strong>Convert</strong>. Wiris lưu ý rằng không phải bản Word nào cũng có lựa chọn này.</li>
+<li><strong>Bằng phần bổ trợ MathType cho Microsoft 365.</strong> Mở tab <strong>MathType Add-in</strong>, bấm <strong>Open LaTeX</strong>, dán mã vào giữa cặp ngoặc nhọn trống <code>{}</code> ở cuối rồi chọn <strong>Submit</strong> và <strong>Insert</strong>. <a href="https://docs.wiris.com/en_US/using-mathtype-for-microsoft-365/open-latex-input-window-in-mathtype-for-microsoft-365" hreflang="en">Cách này</a> chuyển từng công thức một và chỉ có trong Word trên máy tính.</li>
+</ol>
+<p>Cả MathType 7 lẫn phần bổ trợ chỉ đọc được một phần các lệnh LaTeX, nên hãy xem lại các công thức phức tạp. Theo Wiris, MathType 7 dành cho Windows với Word 2021 trở về trước. Hãng khuyên dùng phần bổ trợ, <a href="https://docs.wiris.com/mathtype/en/mathtype-office-tools/mathtype-add-in-for-microsoft-365.html" hreflang="en">chạy được trong Word cho Microsoft 365 và Word 2019 trở lên</a>, cho dùng thử 30 ngày rồi tính phí thuê bao. Chúng tôi không có MathType nên chưa tự thử ba cách này. Các tài liệu được xem ngày 23 tháng 12 năm 2026.</p>
+
+<h2>Công cụ đọc được những gì</h2>
+<ul>
+<li><strong>Công thức</strong> trong <code>$ $</code>, <code>$$ $$</code>, <code>\( \)</code> và <code>\[ \]</code>, các khối như <code>\begin{align}</code> và công thức đứng một mình trên một dòng. Phân số, căn thức, tổng, tích phân, giới hạn, ma trận, hệ phương trình, vectơ, chữ Hy Lạp và các ký hiệu thường gặp đều thành công thức Word. Phương trình hóa học viết bằng <code>\ce</code>, đơn vị viết bằng <code>\SI</code> hoặc <code>\qty</code>, khung <code>\boxed</code> và nét gạch <code>\cancel</code> cũng vậy.</li>
+<li><strong>Markdown</strong>: tiêu đề, chữ đậm, chữ nghiêng, danh sách, bảng, liên kết và khối mã.</li>
+<li><strong>Nội dung của một tài liệu LaTeX</strong>: <code>\section</code>, <code>\textbf</code>, danh sách, bảng đơn giản, <code>verbatim</code> và các lệnh bạn tự định nghĩa bằng <code>\newcommand</code>.</li>
+</ul>
+<p>Công cụ không biết một số lệnh, ví dụ <code>\bbox</code> và <code>\enclose</code>. Công thức có lệnh như vậy nằm trong file dưới dạng mã LaTeX, và trang báo trước khi bạn tải. Màu sắc không được giữ. Bảng <code>array</code> có đường kẻ ngang, như bảng chân trị, thành bảng Word với một công thức trong mỗi ô. Nếu <code>array</code> nằm trong ngoặc hoặc trong một công thức dài hơn, các đường kẻ ngang bị mất, đường kẻ dọc vẫn còn. Hình ảnh không được chuyển sang, trong file chỉ có tên hình đặt trong ngoặc vuông.</p>
+
+<h2 id="chat">Chuyển công thức từ ChatGPT, Gemini, Claude, DeepSeek</h2>
+<p>Bấm nút sao chép dưới câu trả lời rồi dán thẳng vào ô bên trên, đừng dán qua Notepad. Khi copy từ ChatGPT, bạn nhận được hai bản: bản có định dạng giữ đủ công thức, còn bản văn bản thuần đã mất các ký hiệu bao quanh công thức. Trang này đọc bản có định dạng, Notepad chỉ nhận văn bản thuần. Bôi đen câu trả lời bằng chuột rồi copy cũng được.</p>
+<p>Chúng tôi đã thử với ChatGPT và Gemini. Ngày 23 tháng 12 năm 2026, cả 42 công thức trong ba câu trả lời của Gemini đều thành công thức Word, kể cả một ma trận bị mất khi đưa thẳng vào Word. Nút sao chép của các trang chat thỉnh thoảng thay đổi, nên hãy so số công thức hiện phía trên phần xem trước với câu trả lời. Nếu thiếu, hãy nhắn: “Viết lại câu trả lời này bằng Markdown trong một khối mã, công thức đặt giữa hai dấu $.” Copy từ khối mã thì dán qua chương trình nào cũng không mất công thức.</p>
+
+<h2>Gõ LaTeX trong Word, từng công thức</h2>
+<p>Nhấn <strong>Alt+=</strong>, chọn <strong>LaTeX</strong> trên tab <strong>Phương trình</strong> (Equation), gõ hoặc dán mã không kèm dấu <code>$</code> rồi chọn <strong>Chuyển đổi → Chuyên nghiệp</strong> (Convert → Professional). Theo Microsoft, <a href="https://support.microsoft.com/vi-vn/word/linear-format-equations-using-unicodemath-and-latex-in-word">nhập bằng LaTeX</a> là tính năng mới dành cho người đăng ký Microsoft 365. Word không có lựa chọn này vẫn đọc được công thức trong file bạn tải ở đây.</p>
+
+<h2 id="tex-pdf">File .tex, Overleaf và PDF</h2>
+<p><strong>File .tex:</strong> bạn có thể dán nội dung file vào ô bên trên. Tiêu đề, danh sách, bảng đơn giản và công thức được giữ lại, còn bố cục trang, tài liệu tham khảo, tham chiếu chéo và hình ảnh thì không. Với cả một bài báo hay luận văn, hãy dùng <a href="https://pandoc.org/" hreflang="en">Pandoc</a>, phần mềm miễn phí cài trên máy tính. Nếu bài nằm trên Overleaf, mở menu <strong>File</strong> và chọn <strong>Download → Export as Word (.docx)</strong>. <a href="https://docs.overleaf.com/managing-projects-and-files/importing-and-exporting-files" hreflang="en">Theo Overleaf</a>, chức năng này cũng chạy bằng Pandoc: file Word giữ cấu trúc của bài nhưng không giữ kiểu trình bày của LaTeX. Chúng tôi chưa thử chức năng này.</p>
+<p><strong>PDF:</strong> nếu có file .tex gốc, hãy lấy mã từ đó. Nếu chỉ có PDF hoặc ảnh, bạn có thể gửi cho ChatGPT hay Gemini, nhờ viết lại bằng LaTeX trong một khối mã rồi dán vào đây. AI có thể đọc nhầm ký hiệu, nên phải so từng công thức với bản gốc. Chúng tôi chưa thử cách này.</p>
+
+<h2>Google Tài liệu và LibreOffice</h2>
+<p>Cả hai đều mở được file .docx và đổi công thức Word sang loại công thức riêng của mình. Chúng tôi chỉ kiểm tra file bằng Word, nên hãy xem lại công thức nếu bạn mở ở nơi khác.</p>
+
+<h2 id="docshift">Lưu cả đoạn chat, không cần copy: DocShift</h2>
+<p>Trang này dùng cùng bộ mã chuyển đổi với DocShift, tiện ích trình duyệt của chúng tôi. DocShift thêm nút <strong>Xuất</strong> vào ChatGPT, Gemini, Claude và DeepSeek. Tiện ích tự đọc đoạn chat, nên một cuộc trò chuyện dài được lưu một lần mà không phải copy từng câu trả lời. Tùy trang chat, hình ảnh và nguồn trích dẫn cũng có trong file. DocShift còn lưu được thành PDF.</p>
+<p>Mỗi tuần bạn có năm lượt xuất Word hoặc PDF miễn phí. Bản Pro không giới hạn, giá 3,99 USD mỗi tháng hoặc 19,99 USD mua một lần. <a href="docshift.html" hreflang="en">Xem thêm về DocShift (tiếng Anh)</a>.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-latex-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-latex-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-latex-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox</span></a><p class="touch-note">Tiện ích được cài trên máy tính, trong Chrome, Edge, Brave hoặc Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/chuyen-latex-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fchuyen-latex-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div></div>
+
+<section>
+<h2>Câu hỏi thường gặp</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Công cụ có giới hạn không?</summary>
+<div class="answer"><p>Không. Bạn không cần tài khoản, số file và số công thức không bị giới hạn. Máy của bạn tự xử lý, nên văn bản rất dài sẽ mất thêm chút thời gian.</p></div>
+</details>
+<details>
+<summary>Vì sao công thức của tôi bị rời thành từng chữ cái?</summary>
+<div class="answer"><p>Trang chat vẽ mỗi công thức từ nhiều mảnh nhỏ. Khi bạn bôi đen câu trả lời rồi dán thành văn bản thuần, ví dụ vào Notepad, mỗi mảnh rơi xuống một dòng, và trong đoạn chữ đó không còn gì cho biết công thức ban đầu ra sao. Hãy copy lại câu trả lời và dán thẳng vào đây.</p></div>
+</details>
+<details>
+<summary>Đề soạn bằng gói ex_test có chuyển được không?</summary>
+<div class="answer"><p>Công thức trong đề thì được. Các lệnh của gói như <code>\choice</code>, <code>\loigiai</code>, và cả bảng biến thiên vẽ bằng tkz-tab, vẫn là mã trong file, bạn phải xóa hoặc làm lại trong Word. Nếu đề có <code>\heva</code> và <code>\hoac</code>, hãy thêm hai dòng này vào đầu văn bản bạn dán:</p>
+<pre><code>\newcommand{\heva}[1]{\left\{\begin{aligned}#1\end{aligned}\right.}
+\newcommand{\hoac}[1]{\left[\begin{aligned}#1\end{aligned}\right.}</code></pre></div>
+</details>
+<details>
+<summary>Đổi font sang Times New Roman thì công thức có hỏng không?</summary>
+<div class="answer"><p>Công thức vẫn sửa được, nhưng bạn nên đổi font trong kiểu (style) của văn bản thay vì bôi đen cả file. Trên tab <strong>Trang đầu</strong> (Home), bấm chuột phải vào kiểu <strong>Bình thường</strong> (Normal), chọn <strong>Sửa đổi</strong> (Modify) rồi chọn font và cỡ chữ. Tiêu đề có kiểu riêng, bạn sửa tương tự. Chúng tôi thử hai cách bằng Word cho Microsoft 365 ngày 23 tháng 12 năm 2026: đổi trong kiểu thì công thức giữ nguyên, còn đổi font cho cả nội dung thì chữ số trong công thức bị nghiêng.</p></div>
+</details>
+<details>
+<summary>Đánh số công thức trong Word thế nào?</summary>
+<div class="answer"><p>Trong Word, chọn <strong>UnicodeMath</strong> trên tab <strong>Phương trình</strong>, đặt con trỏ ở cuối công thức, gõ <code>#(1)</code> rồi nhấn Enter. Từ Word 2016, <a href="https://learn.microsoft.com/en-us/archive/blogs/murrays/equation-numbering-in-office-2016" hreflang="en">số nằm ở lề phải</a>. Nếu mã LaTeX đã có <code>\tag{1}</code> thì số có sẵn trong file.</p></div>
+</details>
+<details>
+<summary>Có chuyển ngược từ Word sang LaTeX được không?</summary>
+<div class="answer"><p>Trang này chỉ chuyển từ LaTeX sang Word. Với cả tài liệu, Overleaf nhập được file .docx và đổi sang LaTeX: bấm <strong>New project</strong> rồi chọn <strong>Word document (.docx)</strong>. Các bước nằm trong <a href="https://docs.overleaf.com/managing-projects-and-files/importing-and-exporting-files" hreflang="en">tài liệu của Overleaf</a>, chúng tôi chưa thử.</p></div>
+</details>
+<details>
+<summary>Các bạn có thấy nội dung tôi dán không?</summary>
+<div class="answer"><p>Không. Trang tải mã của công cụ từ website của chúng tôi, sau đó làm việc ngay trong trình duyệt của bạn. Trang không gửi, không lưu văn bản, và cũng không tải những hình ảnh mà văn bản liên kết tới.</p></div>
+</details>
+</div>
+</section>
+
+<p>Xem thêm: <a href="copy-tu-chatgpt-sang-word.html">copy từ ChatGPT sang Word không lỗi công thức, bảng và font</a> · <a href="chuyen-gemini-sang-word.html">chuyển công thức toán từ Gemini sang Word</a>.</p>
+<p class="meta">Cập nhật ngày 23 tháng 12 năm 2026. Bài của Tabfinch, nhà phát triển DocShift. <a href="latex-to-word-equation-converter.html" hreflang="en" lang="en">In English</a> · <a href="latex-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="latex-a-word.html" hreflang="es" lang="es">En español</a> · <a href="converter-latex-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a>. Trang dùng <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (cùng <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) và <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (cùng <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> và <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). ChatGPT là nhãn hiệu của OpenAI, Gemini của Google, Claude của Anthropic, Microsoft Word của Microsoft, MathType của Wiris. Tabfinch hoạt động độc lập, không liên kết với công ty nào trong số này.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>Lần sau cần cả đoạn chat? <a href="#docshift">DocShift</a>, tiện ích trình duyệt của chúng tôi, lưu ngay từ trang chat mà không phải copy.</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "Chưa có gì để chuyển",
+  "found": { "one": "{n} công thức, đã thành công thức Word", "other": "{n} công thức, tất cả đã thành công thức Word" },
+  "some": "{n} trên {total} công thức đã thành công thức Word",
+  "none": "Không tìm thấy công thức nào",
+  "plain": "Dù không có công thức, file Word vẫn có tiêu đề, danh sách và bảng trong văn bản của bạn. Nếu có công thức, hãy đặt dấu `$` ở trước và sau công thức đó.",
+  "broken": "Công thức trong văn bản này đã rời thành từng chữ cái. Điều này xảy ra khi câu trả lời được bôi đen bằng chuột rồi dán qua một chương trình chỉ nhận văn bản thuần. Hãy bấm nút sao chép dưới câu trả lời trong đoạn chat và dán thẳng vào đây.",
+  "unmarked": "Văn bản này có mã LaTeX như `{latex}`, nhưng không có gì cho biết công thức bắt đầu và kết thúc ở đâu. Hãy đặt dấu `$` ở trước và sau mỗi công thức.",
+  "loose": { "one": "Một dòng có mã LaTeX chưa được đổi thành công thức: `{latex}`. Nếu đó là công thức, hãy đặt dấu `$` ở trước và sau.", "other": "{n} dòng có mã LaTeX chưa được đổi thành công thức, ví dụ `{latex}`. Nếu đó là công thức, hãy đặt dấu `$` ở trước và sau." },
+  "unknown": { "one": "1 công thức vẫn là mã LaTeX vì công cụ không biết {commands}.", "other": "{n} công thức vẫn là mã LaTeX vì công cụ không biết {commands}." },
+  "unreadable": { "one": "1 công thức vẫn là mã LaTeX vì không đọc được: `{latex}`. Hãy xem có thiếu dấu `}` hoặc `$` không.", "other": "{n} công thức vẫn là mã LaTeX vì không đọc được. Công thức đầu tiên là `{latex}`. Hãy xem có thiếu dấu `}` hoặc `$` không." },
+  "colours": "Công thức trong Word không giữ màu.",
+  "lines": "Một `array` nằm trong ngoặc hoặc trong một công thức dài hơn bị mất các đường kẻ ngang khi sang Word. Đường kẻ dọc vẫn còn.",
+  "undo": "Hoàn tác",
+  "picture": "hình",
+  "more": "Phần xem trước dừng ở đây. File Word có toàn bộ văn bản.",
+  "title": "Câu trả lời",
+  "nothing": "Ô nhập đang trống. Hãy dán văn bản hoặc dùng ví dụ.",
+  "making": "Đang tạo file Word…",
+  "saved": "Xong: {name} đã nằm trong thư mục tải xuống.",
+  "equations": { "one": "File có {n} công thức sửa được.", "other": "File có {n} công thức sửa được." },
+  "offline": "Phần tạo file Word của trang chưa tải được. Hãy kiểm tra kết nối mạng rồi bấm nút lần nữa.",
+  "failed": "Không tạo được file Word từ văn bản này. Hãy chia nhỏ văn bản, hoặc viết cho support@tabfinch.com và cho chúng tôi biết đó là loại văn bản gì."
+}
+</script>
+<script type="text/markdown" id="conv-example">
+## Quả bóng bay xa bao nhiêu?
+
+Một quả bóng được đá lên từ mặt đất với vận tốc ban đầu \( v_0 = 18\ \text{m/s} \) theo phương hợp với phương ngang một góc \( \theta = 40^\circ \). Bỏ qua sức cản của không khí, lấy *g* = 9,81 m/s².
+
+### 1. Thời gian bay
+
+Bóng chạm đất khi độ cao trở về bằng không:
+
+\[
+v_0 \sin\theta \, t - \frac{1}{2} g t^2 = 0
+\quad\Rightarrow\quad
+t = \frac{2 v_0 \sin\theta}{g} \approx 2{,}36\ \text{s}
+\]
+
+### 2. Tầm xa
+
+\[
+\begin{aligned}
+L &= v_0 \cos\theta \cdot t \\
+  &= \frac{v_0^2 \sin(2\theta)}{g} \approx 32{,}5\ \text{m}
+\end{aligned}
+\]
+
+### 3. Tầm xa thay đổi theo góc
+
+| Góc \( \theta \) | \( \sin(2\theta) \) | Tầm xa \( L \) |
+|---|---|---|
+| \( 30^\circ \) | \( \frac{\sqrt{3}}{2} \approx 0{,}866 \) | 28,6 m |
+| \( 45^\circ \) | \( 1 \) | 33,0 m |
+| \( 60^\circ \) | \( \frac{\sqrt{3}}{2} \approx 0{,}866 \) | 28,6 m |
+
+**Kết luận:** với cùng vận tốc ban đầu, bóng bay xa nhất khi \( \theta = 45^\circ \), khi đó \( L_{\max} = \frac{v_0^2}{g} \).
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=8958bb9900" defer></script>
+</body>
+</html>

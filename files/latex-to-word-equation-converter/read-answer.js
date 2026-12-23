@@ -321,7 +321,7 @@
       for (const line of s.split('\n')) {
         // A path such as C:\Users is no LaTeX: a command has braces after it, or the engine knows it.
         const found = [...line.matchAll(/\\[a-zA-Z]{2,}(?:\{[^{}\n]*\})*/g)].find(([word]) => word.includes('{') || known(word) || /^\\(?:frac|sqrt|begin|end)$/.test(word));
-        if (found) loose.push(found[0]);
+        if (found) loose.push(found[0].replace(new RegExp(`${OPEN}(\\d+)${CLOSE}`, 'g'), (all, n) => math[n].source || math[n].latex));
       }
       return s.replace(new RegExp(`${SPAN[0]}(\\d+)${SPAN[1]}`, 'g'), (all, n) => code[n]);
     }).join('');

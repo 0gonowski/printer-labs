@@ -1,5 +1,5 @@
 /*
- * The LaTeX to Word converter (latex-to-word-equation-converter.html and its German and Spanish versions) and the
+ * The LaTeX to Word converter (latex-to-word-equation-converter.html and its versions in other languages) and the
  * Markdown to Word converter (markdown-to-word-converter.html and its versions in other languages), where files can be
  * opened too: open-files.js, loaded before this script, does that part. What is pasted or opened is read by
  * read-answer.js, shown as it will look and turned into a .docx by the engine of the DocShift extension (math.js,

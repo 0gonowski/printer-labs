@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8958bb9900">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Converter LaTeX para Word online: equações editáveis, grátis</title>
+<meta name="description" content="Cole uma equação, um código LaTeX ou uma resposta do ChatGPT e baixe um arquivo do Word com equações que dá para editar. Grátis, sem cadastro.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/latex-to-word-equation-converter.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/latex-in-word-umwandeln.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/latex-a-word.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/converter-latex-para-word.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-latex-sang-word.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/latex-to-word-equation-converter.html">
+<style>
+/* Short code such as \( \) stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/converter-latex-para-word.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/converter-latex-para-word.html">
+<meta property="og:title" content="Converter LaTeX para Word online: equações editáveis, grátis">
+<meta property="og:description" content="Cole uma equação, um código LaTeX ou uma resposta do ChatGPT e baixe um arquivo do Word com equações que dá para editar. Grátis, sem cadastro.">
+<meta property="og:image" content="https://tabfinch.com/img/og/converter-latex-para-word.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O conversor mostra uma resposta de física: o tempo de voo da bola como equação, do jeito que o Word a recebe.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/converter-latex-para-word.png">
+<meta name="twitter:image:alt" content="O conversor mostra uma resposta de física: o tempo de voo da bola como equação, do jeito que o Word a recebe.">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Existe um limite?","acceptedAnswer":{"@type":"Answer","text":"Não. Você não precisa de conta, e não há limite de arquivos nem de fórmulas. Quem faz o trabalho é o seu computador, então um texto muito longo demora um pouco mais."}},{"@type":"Question","name":"Por que minhas fórmulas viraram letras soltas?","acceptedAnswer":{"@type":"Answer","text":"Um chat desenha cada fórmula com muitos pedaços pequenos. Quando você seleciona a resposta com o mouse e cola como texto puro, por exemplo no Bloco de Notas, cada pedaço cai em uma linha, e nada nesse texto diz como era a fórmula. Copie a resposta de novo e cole direto aqui."}},{"@type":"Question","name":"Dá para converter um PDF feito em LaTeX?","acceptedAnswer":{"@type":"Answer","text":"Aqui, não: a página lê o código, não o PDF. Se você tem o .tex que gerou o PDF, cole o texto dele. Sem o .tex, pode pedir ao ChatGPT ou ao Gemini que leia o PDF e escreva as equações em LaTeX, em um bloco de código, e colar o resultado aqui. O chat pode trocar um símbolo, então confira equação por equação. Não testamos esse caminho."}},{"@type":"Question","name":"Como numero as equações?","acceptedAnswer":{"@type":"Answer","text":"No Word, escolha UnicodeMath na guia Equação, clique no fim da equação, digite #(1) e aperte Enter. Desde o Word 2016, o número vai para a margem direita. Se o seu código já tem um \\tag{1}, o número já está lá."}},{"@type":"Question","name":"Como uso a fonte do LaTeX no Word?","acceptedAnswer":{"@type":"Answer","text":"O LaTeX usa por padrão a Computer Modern. A Latin Modern é uma versão modernizada dela, que também funciona no Word e é gratuita no site do grupo GUST. Instale os arquivos .otf e escolha Latin Modern Roman como fonte do texto. As equações usam outra fonte, a Latin Modern Math, que você escolhe nas Opções de Equação do Word. Há relatos de que ela nem sempre aparece na lista. Não testamos esses passos."}},{"@type":"Question","name":"Vocês veem o que eu colo?","acceptedAnswer":{"@type":"Answer","text":"Não. A página carrega o código do conversor do nosso site e depois trabalha no seu navegador. Ela não envia nem guarda nenhum texto, e também não carrega as imagens para as quais um texto aponta."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensões","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"LaTeX para Word","item":"https://tabfinch.com/converter-latex-para-word.html"}]},{"@type":"Article","headline":"Converter LaTeX para Word","description":"Cole uma equação, um código LaTeX ou uma resposta do ChatGPT e baixe um arquivo do Word com equações que dá para editar. Grátis, sem cadastro.","image":["https://tabfinch.com/img/og/converter-latex-para-word.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/converter-latex-para-word.html","inLanguage":"pt-BR"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Suporte</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Extensões</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">LaTeX para Word</li></ol>
+<h1>Converter LaTeX para Word</h1>
+<p class="lead">Cole uma equação, um trecho de código LaTeX ou uma resposta do ChatGPT e baixe um arquivo do Word com equações que você pode editar. É grátis, online e sem cadastro.</p>
+<p class="muted">Quer converter um projeto inteiro, com bibliografia e figuras? Veja <a href="#overleaf">do Overleaf para o Word</a>. Para copiar uma única resposta do ChatGPT, talvez baste <a href="#word">colar direto no Word</a>.</p>
+</header>
+
+<noscript><p class="calc-js">O conversor funciona no seu navegador e precisa de JavaScript. Ative-o para esta página e carregue-a de novo.</p></noscript>
+<div class="conv">
+<section class="conv-in" aria-label="Seu texto">
+<div class="conv-bar"><label for="answer" class="field-label">Seu texto</label><button type="button" class="mini" id="example" disabled>Usar um exemplo</button><button type="button" class="mini" id="clear" disabled>Limpar</button></div>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="Cole aqui uma equação como \frac{a}{b}, um texto em LaTeX ou Markdown com fórmulas entre sinais $ ou uma resposta copiada de um chat." disabled></textarea>
+<p class="help" id="conv-private">Seu texto fica nesta página. O arquivo do Word é criado no seu navegador, e nada do que você cola é enviado, nem para nós nem para ninguém.</p>
+</section>
+
+<section class="conv-out" aria-label="Seu arquivo do Word">
+<div class="conv-bar"><p id="conv-status" role="status">Ainda não há nada para converter</p><button type="button" class="btn btn-primary" id="save" disabled>Baixar em Word</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Prévia do arquivo do Word" tabindex="0"><p class="conv-empty">Aqui você vê o documento antes de baixar: os títulos, as listas, as tabelas e cada fórmula que o conversor consegue ler.</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2 id="word">Quando basta colar no Word</h2>
+<p>O botão <strong>Copiar resposta</strong> do ChatGPT já copia as fórmulas em um formato que o Word sabe ler. Em dezembro de 2026, abrimos no Word para Microsoft 365, versão 2608 para Windows, o conteúdo copiado de seis respostas com fórmulas: todas as 81 fórmulas viraram equações do Word. Se o seu Word é atual, copie a resposta, aperte <strong>Ctrl+V</strong> no Word e veja o resultado. A versão aparece em <strong>Arquivo → Conta</strong>.</p>
+<p>Esse mesmo Word também transforma código LaTeX em equação na hora de colar, desde que você copie só a fórmula, com os sinais <code>$</code> ou <code>\[ \]</code>. <a href="https://learn.microsoft.com/pt-br/office/math/latex">Segundo a Microsoft</a>, isso vale a partir da versão 2606 para Windows e da 16.110 para Mac.</p>
+
+<h2>Quando o conversor ajuda</h2>
+<ul>
+<li><strong>As equações estão no meio de um texto</strong>: uma lista de exercícios, uma seção do seu artigo, anotações em Markdown. Quando levamos nosso texto de teste em Markdown para aquele mesmo Word, os sinais <code>##</code>, <code>**</code> e <code>|</code> continuaram lá, e nenhuma fórmula virou equação.</li>
+<li><strong>Seu Word é mais antigo</strong>, é de compra única, sem assinatura, ou demora a ser atualizado na empresa ou na universidade.</li>
+<li><strong>Você está sem o Word</strong> e precisa de um .docx para entregar ou enviar.</li>
+<li><strong>Você quer juntar várias respostas em um documento.</strong> Cole uma embaixo da outra. O arquivo inteiro usa os títulos, as listas e as tabelas do Word, não a aparência do site.</li>
+</ul>
+
+<h2>O que o conversor lê</h2>
+<ul>
+<li><strong>Fórmulas</strong> entre <code>$ $</code>, <code>$$ $$</code>, <code>\( \)</code> e <code>\[ \]</code>, blocos como <code>\begin{align}</code> e uma fórmula sozinha na linha. Frações, raízes, somatórios, integrais, limites, matrizes, funções por partes, equações alinhadas, setas e barras sobre letras, letras gregas e os símbolos mais comuns viram equações do Word. A química escrita com <code>\ce</code>, as unidades escritas com <code>\SI</code> ou <code>\qty</code>, a moldura do <code>\boxed</code> e os riscos do <code>\cancel</code> também.</li>
+<li><strong>Markdown</strong>: títulos, negrito e itálico, listas, tabelas, links e blocos de código. Para arquivos .md, ou anotações com imagens e notas de rodapé, use o <a href="converter-markdown-para-word.html">conversor de Markdown para Word</a>. Ele abre os próprios arquivos, vários de uma vez.</li>
+<li><strong>O texto de um documento LaTeX</strong>: <code>\section</code>, <code>\textbf</code>, listas, tabelas simples, <code>verbatim</code> e os atalhos que você define com <code>\newcommand</code>.</li>
+</ul>
+<p>Alguns comandos o conversor não conhece, como <code>\bbox</code> e <code>\enclose</code>. Uma fórmula assim fica no arquivo como código LaTeX, e a página diz qual é antes de você baixar. As cores se perdem. Um <code>array</code> com linhas horizontais, como uma tabela-verdade, vira uma tabela do Word com uma equação em cada célula. Entre parênteses ou colchetes, ou dentro de uma fórmula maior, ele perde essas linhas e mantém as verticais. No lugar de uma figura fica o nome dela entre colchetes.</p>
+
+<h2 id="overleaf">Do Overleaf para o Word: o projeto inteiro</h2>
+<p>Se o orientador ou a revista pediu o trabalho todo em Word, comece pelo próprio Overleaf: no menu <strong>File</strong>, escolha <strong>Download → Export as Word (.docx)</strong>. A conversão é feita pelo Pandoc. <a href="https://docs.overleaf.com/managing-projects-and-files/importing-and-exporting-files" hreflang="en">O Overleaf avisa</a> que o arquivo mantém a estrutura do texto, mas não a formatação da sua classe nem a dos pacotes, e que erros de compilação são a causa mais comum de falha na exportação. Confira também as citações: elas somem se o Pandoc não encontrar o arquivo .bib, por exemplo quando ele está em uma subpasta. Para um .tex que está no seu computador, use o <a href="https://pandoc.org/" hreflang="en">Pandoc</a>, um programa gratuito de linha de comando. Não testamos a exportação do Overleaf.</p>
+<p>Nesta página, você cola o código de uma seção ou de um capítulo. Títulos, listas, tabelas simples e equações chegam ao Word. A diagramação, a bibliografia, as referências cruzadas e as figuras, não. Use esta página quando você precisa só das equações, ou quando algumas delas não saíram direito na exportação: cole o código delas aqui e copie do arquivo do Word para o seu documento.</p>
+
+<h2>Respostas do ChatGPT, do Gemini, do Claude e do DeepSeek</h2>
+<p>Clique no botão de copiar embaixo da resposta e cole direto no campo lá em cima, sem passar pelo Bloco de Notas. Uma resposta copiada do ChatGPT vem em duas versões: uma formatada, com todas as fórmulas, e outra de texto puro, em que as fórmulas perderam os sinais que as marcam. Esta página lê a primeira; um programa de texto puro pega a segunda. Selecionar a resposta com o mouse e copiar também funciona.</p>
+<p>Testamos com o ChatGPT e com o Gemini. Em 23 de dezembro de 2026, as 42 fórmulas de três respostas do Gemini viraram equações do Word, inclusive uma matriz que se perdeu quando abrimos a resposta direto no Word. Como os botões de copiar mudam de vez em quando, compare o número de fórmulas que aparece acima da prévia com o da resposta. Se faltar alguma, peça ao chat: “Escreva esta resposta de novo em Markdown, em um único bloco de código, com as fórmulas entre sinais $”. Copiado de um bloco de código, o texto passa por qualquer programa sem perder fórmulas.</p>
+
+<h2>Uma equação só, no próprio Word</h2>
+<p>Aperte <strong>Alt+=</strong>, escolha <strong>LaTeX</strong> na guia <strong>Equação</strong>, digite ou cole o código e escolha <strong>Converter → Profissional</strong>. Segundo a Microsoft, <a href="https://support.microsoft.com/pt-br/word/linear-format-equations-using-unicodemath-and-latex-in-word">a entrada em LaTeX</a> é uma novidade para assinantes do Microsoft 365. Um Word sem essa opção lê as mesmas equações no arquivo que você baixa aqui.</p>
+
+<h2>Google Docs e LibreOffice</h2>
+<p>Os dois abrem arquivos .docx e convertem as equações do Word para o formato próprio de cada um. Nós só conferimos os arquivos no Word, então revise as fórmulas se abrir o seu em outro programa.</p>
+
+<h2 id="docshift">A conversa inteira, sem copiar: DocShift</h2>
+<p>Esta página usa o mesmo código de conversão do DocShift, nossa extensão de navegador. O DocShift põe um botão <strong>Exportar</strong> no ChatGPT, no Gemini, no Claude e no DeepSeek. Ele mesmo lê a conversa, então uma conversa longa é salva de uma vez, sem copiar resposta por resposta. Dependendo do chat, as imagens e as fontes das respostas vão junto. Ele também salva em PDF.</p>
+<p>Cinco exportações por semana para Word ou PDF são grátis. O Pro não tem limite e custa US$ 3,99 por mês ou US$ 19,99 em pagamento único. <a href="docshift.html" hreflang="en">Mais sobre o DocShift (em inglês)</a>.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=converter-latex-para-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Adicionar o DocShift ao Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Adicionar o DocShift ao Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=converter-latex-para-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Adicionar o DocShift ao Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Adicionar o DocShift ao Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=converter-latex-para-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Adicionar o DocShift ao Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Adicionar o DocShift ao Firefox</span></a><p class="touch-note">Extensões são instaladas no computador, no Chrome, Edge, Brave ou Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/converter-latex-para-word.html" data-share-title="DocShift" data-share-text="DocShift, para instalar no meu computador" href="mailto:?subject=DocShift%2C%20para%20instalar%20no%20meu%20computador&amp;body=https%3A%2F%2Ftabfinch.com%2Fconverter-latex-para-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Enviar o link para mim<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Enviar o link para mim</span></a></div></div>
+
+<section>
+<h2>Perguntas</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Existe um limite?</summary>
+<div class="answer"><p>Não. Você não precisa de conta, e não há limite de arquivos nem de fórmulas. Quem faz o trabalho é o seu computador, então um texto muito longo demora um pouco mais.</p></div>
+</details>
+<details>
+<summary>Por que minhas fórmulas viraram letras soltas?</summary>
+<div class="answer"><p>Um chat desenha cada fórmula com muitos pedaços pequenos. Quando você seleciona a resposta com o mouse e cola como texto puro, por exemplo no Bloco de Notas, cada pedaço cai em uma linha, e nada nesse texto diz como era a fórmula. Copie a resposta de novo e cole direto aqui.</p></div>
+</details>
+<details>
+<summary>Dá para converter um PDF feito em LaTeX?</summary>
+<div class="answer"><p>Aqui, não: a página lê o código, não o PDF. Se você tem o .tex que gerou o PDF, cole o texto dele. Sem o .tex, pode pedir ao ChatGPT ou ao Gemini que leia o PDF e escreva as equações em LaTeX, em um bloco de código, e colar o resultado aqui. O chat pode trocar um símbolo, então confira equação por equação. Não testamos esse caminho.</p></div>
+</details>
+<details>
+<summary>Como numero as equações?</summary>
+<div class="answer"><p>No Word, escolha <strong>UnicodeMath</strong> na guia <strong>Equação</strong>, clique no fim da equação, digite <code>#(1)</code> e aperte Enter. Desde o Word 2016, <a href="https://learn.microsoft.com/en-us/archive/blogs/murrays/equation-numbering-in-office-2016" hreflang="en">o número vai para a margem direita</a>. Se o seu código já tem um <code>\tag{1}</code>, o número já está lá.</p></div>
+</details>
+<details>
+<summary>Como uso a fonte do LaTeX no Word?</summary>
+<div class="answer"><p>O LaTeX usa por padrão a Computer Modern. A Latin Modern é uma versão modernizada dela, que também funciona no Word e é gratuita <a href="https://www.gust.org.pl/projects/e-foundry/latin-modern" hreflang="en">no site do grupo GUST</a>. Instale os arquivos .otf e escolha Latin Modern Roman como fonte do texto. As equações usam outra fonte, a <a href="https://www.gust.org.pl/projects/e-foundry/lm-math" hreflang="en">Latin Modern Math</a>, que você escolhe nas Opções de Equação do Word. <a href="https://learn.microsoft.com/en-us/answers/a/10801013" hreflang="en">Há relatos</a> de que ela nem sempre aparece na lista. Não testamos esses passos.</p></div>
+</details>
+<details>
+<summary>Vocês veem o que eu colo?</summary>
+<div class="answer"><p>Não. A página carrega o código do conversor do nosso site e depois trabalha no seu navegador. Ela não envia nem guarda nenhum texto, e também não carrega as imagens para as quais um texto aponta.</p></div>
+</details>
+</div>
+</section>
+
+<p>Veja também: <a href="converter-markdown-para-word.html">converter Markdown para Word</a> · <a href="tabela-markdown-para-excel.html">converter tabela Markdown para Excel</a> · <a href="exportar-conversa-chatgpt.html">exportar conversa do ChatGPT para PDF ou Word</a>.</p>
+<p class="meta">Atualizado em 23 de dezembro de 2026. Por Tabfinch, que desenvolve o DocShift. <a href="latex-to-word-equation-converter.html" hreflang="en" lang="en">In English</a> · <a href="latex-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="latex-a-word.html" hreflang="es" lang="es">En español</a> · <a href="chuyen-latex-sang-word.html" hreflang="vi" lang="vi">Tiếng Việt</a>. A página usa <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (com <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) e <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (com <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> e <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). ChatGPT é marca da OpenAI, Gemini do Google, Claude da Anthropic e Microsoft Word da Microsoft; os outros nomes pertencem a seus donos. A Tabfinch é independente e não tem vínculo com nenhuma dessas empresas.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>Da próxima vez, precisa da conversa inteira? O <a href="#docshift">DocShift</a>, nossa extensão de navegador, salva tudo direto da página do chat, sem copiar.</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "Ainda não há nada para converter",
+  "found": { "one": "{n} fórmula, pronta como equação do Word", "other": "{n} fórmulas, todas prontas como equações do Word" },
+  "some": "{n} de {total} fórmulas prontas como equações do Word",
+  "none": "Nenhuma fórmula encontrada",
+  "plain": "Mesmo sem fórmulas, o arquivo do Word mantém os títulos, as listas e as tabelas do seu texto. Se houver uma fórmula, coloque `$` antes e depois dela.",
+  "broken": "As fórmulas deste texto viraram letras soltas. Isso acontece quando uma resposta selecionada com o mouse passa por um programa de texto puro. Use o botão de copiar embaixo da resposta no chat e cole direto aqui.",
+  "unmarked": "Este texto tem LaTeX, como `{latex}`, mas nada mostra onde a fórmula começa e termina. Coloque `$` antes e depois de cada uma.",
+  "loose": { "one": "Uma linha tem LaTeX que fica como texto: `{latex}`. Se for uma fórmula, coloque `$` antes e depois.", "other": "{n} linhas têm LaTeX que fica como texto, por exemplo `{latex}`. Se for uma fórmula, coloque `$` antes e depois." },
+  "unknown": { "one": "1 fórmula fica como texto LaTeX, porque o conversor não conhece {commands}.", "other": "{n} fórmulas ficam como texto LaTeX, porque o conversor não conhece {commands}." },
+  "unreadable": { "one": "1 fórmula fica como texto LaTeX, porque não foi possível lê-la: `{latex}`. Veja se falta um `}` ou um `$`.", "other": "{n} fórmulas ficam como texto LaTeX, porque não foi possível lê-las. A primeira é `{latex}`. Veja se falta um `}` ou um `$`." },
+  "colours": "O Word recebe as fórmulas sem as cores.",
+  "lines": "Um `array` entre parênteses ou colchetes, ou dentro de uma fórmula maior, perde os traços horizontais no Word. Os verticais ficam.",
+  "undo": "Desfazer",
+  "picture": "imagem",
+  "more": "A prévia termina aqui. O arquivo do Word tem o texto inteiro.",
+  "title": "Resposta",
+  "nothing": "O campo está vazio. Cole primeiro um texto ou use o exemplo.",
+  "making": "Criando o arquivo do Word…",
+  "saved": "Pronto: {name} está nos seus downloads.",
+  "equations": { "one": "Ele tem {n} equação que você pode editar.", "other": "Ele tem {n} equações que você pode editar." },
+  "offline": "A parte da página que cria os arquivos do Word não carregou. Confira sua conexão e clique no botão de novo.",
+  "failed": "Não foi possível criar um arquivo do Word com este texto. Converta-o em partes menores ou escreva para support@tabfinch.com e conte que tipo de texto era."
+}
+</script>
+<script type="text/markdown" id="conv-example">
+## Até onde vai a bola?
+
+Uma bola é chutada do chão a \( v_0 = 18\ \text{m/s} \), com um ângulo de \( \theta = 40^\circ \) em relação à horizontal. Despreze a resistência do ar e use *g* = 9,81 m/s².
+
+### 1. Tempo de voo
+
+A bola toca o chão quando a altura volta a ser zero:
+
+\[
+v_0 \sin\theta \, t - \frac{1}{2} g t^2 = 0
+\quad\Rightarrow\quad
+t = \frac{2 v_0 \sin\theta}{g} \approx 2{,}36\ \text{s}
+\]
+
+### 2. Alcance
+
+\[
+\begin{aligned}
+R &= v_0 \cos\theta \cdot t \\
+  &= \frac{v_0^2 \sin(2\theta)}{g} \approx 32{,}5\ \text{m}
+\end{aligned}
+\]
+
+### 3. Como o ângulo muda o alcance
+
+| Ângulo \( \theta \) | \( \sin(2\theta) \) | Alcance \( R \) |
+|---|---|---|
+| \( 30^\circ \) | \( \frac{\sqrt{3}}{2} \approx 0{,}866 \) | 28,6 m |
+| \( 45^\circ \) | \( 1 \) | 33,0 m |
+| \( 60^\circ \) | \( \frac{\sqrt{3}}{2} \approx 0{,}866 \) | 28,6 m |
+
+**Resultado:** com a mesma velocidade, a bola vai mais longe com \( \theta = 45^\circ \), quando \( R_{\max} = \frac{v_0^2}{g} \).
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=8958bb9900" defer></script>
+</body>
+</html>
