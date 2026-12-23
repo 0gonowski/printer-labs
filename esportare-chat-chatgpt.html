@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5fa70f75e1">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Esportare una chat di ChatGPT in PDF o in Word</title>
+<meta name="description" content="ChatGPT non ha un pulsante per salvare una chat in PDF o in Word. Quattro metodi senza estensioni, con i loro limiti, e un quinto con la nostra.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/save-chatgpt-chat-as-pdf.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/chatgpt-chat-exportieren.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/exporter-conversation-chatgpt.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/esportare-chat-chatgpt.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/exportar-conversa-chatgpt.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/save-chatgpt-chat-as-pdf.html">
+<style>
+/* The comparison fits the smallest phones, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 350px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 8px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/esportare-chat-chatgpt.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/esportare-chat-chatgpt.html">
+<meta property="og:title" content="Esportare una chat di ChatGPT in PDF o in Word">
+<meta property="og:description" content="ChatGPT non ha un pulsante per salvare una chat in PDF o in Word. Quattro metodi senza estensioni, con i loro limiti, e un quinto con la nostra.">
+<meta property="og:image" content="https://tabfinch.com/img/og/esportare-chat-chatgpt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una risposta di ChatGPT esportata in Word da DocShift: l’equazione del moto di un oscillatore massa-molla è un’equazione di Word modificabile.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/esportare-chat-chatgpt.png">
+<meta name="twitter:image:alt" content="Una risposta di ChatGPT esportata in Word da DocShift: l’equazione del moto di un oscillatore massa-molla è un’equazione di Word modificabile.">
+<meta property="og:locale" content="it_IT">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Come si esporta una singola chat di ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Stampala in PDF, copia le risposte in Word oppure esportala con DocShift. L’esportazione dei dati nelle impostazioni non serve a questo, perché raccoglie tutte le chat in un unico ZIP."}},{"@type":"Question","name":"Posso salvare una chat di ChatGPT senza account?","acceptedAnswer":{"@type":"Answer","text":"Sì, stampandola o copiando le risposte. Fallo subito: senza accesso la chat resta solo per la sessione in corso, nello stesso browser, e una nuova la sostituisce ( guida di OpenAI, in inglese ). Neanche una chat temporanea si ritrova nella cronologia. Per l’esportazione dei dati e per DocShift devi avere fatto l’accesso a ChatGPT."}},{"@type":"Question","name":"ChatGPT può creare da solo un file Word o PDF?","acceptedAnswer":{"@type":"Answer","text":"Sì, chiedigli di mettere una risposta o un riassunto in un file Word o PDF. Scrive però un documento nuovo, e il testo può essere diverso da quello della chat. Per una copia fedele usa uno dei metodi di questa guida. Fanno eccezione i report di Deep research: ChatGPT li fa scaricare in Word, PDF o Markdown."}},{"@type":"Question","name":"Come porto una chat da ChatGPT a Claude o a Gemini?","acceptedAnswer":{"@type":"Answer","text":"Esportala in Markdown o in testo semplice con DocShift, gratis e senza limiti, poi allega il file a un nuovo messaggio. Se la chat è corta, copia e incolla i messaggi. L’altro assistente riceve il testo, non la memoria né le impostazioni di ChatGPT. La memoria si può importare in Claude, anche con il piano gratuito. Gemini sa anche importare un’intera cronologia di ChatGPT, ma non nello Spazio economico europeo, in Svizzera e nel Regno Unito."}},{"@type":"Question","name":"DocShift invia le mie chat a un server?","acceptedAnswer":{"@type":"Answer","text":"No. DocShift legge la chat con il tuo accesso a ChatGPT, crea il file nel browser e lo salva sul computer. Non ti chiede di registrarti e non raccoglie statistiche di utilizzo."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Estensioni","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guida","item":"https://tabfinch.com/esportare-chat-chatgpt.html"}]},{"@type":"Article","headline":"Esportare una chat di ChatGPT in PDF o in Word","description":"ChatGPT non ha un pulsante per salvare una chat in PDF o in Word. Quattro metodi senza estensioni, con i loro limiti, e un quinto con la nostra.","image":["https://tabfinch.com/img/og/esportare-chat-chatgpt.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/esportare-chat-chatgpt.html","inLanguage":"it"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Assistenza</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/esportare-chat-chatgpt.html" data-share-title="DocShift" data-share-text="DocShift, da installare sul mio computer" href="mailto:?subject=DocShift%2C%20da%20installare%20sul%20mio%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fesportare-chat-chatgpt.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Estensioni</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Guida</li></ol>
+
+<h1>Esportare una chat di ChatGPT in PDF o in Word</h1>
+<p class="lead">ChatGPT non ha un pulsante per salvare una chat in PDF o in Word. Senza installare niente puoi stampare la pagina in PDF, copiare le risposte in Word, condividere un link o chiedere l’esportazione di tutta la cronologia. Per una chat lunga c’è anche un’estensione come DocShift, la nostra, che crea il file Word o una pagina pronta da salvare in PDF.</p>
+<p class="muted">Aggiornato il 23 dicembre 2026. Di Tabfinch, che sviluppa DocShift (metodo 5). <a href="save-chatgpt-chat-as-pdf.html" hreflang="en" lang="en">In English</a> · <a href="exporter-conversation-chatgpt.html" hreflang="fr" lang="fr">En français</a> · <a href="chatgpt-chat-exportieren.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="pasar-chatgpt-a-word.html" hreflang="es" lang="es">En español</a> · <a href="exportar-conversa-chatgpt.html" hreflang="pt-BR" lang="pt-BR">Em português</a></p>
+<nav class="toc" aria-label="In questa pagina">
+<p>In questa pagina</p>
+<ul>
+<li><a href="#scegliere">Quale metodo scegliere</a></li>
+<li><a href="#stampare">1. Stampare in PDF</a></li>
+<li><a href="#word">2. Copiare in Word</a></li>
+<li><a href="#formule">Formule e tabelle in Word</a></li>
+<li><a href="#link">3. Condividere un link</a></li>
+<li><a href="#cronologia">4. Esportare la cronologia</a></li>
+<li><a href="#docshift">5. Esportare con DocShift</a></li>
+<li><a href="#telefono">Dal telefono</a></li>
+<li><a href="#prezzo">Quanto costa DocShift</a></li>
+<li><a href="#domande">Domande</a></li>
+</ul>
+</nav>
+
+<h2 id="scegliere">Quale metodo scegliere</h2>
+<table>
+<thead><tr><th scope="col">Metodo</th><th scope="col">Cosa ottieni</th><th scope="col">Il limite</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Stampa</th><td>un PDF</td><td>possono mancare righe o messaggi</td></tr>
+<tr><th scope="row">2. Copia</th><td>testo in Word</td><td>una risposta alla volta</td></tr>
+<tr><th scope="row">3. Link</th><td>una pagina web</td><td>non è un file</td></tr>
+<tr><th scope="row">4. Cronologia</th><td>uno ZIP con tutte le chat</td><td>niente PDF né Word, fino a 7&nbsp;giorni di attesa</td></tr>
+<tr><th scope="row">5. DocShift</th><td>la chat intera in Word o in PDF</td><td>5&nbsp;esportazioni gratis a settimana, solo da computer</td></tr>
+</tbody>
+</table>
+<p>Per una o due risposte basta il copia e incolla in Word. Se invece vuoi conservare una chat lunga, con tabelle e formule, l’estensione ti evita di incollare una risposta dopo l’altra.</p>
+
+<h2 id="stampare">1. Stampare la chat in PDF</h2>
+<ol>
+<li>Dal computer, apri la chat su chatgpt.com e premi <strong>Ctrl+P</strong> (<strong>Cmd+P</strong> sul Mac). Se la chat è lunga, l’anteprima può impiegare un po’ ad apparire.</li>
+<li>In Chrome, alla voce <strong>Destinazione</strong>, scegli <strong>Salva come PDF</strong>.</li>
+<li>Apri <strong>Altre impostazioni</strong>. Alla voce <strong>Scala</strong> passa al valore personalizzato e scrivi <strong>70</strong>. Spunta <strong>Grafica in background</strong> per mantenere lo sfondo dei blocchi di codice.</li>
+<li>Nell’anteprima controlla il primo e l’ultimo messaggio, la fine delle righe a destra e il fondo di ogni pagina. Poi fai clic su <strong>Salva</strong>.</li>
+</ol>
+<p>Il 70% viene da una nostra prova. Il 23 dicembre 2026 abbiamo stampato in A4 tre chat pubbliche, aperte dal loro link di condivisione, con Chromium, il browser su cui si basa Chrome:</p>
+<ul>
+<li>Al 100% la pagina era più larga del foglio e mancava la fine di quasi tutte le righe.</li>
+<li>Al 70% le righe erano intere.</li>
+<li>Sia al 100% sia al 70%, la casella in cui si scrive a ChatGPT finiva stampata in fondo alle pagine e copriva le righe che aveva dietro.</li>
+</ul>
+<p>Se la casella copre delle righe anche nella tua anteprima, cambiare la scala sposta solo il problema. Copia quei passaggi in Word oppure usa un’estensione.</p>
+<p>Non abbiamo provato a stampare una chat aperta dal proprio account, dove può andare diversamente. Lì <strong>possono mancare anche dei messaggi</strong>. ChatGPT <a href="https://help.openai.com/it-it/articles/6825453-chatgpt-release-notes">carica le conversazioni lunghe a sezioni</a>: può essere una causa, ma OpenAI non lo dice. Sul forum di OpenAI, a dicembre 2026, le esperienze sono opposte. Un utente ha selezionato tutto con <strong>Ctrl+A</strong> prima di premere <strong>Ctrl+P</strong> e ha ottenuto <a href="https://community.openai.com/t/feature-request-export-individual-chats-to-pdf-word-or-other-readable-formats/1402477/9" hreflang="en">233&nbsp;pagine, la chat intera</a>. A un altro <a href="https://community.openai.com/t/multiple-chatgpt-web-regressions-after-recent-ui-changes-keyboard-navigation-and-print-to-pdf-broken/1401223/29" hreflang="en">mancavano intere risposte</a>, in Firefox e in Edge.</p>
+<p>Se succede anche a te, crea un link di condivisione (metodo 3), aprilo e stampa quella pagina. Nelle nostre tre prove i messaggi c’erano tutti, ma la casella copriva comunque alcune righe. Quando hai il PDF, elimina il link.</p>
+
+<h2 id="word">2. Copiare la chat in Word</h2>
+<ol>
+<li>Sotto la risposta, fai clic sull’icona <strong>Copia risposta</strong>.</li>
+<li>In Word incolla con <strong>Ctrl+V</strong>. Se il testo ha perso la formattazione, apri <strong>Opzioni Incolla</strong> e scegli <strong>Mantieni formattazione originale</strong>.</li>
+<li>Ripeti per ogni risposta, poi salva il documento in Word o in PDF.</li>
+</ol>
+<p>Titoli, elenchi e tabelle mantengono la loro struttura. Le tue domande e le immagini vanno copiate a parte.</p>
+
+<h2 id="formule">Formule e tabelle da ChatGPT a Word</h2>
+<p>In molte guide si legge che incollando si perdono le formule. Con una versione recente di Word possono restare vere equazioni. Il pulsante <strong>Copia risposta</strong> copia ogni formula in MathML, un formato che Word sa leggere. Abbiamo salvato quello che il pulsante copia per cinque risposte di chat pubbliche e abbiamo aperto i file in Word per Microsoft&nbsp;365: tutte le 70&nbsp;formule erano equazioni vere, modificabili, e le tre tabelle erano tabelle di Word. Non abbiamo provato a incollare direttamente.</p>
+<p>Incollare formule da una pagina web è una <a href="https://techcommunity.microsoft.com/blog/microsoft365insiderblog/make-math-inclusive-for-everyone-with-microsoft-365/4489147" hreflang="en">novità di Word annunciata da Microsoft</a>. Con una versione più vecchia le formule possono arrivare come caratteri sparsi o come codice LaTeX. In Word per Windows, dalla versione 2602, prova prima <strong>Incolla speciale</strong> e scegli MathML, se compare. Altrimenti Word per Microsoft&nbsp;365 converte il codice LaTeX, una formula alla volta:</p>
+<ol>
+<li>Incolla la risposta nel Blocco note: lì le formule compaiono come codice, per esempio <code>\sqrt{\frac{m}{k}}</code>. Copia il codice di una formula.</li>
+<li>In Word fai clic su <strong>Inserisci → Equazione</strong>. Nella scheda <strong>Equazione</strong> scegli <strong>LaTeX</strong>.</li>
+<li>Incolla il codice e scegli <strong>Converti → Professionale</strong>. Se è racchiuso tra due <code>$</code>, toglili.</li>
+</ol>
+<p>Il codice che contiene <code>\begin{…}</code>, frequente nelle matrici e nei sistemi di equazioni, non funziona: <a href="https://support.microsoft.com/it-it/word/linear-format-equations-using-unicodemath-and-latex-in-word">Word non accetta questa sintassi</a>. Per una matrice scrivi <code>\matrix{a &amp; b \\ c &amp; d}</code>.</p>
+<p>Una tabella copiata con <strong>Copia risposta</strong> dovrebbe arrivare in Word come tabella. Se invece vedi righe di testo con barre verticali, selezionale e fai clic su <strong>Inserisci → Tabella → Converti il testo in tabella</strong>. In <strong>Separa il testo in corrispondenza di</strong> indica <code>|</code>, poi elimina la riga di trattini e le eventuali colonne vuote.</p>
+
+<h2 id="link">3. Condividere la chat con un link</h2>
+<p>Nella chat fai clic su <strong>Condividi</strong>, poi crea e copia il link. ChatGPT ne ricava una pagina web che si apre anche senza account. È comodo per mostrare una chat a qualcuno, meno per archiviarla:</p>
+<ul>
+<li>Il link mostra la chat com’era quando l’hai creato. I messaggi successivi non ci sono, a meno che tu non aggiorni il link.</li>
+<li>Chiunque abbia il link può leggere la chat. Rileggila prima di inviarlo: di norma il tuo nome non compare, ma i tuoi messaggi sì, e possono vedersi anche le immagini e i file caricati.</li>
+<li>Se elimini la chat, il link smette di funzionare.</li>
+</ul>
+<p>Questo vale per un account personale. In un’area di lavoro Business, Enterprise o Edu possono aprire il link solo i membri, e la pagina può mostrare anche i messaggi successivi.</p>
+<p>Per eliminare un link vai in <strong>Impostazioni → Controlli dati → Link condivisi → Gestisci</strong> (<a href="https://help.openai.com/it-it/articles/7925741">guida di OpenAI</a>).</p>
+
+<h2 id="cronologia">4. Esportare tutta la cronologia di ChatGPT</h2>
+<p>OpenAI può mandarti una copia dei tuoi dati, con tutte le chat:</p>
+<ol>
+<li>Apri il menu del profilo, poi <strong>Impostazioni → Controlli dati</strong>.</li>
+<li>In <strong>Esporta dati</strong> fai clic su <strong>Esporta</strong> e poi su <strong>Conferma esportazione</strong>.</li>
+<li>Aspetta l’e-mail o l’SMS: possono passare fino a 7&nbsp;giorni. Scarica lo ZIP entro 24&nbsp;ore, prima che il link scada, accedendo con lo stesso account.</li>
+<li>Estrai lo ZIP, apri <code>index.html</code> nel browser, fai clic su <strong>Scegli cartella</strong> e seleziona la cartella estratta.</li>
+</ol>
+<p>A quel punto puoi rileggere le chat sul tuo computer. Nello ZIP sono in formato JSON, senza PDF né documenti Word, e una chat eliminata non ricompare. Non puoi nemmeno limitare l’esportazione a una sola chat: <a href="https://community.openai.com/t/ajouter-une-fonction-exporter-toute-la-discussion/1400880">lo ha confermato l’assistenza di OpenAI</a> (in inglese) a novembre 2026. L’esportazione c’è con i piani Free, Go, Plus e Pro e in alcune aree di lavoro Edu, non con Business né Enterprise (<a href="https://help.openai.com/it-it/articles/7260999">guida di OpenAI</a>).</p>
+
+<h2 id="docshift">5. Esportare la chat intera con DocShift</h2>
+<p>DocShift è la nostra estensione. Aggiunge a ChatGPT un pulsante <strong>Esporta</strong>, in Chrome, Edge, Brave e Firefox, sul computer.</p>
+<ol>
+<li>Apri la chat e fai clic su <strong>Esporta</strong>, nell’angolo della pagina. Se la chat era già aperta quando hai installato l’estensione, prima ricarica la pagina.</li>
+<li>Lascia selezionati tutti i messaggi, scegli <strong>Solo risposte</strong> oppure togli la spunta a quelli che non ti servono.</li>
+<li>In <strong>Formato</strong> scegli <strong>Documento Word (.docx)</strong> o <strong>PDF (anteprima di stampa)</strong> e fai clic su <strong>Esporta</strong>.</li>
+<li>Il file Word arriva nella cartella Download. Per il PDF si apre un’anteprima in una nuova scheda: nella finestra di stampa scegli <strong>Salva come PDF</strong> come destinazione.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/esportare-chat-chatgpt/finestra-telefono-half.webp 368w, files/esportare-chat-chatgpt/finestra-telefono.webp 736w" sizes="92vw" width="368" height="240"><img class="ui ui-wide" src="files/esportare-chat-chatgpt/finestra-half.webp" srcset="files/esportare-chat-chatgpt/finestra-half.webp 728w, files/esportare-chat-chatgpt/finestra.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="560" alt="La finestra Esporta chat di DocShift: i quattro messaggi di una chat sul periodo di un oscillatore massa-molla, tutti selezionati, il formato Documento Word e la pagina A4." loading="lazy"></picture><figcaption>La finestra di esportazione, con una chat inventata.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/esportare-chat-chatgpt/word-telefono-half.webp 368w, files/esportare-chat-chatgpt/word-telefono.webp 736w" sizes="92vw" width="368" height="226"><img class="ui ui-wide" src="files/esportare-chat-chatgpt/word-half.webp" srcset="files/esportare-chat-chatgpt/word-half.webp 728w, files/esportare-chat-chatgpt/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="684" alt="Il documento Word ottenuto: l’equazione del moto e la formula del periodo, scritte come equazioni di Word, poi una tabella di quattro righe con massa, periodo e frequenza." loading="lazy"></picture><figcaption>Una parte del documento Word. Le 13&nbsp;formule della chat sono equazioni modificabili, comprese quelle nella tabella.</figcaption></figure>
+<p>DocShift legge la chat dai dati di ChatGPT, non dallo schermo. Per questo una chat lunga è completa anche se non l’hai fatta scorrere tutta. Le tabelle restano tabelle, il codice mantiene i rientri, e nel documento trovi anche le immagini e le fonti citate. Se Word non può mostrare una formula, questa resta come codice LaTeX e DocShift te lo dice.</p>
+<p>Il file viene creato nel tuo browser e non viene caricato su nessun server. Il pulsante c’è anche su Gemini, Claude e DeepSeek.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi DocShift a Firefox</span></a><p class="touch-note">Le estensioni si installano sul computer, in Chrome, Edge, Brave o Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/esportare-chat-chatgpt.html" data-share-title="DocShift" data-share-text="DocShift, da installare sul mio computer" href="mailto:?subject=DocShift%2C%20da%20installare%20sul%20mio%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fesportare-chat-chatgpt.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link</span></a></div><span class="muted">5 esportazioni in Word o PDF gratis a settimana, senza registrazione</span></div>
+
+<h2 id="telefono">Dal telefono</h2>
+<p><strong>Su Android</strong> apri la chat in Chrome e tocca <strong>Altro&nbsp;(⋮) → Condividi → Stampa → Salva come PDF</strong>. <strong>Su iPhone</strong>, in Safari, tocca <strong>Condividi → Modifica</strong> (a seconda delle impostazioni, <strong>Condividi</strong> si trova nel menu della pagina), tocca <strong>Fine</strong> (il segno di spunta) e scegli <strong>Salva file su</strong>. Poi rileggi il PDF: come sul computer, possono mancare delle righe.</p>
+<p>L’esportazione di tutta la cronologia c’è anche nell’app di ChatGPT, nelle impostazioni, in <strong>Controlli dati</strong>. DocShift funziona solo su computer. Accedi lì a ChatGPT con lo stesso account: la chat iniziata sul telefono è nella cronologia.</p>
+
+<h2 id="prezzo">Quanto costa DocShift</h2>
+<p>Cinque esportazioni in Word o PDF a settimana sono gratis, con la stessa qualità di Pro. Il conteggio riparte ogni lunedì. Markdown, pagina web e testo semplice sono gratis e senza limiti. Con Pro le esportazioni sono illimitate e scegli tu carattere, margini, intestazione e piè di pagina. Pro costa 19,99 $ una tantum oppure 3,99 $ al mese, in dollari statunitensi.</p>
+
+<section>
+<h2 id="domande">Domande</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Come si esporta una singola chat di ChatGPT?</summary>
+<div class="answer"><p>Stampala in PDF, copia le risposte in Word oppure esportala con DocShift. L’esportazione dei dati nelle impostazioni non serve a questo, perché raccoglie tutte le chat in un unico ZIP.</p></div>
+</details>
+<details>
+<summary>Posso salvare una chat di ChatGPT senza account?</summary>
+<div class="answer"><p>Sì, stampandola o copiando le risposte. Fallo subito: senza accesso la chat resta solo per la sessione in corso, nello stesso browser, e una nuova la sostituisce (<a href="https://help.openai.com/en/articles/9125172-the-chatgpt-home-page" hreflang="en">guida di OpenAI, in inglese</a>). Neanche una chat temporanea si ritrova nella cronologia. Per l’esportazione dei dati e per DocShift devi avere fatto l’accesso a ChatGPT.</p></div>
+</details>
+<details>
+<summary>ChatGPT può creare da solo un file Word o PDF?</summary>
+<div class="answer"><p>Sì, chiedigli di mettere una risposta o un riassunto in un file Word o PDF. Scrive però un documento nuovo, e il testo può essere diverso da quello della chat. Per una copia fedele usa uno dei metodi di questa guida. Fanno eccezione i report di Deep research: ChatGPT <a href="https://help.openai.com/it-it/articles/10500283-deep-research-in-chatgpt">li fa scaricare in Word, PDF o Markdown</a>.</p></div>
+</details>
+<details>
+<summary>Come porto una chat da ChatGPT a Claude o a Gemini?</summary>
+<div class="answer"><p>Esportala in Markdown o in testo semplice con DocShift, gratis e senza limiti, poi allega il file a un nuovo messaggio. Se la chat è corta, copia e incolla i messaggi. L’altro assistente riceve il testo, non la memoria né le impostazioni di ChatGPT. La memoria si può <a href="https://support.claude.com/it/articles/12123587-importa-ed-esporta-la-tua-memoria-da-claude">importare in Claude</a>, anche con il piano gratuito. Gemini sa anche importare un’intera cronologia di ChatGPT, ma <a href="https://support.google.com/gemini/answer/16868299?hl=it">non nello Spazio economico europeo, in Svizzera e nel Regno Unito</a>.</p></div>
+</details>
+<details>
+<summary>DocShift invia le mie chat a un server?</summary>
+<div class="answer"><p>No. DocShift legge la chat con il tuo accesso a ChatGPT, crea il file nel browser e lo salva sul computer. Non ti chiede di registrarti e non raccoglie statistiche di utilizzo.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Altre guide, in inglese: <a href="chatgpt-equations-to-word.html" hreflang="en" lang="en">How to get ChatGPT and Gemini equations into Word</a> · <a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html" hreflang="en" lang="en">Export a DeepSeek chat to Word or PDF</a>.</p>
+<p class="meta">DocShift è un software indipendente, senza alcun legame con OpenAI, Google, Anthropic, DeepSeek o Microsoft.</p>
+
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>Esporta in Word le chat di ChatGPT, Gemini, Claude e DeepSeek, con equazioni che puoi modificare.</p>
+    <p class="touch-note">Le estensioni si installano sul computer, in Chrome, Edge, Brave o Firefox.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=esportare-chat-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Aggiungi a Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/esportare-chat-chatgpt.html" data-share-title="DocShift" data-share-text="DocShift, da installare sul mio computer" href="mailto:?subject=DocShift%2C%20da%20installare%20sul%20mio%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fesportare-chat-chatgpt.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Inviami il link</span></a></div>
+    <p>Gratis: 5 esportazioni in Word o PDF a settimana, Markdown senza limiti. <a class="arrow-link" href="docshift.html" hreflang="en">Scopri DocShift (in inglese)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
