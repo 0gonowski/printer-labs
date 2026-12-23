@@ -1,5 +1,5 @@
 /*
- * The Ad Library video downloader (facebook-ad-library-video-downloader.html, and its Portuguese and Spanish versions).
+ * The Ad Library video downloader (facebook-ad-library-video-downloader.html, and its versions in other languages).
  * The visitor pastes the source code of a Meta Ad Library page, or drops the saved page; this script finds the ads in
  * it, shows their videos and images and saves the ones they choose.
  *
@@ -110,6 +110,129 @@
       file: 'En este archivo no hay código de una página. Elige la página que guardaste, un archivo que termina en .html.',
       large: 'Este archivo es demasiado grande para ser una página guardada de la biblioteca. Elige el archivo que termina en .html.',
     },
+    id: {
+      found: (videos, images, ads) => `Ditemukan ${[videos && `${videos} video`, images && `${images} gambar`].filter(Boolean).join(' dan ')}`
+        + (ads > 1 ? ` di ${ads} iklan` : ' di iklan ini'),
+      others: n => `Tampilkan ${n} iklan lain di sumber halaman ini`,
+      all: n => `Tampilkan semua ${n} file iklan ini`,
+      id: 'ID Galeri', since: date => `tayang sejak ${date}`,
+      video: 'Video', image: 'Gambar', of: (n, count) => `${n} dari ${count}`,
+      saveHd: 'Simpan HD', saveSd: 'Lebih kecil (SD)', saveVideo: 'Simpan video', saveImage: 'Simpan gambar', open: 'Buka di tab baru',
+      saving: percent => (percent ? `Menyimpan, ${percent}%` : 'Menyimpan…'), saved: name => `Tersimpan sebagai ${name}. Lihat di folder Download.`,
+      blocked: 'File ini tidak bisa dimuat di sini. Penyebabnya biasanya pemblokir pelacak atau koneksi yang terputus. Pilih “Buka di tab baru”, lalu klik kanan video atau gambarnya dan simpan.',
+      refused: 'Server Facebook tidak memberikan file ini. Buka lagi iklannya dan salin ulang sumber halamannya.',
+      versions: 'Iklan ini punya beberapa versi, dan Ads Library menampilkannya satu per satu. File dari semua versi ada di sini.',
+      openAd: 'Buka iklannya', openLibrary: 'Buka halaman Ads Library',
+      empty: 'Tidak ada yang tertempel. Di tab sumber halaman, tekan [[all]], lalu [[copy]], dan tempel lagi di sini.',
+      link: 'Itu tautan iklannya.', number: 'Itu ID Galeri sebuah iklan.',
+      next: 'Buka iklannya, tekan [[code]] di sana, salin semuanya dengan [[all]] dan [[copy]], lalu tempel di sini.',
+      privately: 'Sedang login ke Facebook? Klik kanan tombol di atas dan buka iklannya di jendela Samaran, supaya sumber halamannya tidak memuat data akun Anda.',
+      library: 'Itu tautan hasil pencarian di Ads Library. Buka tautannya dan tekan [[code]] di sana: alat ini menampilkan sekitar 30 iklan pertama. Untuk satu iklan saja, pakai tautan iklan itu sendiri.',
+      other: 'Tautan itu bukan dari Ads Library. Alat ini hanya membaca iklan dari facebook.com/ads/library.',
+      text: 'Itu teks biasa, bukan sumber halaman. Di halaman iklannya, tekan dulu [[code]]. Di tab yang terbuka, tekan [[all]], lalu [[copy]].',
+      check: 'Itu halaman pemeriksaan browser dari Facebook, bukan sumber halaman iklannya. Buka iklannya di jendela itu, tunggu sampai tampil, lalu tekan [[code]] di sana.',
+      cut: 'Hanya sebagian sumber halaman yang tersalin. Di tab sumber halaman, tekan [[all]] untuk memilih semuanya, lalu [[copy]], dan tempel lagi di sini.',
+      own: 'Itu sumber halaman alat ini. Tekan [[code]] di halaman iklannya, bukan di sini.',
+      gone: id => `Tidak ada iklan dengan ID ${id} di Ads Library. Kemungkinan iklannya sudah berakhir, atau tautannya tidak lengkap.`,
+      none: 'Tidak ada iklan di sumber halaman ini. Buka iklannya lewat tautannya sendiri, tunggu sampai tampil, lalu tekan [[code]].',
+      bare: 'Iklan di sumber halaman ini tidak punya video atau gambar. Sebagian iklan memang hanya berisi teks. Facebook juga menyembunyikan isi iklan yang sudah dihapusnya, dan iklan yang dibatasi usia, misalnya sebagian iklan alkohol atau judi, tidak ditampilkan kepada orang yang tidak login.',
+      single: 'File itu disimpan sebagai “File Tunggal” (.mhtml), yang tidak memuat alamat videonya. Simpan lagi halamannya sebagai “Halaman Web, Lengkap” atau “Halaman Web, HTML Saja”.',
+      expired: 'Sumber halaman ini sudah berumur beberapa hari, dan alamat file Facebook di dalamnya tidak berfungsi lagi. Buka lagi iklannya dan salin ulang sumber halamannya.',
+      file: 'Tidak ada sumber halaman di file ini. Pilih halaman yang sudah Anda simpan, yaitu file yang berakhiran .html.',
+      large: 'File ini terlalu besar untuk sebuah halaman Ads Library yang disimpan. Pilih file yang berakhiran .html.',
+    },
+    vi: {
+      found: (videos, images, ads) => `Tìm thấy ${[videos && `${videos} video`, images && `${images} ảnh`].filter(Boolean).join(' và ')}`
+        + (ads > 1 ? ` trong ${ads} quảng cáo` : ' trong quảng cáo này'),
+      others: n => `Hiện ${n} quảng cáo khác trong mã nguồn này`,
+      all: n => `Hiện tất cả ${n} tệp của quảng cáo này`,
+      id: 'ID thư viện', since: date => `chạy từ ngày ${date.replace(', ', ' năm ')}`,
+      video: 'Video', image: 'Ảnh', of: (n, count) => `${n}/${count}`,
+      saveHd: 'Lưu bản HD', saveSd: 'Bản nhỏ hơn (SD)', saveVideo: 'Lưu video', saveImage: 'Lưu ảnh', open: 'Mở trong thẻ mới',
+      saving: percent => (percent ? `Đang lưu, ${percent}%` : 'Đang lưu…'), saved: name => `Đã lưu với tên ${name}. Hãy xem trong thư mục Tải xuống.`,
+      blocked: 'Tệp không tải được ở đây. Nguyên nhân thường là trình chặn theo dõi hoặc mất kết nối. Hãy chọn “Mở trong thẻ mới”, rồi nhấp chuột phải vào video hoặc ảnh để lưu.',
+      refused: 'Máy chủ của Facebook không trả về tệp này. Hãy mở lại quảng cáo và sao chép lại mã nguồn.',
+      versions: 'Quảng cáo này có nhiều phiên bản, còn thư viện mỗi lần chỉ hiện một phiên bản. Ở đây có tệp của tất cả các phiên bản.',
+      openAd: 'Mở quảng cáo', openLibrary: 'Mở trang Thư viện quảng cáo',
+      empty: 'Chưa có gì được dán. Trong thẻ mã nguồn, nhấn [[all]] rồi [[copy]], sau đó dán lại vào đây.',
+      link: 'Đó là liên kết của quảng cáo.', number: 'Đó là ID thư viện của một quảng cáo.',
+      next: 'Hãy mở quảng cáo, nhấn [[code]] tại đó, sao chép tất cả bằng [[all]] và [[copy]], rồi dán vào đây.',
+      privately: 'Bạn đang đăng nhập Facebook? Hãy nhấp chuột phải vào nút ở trên và mở quảng cáo trong cửa sổ ẩn danh, để mã nguồn không chứa thông tin tài khoản của bạn.',
+      library: 'Đó là liên kết của một lượt tìm kiếm trong Thư viện quảng cáo. Hãy mở liên kết và nhấn [[code]] tại đó: công cụ sẽ hiện khoảng 30 quảng cáo đầu tiên. Nếu chỉ cần một quảng cáo, hãy dùng liên kết của chính quảng cáo đó.',
+      other: 'Liên kết đó không thuộc Thư viện quảng cáo. Công cụ này chỉ đọc quảng cáo tại facebook.com/ads/library.',
+      text: 'Đó là văn bản thường, không phải mã nguồn trang. Ở trang của quảng cáo, trước tiên hãy nhấn [[code]]. Trong thẻ vừa mở, nhấn [[all]] rồi [[copy]].',
+      check: 'Đó là trang Facebook dùng để kiểm tra trình duyệt, không phải mã nguồn của quảng cáo. Hãy mở quảng cáo trong cửa sổ đó, đợi nó hiện ra rồi nhấn [[code]] tại đó.',
+      cut: 'Mới sao chép được một phần mã nguồn. Trong thẻ mã nguồn, nhấn [[all]] để chọn hết, rồi nhấn [[copy]] và dán lại vào đây.',
+      own: 'Đó là mã nguồn của chính trang này. Hãy nhấn [[code]] ở trang của quảng cáo.',
+      gone: id => `Thư viện không có quảng cáo nào mang ID ${id}. Có thể quảng cáo đã kết thúc hoặc liên kết không đầy đủ.`,
+      none: 'Không có quảng cáo nào trong mã nguồn này. Hãy mở quảng cáo bằng liên kết của chính nó, đợi nó hiện ra rồi nhấn [[code]].',
+      bare: 'Quảng cáo trong mã nguồn này không có video hay ảnh. Một số quảng cáo chỉ có chữ. Facebook cũng ẩn nội dung của những quảng cáo đã bị gỡ, và không cho người chưa đăng nhập xem quảng cáo bị giới hạn độ tuổi, chẳng hạn một số quảng cáo rượu bia hoặc cờ bạc.',
+      single: 'Tệp đó được lưu ở dạng “Tệp đơn” (.mhtml), trong đó không có địa chỉ của video. Hãy lưu lại trang ở dạng “Trang web, toàn bộ” hoặc “Trang web, chỉ HTML”.',
+      expired: 'Mã nguồn này được sao chép từ mấy ngày trước, nên các địa chỉ của Facebook trong đó không còn hoạt động. Hãy mở lại quảng cáo và sao chép lại mã nguồn.',
+      file: 'Tệp này không chứa mã nguồn trang. Hãy chọn trang bạn đã lưu, tức là tệp có đuôi .html.',
+      large: 'Tệp này quá lớn so với một trang Thư viện quảng cáo đã lưu. Hãy chọn tệp có đuôi .html.',
+    },
+    tr: {
+      found: (videos, images, ads) => `${ads > 1 ? `${ads} reklamda` : 'Bu reklamda'} ${[videos && `${videos} video`, images && `${images} görsel`].filter(Boolean).join(' ve ')} bulundu`,
+      others: n => (n > 1 ? `Bu kaynaktaki diğer ${n} reklamı göster` : 'Bu kaynaktaki diğer reklamı göster'),
+      all: n => `Bu reklamın ${n} dosyasının tümünü göster`,
+      id: 'Kütüphane Kodu', since: date => `${date} tarihinden beri yayında`,
+      video: 'Video', image: 'Görsel', of: (n, count) => `${n}/${count}`,
+      saveHd: 'HD kaydet', saveSd: 'Daha küçük (SD)', saveVideo: 'Videoyu kaydet', saveImage: 'Görseli kaydet', open: 'Yeni sekmede aç',
+      saving: percent => (percent ? `Kaydediliyor, %${percent}` : 'Kaydediliyor…'), saved: name => `${name} adıyla kaydedildi. İndirilenler klasörüne bakın.`,
+      blocked: 'Dosya burada yüklenemedi. Bunun nedeni genellikle bir izleme engelleyici veya internet bağlantısının kopmasıdır. “Yeni sekmede aç”a tıklayın, sonra videoya veya görsele sağ tıklayıp kaydedin.',
+      refused: 'Facebook’un sunucusu bu dosyayı vermedi. Reklamı yeniden açın ve kaynağını tekrar kopyalayın.',
+      versions: 'Bu reklamın birden fazla versiyonu var, kütüphane bunları tek tek gösterir. Burada hepsinin dosyaları bulunur.',
+      openAd: 'Reklamı aç', openLibrary: 'Reklam Kütüphanesi sayfasını aç',
+      empty: 'Hiçbir şey yapıştırılmadı. Kaynak sekmesinde önce [[all]], sonra [[copy]] tuşlarına basın ve buraya yeniden yapıştırın.',
+      link: 'Bu, reklamın bağlantısı.', number: 'Bu, bir reklamın kütüphane kodu.',
+      next: 'Reklamı açın ve orada [[code]] tuşlarına basın. Açılan sekmede [[all]] ve [[copy]] ile tümünü kopyalayıp buraya yapıştırın.',
+      privately: 'Facebook’ta oturumunuz açık mı? Düğmeye sağ tıklayın ve reklamı gizli pencerede açın. Böylece kaynakta hesabınızla ilgili bir şey bulunmaz.',
+      library: 'Bu, Reklam Kütüphanesi’ndeki bir aramanın bağlantısı. Aramayı açın ve orada [[code]] tuşlarına basın: bu araç aramanın ilk 30 kadar reklamını gösterir. Tek bir reklam için o reklamın kendi bağlantısını kullanın.',
+      other: 'Bu bağlantı Reklam Kütüphanesi’nden değil. Bu araç yalnızca facebook.com/ads/library adresindeki reklamları okur.',
+      text: 'Bu, düz bir metin; sayfa kaynağı değil. Reklamın sayfasında önce [[code]] tuşlarına basın. Açılan sekmede önce [[all]], sonra [[copy]] tuşlarına basın.',
+      check: 'Bu, Facebook’un tarayıcı kontrolü, reklamın kaynağı değil. Reklamı, kaynağı kopyaladığınız pencerede açın, görünmesini bekleyin ve orada [[code]] tuşlarına basın.',
+      cut: 'Kaynağın yalnızca bir bölümü kopyalanmış. Kaynak sekmesinde tümünü seçmek için [[all]], sonra [[copy]] tuşlarına basın ve buraya yeniden yapıştırın.',
+      own: 'Bu, reklamın değil, bu aracın bulunduğu sayfanın kaynağı. [[code]] tuşlarına reklamın sayfasında basın.',
+      gone: id => `Kütüphanede ${id} kodlu bir reklam yok. Reklam büyük olasılıkla sona ermiştir veya bağlantısı eksiktir.`,
+      none: 'Bu kaynakta reklam yok. Reklamı kendi bağlantısından açın, görünmesini bekleyin, sonra [[code]] tuşlarına basın.',
+      bare: 'Bu kaynaktaki reklamda video veya görsel yok. Bazı reklamlar yalnızca metinden oluşur. Facebook, kaldırdığı reklamların içeriğini gizler. Yaş sınırı olan reklamları da, örneğin bazı alkol ve bahis reklamlarını, giriş yapmamış kişilere göstermez.',
+      single: 'Bu dosya “Tek Dosya” (.mhtml) olarak kaydedilmiş, içinde videonun adresi yok. Sayfayı “Web Sayfası, Tamamı” veya “Web sayfası, Sadece HTML” olarak yeniden kaydedin.',
+      expired: 'Bu kaynak birkaç gün önce kopyalanmış ve içindeki Facebook adresleri artık çalışmıyor. Reklamı yeniden açın ve kaynağını tekrar kopyalayın.',
+      file: 'Bu dosyada sayfa kaynağı yok. Kaydettiğiniz sayfayı, yani .html ile biten dosyayı seçin.',
+      large: 'Bu dosya, kaydedilmiş bir Reklam Kütüphanesi sayfası için fazla büyük. .html ile biten dosyayı seçin.',
+    },
+    fr: {
+      found: (videos, images, ads) => `${[videos && `${videos} vidéo${videos > 1 ? 's' : ''}`, images && `${images} image${images > 1 ? 's' : ''}`].filter(Boolean).join(' et ')} trouvée${videos + images > 1 ? 's' : ''}`
+        + (ads > 1 ? ` dans ${ads} pubs` : ' dans cette pub'),
+      others: n => (n > 1 ? `Afficher les ${n} autres pubs de ce code source` : 'Afficher l’autre pub de ce code source'),
+      all: n => `Afficher les ${n} fichiers de cette pub`,
+      id: 'ID dans la bibliothèque', since: date => `diffusée depuis le ${date.replace(/^1 /, '1er ')}`,
+      video: 'Vidéo', image: 'Image', of: (n, count) => `${n} sur ${count}`,
+      saveHd: 'Enregistrer en HD', saveSd: 'Plus légère (SD)', saveVideo: 'Enregistrer la vidéo', saveImage: 'Enregistrer l’image', open: 'Ouvrir dans un nouvel onglet',
+      saving: percent => (percent ? `Enregistrement\u00a0: ${percent}\u00a0%` : 'Enregistrement…'), saved: name => `Enregistré sous le nom ${name}. Regardez dans votre dossier Téléchargements.`,
+      blocked: 'Le fichier ne s’est pas chargé ici. La cause est en général un bloqueur de traceurs ou une connexion coupée. Choisissez «\u00a0Ouvrir dans un nouvel onglet\u00a0», puis faites un clic droit sur la vidéo ou l’image et enregistrez-la.',
+      refused: 'Le serveur de Facebook n’a pas fourni ce fichier. Rouvrez la pub et copiez à nouveau son code source.',
+      versions: 'Cette pub a plusieurs versions, et la bibliothèque n’en montre qu’une à la fois. Les fichiers de toutes les versions sont ici.',
+      openAd: 'Ouvrir la pub', openLibrary: 'Ouvrir la page de la bibliothèque',
+      empty: 'Rien n’a été collé. Dans l’onglet du code source, appuyez sur [[all]], puis sur [[copy]], et collez à nouveau ici.',
+      link: 'C’est le lien de la pub.', number: 'C’est l’ID d’une pub dans la bibliothèque.',
+      next: 'Ouvrez la pub, appuyez sur [[code]] sur sa page, copiez tout avec [[all]] et [[copy]], puis collez ici.',
+      privately: 'Vous êtes connecté à Facebook\u00a0? Faites un clic droit sur le bouton et ouvrez la pub dans une fenêtre de navigation privée, pour que le code source ne contienne rien sur votre compte.',
+      library: 'C’est le lien d’une recherche dans la bibliothèque publicitaire. Ouvrez-le et, sur la page qui s’affiche, appuyez sur [[code]]\u00a0: l’outil affiche les 30 premières pubs environ. Pour une seule pub, utilisez son propre lien.',
+      other: 'Ce lien ne vient pas de la bibliothèque publicitaire. L’outil ne lit que les pubs de facebook.com/ads/library.',
+      text: 'C’est du texte, pas le code source de la page. Sur la page de la pub, appuyez d’abord sur [[code]]. Dans l’onglet qui s’ouvre, appuyez sur [[all]], puis sur [[copy]].',
+      check: 'Ce code est celui de la page où Facebook vérifie votre navigateur, pas celui de la pub. Retournez dans la fenêtre où vous l’avez copié, ouvrez-y la pub, attendez qu’elle s’affiche, puis appuyez sur [[code]].',
+      cut: 'Seule une partie du code a été copiée. Dans l’onglet du code source, appuyez sur [[all]] pour tout sélectionner, puis sur [[copy]], et collez à nouveau ici.',
+      own: 'C’est le code source de la page de cet outil. Il faut appuyer sur [[code]] sur la page de la pub.',
+      gone: id => `La bibliothèque n’a aucune pub avec l’ID ${id}. La pub est sans doute terminée, ou son lien est incomplet.`,
+      none: 'Il n’y a pas de pub dans ce code source. Ouvrez la pub à partir de son propre lien, attendez qu’elle s’affiche, puis appuyez sur [[code]].',
+      bare: 'La pub de ce code source n’a ni vidéo ni image. Certaines pubs ne contiennent que du texte. Facebook masque aussi le contenu des pubs qu’il a retirées et, pour les personnes non connectées, celui des pubs soumises à une limite d’âge, dont certaines pour l’alcool ou les jeux d’argent.',
+      single: 'Ce fichier est une copie «\u00a0un seul fichier\u00a0» (.mhtml), qui ne contient pas l’adresse de la vidéo. Enregistrez à nouveau la page en choisissant «\u00a0Page Web, complète\u00a0» ou «\u00a0Page Web, HTML uniquement\u00a0».',
+      expired: 'Ce code source date de plusieurs jours, et les adresses de Facebook qu’il contient ne fonctionnent plus. Rouvrez la pub et copiez à nouveau son code source.',
+      file: 'Ce fichier ne contient pas de code source. Choisissez la page que vous avez enregistrée, un fichier qui se termine par .html.',
+      large: 'Ce fichier est trop gros pour une page enregistrée de la bibliothèque publicitaire. Choisissez le fichier qui se termine par .html.',
+    },
   };
   const words = WORDS[lang] || WORDS.en;
 
@@ -144,12 +267,13 @@
   }
 
   // An ad as AdPluck reads it, with its files' addresses checked, plus the small version of each video, which AdPluck
-  // leaves out.
+  // leaves out. Some videos have no larger version, and Meta then names the same file as both.
   function adOf(raw) {
     const { cards, videos, extra_videos: extra } = raw.snapshot;
     const small = new Map([].concat(cards || [], videos || [], extra || []).filter(Boolean).map(c => [c.video_hd_url, c.video_sd_url]));
     const ad = self.AP.normalizeAd(raw);
-    ad.media = ad.media.filter(m => isMedia(m.url)).map(m => ({ ...m, thumb: isMedia(m.thumb) ? m.thumb : '', sd: isMedia(small.get(m.url)) ? small.get(m.url) : '' }));
+    const smaller = url => (isMedia(small.get(url)) && new URL(small.get(url)).pathname !== new URL(url).pathname ? small.get(url) : '');
+    ad.media = ad.media.filter(m => isMedia(m.url)).map(m => ({ ...m, thumb: isMedia(m.thumb) ? m.thumb : '', sd: smaller(m.url) }));
     ad.media.forEach((m, i) => { m.name = self.AP.mediaFiles(ad)[i].filename; });
     return ad;
   }
