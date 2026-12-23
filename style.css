@@ -976,6 +976,29 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 .conv-open + .conv #answer { flex: none; }
 .conv-option { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; }
 .conv-option input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+/* The converter of tables to Excel: how numbers are written is chosen under the box, and each table found stands on the
+   right as the sheet it will become. Blue values are the ones Excel gets as numbers. */
+.conv-tables.over #answer { border: 2px dashed var(--accent); }
+.conv-tables #files-said:empty { display: none; }
+.conv-tables #files-said { margin: 0; color: var(--ink); font-size: 15px; }
+.conv-settings { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.conv-settings label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 15px; font-weight: 560; }
+.conv-settings select { max-width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; }
+.conv-settings select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#conv-notes li p { margin: 0; }
+.conv-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.conv-tables #preview { padding: 16px 20px 20px; }
+.conv-sheet + .conv-sheet { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d5d0c6; }
+.conv-sheet-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+#preview .conv-sheet-bar h3 { flex: 1 1 8em; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.conv-sheet-bar .mini { border-color: #b9b4aa; background: #fff; color: #17181b; }
+.conv-tables #preview table { font-size: 14px; line-height: 1.45; }
+.conv-tables #preview :is(th, td) { max-width: 26em; padding: 5px 10px; white-space: pre-wrap; }
+.conv-tables #preview th { background: #ededed; font-weight: 650; }
+.conv-tables #preview .num { white-space: nowrap; color: #0b57d0; font-variant-numeric: tabular-nums; text-align: right; }
+.conv-tables #preview .strong { font-weight: 650; }
+#preview .conv-sheet .conv-more { margin: 0; padding-top: 0; border: 0; }
+@media (max-width: 480px) { #preview .conv-sheet-bar h3 { flex-basis: 100%; } }
 @media (max-width: 860px) {
   #files { flex-basis: 100%; }
   .conv { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }

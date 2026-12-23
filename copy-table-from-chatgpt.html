@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ddabb99215">
+<link rel="stylesheet" href="style.css?v=7744dfc65d">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -115,6 +115,7 @@
 </table>
 <p>Changing the cell format afterwards does not bring the old value back. Decide before you paste:</p>
 <ul>
+<li><strong>Let a page do it:</strong> paste the answer into our free <a href="markdown-table-to-excel-converter.html">Markdown table to Excel converter</a> and download an Excel file. Codes, sizes and ratios stay text there, and plain numbers can be added up. It runs in your browser and uploads nothing.</li>
 <li><strong>A few columns:</strong> select the empty columns, press <strong>Ctrl+1</strong>, choose <strong>Text</strong> on the <strong>Number</strong> tab and click <strong>OK</strong>. Then paste what the Copy table icon gave you. This is <a href="https://support.microsoft.com/en-us/excel/stop-automatically-changing-numbers-to-dates">Microsoft’s own advice</a> against unwanted dates. We tried it with entered values only, so check the first rows after pasting. If your table has no icon, use the steps below instead.</li>
 <li><strong>Zeros and long numbers only:</strong> in Excel for Microsoft 365 and Excel 2024, open <strong>File → Options → Data</strong> and find <strong>Automatic Data Conversion</strong>. Turn off the options for leading zeros and for long numbers. According to <a href="https://support.microsoft.com/en-us/excel/set-automatic-data-conversions">Microsoft</a> this covers pasting too. A size such as 2-4 can still become a date.</li>
 </ul>
@@ -134,7 +135,7 @@
 <p>ChatGPT writes 3.14 with a point when you ask in English. An Excel that expects a decimal comma does not read that as a number. With Polish regional settings, 3.14 became March 2014, 12.50 became December 1950 and 1,234.56 stayed text. Before you paste, open <strong>File → Options → Advanced</strong>, clear <strong>Use system separators</strong> and enter a point for decimals and a comma for thousands. With that change all three came out as the right numbers. Tick the box again when you are done. In Google Sheets the same setting is <strong>File → Settings → Locale</strong>.</p>
 
 <h2 id="one-column">The whole table landed in one column</h2>
-<p><strong>You see a | between the values.</strong> That is the plain-text version of an answer, or a table in Markdown. In Excel, select the column and choose <strong>Data → Text to Columns → Delimited → Next</strong>. Tick only <strong>Other</strong>, type <strong>|</strong> into the box and click <strong>Next</strong>. Here you can set columns with codes to <strong>Text</strong>. Then click <strong>Finish</strong>. Spaces stay around the text, and <code>=TRIM(B2)</code> removes them. A Markdown table also leaves an empty first column and a row of dashes, which you delete. In Google Sheets the command is <strong>Data → Split text to columns</strong>, with | as a custom separator.</p>
+<p><strong>You see a | between the values.</strong> That is the plain-text version of an answer, or a table in Markdown. In Excel, select the column and choose <strong>Data → Text to Columns → Delimited → Next</strong>. Tick only <strong>Other</strong>, type <strong>|</strong> into the box and click <strong>Next</strong>. Here you can set columns with codes to <strong>Text</strong>. Then click <strong>Finish</strong>. Spaces stay around the text, and <code>=TRIM(B2)</code> removes them. A Markdown table also leaves an empty first column and a row of dashes, which you delete, unless you let the <a href="markdown-table-to-excel-converter.html">converter</a> make an Excel file of it. In Google Sheets the command is <strong>Data → Split text to columns</strong>, with | as a custom separator.</p>
 <p><strong>Each value has a line of its own.</strong> You selected a table with the mouse and pasted it as text only. In newer answers, the plain text of a selected table holds one cell per line. Copy it again and paste with plain <strong>Ctrl+V</strong>, not Ctrl+Shift+V.</p>
 
 <h2 id="word">Copy a ChatGPT table to Word</h2>
@@ -204,7 +205,7 @@
 </div>
 </section>
 
-<p>Related: <a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a> · <a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a>.</p>
+<p>Related: <a href="markdown-table-to-excel-converter.html">Markdown table to Excel converter</a> · <a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a> · <a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a>.</p>
 
 <p class="meta">DocShift is independent software, not affiliated with OpenAI, Microsoft or Google.</p>
 </article>

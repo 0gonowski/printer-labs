@@ -203,5 +203,6 @@ window.OpenFiles = (() => {
     draw();
   }
 
-  return { start, reading, load, take, give, name: () => (files[current] ? nameOf(files[current]) : '') };
+  // decode is used by the converter of Markdown tables to Excel too.
+  return { start, reading, load, take, give, decode, name: () => (files[current] ? nameOf(files[current]) : '') };
 })();

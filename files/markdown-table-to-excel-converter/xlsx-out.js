@@ -1,0 +1,348 @@
+/*
+ * Tables -> an Excel workbook (.xlsx), CSV text, or cells to paste into Excel. Used by the Markdown table to Excel
+ * converter (markdown-table-to-excel-converter.html and its versions in other languages).
+ *
+ * A table is { title, header: [cell] or null, rows: [[cell]], align: ['', 'left', 'center', 'right'] }, and a cell is
+ * { text, link, bold, code }. read() decides which cells are numbers and gives those a value and a number format; every
+ * other cell reaches Excel as text, letter for letter: 00418, 2-4, 1:3 and =A1 are no numbers, no dates and no formulas.
+ *
+ * A cell becomes a number only when it can be read in one way. 1,234 is one thousand in some countries and little more
+ * than one in others: the other numbers of the tables settle it, or else the person does; until then it stays text.
+ */
+(() => {
+  'use strict';
+
+  const DS = self.DocShift = self.DocShift || {};
+
+  // ---- numbers -------------------------------------------------------------------------------------------------------
+  const MONEY = '(?:(?:US|CA|AU|NZ|HK|NT|MX|A|C|R|S)?\\$|[\\p{Sc}]|zł|Kč|kr\\.?|Ft|Fr\\.|lei|лв\\.?|AED|AUD|BRL|CAD|CHF|CNY|CZK|DKK|EUR|GBP|HKD|HUF|IDR|ILS|INR|JPY|KRW|MXN|NOK|NZD|PLN|RON|SEK|SGD|TRY|UAH|USD|ZAR)';
+  const SPACE = '[ \\u00a0\\u2009\\u202f]?';
+  const NUMBER = new RegExp(`^([+−-]?)(?:(${MONEY})(${SPACE}))?([+−-]?)(\\d(?:[\\d.,'’ \\u00a0\\u2009\\u202f]*\\d)?)(?:(${SPACE})(%|${MONEY}))?$`, 'u');
+  // Money written so has a comma between the thousands wherever it is used: $1,234 is no dollar and 23.4 cents.
+  const COMMA_MONEY = /^(?:(?:US|CA|AU|NZ|HK|NT|A|C|S)?\$|[£₹¥₩])$/;
+
+  // How the digits were written: { int, frac, grouped, sign }. sign says what stands before the decimals: 'point',
+  // 'comma', '' when nothing shows it, or 'either' when 1,234 or 1.234 could be both.
+  function digits(s) {
+    let m = /^\d+$/.exec(s);
+    if (m) return { int: s, frac: '', grouped: false, sign: '' };
+    // 1 234 567,89 and 1'234.50
+    m = /^(\d{1,3}(?:([ \u00a0\u2009\u202f'’])\d{3})(?:\2\d{3})*)(?:([.,])(\d+))?$/.exec(s);
+    if (m) return { int: m[1].replace(/\D/g, ''), frac: m[4] || '', grouped: true, sign: m[3] ? (m[3] === ',' ? 'comma' : 'point') : '', phone: m[2] === ' ' && !m[3] && /^\d{3}(?: \d{3}){2,}$/.test(s) };
+    // 1,234,567.89, 1.234.567,89 and the Indian 12,34,567
+    m = /^(\d{1,3}(?:([.,])\d{3})+)(?:(?!\2)[.,](\d+))?$/.exec(s) || /^(\d{1,2}(?:(,)\d{2})+,\d{3})(?:\.(\d+))?$/.exec(s);
+    if (m) {
+      const int = m[1].replace(/\D/g, ''), sign = m[2] === ',' ? 'point' : 'comma';
+      if (m[3] || m[1].split(m[2]).length > 2) return { int, frac: m[3] || '', grouped: true, sign };
+      if (!/^0/.test(int)) return { either: m[1].split(m[2]), group: m[2], sign: 'either' };
+    }
+    m = /^(\d+)([.,])(\d+)$/.exec(s);
+    return m && { int: m[1], frac: m[3], grouped: false, sign: m[2] === ',' ? 'comma' : 'point' };
+  }
+
+  // What a cell says, or null when it is no number at all.
+  function parse(cell) {
+    if (!cell || cell.code) return null;
+    // Accountants write -480,000 as (480,000).
+    const inside = /^\(\s*([^()+−-]+?)\s*\)$/.exec(cell.text)?.[1];
+    const m = NUMBER.exec(inside ?? cell.text);
+    if (!m || (m[1] && m[4]) || (m[2] && m[7])) return null;
+    const [, first, before = '', gap = '', second, body, space = '', after = ''] = m;
+    const found = digits(body);
+    if (!found) return null;
+    const brackets = inside !== undefined, minus = brackets || /[−-]/.test(first + second), plus = (first + second) === '+';
+    const value = { ...found, minus, plus, brackets, before: before && before + gap, after: after === '%' ? '' : after && space + after, percent: after === '%' && `${space}%` };
+    if (value.sign === 'either' && value.group === ',' && COMMA_MONEY.test(before)) return settle(value, 'point');
+    if (value.before || value.after || value.percent) value.phone = false;
+    // +48123456789 is a phone number.
+    else if (plus && (value.phone || (value.int || '').length > 7)) return null;
+    return value;
+  }
+
+  // 1,234 once it is known what stands before the decimals.
+  function settle(value, sign) {
+    if (value.sign !== 'either') return value;
+    const thousands = (value.group === ',') === (sign === 'point');
+    return { ...value, int: thousands ? value.either.join('') : value.either[0], frac: thousands ? '' : value.either[1], grouped: thousands, sign };
+  }
+
+  const isMarked = v => !!(v.before || v.after || v.percent);
+  const isBare = v => !v.grouped && !isMarked(v) && v.sign !== 'either';
+  // Excel keeps 15 digits, and 0418 is no number: a code. A long decimal such as 3.141592653589793 is one as long as it
+  // comes back with every digit.
+  const isCode = v => v.sign !== 'either' && (/^0\d/.test(v.int) || (!v.frac && v.int.length > 15));
+  const isRounded = v => !!v.frac && v.int.length + v.frac.length > 15 && String(Number(`${v.int}.${v.frac}`)) !== `${v.int}.${v.frac.replace(/0+$/, '')}`;
+
+  // A column of codes or versions stays text as a whole, so that it can be sorted and searched: the bare numbers of
+  // 00418, 10023 or of 3.9, 3.10. 8.0 and 9.0 look like versions too; 8.0 next to 7.5, or under "Weight (kg)", is a
+  // measurement.
+  const VERSION = /version|versión|versão|release|wersja|バージョン|版本|버전/i, UNIT = /[([]\s*[\p{L}%°\p{Sc}]|[%\p{Sc}]/u;
+  function columnKind(cells, heading = '') {
+    const values = cells.map(c => c && parse(c)).filter(Boolean).filter(isBare);
+    if (values.some(isCode)) return 'code';
+    if (cells.some(c => c && /^v?\d+(?:\.\d+){2,}$/.test(c.text) && !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(c.text) && !parse(c))) return 'version';
+    const decimals = values.filter(v => v.frac && v.sign === 'point');
+    if (VERSION.test(heading) && decimals.length) return 'version';
+    if (!decimals.length || UNIT.test(heading) || values.some(v => v.minus || v.plus || v.int === '0')) return '';
+    const shortest = Math.min(...decimals.map(v => v.frac.length));
+    return decimals.every(v => v.frac === '0') || decimals.some(v => /0$/.test(v.frac) && v.frac.length > shortest) ? 'version' : '';
+  }
+
+  const quote = s => (s ? `"${s}"` : '');
+  function format(v) {
+    const whole = v.grouped ? '#,##0' : '0';
+    const number = whole + (v.frac ? `.${'0'.repeat(v.frac.length)}` : '');
+    if (number === '0' && !v.before && !v.after && !v.percent && !v.plus) return v.int.length > 11 ? '0' : '';
+    const full = `${quote(v.before)}${number}${v.percent ? v.percent.replace(/^\s/, '" "') : quote(v.after)}`;
+    if (v.brackets) return `${full};(${full})`;
+    return v.plus ? `+${full};-${full};${full}` : full;
+  }
+  const number = v => Number(`${v.minus ? '-' : ''}${v.int}.${v.frac || 0}${v.percent ? 'e-2' : ''}`);
+
+  // Reads the values of all tables together, because one text writes its numbers in one way. notation: 'auto', 'point'
+  // (1,234.56), 'comma' (1.234,56) or 'text'. Sets value and format on the cells that are numbers. The result says how
+  // many there are and which cells stay text although they look like numbers: either (1,234), doubtful (a version such
+  // as 8.0, or 600 700 800, which may be a phone number; sure = true makes numbers of them) and unlike (12,5 where a
+  // point stands before the decimals).
+  function read(tables, notation = 'auto', sure = false) {
+    const result = { numbers: 0, either: [], doubtful: [], unlike: [], settled: null };
+    const found = [];
+    for (const table of tables) {
+      const list = [];
+      for (const row of table.rows) for (const cell of row) if (cell) { delete cell.value; delete cell.format; }
+      if (notation !== 'text') {
+        for (let c = 0; c < width(table); c++) {
+          const cells = table.rows.map(row => row[c]), kind = columnKind(cells, table.header?.[c]?.text);
+          const values = cells.map(cell => cell && parse(cell));
+          // 331 900 000 is no phone number next to 83 200 000, and (500) no remark in a column of numbers.
+          const amounts = values.some(v => v?.grouped && !v.phone), others = values.filter((v, r) => cells[r]?.text && !v?.brackets);
+          const remarks = !others.length || others.includes(null);
+          cells.forEach((cell, r) => {
+            const value = values[r];
+            if (!value || (value.brackets && isBare(value) && !value.frac && remarks) || isRounded(value)) return;
+            const doubtful = ((kind === 'version' && isBare(value) && value.sign !== 'comma') || (value.phone && !amounts));
+            value.sure = doubtful && sure;
+            if (doubtful && !sure && (value.frac || value.phone)) result.doubtful.push(cell.text);
+            if ((!doubtful || sure) && !isCode(value) && !(kind === 'code' && isBare(value))) list.push([cell, value, c]);
+          });
+        }
+      }
+      found.push(list);
+    }
+    // What stands before the decimals, as far as these values show it. An amount such as 1.299,00 or 12,50 € shows it
+    // better than a bare 14.30, which may be a time or a day.
+    const signs = values => new Set(values.map(v => v.sign).filter(s => s && s !== 'either'));
+    const only = set => (set.size === 1 ? [...set][0] : '');
+    const amount = v => v.grouped || isMarked(v);
+    const all = found.flat().map(([, v]) => v);
+    for (const list of found) {
+      const own = list.map(([, v]) => v), values = signs(own).size ? own : all;
+      const strong = only(signs(values.filter(amount))), sign = notation === 'auto' ? strong || only(signs(values)) : notation;
+      for (const [cell, given, c] of list) {
+        if (given.sign && given.sign !== 'either' && given.sign !== sign && (notation !== 'auto' || (strong && !amount(given) && !given.sure))) { result.unlike.push(cell.text); continue; }
+        // A bare 14.30 elsewhere is too little to read 1.200 as little more than one.
+        const small = given.sign === 'either' && (given.group === ',') !== (sign === 'point');
+        const shown = !small || notation !== 'auto' || strong || only(signs(list.filter(other => other[2] === c).map(([, v]) => v))) === sign;
+        if (given.sign === 'either' && (!sign || !shown)) { result.either.push(cell.text); continue; }
+        const v = settle(given, sign);
+        if (isCode(v)) continue;
+        if (given.sign === 'either' && notation === 'auto') result.settled ||= { text: cell.text, sign };
+        cell.value = number(v);
+        cell.format = format(v);
+        result.numbers++;
+      }
+    }
+    return result;
+  }
+
+  // ---- shared by all outputs --------------------------------------------------------------------------------------------
+  const width = table => Math.max(table.header?.length || 0, ...table.rows.map(row => row.length));
+  const allRows = table => (table.header ? [table.header, ...table.rows] : table.rows);
+  // Text a spreadsheet would run as a formula; a lone "-" is none. Japanese Excel takes the wide signs too.
+  const RUNS = /^\s*[=+\-@＝＋－＠][-+=@\s]*[^-+=@\s]/;
+  const isNumber = cell => cell.value !== undefined;
+  const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // Sheet names as Excel allows them: up to 31 characters, none of [ ] : * ? / \, no apostrophe at either end, not
+  // "History", and each only once whatever its capitals.
+  function sheetNames(tables, fallback = n => `Table ${n}`) {
+    const used = new Set();
+    const cut = (s, n) => s.slice(0, n).replace(/[\ud800-\udbff]$/, '').trim();
+    return tables.map((table, i) => {
+      const clean = (table.title || '').replace(/[[\]:*?/\\\u0000-\u001f\u007f\ufffe\uffff]/g, ' ').replace(/\s+/g, ' ').replace(/^['\s]+|['\s]+$/g, '');
+      const base = cut(clean, 31).replace(/'+$/, '') || fallback(i + 1);
+      let name = base;
+      for (let n = 2; used.has(name.toLowerCase()) || name.toLowerCase() === 'history'; n++) name = `${cut(base, 30 - String(n).length)} ${n}`;
+      used.add(name.toLowerCase());
+      return name;
+    });
+  }
+
+  // ---- .xlsx -------------------------------------------------------------------------------------------------------------
+  // Characters XML cannot hold go; _x0041_ would be read as the letter it stands for.
+  const xml = s => escape(s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, '').replace(/\r\n?/g, '\n')
+    .replace(/_(?=x[0-9a-f]{4}_)/gi, '_x005F_'));
+  const LONGEST = 32767; // characters in one cell
+  const WIDEST = 60;
+  const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', RELATIONS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const PACKAGE = 'http://schemas.openxmlformats.org/package/2006';
+  const TEXT = '@'; // Excel's format "Text": a cell keeps what it holds, even after somebody has edited it
+
+  function columnName(i) {
+    let s = '';
+    for (let n = i + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+    return s;
+  }
+
+  // Chinese, Japanese and Korean characters and emoji take the room of two letters.
+  const WIDE = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]|\p{Emoji_Presentation}/gu;
+  const room = text => Math.max(...text.split('\n').map(line => line.length + (line.match(WIDE) || []).length));
+
+  // The looks of cells, each kept once.
+  function makeStyles() {
+    const formats = [], looks = ['0|0|0|'];
+    const style = (code, { bold = false, link = false, head = false, align = '', wrap = false } = {}) => {
+      let id = { '': 0, [TEXT]: 49 }[code];
+      if (id === undefined) id = 164 + (formats.includes(code) ? formats.indexOf(code) : formats.push(code) - 1);
+      const alignment = (align ? ` horizontal="${align}"` : '') + (wrap ? ' wrapText="1"' : '');
+      const look = `${id}|${(bold ? 1 : 0) + (link ? 2 : 0)}|${head ? 2 : 0}|${alignment}`;
+      if (!looks.includes(look)) looks.push(look);
+      return looks.indexOf(look);
+    };
+    const font = inner => `<font>${inner}<name val="Calibri"/><family val="2"/></font>`, blue = '<color rgb="FF0563C1"/>';
+    const file = () => `${HEAD}<styleSheet xmlns="${MAIN}">`
+      + (formats.length ? `<numFmts count="${formats.length}">${formats.map((code, i) => `<numFmt numFmtId="${164 + i}" formatCode="${escape(code)}"/>`).join('')}</numFmts>` : '')
+      + `<fonts count="4">${font('<sz val="11"/>')}${font('<b/><sz val="11"/>')}${font(`<u/><sz val="11"/>${blue}`)}${font(`<b/><u/><sz val="11"/>${blue}`)}</fonts>`
+      + '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDEDED"/><bgColor indexed="64"/></patternFill></fill></fills>'
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+      + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${looks.length}">${looks.map(look => {
+        const [id, fontId, fillId, alignment] = look.split('|');
+        return `<xf numFmtId="${id}" fontId="${fontId}" fillId="${fillId}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${alignment}/></xf>`;
+      }).join('')}</cellXfs>`
+      + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    return { style, file };
+  }
+
+  // Arabic and Hebrew tables start on the right.
+  function isRightToLeft(table) {
+    const text = allRows(table).flat().map(cell => cell?.text || '').join('');
+    const theirs = (text.match(/[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/g) || []).length;
+    return theirs > (text.match(/\p{L}/gu) || []).length / 2;
+  }
+
+  // Only addresses that lead somewhere from a workbook, in the form Excel takes.
+  function address(link) {
+    if (!/^(?:https?:\/\/|mailto:)/i.test(link || '')) return '';
+    try { const { href } = new URL(link); return href.length < 2000 ? href : ''; } catch { return ''; }
+  }
+
+  function sheet(table, { style }, first) {
+    const columns = Math.max(1, width(table)), widths = Array(columns).fill(8), links = [];
+    const rows = allRows(table).map((row, r) => {
+      const head = r === 0 && !!table.header;
+      const cells = Array.from({ length: head ? columns : row.length }, (_, c) => {
+        const cell = row[c] || { text: '' }, ref = columnName(c) + (r + 1), text = cell.text.slice(0, LONGEST);
+        if (!text && !head) return '';
+        const link = address(cell.link), size = room(text) + 2;
+        widths[c] = Math.min(WIDEST, Math.max(widths[c], size));
+        if (link) links.push([ref, link]);
+        const look = { head, bold: head || cell.bold, link: !!link, align: table.align?.[c], wrap: text.includes('\n') || size > WIDEST };
+        if (!head && isNumber(cell)) return `<c r="${ref}" s="${style(cell.format, look)}"><v>${cell.value}</v></c>`;
+        return `<c r="${ref}" s="${style(text.length > 255 ? '' : TEXT, look)}" t="inlineStr"><is><t xml:space="preserve">${xml(text)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r + 1}">${cells}</row>`;
+    });
+    const area = `A1:${columnName(columns - 1)}${Math.max(1, rows.length)}`;
+    const view = `<sheetView${isRightToLeft(table) ? ' rightToLeft="1"' : ''}${first ? ' tabSelected="1"' : ''} workbookViewId="0">`
+      + `${table.header && table.rows.length ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft"/>' : ''}</sheetView>`;
+    return {
+      sheet: `${HEAD}<worksheet xmlns="${MAIN}" xmlns:r="${RELATIONS}"><dimension ref="${area}"/><sheetViews>${view}</sheetViews><sheetFormatPr defaultRowHeight="15"/>`
+        + `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>`
+        + `<sheetData>${rows.join('')}</sheetData>`
+        + (links.length ? `<hyperlinks>${links.map(([ref], i) => `<hyperlink ref="${ref}" r:id="rId${i + 1}"/>`).join('')}</hyperlinks>` : '')
+        // Without this, Excel puts a green corner on every code that looks like a number.
+        + `<ignoredErrors><ignoredError sqref="${area}" numberStoredAsText="1"/></ignoredErrors></worksheet>`,
+      links: links.length ? `${HEAD}<Relationships xmlns="${PACKAGE}/relationships">${links.map(([, link], i) => `<Relationship Id="rId${i + 1}" Type="${RELATIONS}/hyperlink" Target="${xml(link)}" TargetMode="External"/>`).join('')}</Relationships>` : '',
+    };
+  }
+
+  // One workbook with a sheet per table, as a Blob. The tables must have gone through read().
+  async function toXlsx(tables, { fallback } = {}) {
+    const names = sheetNames(tables, fallback), styles = makeStyles();
+    const type = kind => `application/vnd.openxmlformats-officedocument.spreadsheetml.${kind}+xml`;
+    const sheets = tables.map((table, i) => sheet(table, styles, i === 0));
+    const files = [
+      ['[Content_Types].xml', `${HEAD}<Types xmlns="${PACKAGE}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>`
+        + `<Override PartName="/xl/workbook.xml" ContentType="${type('sheet.main')}"/><Override PartName="/xl/styles.xml" ContentType="${type('styles')}"/>`
+        + `${tables.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${type('worksheet')}"/>`).join('')}</Types>`],
+      ['_rels/.rels', `${HEAD}<Relationships xmlns="${PACKAGE}/relationships"><Relationship Id="rId1" Type="${RELATIONS}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `${HEAD}<workbook xmlns="${MAIN}" xmlns:r="${RELATIONS}"><bookViews><workbookView/></bookViews>`
+        + `<sheets>${names.map((name, i) => `<sheet name="${xml(name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `${HEAD}<Relationships xmlns="${PACKAGE}/relationships">${tables.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${RELATIONS}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}`
+        + `<Relationship Id="rId${tables.length + 1}" Type="${RELATIONS}/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml', styles.file()],
+      ...sheets.flatMap((s, i) => [[`xl/worksheets/sheet${i + 1}.xml`, s.sheet], ...(s.links ? [[`xl/worksheets/_rels/sheet${i + 1}.xml.rels`, s.links]] : [])]),
+    ];
+    return new Blob(await zip(files), { type: type('sheet').replace(/\+xml$/, '') });
+  }
+
+  // ---- ZIP: a workbook is a ZIP of XML files -------------------------------------------------------------------------------
+  const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
+  const crc32 = bytes => { let c = -1; for (const byte of bytes) c = CRC[(c ^ byte) & 255] ^ (c >>> 8); return ~c >>> 0; };
+  async function deflate(bytes) {
+    try { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); } catch { return null; }
+  }
+  async function zip(files) {
+    const now = new Date(), time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    const day = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    const parts = [], list = [];
+    let offset = 0;
+    // Both kinds of ZIP header, their fields of 2 and 4 bytes given as [size, value].
+    const fields = (...all) => {
+      const bytes = new DataView(new ArrayBuffer(all.reduce((sum, [size]) => sum + size, 0)));
+      let at = 0;
+      for (const [size, value] of all) { if (size === 2) bytes.setUint16(at, value, true); else bytes.setUint32(at, value, true); at += size; }
+      return new Uint8Array(bytes.buffer);
+    };
+    for (const [path, text] of files) {
+      const name = new TextEncoder().encode(path), bytes = new TextEncoder().encode(text);
+      const packed = await deflate(bytes), data = packed || bytes; // an older browser stores the file as it is
+      const common = [[2, 20], [2, 0x800], [2, packed ? 8 : 0], [2, time], [2, day], [4, crc32(bytes)], [4, data.length], [4, bytes.length], [2, name.length], [2, 0]];
+      const local = fields([4, 0x04034b50], ...common);
+      parts.push(local, name, data);
+      list.push(fields([4, 0x02014b50], [2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]), name);
+      offset += local.length + name.length + data.length;
+    }
+    const size = list.reduce((sum, part) => sum + part.length, 0);
+    return [...parts, ...list, fields([4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, offset], [2, 0])];
+  }
+
+  // ---- CSV and the clipboard ------------------------------------------------------------------------------------------------
+  // An apostrophe in front keeps a spreadsheet from running the text as a formula. Excel takes -12 °C and -5 to 10 for
+  // text by itself.
+  const AMOUNT = /^[+-]\p{Sc}?\d[\d.,]*(?:\s?[\p{L}°%][\p{L}\d°%.\s]*)?$/u;
+  const harmless = cell => (cell && !isNumber(cell) && RUNS.test(cell.text) && !NUMBER.test(cell.text) && !AMOUNT.test(cell.text) ? `'${cell.text}` : cell?.text || '');
+  const lines = (table, separator, quoted) => allRows(table).map(row => Array.from({ length: width(table) }, (_, c) => {
+    const text = harmless(row[c]).replace(/\r\n?/g, '\n');
+    return quoted(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  }).join(separator)).join('\r\n') + '\r\n';
+  // Every value as it was written. The mark at the start tells Excel that the file is UTF-8.
+  const toCsv = (table, separator = ',') => '\ufeff' + lines(table, separator, text => text.includes(separator) || /["\n]|^\s|\s$/.test(text));
+  const toTsv = table => lines(table, '\t', text => /["\n\t]/.test(text));
+
+  // The same cells in the HTML Excel itself puts on the clipboard: it carries the value and the format of each cell.
+  function toHtml(table) {
+    const code = format => (format === '' ? 'General' : `'${format.replace(/[^\w"]/g, '\\$&').replace(/"/g, '\\0022')}'`);
+    const rows = allRows(table).map((row, r) => `<tr>${Array.from({ length: width(table) }, (_, c) => {
+      const cell = row[c] || { text: '' }, head = r === 0 && !!table.header, link = address(cell.link);
+      const text = escape(cell.text).replace(/\n/g, '<br style="mso-data-placement:same-cell">').replace(/ {2}/g, ' \u00a0');
+      const look = `mso-number-format:${code(!head && isNumber(cell) ? cell.format : TEXT)}${head || cell.bold ? ';font-weight:bold' : ''}${table.align?.[c] ? `;text-align:${table.align[c]}` : ''}`;
+      return `<td${!head && isNumber(cell) ? ` x:num="${cell.value}"` : ''} style="${look}">${link ? `<a href="${escape(link)}">${text}</a>` : text}</td>`;
+    }).join('')}</tr>`).join('');
+    return `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table>${rows}</table></body></html>`;
+  }
+
+  DS.xlsx = { read, toXlsx, toCsv, toTsv, toHtml, sheetNames, width };
+})();

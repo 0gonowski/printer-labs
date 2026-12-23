@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=7744dfc65d">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Markdown table to Excel converter, also for ChatGPT tables</title>
+<meta name="description" content="Paste a ChatGPT answer or Markdown and download its tables as an Excel file or CSV, free and online. Codes like 00418 stay, numbers add up, nothing is uploaded.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/markdown-table-to-excel-converter.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/markdown-tabelle-in-excel.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/tabla-markdown-a-excel.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/tabela-markdown-para-excel.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/markdown-table-to-excel-converter.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://tabfinch.com/markdown-table-to-excel-converter.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/markdown-table-to-excel-converter.html">
+<meta property="og:title" content="Markdown table to Excel converter, also for ChatGPT tables">
+<meta property="og:description" content="Paste a ChatGPT answer or Markdown and download its tables as an Excel file or CSV, free and online. Codes like 00418 stay, numbers add up, nothing is uploaded.">
+<meta property="og:image" content="https://tabfinch.com/img/og/markdown-table-to-excel-converter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The table converter showing a reorder list: item codes such as 00418 stay text, prices and amounts are blue because Excel gets them as numbers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/markdown-table-to-excel-converter.png">
+<meta name="twitter:image:alt" content="The table converter showing a reorder list: item codes such as 00418 stay text, prices and amounts are blue because Excel gets them as numbers.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my text uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads its code from our site, and your browser does the rest. The page’s own security policy blocks uploads and every connection to another site, and the page stores nothing."}},{"@type":"Question","name":"How do I convert a ChatGPT table to Excel online?","acceptedAnswer":{"@type":"Answer","text":"Click the copy icon under ChatGPT’s answer, paste into the box above and press Download Excel file. The text around the table can stay. You can also select only the table with the mouse and copy that."}},{"@type":"Question","name":"How do I convert a Markdown table to CSV?","acceptedAnswer":{"@type":"Answer","text":"Paste it and press CSV above the table in the preview. Under the box you choose between commas and semicolons."}},{"@type":"Question","name":"Can I convert several files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open them together or drop them on the page. All their tables go into one Excel file, a sheet for each. A file may have up to 5 MB."}},{"@type":"Question","name":"Does it work with Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Google Sheets imports .xlsx files with File → Import. We have tested the files only in Excel."}},{"@type":"Question","name":"Why did the page not find my table?","acceptedAnswer":{"@type":"Answer","text":"If each value stands on a line of its own, the table lost its form on the way, as happens when you paste it as plain text. Copy it again and paste with Ctrl+V. In Markdown, a table needs | between the values, and either a line such as |---|---| under the headings or a | at both ends of every line."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Markdown table to Excel","item":"https://tabfinch.com/markdown-table-to-excel-converter.html"}]},{"@type":"Article","headline":"Markdown table to Excel converter","description":"Paste a ChatGPT answer or Markdown and download its tables as an Excel file or CSV, free and online. Codes like 00418 stay, numbers add up, nothing is uploaded.","image":["https://tabfinch.com/img/og/markdown-table-to-excel-converter.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/markdown-table-to-excel-converter.html"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Markdown table to Excel</li></ol>
+<h1>Markdown table to Excel converter</h1>
+<p class="lead">Paste an answer from ChatGPT or any Markdown and download its tables as an Excel file (.xlsx), one sheet per table. Codes such as 00418 stay as they are, and numbers are numbers you can add up. Free, online and without an account.</p>
+</header>
+
+<noscript><p class="calc-js">The converter runs in your browser and needs JavaScript. Turn it on for this page and load it again.</p></noscript>
+<div class="conv conv-tables" id="drop">
+<section class="conv-in" aria-label="Your tables">
+<div class="conv-bar"><label for="answer" class="field-label">Text with tables</label><button type="button" class="mini" id="choose" disabled>Open .md files</button><button type="button" class="mini" id="example" disabled>Fill in an example</button><button type="button" class="mini" id="clear" disabled>Clear</button></div>
+<input type="file" id="file" multiple accept=".md,.markdown,.mdown,.mkd,.mdx,.txt,text/markdown,text/plain" hidden>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="Paste here: an answer you copied in ChatGPT, Gemini or Claude, a Markdown table, or a table selected with the mouse. Other text around it is fine." disabled></textarea>
+<p id="files-said" role="status"></p>
+<div class="conv-settings">
+<label for="numbers">Numbers<select id="numbers" disabled>
+<option value="auto">Detect automatically</option>
+<option value="point" data-short="1,234.56">Written like 1,234.56</option>
+<option value="comma" data-short="1.234,56">Written like 1.234,56</option>
+<option value="text">Keep everything as text</option>
+</select></label>
+<label for="separator">CSV files with<select id="separator" disabled>
+<option value=",">commas</option>
+<option value=";">semicolons</option>
+</select></label>
+</div>
+<p class="help" id="conv-private">Your own browser reads the text and makes the files. Nothing is sent to us or anyone else.</p>
+</section>
+
+<section class="conv-out" aria-label="Your tables in Excel">
+<div class="conv-bar"><p id="conv-status" role="status">No tables yet</p><button type="button" class="btn btn-primary" id="save" disabled>Download Excel file</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Preview of the tables" tabindex="0"><p class="conv-empty">Here you will see every table that was found. Values in blue are numbers for Excel, everything else stays text exactly as it was written.</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2 id="values">What happens to your values</h2>
+<p>Paste a table straight into Excel, and Excel guesses: 00418 turns into 418, the size 2-4 into a date and the ratio 1:3 into a time (<a href="copy-table-from-chatgpt.html#values">our test</a>). This page decides before Excel sees the table. Plain numbers, amounts of money and percentages become numbers. Whatever could mean something else, or has other words or signs in it, goes into the file as text, exactly as it was written.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">In your table</th><th scope="col">In the Excel file</th></tr></thead>
+<tbody>
+<tr><td>1200, 12.50, −5</td><td>Numbers. 12.50 keeps its zero</td></tr>
+<tr><td>$1,249.00, 12,50&nbsp;€, 30&nbsp;PLN</td><td>Numbers with their currency</td></tr>
+<tr><td>+8%, 12.5%</td><td>Percentages you can calculate with</td></tr>
+<tr><td>(480,000), ($500)</td><td>Negative numbers, as accountants write them</td></tr>
+<tr><td>00418, and whole numbers of more than 15 digits</td><td>Text. The other codes in such a column stay text too, so you can sort and search it</td></tr>
+<tr><td>2-4, 1:3, 3/4</td><td>Text, never a date or a time</td></tr>
+<tr><td>2026-12-23, 5&nbsp;March</td><td>Text. <a href="#dates">How to turn it into a date</a></td></tr>
+<tr><td>8.0, 3.10</td><td>Text if the column looks like version numbers. 8.0 next to 7.5 is a measurement, so it becomes a number</td></tr>
+<tr><td>~45%, 5&nbsp;kg, 10–⁠20</td><td>Text</td></tr>
+<tr><td>=B2*C2, @name, - item</td><td>Text. Nothing in the file calculates or runs</td></tr>
+<tr><td>Headings, such as 2026 above a column</td><td>Text, so that a sum over the column leaves them out</td></tr>
+</tbody>
+</table></div>
+<p>In the preview, numbers are blue. Your Excel shows them in its own way: in ours, which is Polish, 1,234.56 appears as 1 234,56.</p>
+
+<h3 id="separators">1,234 or 1.234?</h3>
+<p>In English, 1,234 is more than a thousand. In German or Spanish it is a little more than one. The page looks at the other numbers in your tables: a price of 12.50 in one of them shows that the point stands before the decimals. A dollar, pound, rupee or yen sign settles it too, as in $1,234. If nothing does, the values stay text and the page asks you.</p>
+<p>You can also choose for yourself under <strong>Numbers</strong>, or keep everything as text.</p>
+
+<h2>What is kept</h2>
+<ul>
+<li><strong>A sheet for each table</strong>, named after the heading above it. Excel cuts such names at 31 characters.</li>
+<li><strong>The heading row</strong> in bold. It stays in view while you scroll.</li>
+<li><strong>Column alignment, bold cells and line breaks</strong> written as <code>&lt;br&gt;</code>.</li>
+<li><strong>Links.</strong> One link in a cell can be clicked. If there are more, each address stands in brackets after its words.</li>
+<li><strong>Every cell of an uneven row.</strong> GitHub leaves out cells beyond the last heading. Here they get a column of their own.</li>
+</ul>
+<p>Besides plain Markdown tables, the page finds tables inside code blocks, lists and quotes, HTML tables, CSV, tab-separated lines, and the tables that Claude Code, MySQL or psql draw in a terminal.</p>
+
+<h2>What is not kept</h2>
+<ul>
+<li><strong>Merged cells</strong> of a table copied from a web page. The value stands in the first of them, the others are empty.</li>
+<li><strong>Italics, colours, and bold type on single words.</strong> A picture becomes its description or file name.</li>
+<li><strong>Footnote marks</strong> such as [2] behind a value, if they link to a note on the web page.</li>
+<li><strong>Math.</strong> A formula stays in the cell as LaTeX text. If you want it readable, take the <a href="latex-to-word-equation-converter.html">LaTeX to Word converter</a>.</li>
+</ul>
+
+<h2 id="csv">Excel file, CSV or copying?</h2>
+<p><strong>Take the Excel file</strong> if the table is for Excel. An .xlsx file says for every cell whether it is a number or text. A CSV file cannot, so Excel guesses again when it opens one, and 00418 is back to 418.</p>
+<p><strong>CSV</strong> is for programs that ask for it. Each table has its own button. The file holds the values as they were written, in UTF-8 with the mark by which Excel recognises it, so accented letters come out right. If your Excel writes decimals with a comma, choose semicolons: ours put a file with commas into a single column. Text that Excel would run as a formula gets an apostrophe in front, which you can see in the cell. Links keep only their words.</p>
+<p><strong>Copy for Excel</strong> is for a sheet you already have. It hands over one table with its formats, so a code should stay a code when you paste it with Ctrl+V.</p>
+
+<h2>In Excel afterwards</h2>
+<h3 id="dates">Turn text into dates</h3>
+<ol>
+<li>Select the column and choose <strong>Data → Text to Columns</strong>.</li>
+<li>Click <strong>Next</strong> twice.</li>
+<li>Choose <strong>Date</strong> and the order in which your dates are written, YMD for 2026-12-23. Click <strong>Finish</strong>.</li>
+</ol>
+<h3 id="formulas">Let the formulas calculate</h3>
+<ol>
+<li>Select the cells and change <strong>Text</strong> to <strong>General</strong> in the <strong>Number</strong> group on the <strong>Home</strong> tab.</li>
+<li>Press <strong>Ctrl+H</strong>, replace <code>=</code> with <code>=</code> and click <strong>Replace All</strong>.</li>
+</ol>
+<p>Check first that the formulas point to the right cells: the headings are in row 1. An Excel in another language also needs its own function names. Ours answered <code>=SUM(B2:B3)</code> with an error until it said <code>SUMA</code>.</p>
+
+<h2 id="other">Without this page</h2>
+<ul>
+<li><strong>Copy table in ChatGPT.</strong> If the table has that icon and no codes in it, copying and pasting is quickest. <a href="copy-table-from-chatgpt.html#excel">How it works, and what to do without the icon</a>.</li>
+<li><strong>The table is in Excel already, with | between the values.</strong> <a href="copy-table-from-chatgpt.html#one-column">Text to Columns</a> splits it into columns.</li>
+<li><strong>Excel’s own text import</strong> can <a href="copy-table-from-chatgpt.html#as-text">keep every value as text</a>. It takes six steps for each table.</li>
+<li><strong>Ask ChatGPT for an Excel file.</strong> That <a href="copy-table-from-chatgpt.html#file">depends on your plan</a>, and ChatGPT writes the table anew, so compare a few rows.</li>
+</ul>
+
+<h2 id="docshift">All the tables of a long chat: DocShift</h2>
+<p>DocShift, our browser extension, adds an <strong>Export</strong> button to ChatGPT, Gemini, Claude and DeepSeek and saves the conversation as Word, PDF, Markdown, web page or text. It does not write Excel files. But its Markdown export is free without a limit, and you can open that file here: every table of the chat becomes a sheet.</p>
+<p>Word and PDF are free five times a week. Pro has no limit and costs $3.99 a month or $19.99 once. <a href="docshift.html">See what DocShift does</a>.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-table-to-excel-converter"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-table-to-excel-converter"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-table-to-excel-converter"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div></div>
+
+<h2 id="test">How we tested</h2>
+<p>On 23 December 2026 we ran the page over the documentation of public software packages, 272 tables in 114 Markdown files. We opened all 114 workbooks in Excel for Microsoft 365 on Windows and compared their 8,814 filled cells with the text. Excel reported no damaged file, and every value was the one in the text. For price lists, timetables and comparisons like those in chat answers we used about 60 examples of our own.</p>
+<p>A CSV file and the content of Copy for Excel we opened as files. We did not test pasting itself, Excel for Mac or other spreadsheet programs.</p>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Is my text uploaded?</summary>
+<div class="answer"><p>No. The page loads its code from our site, and your browser does the rest. The page’s own security policy blocks uploads and every connection to another site, and the page stores nothing.</p></div>
+</details>
+<details>
+<summary>How do I convert a ChatGPT table to Excel online?</summary>
+<div class="answer"><p>Click the copy icon under ChatGPT’s answer, paste into the box above and press Download Excel file. The text around the table can stay. You can also select only the table with the mouse and copy that.</p></div>
+</details>
+<details>
+<summary>How do I convert a Markdown table to CSV?</summary>
+<div class="answer"><p>Paste it and press CSV above the table in the preview. Under the box you choose between commas and semicolons.</p></div>
+</details>
+<details>
+<summary>Can I convert several files at once?</summary>
+<div class="answer"><p>Yes. Open them together or drop them on the page. All their tables go into one Excel file, a sheet for each. A file may have up to 5 MB.</p></div>
+</details>
+<details>
+<summary>Does it work with Google Sheets?</summary>
+<div class="answer"><p>Google Sheets <a href="https://support.google.com/docs/answer/40608?hl=en">imports .xlsx files</a> with File → Import. We have tested the files only in Excel.</p></div>
+</details>
+<details>
+<summary>Why did the page not find my table?</summary>
+<div class="answer"><p>If each value stands on a line of its own, the table lost its form on the way, as happens when you paste it as plain text. Copy it again and paste with Ctrl+V. In Markdown, a table needs | between the values, and either a line such as |---|---| under the headings or a | at both ends of every line.</p></div>
+</details>
+</div>
+</section>
+
+<p>Related: <a href="copy-table-from-chatgpt.html">Copy a table from ChatGPT to Excel, Word or Google Docs</a> · <a href="markdown-to-word-converter.html">Markdown to Word converter</a> · <a href="latex-to-word-equation-converter.html">LaTeX to Word equation converter</a>.</p>
+<p class="meta">Updated 23 December 2026. By Tabfinch, the maker of DocShift. <a href="markdown-tabelle-in-excel.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="tabla-markdown-a-excel.html" hreflang="es" lang="es">En español</a> · <a href="tabela-markdown-para-excel.html" hreflang="pt-BR" lang="pt-BR">Em português</a>. The page reads Markdown with <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>. Excel is a trademark of Microsoft, Google Sheets of Google, ChatGPT of OpenAI, Claude of Anthropic; the other names belong to their owners. Tabfinch is independent and not affiliated with or endorsed by any of them.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>Need the whole chat too? <a href="#docshift">DocShift</a>, our browser extension, saves it as a Word or PDF document.</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "No tables yet",
+  "none": "No table found",
+  "noTable": "There is no table in this text. A Markdown table has `|` between its values and a line such as `|---|---|` under the headings. If each value stands on a line of its own, the table was pasted as plain text: copy it again and paste it here with Ctrl+V.",
+  "tables": { "one": "{n} table", "other": "{n} tables" },
+  "rows": { "one": "{n} row", "other": "{n} rows" },
+  "numbers": { "one": "{n} number", "other": "{n} numbers" },
+  "sheet": "Table {n}",
+  "file": "Tables",
+  "either": { "one": "`{value}` can be a whole number or a decimal, depending on the country, so it stays text. How are the numbers in your tables written?", "other": "`{value}` and values like it can be whole numbers or decimals, depending on the country, so {n} of them stay text. How are the numbers in your tables written?" },
+  "doubtful": { "one": "`{value}` could be a version or a phone number, so it stays text.", "other": "{n} values such as `{value}` could be version or phone numbers, so they stay text." },
+  "sure": { "one": "Make it a number", "other": "Make them numbers" },
+  "unlike": { "one": "`{value}` is not written like the other numbers, so it stays text.", "other": "{n} values such as `{value}` are not written like the other numbers, so they stay text." },
+  "settledPoint": "`{text}` is read as {value}, because other numbers in your tables have a decimal point.",
+  "settledComma": "`{text}` is read as {value}, because other numbers in your tables have a decimal comma.",
+  "formula": { "one": "`{value}` starts with an equals sign. It stays text and calculates nothing.", "other": "{n} cells start with an equals sign, for example `{value}`. They stay text and calculate nothing." },
+  "uneven": { "one": "One row has fewer or more cells than the headings. Nothing is left out: missing cells are empty, extra ones get a column of their own.", "other": "{n} rows have fewer or more cells than the headings. Nothing is left out: missing cells are empty, extra ones get a column of their own." },
+  "long": "Excel takes 32,767 characters in a cell. A longer text is cut there.",
+  "copy": "Copy for Excel",
+  "copied": "Copied",
+  "notCopied": "Not copied: use the file",
+  "csv": "Download {name} as a CSV file",
+  "moreRows": "The preview ends here. The files have all {n} rows.",
+  "moreTables": "The preview ends here. The Excel file has all {n} tables.",
+  "undo": "Undo",
+  "nothing": "There is nothing to convert yet. Paste a table or fill in the example.",
+  "saved": "Done: {name} is in your downloads.",
+  "savedCsv": "Done: {name} is in your downloads. If codes in it matter, open the Excel file instead: Excel changes values such as 00418 when it opens a CSV file.",
+  "failed": "The tables in this text could not be converted. Try them one at a time, or write to support@tabfinch.com and tell us what kind of text it was.",
+  "large": "{name} is larger than 5 MB. Split it into parts.",
+  "notText": "{name} is not a text file and cannot be read here."
+}
+</script>
+<script type="text/markdown" id="conv-example">
+Here is the reorder list for the garden shop, with the supplier's codes:
+
+## Reorder list
+
+| Code | Item | Size | Price | Order | Change |
+|-------|---------------|:----:|--------:|------:|-------:|
+| 00418 | Seed trays | 2-4 | $12.50 | 1,200 | +8% |
+| 00973 | Clay pots | 5-7 | $3.99 | 850 | -2.5% |
+| 01135 | Watering cans | one | $1,249.00 | 40 | +12% |
+
+## Potting mixes
+
+| Mix | Sand : compost | Bags | Notes |
+|:--|:--|--:|:--|
+| **Herbs** | 1:3 | 24 | Needs drainage,<br>see [the guide](https://example.com/herbs) |
+| Cactus | 2:1 | 12 | Label it `v2.0` |
+| Total | | =C2+C3 | |
+
+Shall I turn this into an order form?
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=7744dfc65d" defer></script>
+<script src="files/markdown-to-word-converter/open-files.js?v=7744dfc65d" defer></script>
+<script src="files/markdown-table-to-excel-converter/xlsx-out.js?v=7744dfc65d" defer></script>
+<script src="files/markdown-table-to-excel-converter/read-tables.js?v=7744dfc65d" defer></script>
+<script src="files/markdown-table-to-excel-converter/convert-tables.js?v=7744dfc65d" defer></script>
+</body>
+</html>
