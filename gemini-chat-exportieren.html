@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=ddabb99215">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Gemini-Chat exportieren: als PDF, Word oder Google Docs</title>
+<meta name="description" content="Gemini-Chat als PDF speichern, eine Antwort über Google Docs in Word öffnen, den ganzen Verlauf herunterladen oder den kompletten Chat exportieren.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/pasar-gemini-a-word.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/gemini-chat-exportieren.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<style>
+/* Short code such as $$x$$ stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+/* The comparison fits a phone's width, down to 320 px, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 374px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 9px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/gemini-chat-exportieren.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/gemini-chat-exportieren.html">
+<meta property="og:title" content="Gemini-Chat exportieren: als PDF, Word oder Google Docs">
+<meta property="og:description" content="Gemini-Chat als PDF speichern, eine Antwort über Google Docs in Word öffnen, den ganzen Verlauf herunterladen oder den kompletten Chat exportieren.">
+<meta property="og:image" content="https://tabfinch.com/img/og/gemini-chat-exportieren.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eine mit DocShift nach Word exportierte Gemini-Antwort: Die Formel für die Monatsrate eines Kredits ist eine bearbeitbare Word-Formel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/gemini-chat-exportieren.png">
+<meta name="twitter:image:alt" content="Eine mit DocShift nach Word exportierte Gemini-Antwort: Die Formel für die Monatsrate eines Kredits ist eine bearbeitbare Word-Formel.">
+<meta property="og:locale" content="de_DE">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann man einen kompletten Gemini-Chat exportieren?","acceptedAnswer":{"@type":"Answer","text":"Ja. Einen Button dafür beschreibt Google in seiner Hilfe aber nicht: „In Docs exportieren“ gilt immer nur für eine einzelne Antwort. Du kannst den Chat als PDF drucken oder ihn mit einer Erweiterung wie DocShift als Word-Datei oder PDF speichern. Google Takeout liefert alle Chats zusammen."}},{"@type":"Question","name":"Wie speichere ich einen Gemini-Chat in Firefox als PDF?","acceptedAnswer":{"@type":"Answer","text":"Drücke Strg+P und wähle als Ziel „Als PDF speichern“. In unseren Ausdrucken von zwei öffentlichen Chats war in Firefox die erste Seite leer, lange Nachrichten waren abgeschnitten, und einige Zeilen waren am Seitenumbruch zerteilt. Prüfe also vor dem Speichern die Seitenumbrüche. DocShift gibt es auch für Firefox."}},{"@type":"Question","name":"Kann ich einen Gemini-Chat am Handy exportieren?","acceptedAnswer":{"@type":"Answer","text":"Eine einzelne Antwort, ja. Laut der Hilfe von Google tippst du in der Gemini App unter der Antwort auf das Dreipunkt-Menü und dann auf „In Docs exportieren“. Im Browser am Handy heißt es „Teilen und exportieren“ und dann „In Docs exportieren“. DocShift läuft nur am Computer: Öffne den Chat dort auf gemini.google.com mit demselben Konto."}},{"@type":"Question","name":"Schickt DocShift meinen Chat an einen Server?","acceptedAnswer":{"@type":"Answer","text":"Nein. DocShift liest die geöffnete Gemini-Seite, erstellt die Datei in deinem Browser und speichert sie auf deinem Computer. Es gibt kein Konto bei uns und keine Nutzungsanalyse."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Erweiterungen","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Anleitung","item":"https://tabfinch.com/gemini-chat-exportieren.html"}]},{"@type":"Article","headline":"Gemini-Chat exportieren: als PDF, Word-Datei oder Google-Dokument","description":"Gemini-Chat als PDF speichern, eine Antwort über Google Docs in Word öffnen, den ganzen Verlauf herunterladen oder den kompletten Chat exportieren.","image":["https://tabfinch.com/img/og/gemini-chat-exportieren.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/gemini-chat-exportieren.html","inLanguage":"de"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/gemini-chat-exportieren.html" data-share-title="DocShift" data-share-text="DocShift am Computer installieren" href="mailto:?subject=DocShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fgemini-chat-exportieren.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Erweiterungen</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Anleitung</li></ol>
+
+<h1>Gemini-Chat exportieren: als PDF, Word-Datei oder Google-Dokument</h1>
+<p class="lead">Einen Button für den kompletten Chat beschreibt Google in seiner Hilfe nicht. Du kannst den Chat aber mit Strg+P als PDF speichern, wenn du vorher bis zum Anfang hochscrollst und deine langen Nachrichten aufklappst. Eine einzelne Antwort bringst du über <strong>Teilen und exportieren → In Docs exportieren</strong> in ein Google-Dokument und lädst es von dort als Word-Datei oder PDF herunter. Den gesamten Chat in einer Word-Datei liefert eine Browser-Erweiterung wie DocShift, und alle gespeicherten Chats auf einmal bekommst du über Google Takeout.</p>
+<p class="muted">Aktualisiert am 23. Dezember 2026. Die Tests auf dieser Seite haben wir an diesem Tag gemacht, ohne bei Google angemeldet zu sein. Von Tabfinch, dem Entwickler von DocShift (Weg 6). <a href="export-gemini-to-word-pdf.html" hreflang="en" lang="en">In English</a> · <a href="pasar-gemini-a-word.html" hreflang="es" lang="es">En español</a></p>
+<nav class="toc" aria-label="Auf dieser Seite">
+<p>Auf dieser Seite</p>
+<ul>
+<li><a href="#drucken">1. Den Chat als PDF drucken</a></li>
+<li><a href="#docs">2. Eine Antwort über Google Docs</a></li>
+<li><a href="#kopieren">3. Eine Antwort in Word kopieren</a></li>
+<li><a href="#datei">4. Gemini die Datei erstellen lassen</a></li>
+<li><a href="#verlauf">5. Alle Chats auf einmal</a></li>
+<li><a href="#docshift">6. Den gesamten Chat in einer Datei</a></li>
+<li><a href="#vergleich">Die Wege im Vergleich</a></li>
+<li><a href="#fragen">Fragen</a></li>
+</ul>
+</nav>
+
+<h2 id="drucken">1. Gemini-Chat als PDF speichern</h2>
+<ol>
+<li>Scrolle hoch bis zu deiner ersten Nachricht. Gemini zeigt bei einem langen Chat zuerst das Ende und lädt ältere Nachrichten nach, wenn du oben ankommst. Scrolle weiter, bis nichts Neues mehr kommt.</li>
+<li>Klappe jede deiner langen Nachrichten mit dem kleinen Pfeil in der Ecke auf. Gemini zeigt davon nur die ersten Zeilen, und der Rest wird nicht gedruckt.</li>
+<li>Drücke <strong>Strg+P</strong> (am Mac <strong>Cmd+P</strong>) und wähle <strong>Als PDF speichern</strong>.</li>
+<li>Vergleiche in der Vorschau die erste und die letzte Nachricht mit dem Chat. Ist eine breite Tabelle rechts abgeschnitten, öffne <strong>Weitere Einstellungen</strong>, wähle unter <strong>Skalieren</strong> den Eintrag <strong>Benutzerdefiniert</strong> und gib <strong>70</strong> ein. Fehlt das Ende der letzten Antwort, kopiere diese Antwort einzeln.</li>
+</ol>
+<p>Wir haben zwei eigene und drei öffentliche Chats in A4 gedruckt, mit Chromium, dem Browser, auf dem Chrome aufbaut. Die Formeln waren scharf, drei Dinge gingen schief:</p>
+<ul>
+<li>Fragen mit mehr als etwa vier Zeilen waren abgeschnitten, in unseren eigenen Chats und bei 5 der 11 Fragen eines öffentlichen Chats. Nach dem Aufklappen war der Text da, dafür fehlten in diesem Ausdruck die letzten Zeilen der letzten Antwort.</li>
+<li>Lange Codezeilen waren am Rand abgeschnitten, auch bei 70 Prozent. Kopiere solchen Code über den Kopieren-Button am Codeblock.</li>
+<li>Manche Tabellen und Codeblöcke verteilten sich auf zwei Seiten.</li>
+</ul>
+<p>Drucke den Chat selbst und nicht die Seite hinter einem öffentlichen Link (<strong>Teilen → Unterhaltung teilen</strong>). In unseren Ausdrucken solcher Seiten verdeckte die Fußzeile von Google auf den meisten Blättern unten einige Zeilen, und auf dem nächsten Blatt standen sie auch nicht.</p>
+<p>Google zeigt derzeit zwei Versionen der Gemini-Seite. Getestet haben wir die ältere, bei dir kann es also anders aussehen.</p>
+
+<h2 id="docs">2. Eine Antwort über Google Docs als Word-Datei oder PDF herunterladen</h2>
+<ol>
+<li>Klicke unter der Antwort auf <strong>Teilen und exportieren</strong> und dann auf <strong>In Docs exportieren</strong>. Gemini legt die Antwort als neues Dokument in deinem Google Drive ab.</li>
+<li>Öffne das Dokument und wähle <strong>Datei → Herunterladen</strong>.</li>
+<li>Wähle <strong>Microsoft Word (.docx)</strong> oder <strong>PDF-Dokument (.pdf)</strong>.</li>
+</ol>
+<p>Dafür musst du angemeldet sein. Bei einem Arbeits- oder Schulkonto hängen die Optionen vom Administrator ab. Jeder Export ergibt ein eigenes Dokument, mehrere Antworten musst du also einzeln exportieren und selbst zusammenfügen. Brauchst du nur eine Tabelle, klicke rechts unten in der Tabelle auf <strong>In Google Tabellen exportieren</strong>. Sie landet dann als neue Datei in deinem Google Drive. Enthält sie Bilder, geht das nicht.</p>
+<p>Prüfe die Formeln, bevor du das Dokument weitergibst. <a href="https://www.controlaltachieve.com/2026/01/export-math.html" hreflang="en">Eine Anleitung für Lehrkräfte vom Januar 2026</a> zeigt, dass sie in Google Docs als Code ankommen, beim Kopieren wie beim Exportieren. Passiert dir das, nimm Weg 3.</p>
+<p>Die Schritte stammen aus der <a href="https://support.google.com/gemini/answer/14184041?hl=de&amp;co=GENIE.Platform%3DDesktop">Hilfe von Google</a>, gelesen am Tag unserer Tests. Selbst ausprobiert haben wir diesen Export nicht, weil er nur mit Anmeldung funktioniert.</p>
+
+<h2 id="kopieren">3. Eine Antwort mit Formeln und Tabellen in Word kopieren</h2>
+<ol>
+<li>Klicke unter der Antwort auf das Symbol <strong>Kopieren</strong>.</li>
+<li>Drücke in Word <strong>Strg+V</strong> (am Mac <strong>Cmd+V</strong>). Geht die Formatierung verloren, öffne die <strong>Einfügeoptionen</strong> und wähle <strong>Ursprüngliche Formatierung beibehalten</strong>.</li>
+<li>Klicke auf eine Formel. Erscheinen ein Rahmen und die Registerkarte <strong>Formel</strong>, ist es eine echte Word-Formel, die du bearbeiten kannst.</li>
+</ol>
+<p>Wir haben Gemini drei Fragen gestellt, gespeichert, was der Button kopiert, und es in Word für Microsoft 365 geöffnet. Die drei Tabellen waren Word-Tabellen, und 41 von 42 Formeln waren Word-Formeln. Die letzte, eine Matrix, fehlte ganz. Vergleiche das Dokument deshalb mit dem Chat. Wir haben das Kopierte als Datei geöffnet, das Einfügen selbst haben wir nicht getestet.</p>
+<p>Ein älteres Word zeigt statt der Formeln eventuell Code wie <code>$$f = \frac{1}{T}$$</code>. Dann, oder wenn eine Formel fehlt, füge die Antwort in unseren kostenlosen <a href="markdown-in-word-umwandeln.html">Markdown-zu-Word-Konverter</a> ein und lade das Dokument herunter. Er läuft im Browser, installieren musst du nichts. Alle 42 Formeln aus dem Test wurden dort zu Word-Formeln, auch die Matrix.</p>
+<h3>Eine Gemini-Antwort als Markdown exportieren</h3>
+<p>Füge die kopierte Antwort in einen einfachen Texteditor ein und speichere sie als .md-Datei. Der Button kopiert Überschriften, Tabellen und Code als Markdown und die Formeln als LaTeX. Den ganzen Chat exportiert DocShift ohne Limit als Markdown (Weg 6).</p>
+
+<h2 id="datei">4. Mit Gemini eine Word- oder PDF-Datei erstellen</h2>
+<p>Seit April 2026 kann Gemini <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini/" hreflang="en">Dateien direkt im Chat erstellen</a>. Google nennt unter anderem Word, PDF, Google Docs, Text und Markdown. Schreib zum Beispiel: „Übertrage deine letzten drei Antworten Wort für Wort in eine Word-Datei (.docx), mit den Formeln als Word-Formeln.“ Danach lädst du die Datei herunter oder speicherst sie in Drive.</p>
+<p>Das eignet sich eher für einen Bericht auf Grundlage des Chats als für eine genaue Kopie: Gemini schreibt den Text neu, vergleiche die Datei also mit dem Chat. Als wir ohne Anmeldung um eine Word-Datei gebeten haben, bekamen wir statt der Datei einen Text zum Kopieren. Mit einem Konto haben wir es nicht getestet.</p>
+
+<h2 id="verlauf">5. Gemini-Chatverlauf exportieren: alle Chats auf einmal</h2>
+<p>Google Takeout liefert dir auf einmal eine Kopie aller Chats, die in deinen Gemini-Aktivitäten gespeichert sind. Temporäre Chats sind nicht dabei. Achte auf das richtige Häkchen: „Gemini“ enthält nur deine Gems, die Chats stecken unter „Meine Aktivitäten“.</p>
+<ol>
+<li>Öffne <a href="https://takeout.google.com/">takeout.google.com</a> mit dem Google-Konto, das du für Gemini verwendest, und wähle <strong>Auswahl aufheben</strong>.</li>
+<li>Setze ein Häkchen bei <strong>Meine Aktivitäten</strong> und klicke auf <strong>Alle Aktivitätsdaten eingeschlossen</strong>.</li>
+<li>Wähle auch in dem Fenster, das sich öffnet, <strong>Auswahl aufheben</strong>, setze ein Häkchen bei <strong>Gemini-Apps</strong> und klicke auf <strong>OK</strong>.</li>
+<li>Klicke auf <strong>Nächster Schritt</strong>, lass <strong>Downloadlink per E-Mail senden</strong>, <strong>Einmal exportieren</strong> und <strong>.zip</strong> eingestellt und klicke auf <strong>Export erstellen</strong>.</li>
+</ol>
+<p>Google schickt dir einen Link per E-Mail, oft noch am selben Tag, manchmal erst nach einigen Tagen. Der Link gilt 7 Tage. <a href="https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/15439/Google-Export-Gemini-Chat-History" hreflang="en">Laut der University of Michigan</a> stecken die Chats in einer einzigen HTML-Datei, die du im Browser öffnest. Das ist eine Sicherung zum Nachschlagen und kein eigenes Dokument für jeden Chat. Die Schritte stammen aus der <a href="https://support.google.com/gemini/answer/16920332?hl=de">Hilfe von Google</a>, selbst haben wir keinen Export gemacht.</p>
+
+<h2 id="docshift">6. Den gesamten Gemini-Chat mit DocShift exportieren</h2>
+<p>DocShift ist unsere Erweiterung für Chrome, Edge, Brave und Firefox am Computer. Sie ergänzt Gemini um einen Button <strong>Exportieren</strong>, ebenso ChatGPT, Claude und DeepSeek.</p>
+<ol>
+<li>Öffne den Chat und klicke in der Ecke der Seite auf <strong>Exportieren</strong>. War Gemini schon offen, als du DocShift installiert hast, lade die Seite vorher neu. DocShift scrollt im Chat nach oben, damit Gemini die älteren Nachrichten lädt, und zeigt dann eine Liste der gefundenen Nachrichten.</li>
+<li>Sieh dir den Anfang der Liste an. Beginnt sie nicht mit deiner ersten Nachricht, schließe das Fenster, scrolle selbst bis zum Anfang des Chats und klicke noch einmal auf <strong>Exportieren</strong>. Das kann bei langsamer Verbindung oder einem sehr langen Chat vorkommen.</li>
+<li>Wähle <strong>Alles</strong> oder <strong>Nur Antworten</strong>, oder entferne das Häkchen bei Nachrichten, die du nicht brauchst.</li>
+<li>Wähle <strong>Word-Dokument (.docx)</strong> oder <strong>PDF (Druckansicht)</strong> und klicke auf <strong>Exportieren</strong>. Die Word-Datei landet im Download-Ordner. Die Druckansicht öffnet sich in einem neuen Tab, dort wählst du <strong>Als PDF speichern</strong>.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/gemini-chat-exportieren/fenster-handy-half.webp 368w, files/gemini-chat-exportieren/fenster-handy.webp 736w" sizes="92vw" width="368" height="240"><img class="ui ui-wide" src="files/gemini-chat-exportieren/fenster-half.webp" srcset="files/gemini-chat-exportieren/fenster-half.webp 726w, files/gemini-chat-exportieren/fenster.webp 1452w" sizes="(max-width: 1000px) 92vw, 608px" width="726" height="560" alt="Das Fenster „Chat exportieren“ von DocShift über einem Gemini-Chat zur Monatsrate eines Kredits: vier ausgewählte Nachrichten, das Format Word-Dokument (.docx), die Seitengröße A4 und der Button Exportieren." loading="lazy" decoding="async"></picture><figcaption>Das Fenster von DocShift in der kostenlosen Version.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/gemini-chat-exportieren/word-handy-half.webp 368w, files/gemini-chat-exportieren/word-handy.webp 736w" sizes="92vw" width="368" height="188"><img class="ui ui-wide" src="files/gemini-chat-exportieren/word-half.webp" srcset="files/gemini-chat-exportieren/word-half.webp 728w, files/gemini-chat-exportieren/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="668" alt="Eine von DocShift erstellte Word-Seite: die Formel für die Monatsrate eines Kredits als Word-Formel, die nächste Frage und eine Tabelle mit vier Laufzeiten, Raten und Zinsen." loading="lazy" decoding="async"></picture><figcaption>Die exportierte Word-Datei. Der Chat ist ein erfundenes Beispiel.</figcaption></figure>
+<p>In der Datei:</p>
+<ul>
+<li>Formeln sind echte Word-Formeln, die du bearbeiten kannst. Wir haben zwei echte Gemini-Chats exportiert, und alle 35 Formeln kamen als Word-Formeln an.</li>
+<li>Deine Nachrichten sind vollständig, auch der Teil, den Gemini hinter dem Pfeil versteckt.</li>
+<li>Tabellen sind Word-Tabellen, Code behält seine Einrückung, und lange Codezeilen gehen in der nächsten Zeile weiter.</li>
+<li>Bilder aus dem Chat sind dabei. Nicht dabei sind die Webquellen einer Antwort und ein Dokument, das Gemini neben dem Chat geöffnet hat (Canvas).</li>
+</ul>
+<p>Die Datei entsteht in deinem Browser, hochgeladen wird nichts. Die neuere Version der Gemini-Seite braucht ein aktuelles DocShift: Findet es in deinem Chat keine Nachrichten, aktualisiere es auf der Erweiterungsseite deines Browsers.</p>
+<p>Fünf Exporte pro Woche nach Word oder PDF sind kostenlos, jeden Montag beginnt die Zählung neu. Markdown, Webseite und Text haben kein Limit. Pro kostet 3,99 $ im Monat oder einmalig 19,99 $. Damit exportierst du unbegrenzt und bestimmst Schriftart, Seitenränder, Kopf- und Fußzeile selbst.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Firefox hinzufügen</span></a><p class="touch-note">Erweiterungen installierst du am Computer, in Chrome, Edge, Brave oder Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/gemini-chat-exportieren.html" data-share-title="DocShift" data-share-text="DocShift am Computer installieren" href="mailto:?subject=DocShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fgemini-chat-exportieren.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div><span class="muted">5 Word- oder PDF-Exporte pro Woche kostenlos, ohne Konto bei uns</span></div>
+
+<h2 id="vergleich">Die Wege im Vergleich</h2>
+<table>
+<thead><tr><th scope="col">Weg</th><th scope="col">Ergebnis</th><th scope="col">Formeln</th><th scope="col">Kosten</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Drucken</th><td>Der Chat als PDF</td><td>Wie am Bildschirm</td><td>Keine</td></tr>
+<tr><th scope="row">2. Docs</th><td>Eine Antwort</td><td>Eventuell Code</td><td>Keine</td></tr>
+<tr><th scope="row">3. Kopieren</th><td>Eine Antwort</td><td>41 von 42 als Word-Formel</td><td>Keine</td></tr>
+<tr><th scope="row">4. Datei</th><td>Ein neu geschriebener Text</td><td>Nicht getestet</td><td>Keine</td></tr>
+<tr><th scope="row">5. Takeout</th><td>Alle Chats als Sicherung</td><td>Nicht getestet</td><td>Keine</td></tr>
+<tr><th scope="row">6. DocShift</th><td>Der Chat als Word-Datei oder PDF</td><td>Word-Formeln</td><td>5 pro Woche gratis</td></tr>
+</tbody>
+</table>
+
+<section>
+<h2 id="fragen">Fragen</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Kann man einen kompletten Gemini-Chat exportieren?</summary>
+<div class="answer"><p>Ja. Einen Button dafür beschreibt Google in seiner Hilfe aber nicht: „In Docs exportieren“ gilt immer nur für eine einzelne Antwort. Du kannst den Chat als PDF drucken oder ihn mit einer Erweiterung wie DocShift als Word-Datei oder PDF speichern. Google Takeout liefert alle Chats zusammen.</p></div>
+</details>
+<details>
+<summary>Wie speichere ich einen Gemini-Chat in Firefox als PDF?</summary>
+<div class="answer"><p>Drücke Strg+P und wähle als Ziel „Als PDF speichern“. In unseren Ausdrucken von zwei öffentlichen Chats war in Firefox die erste Seite leer, lange Nachrichten waren abgeschnitten, und einige Zeilen waren am Seitenumbruch zerteilt. Prüfe also vor dem Speichern die Seitenumbrüche. DocShift gibt es auch für Firefox.</p></div>
+</details>
+<details>
+<summary>Kann ich einen Gemini-Chat am Handy exportieren?</summary>
+<div class="answer"><p>Eine einzelne Antwort, ja. Laut der Hilfe von Google tippst du in der Gemini App unter der Antwort auf das Dreipunkt-Menü und dann auf „In Docs exportieren“. Im Browser am Handy heißt es „Teilen und exportieren“ und dann „In Docs exportieren“. DocShift läuft nur am Computer: Öffne den Chat dort auf gemini.google.com mit demselben Konto.</p></div>
+</details>
+<details>
+<summary>Schickt DocShift meinen Chat an einen Server?</summary>
+<div class="answer"><p>Nein. DocShift liest die geöffnete Gemini-Seite, erstellt die Datei in deinem Browser und speichert sie auf deinem Computer. Es gibt kein Konto bei uns und keine Nutzungsanalyse.</p></div>
+</details>
+</div>
+</section>
+
+<p>Mehr dazu: <a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren als PDF oder Word</a> · <a href="latex-in-word-umwandeln.html">LaTeX in Word umwandeln</a> · <a href="markdown-in-word-umwandeln.html">Markdown in Word umwandeln</a>.</p>
+
+<p class="meta">DocShift ist unabhängige Software und steht in keiner Verbindung zu Google oder Microsoft.</p>
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>Exportiert Chats aus ChatGPT, Gemini, Claude und DeepSeek nach Word, mit Formeln, die du bearbeiten kannst.</p>
+    <p class="touch-note">Erweiterungen installierst du am Computer, in Chrome, Edge, Brave oder Firefox.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=gemini-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/gemini-chat-exportieren.html" data-share-title="DocShift" data-share-text="DocShift am Computer installieren" href="mailto:?subject=DocShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fgemini-chat-exportieren.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div>
+    <p>Kostenlos: 5 Word- oder PDF-Exporte pro Woche, Markdown ohne Limit. <a class="arrow-link" href="docshift.html" hreflang="en">Mehr über DocShift (auf Englisch)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
