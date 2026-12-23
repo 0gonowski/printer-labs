@@ -1043,6 +1043,33 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
   .pic-shown canvas { max-width: 56px; max-height: 56px; }
   #pictures li > .mini { grid-column: 2; justify-self: start; }
 }
+/* The converters that open Word files: each equation drawn above its LaTeX on the left, the whole document as text on
+   the right. */
+.conv #source { box-sizing: border-box; height: clamp(300px, calc(100vh - 480px), 620px); margin: 0; padding: 16px 20px; overflow: auto; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); color: var(--ink); font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.conv #source:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.conv #source .conv-empty { margin: 0; color: var(--muted); font: 15px/1.5 var(--sans, inherit); }
+.conv-word .conv-bar h2 { font-size: 1.08rem; font-weight: 650; }
+.conv-word #preview { padding: 0 24px; }
+.conv-word #preview > .conv-empty { margin: 24px 0; }
+#preview .eq-list { margin: 0; padding: 0; list-style: none; }
+.eq-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 12px 0; }
+.eq-list li + li { border-top: 1px solid #e2ded6; }
+.eq-list .eq-shown { grid-area: 1 / 1 / 2 / 3; min-width: 0; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
+.eq-list code { padding: 8px 12px; border-radius: 8px; background: #f3f3f1; font: 13px/1.55 var(--mono) !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+.eq-list .short { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; }
+.eq-list .short .eq-shown { grid-area: auto; }
+.eq-list .mini, #preview > .mini { border-color: #b9b4aa; background: #fff; color: #17181b; }
+#preview > .mini { margin: 16px 0; }
+.eq-lost { color: #991b1b; }
+.conv-paste { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; }
+.conv-paste input { flex: 1 1 16em; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.conv-paste input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.conv-single { grid-template-columns: minmax(0, 1fr); }
+.conv-word .conv-settings label { min-width: 0; max-width: 100%; }
+@media (max-width: 480px) {
+  .eq-list .short { grid-template-columns: minmax(0, 1fr) auto; }
+  .eq-list .short .eq-shown { grid-area: 1 / 1 / 2 / 3; }
+}
 @media (max-width: 860px) {
   #files { flex-basis: 100%; }
   /* On a phone the text box comes first and the steps after it. */
@@ -1053,8 +1080,12 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
   .conv-page:has(.conv-top) > .calc-prose { order: 2; }
   .conv { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .conv #answer { height: 240px; font-size: 16px; }
+  .conv #source { height: auto; max-height: 70vh; }
+  .conv-word #preview { padding: 0 16px; }
   .conv #preview { height: auto; min-height: 120px; max-height: 70vh; padding: 20px; }
   .conv-out .conv-bar { flex-direction: column-reverse; align-items: stretch; }
+  .conv-word .conv-out .conv-bar { flex-direction: row; align-items: center; }
+  .conv-word .conv-out .conv-bar > :first-child { flex: 1 1 100%; }
 }
 @media (max-width: 350px) { .conv-in .conv-bar > label { flex-basis: 100%; } }
 .calc-prose section + p { margin-top: 28px; }

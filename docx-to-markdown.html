@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=ca1a8a3bb5">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>DOCX to Markdown converter, free and online, with images</title>
+<meta name="description" content="Turn a Word document into Markdown: headings, lists, tables, links, footnotes, equations as LaTeX and pictures in a ZIP. In your browser: no upload, no account.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://tabfinch.com/docx-to-markdown.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/docx-to-markdown.html">
+<meta property="og:title" content="DOCX to Markdown converter, free and online, with images">
+<meta property="og:description" content="Turn a Word document into Markdown: headings, lists, tables, links, footnotes, equations as LaTeX and pictures in a ZIP. In your browser: no upload, no account.">
+<meta property="og:image" content="https://tabfinch.com/img/og/docx-to-markdown.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The DOCX to Markdown converter showing a Word document as Markdown: a heading, a numbered list and a formula.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/docx-to-markdown.png">
+<meta name="twitter:image:alt" content="The DOCX to Markdown converter showing a Word document as Markdown: a heading, a numbered list and a formula.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my document uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads the converter’s code from our site, and your browser does the rest. The page’s own security policy blocks every connection to another site, and the page stores nothing."}},{"@type":"Question","name":"Can I paste the result into Obsidian or GitHub?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both document tables, footnotes and formulas between $ signs. Pictures do not travel with the text, so for those take the ZIP. Other programs may know less: these three are additions to plain Markdown, and one that lacks them shows the signs as text."}},{"@type":"Question","name":"Why do I see $ signs around my formulas?","acceptedAnswer":{"@type":"Answer","text":"That is how Obsidian, GitHub, Jupyter and most other programs mark a formula written in LaTeX. A program that does not draw formulas shows the signs. If yours expects \\( \\), change it under the text."}},{"@type":"Question","name":"What about an old .doc file?","acceptedAnswer":{"@type":"Answer","text":"It is a different format. Open it in Word, Google Docs or LibreOffice, save it as .docx, and open that."}},{"@type":"Question","name":"How large may the document be?","acceptedAnswer":{"@type":"Answer","text":"Up to 100 MB. The page shows the beginning of a very long text. Copy and Download always give you all of it."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"DOCX to Markdown","item":"https://tabfinch.com/docx-to-markdown.html"}]},{"@type":"Article","headline":"DOCX to Markdown converter","description":"Turn a Word document into Markdown: headings, lists, tables, links, footnotes, equations as LaTeX and pictures in a ZIP. In your browser: no upload, no account.","image":["https://tabfinch.com/img/og/docx-to-markdown.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/docx-to-markdown.html"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">DOCX to Markdown</li></ol>
+<h1>DOCX to Markdown converter</h1>
+<p class="lead">Open a Word document and get it as a .md file, with its pictures in a ZIP. Free, online, without an account, and the file never leaves your computer.</p>
+</header>
+
+<noscript><p class="calc-js">The converter runs in your browser and needs JavaScript. Turn it on for this page and load it again.</p></noscript>
+<section class="conv-open" id="drop" aria-label="Your Word file">
+<button type="button" class="btn btn-primary" id="choose" disabled>Open a Word file</button>
+<p>or drop a .docx anywhere on this page. <button type="button" class="mini" id="example" disabled>Try the example</button></p>
+<input type="file" id="file" accept=".docx,.docm,.dotx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+<p id="files-said" role="status"></p>
+</section>
+<div class="conv conv-word conv-single">
+<section class="conv-out" aria-label="The document as Markdown">
+<div class="conv-bar"><p id="conv-status" role="status">No file yet</p><button type="button" class="btn btn-ghost" id="copy-text" disabled>Copy</button><button type="button" class="btn btn-primary" id="save" disabled>Download .md</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<pre id="source" role="region" aria-label="Markdown" tabindex="0"><span class="conv-empty">Here you will see the Markdown before you copy or download it.</span></pre>
+<div class="conv-settings"><label for="marks">Formulas <select id="marks" disabled><option value="dollars">between $ and $$ (Obsidian, GitHub, Jupyter)</option><option value="brackets">between \( \) and \[ \]</option></select></label></div>
+<p class="help">Your own browser reads the file and writes the Markdown. Nothing is sent to us or anyone else.</p>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2>What your Word document becomes</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">In Word</th><th scope="col">In the .md file</th></tr></thead>
+<tbody>
+<tr><td>Title, Heading 1 to Heading 6</td><td><code>#</code> to <code>######</code>. Under a title the headings go one level down, so the text has one <code>#</code></td></tr>
+<tr><td>Bold, italic, strikethrough</td><td><code>**bold**</code>, <code>*italic*</code>, <code>~~strikethrough~~</code></td></tr>
+<tr><td>Bullets and numbered lists, nested too</td><td><code>-</code> and <code>1.</code>, indented. Markdown counts only 1, 2, 3, so (a), iv. and 2.1 stand as text behind a bullet</td></tr>
+<tr><td>Tables</td><td>Pipe tables. Right-aligned and centred columns keep their alignment</td></tr>
+<tr><td>Links and footnotes</td><td><code>[text](address)</code> and <code>[^1]</code></td></tr>
+<tr><td>Equations</td><td>LaTeX between <code>$</code> signs. An equation on its own line stands between <code>$$</code>, with its number as <code>\tag</code></td></tr>
+<tr><td>Text in Consolas, Courier New and similar fonts</td><td><code>`code`</code> and code blocks</td></tr>
+<tr><td>Pictures with their alt text</td><td><code>![alt text](images/image1.png)</code>, and the pictures in the ZIP</td></tr>
+<tr><td>Superscript and subscript, as in H<sub>2</sub>O</td><td><code>&lt;sup&gt;</code> and <code>&lt;sub&gt;</code></td></tr>
+</tbody>
+</table></div>
+<p>Signs that mean something in Markdown get a backslash, so <code>*</code>, <code>_</code>, <code>#</code> and <code>$5</code> in your text stay what they are.</p>
+
+<h2>Pictures</h2>
+<p>Markdown has no place for a picture inside the text, only for its address. If the document has pictures, the button gives you a ZIP: unpack it and keep the .md file and the folder <code>images</code> side by side. In Obsidian, put both into your vault. On GitHub, upload both to the same folder of the repository.</p>
+<p>The pictures come as they are in the Word file, in full size. A crop or a frame made in Word is not applied. EMF and WMF, the formats of old clip art and some charts, are in the ZIP, but most programs cannot show them.</p>
+
+<h2>What is not kept</h2>
+<ul>
+<li><strong>Merged cells.</strong> Markdown tables have none. The text stands in the first cell and the others stay empty.</li>
+<li><strong>Several paragraphs in one cell</strong> become one line with <code>&lt;br&gt;</code> between them, because a table row in Markdown is one line.</li>
+<li><strong>The look of the page:</strong> fonts, colours, underlining, columns, headers, footers and page breaks. Text that only looks like a heading, bold and larger, stays bold. Give it a heading style in Word first.</li>
+<li><strong>The table of contents.</strong> It is left out, because its page numbers mean nothing without pages.</li>
+<li><strong>Charts, SmartArt and drawn shapes.</strong> Text boxes keep their text. The page counts what is missing.</li>
+<li><strong>Comments and tracked changes.</strong> You get the text as if all changes were accepted.</li>
+<li><strong>MathType and old Equation Editor objects.</strong> A mark stands in their place. <a href="word-equation-to-latex.html#mathtype">What to do with them</a>.</li>
+</ul>
+
+<h2>Other ways</h2>
+<h3>Pandoc</h3>
+<p>Pandoc is a free command-line program, and the better choice for a whole folder of documents:</p>
+<pre><code>pandoc report.docx -t gfm --extract-media=. -o report.md</code></pre>
+<p><code>gfm</code> is the Markdown of GitHub. The pictures go to the folder <code>media</code>. A table that a pipe table cannot hold is written as HTML.</p>
+<h3>MarkItDown</h3>
+<p>Microsoft’s own tool for Python turns Office files into Markdown for AI models: <code>pip install "markitdown[docx]"</code>, then <code>markitdown report.docx -o report.md</code>. Its authors say on <a href="https://github.com/microsoft/markitdown">its page</a> that the result is meant for text analysis and may not be the best choice for people to read.</p>
+<h3>Google Docs</h3>
+<p>If uploading the document is no problem, open it in Google Docs and choose <strong>File → Download → Markdown (.md)</strong>. <a href="https://support.google.com/docs/answer/12014036?hl=en">Google’s help</a> describes the export. If the choice is missing, use <strong>File → Save as Google Docs</strong> first.</p>
+<h3>LibreOffice</h3>
+<p>Writer opens .docx files and, <a href="https://whatsnew.libreoffice.org/26.2/">since version 26.2</a>, saves Markdown: <strong>File → Save As</strong>, type <strong>Markdown Document (.md)</strong>. Its <a href="https://help.libreoffice.org/latest/en-US/text/swriter/guide/markdown.html">help</a> says nothing about formulas and pictures, so check those.</p>
+<h3>Word</h3>
+<p>In Word for Microsoft 365, version 2608, the list of formats under <strong>File → Save As</strong> has no Markdown. We looked on 23 December 2026.</p>
+<p>The steps for Pandoc, MarkItDown, Google Docs and LibreOffice come from their own documentation. We did not run them for this page.</p>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Is my document uploaded?</summary>
+<div class="answer"><p>No. The page loads the converter’s code from our site, and your browser does the rest. The page’s own security policy blocks every connection to another site, and the page stores nothing.</p></div>
+</details>
+<details>
+<summary>Can I paste the result into Obsidian or GitHub?</summary>
+<div class="answer"><p>Yes. Both document tables, footnotes and formulas between <code>$</code> signs. Pictures do not travel with the text, so for those take the ZIP. Other programs may know less: these three are additions to plain Markdown, and one that lacks them shows the signs as text.</p></div>
+</details>
+<details>
+<summary>Why do I see $ signs around my formulas?</summary>
+<div class="answer"><p>That is how Obsidian, GitHub, Jupyter and most other programs mark a formula written in LaTeX. A program that does not draw formulas shows the signs. If yours expects <code>\( \)</code>, change it under the text.</p></div>
+</details>
+<details>
+<summary>What about an old .doc file?</summary>
+<div class="answer"><p>It is a different format. Open it in Word, Google Docs or LibreOffice, save it as .docx, and open that.</p></div>
+</details>
+<details>
+<summary>How large may the document be?</summary>
+<div class="answer"><p>Up to 100 MB. The page shows the beginning of a very long text. Copy and Download always give you all of it.</p></div>
+</details>
+</div>
+</section>
+
+<p>Related: the other way round, <a href="markdown-to-word-converter.html">Markdown to Word converter</a> · <a href="word-equation-to-latex.html">Word equation to LaTeX converter</a> · <a href="markdown-table-to-excel-converter.html">Markdown table to Excel converter</a> · <a href="free-tools.html">all free tools</a>.</p>
+<p class="meta">Updated 23 December 2026. By Tabfinch, the maker of <a href="docshift.html">DocShift</a>, an extension that saves AI chats as Word, PDF or Markdown files. The formulas are checked with <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a>. Microsoft Word is a trademark of Microsoft, Google Docs of Google; the other names belong to their owners. Tabfinch is independent and not affiliated with or endorsed by any of them.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<script type="application/json" id="conv-words">
+{
+  "to": "markdown",
+  "example": "files/docx-to-markdown/notes.docx",
+  "exampleName": "Stopping distance.docx",
+  "waiting": "No file yet",
+  "reading": "Reading…",
+  "opened": "Open: {name}",
+  "headings": { "one": "{n} heading", "other": "{n} headings" },
+  "tables": { "one": "{n} table", "other": "{n} tables" },
+  "pictures": { "one": "{n} picture", "other": "{n} pictures" },
+  "notes": { "one": "{n} footnote", "other": "{n} footnotes" },
+  "equations": { "one": "{n} equation", "other": "{n} equations" },
+  "places": { "mathtype": "MathType equation, not converted", "equation3": "Equation Editor object, not converted", "field": "EQ field, not converted", "unreadable": "equation, not converted" },
+  "mathtype": { "one": "1 equation is a MathType object, which this page cannot convert. A mark stands in its place.", "other": "{n} equations are MathType objects, which this page cannot convert. A mark stands in the place of each." },
+  "equation3": { "one": "1 equation is an old Equation Editor object. Word 2019 or later can convert it first: double-click it there. A mark stands in its place.", "other": "{n} equations are old Equation Editor objects. Word 2019 or later can convert them first: double-click one there. A mark stands in the place of each." },
+  "field": { "one": "1 formula is typed as an `EQ` field. It is not converted, and its code stands in its place.", "other": "{n} formulas are typed as `EQ` fields. They are not converted, and the code of each stands in its place." },
+  "unreadable": { "one": "1 equation could not be read. Its characters stand in its place.", "other": "{n} equations could not be read. Their characters stand in their place." },
+  "linear": { "one": "1 equation was never built up in Word. Here it is the finished formula, so compare it with what was meant.", "other": "{n} equations were never built up in Word. Here they are finished formulas, so compare them with what was meant." },
+  "typed": { "one": "1 equation holds LaTeX that somebody typed. It stays as typed.", "other": "{n} equations hold LaTeX that somebody typed. It stays as typed." },
+  "notTyped": { "one": "1 equation holds typed LaTeX that is not complete or not allowed here. It stands as plain text.", "other": "{n} equations hold typed LaTeX that is not complete or not allowed here. They stand as plain text." },
+  "undrawn": { "one": "1 equation cannot be drawn with the renderer of this page. Check it in your program.", "other": "{n} equations cannot be drawn with the renderer of this page. Check them in your program." },
+  "signs": { "one": "The sign {signs} has no LaTeX name that we know. It stays as it is.", "other": "These signs have no LaTeX name that we know: {signs}. They stay as they are." },
+  "changed": { "one": "1 equation has a sign or a letter style that LaTeX has only in extra packages. It got the closest common one.", "other": "{n} equations have a sign or a letter style that LaTeX has only in extra packages. They got the closest common one." },
+  "oddPictures": { "one": "1 picture is in a format most Markdown programs do not show (EMF, WMF or TIFF). It is in the ZIP: convert it to PNG.", "other": "{n} pictures are in formats most Markdown programs do not show (EMF, WMF or TIFF). They are in the ZIP: convert them to PNG." },
+  "leftOut": { "one": "1 chart, shape, linked picture or embedded object is left out.", "other": "{n} charts, shapes, linked pictures or embedded objects are left out." },
+  "changes": "The document has tracked changes. You get the text as if they were all accepted.",
+  "comments": "Comments are left out.",
+  "textOnly": "Only text",
+  "more": "The rest is in the file and in what Copy gives you.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "notCopied": "Select it and copy",
+  "zip": "Download .zip",
+  "saved": "Done: {name} is in your downloads.",
+  "failed": "Something went wrong here. Load the page again, and if it stays, write to support@tabfinch.com.",
+  "tooLarge": "This file is larger than 100 MB. Delete large pictures from a copy and open that.",
+  "not_doc": "{name} is in the old .doc format. Open it in Word, choose File, Save As, Word Document (.docx), and open the new file here.",
+  "not_locked": "{name} is protected with a password. Remove it in Word under File, Info, Protect Document, and save the file again.",
+  "not_pdf": "{name} is a PDF. This page reads Word files. Word can open many PDFs and save them as .docx, but formulas in them become pictures or loose characters.",
+  "not_rtf": "{name} is an RTF file. Open it in Word and save it as .docx.",
+  "not_page": "{name} is a web page, not a Word file. Open it in Word and save it as .docx.",
+  "not_pptx": "{name} is a PowerPoint or Excel file. This page reads Word files (.docx).",
+  "not_odt": "{name} is an OpenDocument file. Open it in Word or LibreOffice and save it as .docx.",
+  "not_damaged": "{name} cannot be read. It may be damaged or not downloaded completely. If Word opens it, save it there under a new name.",
+  "not_other": "{name} is not a Word file. This page reads .docx.",
+  "spans": "A table here has merged cells. Markdown has none, so the text stands in the first cell and the others are empty."
+}
+</script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=ca1a8a3bb5" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=ca1a8a3bb5" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=ca1a8a3bb5" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=ca1a8a3bb5" defer></script>
+<script src="files/word-equation-to-latex/symbols.js?v=ca1a8a3bb5" defer></script>
+<script src="files/word-equation-to-latex/read-linear.js?v=ca1a8a3bb5" defer></script>
+<script src="files/word-equation-to-latex/read-equation.js?v=ca1a8a3bb5" defer></script>
+<script src="files/word-equation-to-latex/read-docx.js?v=ca1a8a3bb5" defer></script>
+<script src="files/word-equation-to-latex/write-markdown.js?v=ca1a8a3bb5" defer></script>
+<script src="files/word-equation-to-latex/convert-word.js?v=ca1a8a3bb5" defer></script>
+</body>
+</html>
