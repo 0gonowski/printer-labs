@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=dc63222adf">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Claude-Chat exportieren: als PDF oder Word, einzeln oder alle</title>
+<meta name="description" content="Einen Claude-Chat als PDF speichern, einzelne Antworten mit Formeln nach Word bringen, den ganzen Chatverlauf herunterladen oder einen kompletten Chat exportieren.">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/claude-chat-exportieren.html">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/export-claude-to-word.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/exportar-chat-claude.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/export-claude-to-word.html">
+<style>
+/* Short code such as $$x$$ stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+/* The comparison fits a phone's width, down to 320 px, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 374px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 9px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/claude-chat-exportieren.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/claude-chat-exportieren.html">
+<meta property="og:title" content="Claude-Chat exportieren: als PDF oder Word, einzeln oder alle">
+<meta property="og:description" content="Einen Claude-Chat als PDF speichern, einzelne Antworten mit Formeln nach Word bringen, den ganzen Chatverlauf herunterladen oder einen kompletten Chat exportieren.">
+<meta property="og:image" content="https://tabfinch.com/img/og/claude-chat-exportieren.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eine mit DocShift nach Word exportierte Claude-Antwort: Die Formel für die Größe einer Stichprobe ist eine bearbeitbare Word-Formel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/claude-chat-exportieren.png">
+<meta name="twitter:image:alt" content="Eine mit DocShift nach Word exportierte Claude-Antwort: Die Formel für die Größe einer Stichprobe ist eine bearbeitbare Word-Formel.">
+<meta property="og:locale" content="de_DE">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich einen einzelnen Claude-Chat exportieren?","acceptedAnswer":{"@type":"Answer","text":"Ja, aber nicht über „Daten exportieren“: Dort kommen alle Chats zusammen als Datendateien. Einen einzelnen Chat druckst du als PDF oder speicherst ihn mit einer Erweiterung wie DocShift als Word-Datei, PDF oder Markdown."}},{"@type":"Question","name":"Wie exportiere ich einen Chat aus Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Tippe /export und wähle, ob du die Unterhaltung in die Zwischenablage kopieren oder als Datei speichern willst. Mit /export notizen.txt landet sie direkt in dieser Datei; neuere Versionen lehnen einen Dateinamen ab, den es schon gibt. Du bekommst reinen Text. So steht es in der Dokumentation von Claude Code. Die Wege auf dieser Seite gelten für Chats auf claude.ai."}},{"@type":"Question","name":"Kann ich Claude-Chats am Handy exportieren?","acceptedAnswer":{"@type":"Answer","text":"Den Chatverlauf nicht: Laut Anthropic startest du diesen Export nur auf claude.ai oder in Claude Desktop. Auch DocShift läuft nur am Computer. In der App kannst du dir aber von Claude eine Word- oder PDF-Datei erstellen lassen (Weg 3). Für alles andere öffne den Chat am Computer mit demselben Konto."}},{"@type":"Question","name":"Reicht es, den Chat über einen Link zu teilen?","acceptedAnswer":{"@type":"Answer","text":"Zum Zeigen ja, zum Aufbewahren nicht. „Teilen“ erstellt laut Anthropic eine Momentaufnahme, die jeder mit dem Link öffnen kann, auch ohne Konto. Angehängte Dateien fehlen darin. Behandle den Link wie eine öffentliche Seite. In Team- und Enterprise-Plänen gibt es keine öffentlichen Links."}},{"@type":"Question","name":"Schickt DocShift meinen Chat an einen Server?","acceptedAnswer":{"@type":"Answer","text":"Nein. DocShift liest den geöffneten Chat, erstellt die Datei in deinem Browser und speichert sie auf deinem Computer. Es gibt kein Konto bei uns und keine Nutzungsanalyse."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Erweiterungen","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Anleitung","item":"https://tabfinch.com/claude-chat-exportieren.html"}]},{"@type":"Article","headline":"Claude-Chat exportieren: als PDF oder Word-Datei, einzeln oder alle auf einmal","description":"Einen Claude-Chat als PDF speichern, einzelne Antworten mit Formeln nach Word bringen, den ganzen Chatverlauf herunterladen oder einen kompletten Chat exportieren.","image":["https://tabfinch.com/img/og/claude-chat-exportieren.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/claude-chat-exportieren.html","inLanguage":"de"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/claude-chat-exportieren.html" data-share-title="DocShift" data-share-text="DocShift am Computer installieren" href="mailto:?subject=DocShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fclaude-chat-exportieren.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Erweiterungen</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Anleitung</li></ol>
+
+<h1>Claude-Chat exportieren: als PDF oder Word-Datei, einzeln oder alle auf einmal</h1>
+<p class="lead">Ohne Installation speicherst du einen Claude-Chat mit <strong>Strg+P</strong> als PDF. Eine einzelne Antwort kopierst du und wandelst sie in eine Word-Datei um. Den kompletten Chat in einer Word-Datei liefert eine Browser-Erweiterung wie DocShift; einen eigenen Button dafür beschreibt Anthropic in seiner Hilfe nicht. Für den ganzen Chatverlauf schickt dir Claude einen Download-Link per E&#8209;Mail, allerdings zu Rohdaten und nicht zu lesbaren Dokumenten. In Claude Code exportierst du mit dem Befehl <code>/export</code>.</p>
+<p class="muted">Aktualisiert am 23. Dezember 2026. Von Tabfinch, dem Entwickler von DocShift (Weg 5). Die Schritte in Claude stammen aus der deutschen Hilfe von Anthropic, gelesen an diesem Tag. Was wir selbst getestet haben, steht beim jeweiligen Weg.
+<a href="export-claude-to-word.html" hreflang="en" lang="en">In English</a> ·
+<a href="exportar-chat-claude.html" hreflang="es" lang="es">En español</a></p>
+<nav class="toc" aria-label="Auf dieser Seite">
+<p>Auf dieser Seite</p>
+<ul>
+<li><a href="#drucken">1. Den Chat als PDF drucken</a></li>
+<li><a href="#antwort">2. Eine einzelne Antwort in Word</a></li>
+<li><a href="#datei">3. Claude die Datei erstellen lassen</a></li>
+<li><a href="#verlauf">4. Den ganzen Chatverlauf</a></li>
+<li><a href="#docshift">5. Den kompletten Chat in einer Datei</a></li>
+<li><a href="#vergleich">Die Wege im Vergleich</a></li>
+<li><a href="#fragen">Fragen, auch zu Claude Code</a></li>
+</ul>
+</nav>
+
+<h2 id="drucken">1. Claude-Chat als PDF speichern</h2>
+<ol>
+<li>Öffne den Chat auf claude.ai und scrolle ihn einmal ganz durch, damit alles geladen ist.</li>
+<li>Drücke <strong>Strg+P</strong> (am Mac <strong>Cmd+P</strong>) und wähle als Ziel <strong>Als PDF speichern</strong>.</li>
+<li>Vergleiche in der Vorschau die erste und die letzte Nachricht mit dem Chat.</li>
+<li>Ist eine breite Tabelle rechts abgeschnitten, öffne <strong>Weitere Einstellungen</strong>, wähle unter <strong>Skalieren</strong> den Eintrag <strong>Benutzerdefiniert</strong> und gib <strong>70</strong> ein.</li>
+</ol>
+<p>Das Drucken auf claude.ai haben wir nicht selbst getestet. <a href="https://www.freecodecamp.org/news/export-a-claude-conversation-as-pdf-complete-guide/" hreflang="en">Eine englische Anleitung vom Juli 2026</a> nennt drei Schwachstellen: Lange Codeblöcke werden umbrochen oder geteilt, breite Tabellen können abgeschnitten sein, und Artefakte landen nicht immer vollständig im PDF. Speichere ein wichtiges Artefakt deshalb zusätzlich einzeln (Weg 3).</p>
+
+<h2 id="antwort">2. Eine einzelne Claude-Antwort nach Word bringen</h2>
+<ol>
+<li>Klicke unter der Antwort auf das Symbol zum Kopieren.</li>
+<li>Füge sie in unseren kostenlosen <a href="markdown-in-word-umwandeln.html">Markdown-zu-Word-Konverter</a> ein. Er läuft im Browser, ohne Installation und ohne Upload.</li>
+<li>Lade das Word-Dokument herunter.</li>
+</ol>
+<p>Der Umweg lohnt sich bei Formeln und Tabellen. In <a href="https://clarishot.ai/guides/copy-chatgpt-to-word/" hreflang="en">einem Test vom Oktober 2026</a> wurden Claude-Antworten direkt in Word für Mac eingefügt: Fettdruck, Links und Code blieben erhalten, die Formeln kamen aber nur als Text an, und die Tabelle hatte keine Rahmen. Besteht die Antwort nur aus Text, füge sie mit <strong>Strg+V</strong> direkt in Word ein.</p>
+<p>Unseren Konverter haben wir mit dem Beispielchat aus Weg 5 getestet: Alle 10 Formeln wurden zu Word-Formeln, die du bearbeiten kannst, und die Tabelle zu einer Word-Tabelle.</p>
+<p>Im Eingabefeld des Konverters solltest du Zeichen wie <code>**</code> oder <code>##</code> sehen. Fehlen sie, schreib Claude: „Gib mir die letzte Antwort als Markdown in einem Codeblock“, und kopiere den Block.</p>
+
+<h2 id="datei">3. Claude eine PDF- oder Word-Datei erstellen lassen</h2>
+<p>Schreib zum Beispiel: „Übertrage deine letzten drei Antworten Wort für Wort in eine Word-Datei (.docx), mit den Formeln als Word-Formeln.“ Laut <a href="https://support.claude.com/de/articles/12111783-dateien-mit-claude-erstellen-und-bearbeiten">Anthropic</a> geht das in allen Plänen, auch im kostenlosen, und neben Word auch als PDF. Die Dateierstellung ist normalerweise schon eingeschaltet. Falls nicht, aktiviere unter <strong>Einstellungen → Funktionen</strong> den Schalter <strong>Create and edit files</strong> (oder <strong>Code execution and file creation</strong>). Bei Team und Enterprise entscheidet ein Inhaber der Organisation.</p>
+<p>Claude schreibt den Text dabei neu, vergleiche die Datei also mit dem Chat. Für einen Bericht aus dem Chat passt das gut, für eine genaue Kopie weniger. Außerdem verbraucht das Erstellen von Dateien laut Anthropic mehr von deinem Nutzungslimit als ein normaler Chat.</p>
+<h3>Ein Artefakt als Word-Datei oder PDF speichern</h3>
+<p>Hat Claude das Dokument mit Claude Docs angelegt, klicke auf <strong>Freigeben</strong>, dann auf <strong>Exportieren</strong>, und wähle Word (.docx), PDF oder Markdown. So steht es in der <a href="https://support.claude.com/de/articles/16923645-erste-schritte-mit-claude-docs">Hilfe zu Claude Docs</a>; eventuell heißen die Buttons bei dir „Share“ und „Export“. Ältere Artefakte, die vor dem 16. September 2026 in einem Chat entstanden sind, kannst du über die Schaltflächen oben im Artefakt-Fenster kopieren oder herunterladen (<a href="https://support.claude.com/de/articles/17153992-was-sind-artefakte-und-wie-verwende-ich-sie">Hilfe zu Artefakten</a>). Selbst getestet haben wir beides nicht.</p>
+
+<h2 id="verlauf">4. Claude-Chatverlauf exportieren: alle Chats auf einmal</h2>
+<ol>
+<li>Öffne claude.ai im Browser oder Claude Desktop. In den Apps für iOS und Android gibt es diesen Export nicht.</li>
+<li>Gehe zu <strong>Einstellungen → Datenschutz</strong> und klicke auf <strong>Daten exportieren</strong>.</li>
+<li>Du bekommst eine E-Mail mit einem Link. Er gilt 24 Stunden und funktioniert eventuell nur einmal. Lade die Datei also gleich herunter, im selben Konto angemeldet.</li>
+<li>Kommt nur eine kleine Datei namens <code>manifest.json</code> an, öffne sie mit einem Texteditor und rufe die Links darin nacheinander auf.</li>
+<li>Entpacke jede ZIP-Datei in einen eigenen Ordner, sonst können sich gleichnamige Dateien überschreiben.</li>
+</ol>
+<p>Das Ergebnis sind <a href="https://www.freecodecamp.org/news/export-a-claude-conversation-as-pdf-complete-guide/" hreflang="en">ZIP-Archive mit JSON-Dateien</a>. Als Sicherung ist das brauchbar, zum Lesen oder Weitergeben eher nicht. Deine hochgeladenen Dateien fehlen, und neuere Artefakte stehen nur als Links darin. Im Team- oder Enterprise-Plan siehst du den Button erst, wenn ein Inhaber den Export für Mitglieder erlaubt hat. Die Schritte stehen in der <a href="https://support.claude.com/de/articles/9450526-exportieren-sie-ihre-claude-daten">Hilfe von Anthropic</a>. Selbst ausprobiert haben wir diesen Export nicht.</p>
+
+<h2 id="docshift">5. Den kompletten Claude-Chat mit DocShift exportieren</h2>
+<p>DocShift ist unsere Erweiterung für Chrome, Edge, Brave und Firefox am Computer. Sie ergänzt claude.ai um einen Button <strong>Exportieren</strong>, ebenso ChatGPT, Gemini und DeepSeek.</p>
+<ol>
+<li>Öffne den Chat und klicke in der Ecke der Seite auf <strong>Exportieren</strong>. War Claude schon offen, als du DocShift installiert hast, lade die Seite vorher neu.</li>
+<li>Wähle <strong>Alles</strong> oder <strong>Nur Antworten</strong>. Für einen einzelnen Teil des Chats entfernst du das Häkchen bei den übrigen Nachrichten.</li>
+<li>Wähle <strong>Word-Dokument (.docx)</strong> oder <strong>PDF (Druckansicht)</strong> und klicke auf <strong>Exportieren</strong>. Die Word-Datei landet im Download-Ordner. Die Druckansicht öffnet sich in einem neuen Tab, dort wählst du <strong>Als PDF speichern</strong>.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/claude-chat-exportieren/fenster-handy-half.webp 368w, files/claude-chat-exportieren/fenster-handy.webp 736w" sizes="92vw" width="368" height="242"><img class="ui ui-wide" src="files/claude-chat-exportieren/fenster-half.webp" srcset="files/claude-chat-exportieren/fenster-half.webp 726w, files/claude-chat-exportieren/fenster.webp 1452w" sizes="(max-width: 1000px) 92vw, 608px" width="726" height="566" alt="Das Fenster „Chat exportieren“ von DocShift über einem Claude-Chat zur Stichprobe einer Schulumfrage: vier ausgewählte Nachrichten, das Format Word-Dokument (.docx), die Seitengröße A4 und der Button Exportieren." loading="lazy" decoding="async"></picture><figcaption>Das Fenster von DocShift in der kostenlosen Version.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/claude-chat-exportieren/word-handy-half.webp 368w, files/claude-chat-exportieren/word-handy.webp 736w" sizes="92vw" width="368" height="196"><img class="ui ui-wide" src="files/claude-chat-exportieren/word-half.webp" srcset="files/claude-chat-exportieren/word-half.webp 728w, files/claude-chat-exportieren/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="668" alt="Eine von DocShift erstellte Word-Seite: zwei Formeln zur Stichprobengröße als Word-Formeln, die nächste Frage und eine Tabelle mit vier Fehlerspannen." loading="lazy" decoding="async"></picture><figcaption>Die exportierte Word-Datei. Der Chat ist ein erfundenes Beispiel.</figcaption></figure>
+<p>In der Word-Datei:</p>
+<ul>
+<li>Formeln sind echte Word-Formeln, Tabellen sind Word-Tabellen, und Code behält seine Einrückung.</li>
+<li>Auch ein langer Chat ist vollständig, nicht nur der Teil, den du gerade siehst.</li>
+<li>Zitiert Claude Webseiten, stehen sie nummeriert unter der Antwort. Eingefügte Texte und Textdateien aus deinen Nachrichten stehen am Ende des Dokuments.</li>
+<li>Claudes Gedankengang bleibt weg, außer du setzt das Häkchen bei „Gedankengang des Modells einbeziehen“.</li>
+<li>Artefakte aus der Zeit vor dem 16. September 2026 und Dateien, die Claude im Chat geschrieben hat, stehen dort, wo sie entstanden sind. Die neueren Artefakte haben wir noch nicht getestet: Fehlt eines in der Datei, exportiere es direkt (Weg 3).</li>
+</ul>
+<p>Die Datei entsteht in deinem Browser, hochgeladen wird nichts. DocShift liest den Chat mit deiner eigenen Anmeldung bei Claude.</p>
+<p>Fünf Exporte pro Woche nach Word oder PDF sind kostenlos, jeden Montag beginnt die Zählung neu. Markdown, Webseite und Text haben kein Limit. Pro kostet 3,99 $ im Monat oder einmalig 19,99 $. Damit exportierst du unbegrenzt und bestimmst Schriftart, Seitenränder, Kopf- und Fußzeile selbst.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift zu Firefox hinzufügen</span></a><p class="touch-note">Erweiterungen installierst du am Computer, in Chrome, Edge, Brave oder Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/claude-chat-exportieren.html" data-share-title="DocShift" data-share-text="DocShift am Computer installieren" href="mailto:?subject=DocShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fclaude-chat-exportieren.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div><span class="muted">5 Word- oder PDF-Exporte pro Woche kostenlos, ohne Konto bei uns</span></div>
+
+<h2 id="vergleich">Die Wege im Vergleich</h2>
+<table>
+<thead><tr><th scope="col">Weg</th><th scope="col">Ergebnis</th><th scope="col">Formeln</th><th scope="col">Kosten</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Drucken</th><td>Der Chat als PDF</td><td>Nicht getestet</td><td>Keine</td></tr>
+<tr><th scope="row">2. Kopieren</th><td>Eine Antwort in Word</td><td>Word-Formeln über den Konverter</td><td>Keine</td></tr>
+<tr><th scope="row">3. Datei</th><td>Ein neu geschriebener Text</td><td>Nicht getestet</td><td>Dein Claude-Limit</td></tr>
+<tr><th scope="row">4. Verlauf</th><td>Alle Chats als JSON</td><td>Nicht getestet</td><td>Keine</td></tr>
+<tr><th scope="row">5. DocShift</th><td>Der Chat als Word-Datei oder PDF</td><td>Word-Formeln</td><td>5 pro Woche gratis</td></tr>
+</tbody>
+</table>
+
+<section>
+<h2 id="fragen">Fragen</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Kann ich einen einzelnen Claude-Chat exportieren?</summary>
+<div class="answer"><p>Ja, aber nicht über „Daten exportieren“: Dort kommen alle Chats zusammen als Datendateien. Einen einzelnen Chat druckst du als PDF oder speicherst ihn mit einer Erweiterung wie DocShift als Word-Datei, PDF oder Markdown.</p></div>
+</details>
+<details>
+<summary>Wie exportiere ich einen Chat aus Claude Code?</summary>
+<div class="answer"><p>Tippe <code>/export</code> und wähle, ob du die Unterhaltung in die Zwischenablage kopieren oder als Datei speichern willst. Mit <code>/export notizen.txt</code> landet sie direkt in dieser Datei; neuere Versionen lehnen einen Dateinamen ab, den es schon gibt. Du bekommst reinen Text. So steht es in der <a href="https://code.claude.com/docs/de/commands">Dokumentation von Claude Code</a>. Die Wege auf dieser Seite gelten für Chats auf claude.ai.</p></div>
+</details>
+<details>
+<summary>Kann ich Claude-Chats am Handy exportieren?</summary>
+<div class="answer"><p>Den Chatverlauf nicht: Laut Anthropic startest du diesen Export nur auf claude.ai oder in Claude Desktop. Auch DocShift läuft nur am Computer. In der App kannst du dir aber von Claude eine Word- oder PDF-Datei erstellen lassen (Weg 3). Für alles andere öffne den Chat am Computer mit demselben Konto.</p></div>
+</details>
+<details>
+<summary>Reicht es, den Chat über einen Link zu teilen?</summary>
+<div class="answer"><p>Zum Zeigen ja, zum Aufbewahren nicht. „Teilen“ erstellt laut Anthropic eine Momentaufnahme, die jeder mit dem Link öffnen kann, auch ohne Konto. Angehängte Dateien fehlen darin. Behandle den Link wie eine öffentliche Seite. In Team- und Enterprise-Plänen gibt es keine öffentlichen Links.</p></div>
+</details>
+<details>
+<summary>Schickt DocShift meinen Chat an einen Server?</summary>
+<div class="answer"><p>Nein. DocShift liest den geöffneten Chat, erstellt die Datei in deinem Browser und speichert sie auf deinem Computer. Es gibt kein Konto bei uns und keine Nutzungsanalyse.</p></div>
+</details>
+</div>
+</section>
+
+<p>Mehr dazu: <a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren als PDF oder Word</a> · <a href="gemini-chat-exportieren.html">Gemini-Chat exportieren</a> · <a href="latex-in-word-umwandeln.html">LaTeX in Word umwandeln</a>.</p>
+
+<p class="meta">DocShift ist unabhängige Software und steht in keiner Verbindung zu Anthropic oder Microsoft.</p>
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>Exportiert Chats aus ChatGPT, Gemini, Claude und DeepSeek nach Word, mit Formeln, die du bearbeiten kannst.</p>
+    <p class="touch-note">Erweiterungen installierst du am Computer, in Chrome, Edge, Brave oder Firefox.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Chrome hinzufügen</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Edge hinzufügen</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=claude-chat-exportieren"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Zu Firefox hinzufügen</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/claude-chat-exportieren.html" data-share-title="DocShift" data-share-text="DocShift am Computer installieren" href="mailto:?subject=DocShift%20am%20Computer%20installieren&amp;body=https%3A%2F%2Ftabfinch.com%2Fclaude-chat-exportieren.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Link an mich senden</span></a></div>
+    <p>Kostenlos: 5 Word- oder PDF-Exporte pro Woche, Markdown ohne Limit. <a class="arrow-link" href="docshift.html" hreflang="en">Mehr über DocShift (auf Englisch)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

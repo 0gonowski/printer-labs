@@ -11,14 +11,18 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
-<title>Export a Claude chat to Word, with equations and artifacts</title>
-<meta name="description" content="Claude has no Word export, and copying can lose equations, artifacts and sources. Four ways to get a chat into a .docx, and a one-click export that keeps them.">
+<title>Export a Claude chat to Word or PDF, with its equations</title>
+<meta name="description" content="Claude’s help describes no button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/export-claude-to-word.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/claude-chat-exportieren.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/exportar-chat-claude.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/export-claude-to-word.html">
 <link rel="canonical" href="https://tabfinch.com/export-claude-to-word.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/export-claude-to-word.html">
-<meta property="og:title" content="Export a Claude chat to Word, with equations and artifacts">
-<meta property="og:description" content="Claude has no Word export, and copying can lose equations, artifacts and sources. Four ways to get a chat into a .docx, and a one-click export that keeps them.">
+<meta property="og:title" content="Export a Claude chat to Word or PDF, with its equations">
+<meta property="og:description" content="Claude’s help describes no button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.">
 <meta property="og:image" content="https://tabfinch.com/img/og/export-claude-to-word.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,8 +30,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/export-claude-to-word.png">
 <meta name="twitter:image:alt" content="A Claude answer exported to Word by DocShift, with numbered source links and an editable equation.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Claude export a conversation to Word?","acceptedAnswer":{"@type":"Answer","text":"Not with a button. You can copy answers into Word, convert them with pandoc, print the chat to PDF, ask Claude to write a .docx, or use an extension such as DocShift to export the whole chat."}},{"@type":"Question","name":"How do I save a Claude artifact as a Word document?","acceptedAnswer":{"@type":"Answer","text":"Download a document artifact as Markdown and convert it with pandoc, or export the chat with DocShift, which puts each artifact into the Word file where Claude made it."}},{"@type":"Question","name":"Will the equations be editable in Word?","acceptedAnswer":{"@type":"Answer","text":"With pandoc or DocShift, yes: they become Word’s own equations. Copying and pasting is not dependable, because the formulas can arrive as text."}},{"@type":"Question","name":"Can I export a Claude chat to PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print the chat and choose Save as PDF, or pick PDF in DocShift’s export window, which opens a print view with the artifacts and equations in place; choose Save as PDF there."}},{"@type":"Question","name":"What does Claude’s own data export give me?","acceptedAnswer":{"@type":"Answer","text":"A download of all your conversations as data files (JSON). It is a backup, not a document you can read or edit in Word."}},{"@type":"Question","name":"Does DocShift send my chat anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It reads the chat in your browser with your own session, builds the file there and saves it to your computer. Nothing is uploaded."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/export-claude-to-word.html"}]},{"@type":"Article","headline":"How to export a Claude chat to Word, with equations and artifacts","description":"Claude has no Word export, and copying can lose equations, artifacts and sources. Four ways to get a chat into a .docx, and a one-click export that keeps them.","image":["https://tabfinch.com/img/og/export-claude-to-word.png"],"datePublished":"2026-12-03","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/export-claude-to-word.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Claude export a conversation to Word?","acceptedAnswer":{"@type":"Answer","text":"Not with a button. You can copy answers into Word, convert them with pandoc, print the chat to PDF, ask Claude to write a .docx, or use an extension such as DocShift to export the whole chat."}},{"@type":"Question","name":"How do I save a Claude artifact as a Word document?","acceptedAnswer":{"@type":"Answer","text":"If you made it with Claude Docs, click Share, then Export, and choose Word (.docx). An artifact from a chat before 16 September 2026 has controls at the top of its panel to copy or download it; convert the Markdown with pandoc, or export the chat with DocShift, which puts such an artifact into the Word file where Claude made it."}},{"@type":"Question","name":"Will the equations be editable in Word?","acceptedAnswer":{"@type":"Answer","text":"With pandoc or DocShift, yes: they become Word’s own equations. Copying and pasting is not dependable, because the formulas can arrive as text."}},{"@type":"Question","name":"Can I export a Claude chat to PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print the chat and choose Save as PDF, or pick PDF in DocShift’s export window, which opens a print view with the equations in place; choose Save as PDF there. Artifacts from before 16 September 2026 are included too; we have not tested newer ones."}},{"@type":"Question","name":"What does Claude’s own data export give me?","acceptedAnswer":{"@type":"Answer","text":"All your conversations at once, in a ZIP of data files (JSON). It is a backup, not a document you can read or edit in Word, and it lists newer artifacts only as links. Choose Settings → Privacy → Export data on the web or in the desktop app; Claude e-mails you a link that expires after 24 hours and may work only once. If you get several ZIP files, unzip each into its own folder, because files with the same name can overwrite each other. On a Team or Enterprise plan the button appears only if an owner has allowed it."}},{"@type":"Question","name":"How do I export a Claude Code conversation?","acceptedAnswer":{"@type":"Answer","text":"Claude Code has a command for it: type /export and choose whether to copy the conversation or save it to a file, or type /export notes.txt to write straight to that file. You get plain text. The methods on this page are for chats on claude.ai."}},{"@type":"Question","name":"Does DocShift send my chat anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It reads the chat in your browser with your own session, builds the file there and saves it to your computer. Nothing is uploaded."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/export-claude-to-word.html"}]},{"@type":"Article","headline":"How to export a Claude chat to Word or PDF, with its equations","description":"Claude’s help describes no button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.","image":["https://tabfinch.com/img/og/export-claude-to-word.png"],"datePublished":"2026-12-03","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/export-claude-to-word.html"}]}</script>
 </head>
 <body data-product="docshift">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,9 +50,9 @@
 <article class="prose">
 <ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Guide</li></ol>
 
-<h1>How to export a Claude chat to Word, with equations and artifacts</h1>
-<p class="lead">Claude has no button that saves a conversation as a Word document. You can copy answers, convert them, print the page or ask Claude to write a file, and each way loses something: copied equations can arrive as plain text, artifacts stay behind as cards, web sources drop out. Here is what each method keeps, and a one-click export for whole chats.</p>
-<p class="muted">Updated 23 December 2026. By Tabfinch, the maker of DocShift (method 5).</p>
+<h1>How to export a Claude chat to Word or PDF, with its equations</h1>
+<p class="lead">Claude’s help describes no button that saves a whole conversation as a Word document or a PDF. You can copy answers, convert them, print the page or ask Claude to write a file, and each way loses something: copied equations can arrive as plain text, artifacts stay behind, web sources drop out. Here is what each method keeps, and a one-click export for whole chats.</p>
+<p class="muted">Updated 23 December 2026. By Tabfinch, the maker of DocShift (method 5). Claude’s menu names come from <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic’s help</a>, read that day. <a href="claude-chat-exportieren.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="exportar-chat-claude.html" hreflang="es" lang="es">En español</a></p>
 
 <h2>What gets lost, and why</h2>
 <p>Claude writes its answers in Markdown, writes math in LaTeX and draws it on the page, keeps artifacts (documents, code, charts) in a panel beside the chat, and marks web sources with small citation buttons. Word needs its own formatting, its own equation format (OMML) and the artifacts’ content in the document itself. Every method below is a different way of bridging that gap.</p>
@@ -58,33 +62,35 @@
 <li>Click <strong>Copy</strong> under the answer.</li>
 <li>Paste it into Word.</li>
 </ol>
-<p>Headings, lists and bold text usually come across. Do not count on the equations: in <a href="https://clarishot.ai/guides/copy-chatgpt-to-word/">a test published in October 2026</a>, with Word for Mac, Claude’s formulas arrived as text and the table had no borders. Artifacts are not part of the answer text, so open each one and copy it separately.</p>
+<p>Headings, lists and bold text usually come across. Do not count on the equations: in <a href="https://clarishot.ai/guides/copy-chatgpt-to-word/">a test published in October 2026</a>, with Word for Mac, Claude’s formulas arrived as text and the table had no borders. Artifacts are not part of the answer text, so save each one separately (method 4 says how).</p>
 
 <h2>2. Convert the Markdown with pandoc</h2>
 <p>Pandoc is a free, open-source converter that turns Markdown with LaTeX math into a .docx with real Word equations.</p>
 <ol>
 <li>Click <strong>Copy</strong> under the answer, paste it into a plain text editor and save it as <code>answer.md</code>. You should see Markdown signs such as <code>**</code> or <code>##</code>. If you do not, ask Claude to repeat the answer as Markdown inside a code block and copy that.</li>
-<li>For a document artifact, use the artifact’s download option instead, which saves it as a Markdown file.</li>
+<li>For a document that Claude made as an artifact, copy or download the artifact instead, or export it straight to Word (method 4).</li>
 <li>Run:</li>
 </ol>
 <pre>pandoc -f markdown+tex_math_single_backslash answer.md -o answer.docx</pre>
 <p>Pandoc reads <code>$…$</code> and <code>$$…$$</code> as math on its own; the option adds <code>\( \)</code> and <code>\[ \]</code>. The result has editable equations, real tables and Word’s heading styles. It takes a terminal, works one answer or artifact at a time, and the citations lose their list of sources. For one answer without a terminal, paste the Markdown into our free <a href="latex-to-word-equation-converter.html">Markdown and LaTeX to Word converter</a>.</p>
 
 <h2>3. Print the chat to PDF</h2>
-<p>Press <strong>Ctrl+P</strong> (<strong>Cmd+P</strong> on a Mac) on the chat and choose <strong>Save as PDF</strong>. You get the whole conversation in one file, looking much as it does on screen, but artifacts appear only as the cards that open them, not their content. Word can open a PDF and convert it to an editable document, but the result needs cleaning up, and equations do not become Word equations.</p>
+<p>Press <strong>Ctrl+P</strong> (<strong>Cmd+P</strong> on a Mac) on the chat and choose <strong>Save as PDF</strong>. Scroll through the whole chat first so that everything loads. In the preview, compare the first and the last message with the chat. If a wide table is cut on the right, open <strong>More settings</strong>, set <strong>Scale</strong> to <strong>Custom</strong> and type <strong>70</strong>. <a href="https://www.freecodecamp.org/news/export-a-claude-conversation-as-pdf-complete-guide/">A guide from July 2026</a> warns that code blocks can be split between pages, wide tables cut off and artifacts left incomplete. We have not tested printing on claude.ai ourselves. Word can open a PDF and convert it to an editable document, but the result needs cleaning up, and equations do not become Word equations.</p>
 
 <h2>4. Ask Claude to write the .docx</h2>
-<p>When file creation is turned on in your Claude settings, Claude can write a Word file itself: ask it to put an answer or a summary of the chat into a .docx, then download the file. This suits a report built from the chat rather than a record of it: Claude writes the document anew, so the text may differ from the conversation, and the request uses your Claude usage like any other message.</p>
+<p>Claude can write a Word file or a PDF itself: ask it to put an answer or a summary of the chat into a .docx, then download the file. <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">File creation</a> is on by default; if Claude says it cannot make files, turn on <strong>Create and edit files</strong> (or <strong>Code execution and file creation</strong>) under <strong>Settings → Capabilities</strong>. This suits a report built from the chat rather than a record of it: Claude writes the document anew, so the text may differ from the conversation, and, according to Anthropic, creating files uses more of your limit than a normal chat.</p>
+<h3>If the document is already an artifact</h3>
+<p>A document made with Claude Docs has its own export: click <strong>Share</strong>, then <strong>Export</strong>, and choose Word (.docx), PDF or Markdown. An artifact made in a chat before 16 September 2026 works differently: the controls at the top of its panel copy or download it. These steps come from Anthropic’s help on <a href="https://support.claude.com/en/articles/16923645-get-started-with-claude-docs">Claude Docs</a> and on <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">artifacts</a>; we have not tried them.</p>
 
 <h2>The methods side by side</h2>
 <table>
 <thead><tr><th>Method</th><th>Equations</th><th>Artifacts</th><th>Whole chat</th><th>Cost</th></tr></thead>
 <tbody>
 <tr><td>Copy and paste</td><td>Can arrive as text</td><td>Copy each by hand</td><td>Answer by answer</td><td>Free</td></tr>
-<tr><td>Pandoc</td><td>Word equations</td><td>Download and convert each</td><td>One answer at a time</td><td>Free, needs a terminal</td></tr>
-<tr><td>Print to PDF</td><td>As on screen, in a PDF</td><td>Cards only</td><td>Yes, as a PDF</td><td>Free</td></tr>
+<tr><td>Pandoc</td><td>Word equations</td><td>Copy or download each</td><td>One answer at a time</td><td>Free, needs a terminal</td></tr>
+<tr><td>Print to PDF</td><td>As on screen, in a PDF</td><td>Can be incomplete</td><td>Yes, as a PDF</td><td>Free</td></tr>
 <tr><td>Claude writes a .docx</td><td>Depends on the file Claude writes</td><td>If you ask</td><td>Rewritten by Claude</td><td>Your Claude usage</td></tr>
-<tr><td>DocShift</td><td>Word equations</td><td>In place, automatically</td><td>Yes, or the messages you tick</td><td>5 Word or PDF exports a week free</td></tr>
+<tr><td>DocShift</td><td>Word equations</td><td>In place, from before 16 September 2026</td><td>Yes, or the messages you tick</td><td>5 Word or PDF exports a week free</td></tr>
 </tbody>
 </table>
 
@@ -100,7 +106,8 @@
 <p>In the Word file:</p>
 <ul>
 <li>formulas become native Word equations you can click and edit;</li>
-<li>each artifact or file Claude wrote sits where it was made, as it stood at the end of that answer: documents as formatted text, SVG pictures and charts as images, code (including HTML and React artifacts) as code;</li>
+<li>artifacts made in a chat before 16 September 2026, and files Claude wrote in the chat, sit where they were made: documents as formatted text, SVG pictures and charts as images, code (including HTML and React artifacts) as code;</li>
+<li>newer artifacts work differently, and we have not tested them: if one is missing, export it from the artifact itself (method 4);</li>
 <li>web search citations become linked [n] marks, with a numbered list of the sources under the answer;</li>
 <li>tables are Word tables, and pictures you attached to your prompts stay in;</li>
 <li>pasted text and text files you attached go in full at the end of the document;</li>
@@ -119,7 +126,7 @@
 </details>
 <details>
 <summary>How do I save a Claude artifact as a Word document?</summary>
-<div class="answer"><p>Download a document artifact as Markdown and convert it with pandoc, or export the chat with DocShift, which puts each artifact into the Word file where Claude made it.</p></div>
+<div class="answer"><p>If you made it with Claude Docs, click Share, then Export, and choose Word (.docx). An artifact from a chat before 16 September 2026 has controls at the top of its panel to copy or download it; convert the Markdown with pandoc, or export the chat with DocShift, which puts such an artifact into the Word file where Claude made it.</p></div>
 </details>
 <details>
 <summary>Will the equations be editable in Word?</summary>
@@ -127,11 +134,15 @@
 </details>
 <details>
 <summary>Can I export a Claude chat to PDF?</summary>
-<div class="answer"><p>Yes. Print the chat and choose Save as PDF, or pick PDF in DocShift’s export window, which opens a print view with the artifacts and equations in place; choose Save as PDF there.</p></div>
+<div class="answer"><p>Yes. Print the chat and choose Save as PDF, or pick PDF in DocShift’s export window, which opens a print view with the equations in place; choose Save as PDF there. Artifacts from before 16 September 2026 are included too; we have not tested newer ones.</p></div>
 </details>
 <details>
 <summary>What does Claude’s own data export give me?</summary>
-<div class="answer"><p>A download of all your conversations as data files (JSON). It is a backup, not a document you can read or edit in Word.</p></div>
+<div class="answer"><p>All your conversations at once, in a ZIP of data files (JSON). It is a backup, not a document you can read or edit in Word, and it lists newer artifacts only as links. Choose Settings → Privacy → Export data on the web or in the desktop app; Claude e-mails you a link that expires after 24 hours and may work only once. If you get several ZIP files, unzip each into its own folder, because files with the same name can overwrite each other. On a Team or Enterprise plan the button appears only if an owner has allowed it.</p></div>
+</details>
+<details>
+<summary>How do I export a Claude Code conversation?</summary>
+<div class="answer"><p>Claude Code has <a href="https://code.claude.com/docs/en/commands">a command for it</a>: type <code>/export</code> and choose whether to copy the conversation or save it to a file, or type <code>/export notes.txt</code> to write straight to that file. You get plain text. The methods on this page are for chats on claude.ai.</p></div>
 </details>
 <details>
 <summary>Does DocShift send my chat anywhere?</summary>
