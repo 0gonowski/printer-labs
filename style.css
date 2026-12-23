@@ -201,6 +201,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
    are a short scroll away), below 930 px the tabs keep only the first word of their names ("Figma", "Shopify",
    "Desktop") and below 840 px they lose their icons. */
 @media (max-width: 1100px) { .header-cta { display: none; } }
+.header-cta .stores > .touch-note { display: none; }
 @media (max-width: 930px) { .tab-rest { display: none; } }
 @media (max-width: 840px) { .tab-icon { display: none; } }
 /* Phones spread the tabs over the width and shrink "Soon" to the orange dot that marks what is not out yet. */
@@ -695,6 +696,92 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .guide-layout .prose { padding-bottom: 40px; }
   .guide-card { position: static; max-width: 440px; margin: 0 0 80px; }
+}
+
+/* The Ad Library video downloader: the three steps on the left and the box for the code on the right, inside one panel;
+   once the code is read, the panel gives way to the ad's files. The box is drawn with the dashes of the headline's slot
+   on the home page, in the product's colour, because here too something is missing until the visitor puts it in. */
+.calc-page.grab-page { padding-top: clamp(28px, 3.2vw, 42px); }
+.grab-page .calc-head { max-width: none; }
+.grab-page .calc-head h1 { margin-bottom: 14px; font-size: clamp(2rem, 1.45rem + 2.1vw, 2.9rem); }
+.grab-page .calc-head .lead { max-width: 47em; font-size: 1.16rem; line-height: 1.55; }
+.grab { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 32px 56px; margin-top: 32px; }
+.grab[hidden], .found[hidden] { display: none; }
+.grab-steps { display: grid; align-content: start; gap: 22px; margin: 0; padding: 0; counter-reset: step; list-style: none; }
+.grab-steps li { position: relative; padding-left: 52px; counter-increment: step; }
+.grab-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tint); color: var(--accent-text); font-size: 16px; font-weight: 650; }
+.grab-steps h2 { margin: 0 0 4px; font-size: 1.12rem; line-height: 34px; letter-spacing: -.012em; }
+.grab-steps p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.grab-steps p + p { margin-top: 6px; }
+.grab-steps strong { color: var(--ink); font-weight: 560; }
+.keys { white-space: nowrap; }
+kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; background: var(--surface); color: var(--ink); font: 560 .86em/1.6 var(--font); text-align: center; }
+.grab-box { position: relative; display: grid; gap: 14px; padding: 22px 24px 20px; border: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--line-strong)); border-radius: 22px; background: color-mix(in srgb, var(--tint) 55%, var(--surface)); transition: background .15s, border-color .15s; }
+.grab-box.over { border-color: var(--accent); background: var(--tint); }
+.grab-box > label { font-size: 1.12rem; font-weight: 650; letter-spacing: -.012em; }
+.grab-box textarea { display: block; width: 100%; height: 124px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font: 16px/1.5 var(--font); resize: none; }
+.grab-box textarea::placeholder { color: var(--muted); opacity: 1; }
+.grab-box textarea:focus-visible, .mini:focus-visible, .mini:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.grab-file { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.grab-file .mini { position: relative; display: inline-flex; align-items: center; height: 36px; margin-left: 4px; padding: 0 12px; background: var(--surface); font-size: 14px; vertical-align: middle; }
+.grab-in .help { margin-top: 14px; }
+.grab-message { scroll-margin-bottom: 24px; display: grid; justify-items: start; gap: 12px; margin-top: 16px; padding: 16px 20px; border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line)); border-radius: 16px; background: var(--tint); }
+.grab-message p { margin: 0; font-size: 15.5px; line-height: 1.7; }
+.grab-problem { border-color: #dc3d43; background: color-mix(in srgb, #dc3d43 8%, var(--surface)); }
+.mini.mini-main { display: inline-flex; align-items: center; border-color: transparent; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.mini.mini-main:hover { border-color: transparent; background: color-mix(in srgb, var(--accent), #000 14%); }
+.mini[aria-disabled] { cursor: progress; opacity: .78; }
+.grab-message .grab-aside { color: var(--muted); font-size: 14.5px; }
+.grab-phone { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.grab-phone p { margin: 0 0 14px; }
+.found { margin-top: 36px; padding: 26px 28px 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-md); }
+.found-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.found-head h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.65rem); line-height: 1.25; letter-spacing: -.018em; }
+.found-head h2:focus, .got-file:focus, .got-ad:focus { outline: none; }
+.got-ad { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
+.got-ad h3 { margin: 0; font-size: 1.08rem; font-weight: 650; overflow-wrap: anywhere; }
+.got-note { overflow-wrap: anywhere; }
+.got-ad header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.got-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 24px; margin: 18px 0 0; padding: 0; list-style: none; }
+.got-file { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-width: 0; }
+.got-view { position: relative; height: 300px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.got-view :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.got-text { display: grid; align-content: start; justify-items: start; gap: 10px; }
+.got-title { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 0; font-size: 15px; font-weight: 560; }
+.got-size { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.got-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.got-buttons .mini { font-variant-numeric: tabular-nums; }
+.got-open { color: var(--accent-text); font-size: 14.5px; }
+.got-note { margin: 0; padding: 10px 14px; border: 1px solid #dc3d43; border-radius: 12px; background: color-mix(in srgb, #dc3d43 8%, var(--surface)); font-size: 14.5px; line-height: 1.55; }
+.got-saved { border-color: color-mix(in srgb, var(--accent) 34%, var(--line)); background: var(--tint); }
+.got-note[hidden] { display: none; }
+.got-more { margin-top: 20px; }
+/* A single file has the panel to itself: a larger preview in the file's own shape (--shape, width by height; until it is
+   known, the upright one most ads have), with the buttons beside it. */
+.got-one { grid-template-columns: minmax(0, 1fr); }
+.got-one .got-file { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 36px; }
+.got-one .got-view { width: min(480px, 470px * var(--shape, .5625)); height: auto; aspect-ratio: var(--shape, .5625); }
+.got-one .got-text { gap: 14px; }
+.got-one .got-title { font-size: 1.08rem; }
+/* Below, the extension that saves the whole detour: words on the left, an ad with its button on the right. */
+.often { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: start; gap: 40px; }
+.often > .ui { width: 240px; height: auto; margin: 6px 0 0; }
+.often .cta { margin-bottom: 0; }
+.found-more { margin: 20px 0 0; color: var(--muted); font-size: 15px; }
+.found-more a { color: var(--accent-text); }
+@media (max-width: 860px) {
+  .grab { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .grab { gap: 26px; margin-top: 28px; }
+  .grab-steps li { padding-left: 46px; }
+  .grab-box { padding: 18px 18px 16px; border-radius: 18px; }
+  .found { padding: 20px 18px; border-radius: 18px; }
+  .got-files { grid-template-columns: minmax(0, 1fr); }
+  .got-one .got-file { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .got-view { height: 380px; }
+  .got-one .got-view { width: min(100%, 440px * var(--shape, .5625)); }
+  .often { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 /* The delivery date calculator: the settings on the left, as Finch's own settings page groups them, and the answer on
