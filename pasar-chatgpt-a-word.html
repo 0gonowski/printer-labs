@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8e21b55205">
+<link rel="stylesheet" href="style.css?v=cdd96db2ac">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -108,7 +108,7 @@
 <li>Pega la fórmula sin los signos que la rodean: <code>$</code>, <code>\(</code> <code>\)</code> o <code>\[</code> <code>\]</code>.</li>
 <li>Elige <strong>Convertir</strong> y luego <strong>Profesional</strong>, o presiona <strong>Ctrl+=</strong>.</li>
 </ol>
-<p>El resultado es una ecuación de Word que puedes editar. Hay un límite: <a href="https://support.microsoft.com/es-es/word/linear-format-equations-using-unicodemath-and-latex-in-word">según Microsoft</a>, Word no admite <code>\begin{}</code> ni <code>\end{}</code>. Para una matriz, pide el código con <code>\matrix{}</code>.</p>
+<p>El resultado es una ecuación de Word que puedes editar. Hay un límite: Word para Microsoft 365 solo admite <code>\begin{…}</code> <a href="https://learn.microsoft.com/en-us/office/math/latex">desde la versión 2606</a>. En un Word anterior, pide la matriz con <code>\matrix{}</code>.</p>
 
 <h2 id="tabla">2. Una tabla, a mano</h2>
 <p>Copia la respuesta con el botón <strong>Copiar respuesta</strong> y pégala en Word: la tabla suele llegar como tabla de Word. Si llega como párrafos sueltos, pégala otra vez y, en <strong>Opciones de pegado</strong>, elige <strong>Mantener formato de origen</strong>.</p>
@@ -133,6 +133,7 @@
 <pre tabindex="0">pandoc -f markdown+tex_math_single_backslash respuesta.md -o respuesta.docx</pre>
 <p>La opción larga hace que pandoc lea como fórmulas lo que está entre <code>\(</code> <code>\)</code> y <code>\[</code> <code>\]</code>. Las que están entre signos <code>$</code> las reconoce siempre.</p>
 <p>El botón <strong>Copiar respuesta</strong> no sirve para este método: en nuestra prueba, el texto sin formato que copia no tenía signos de Markdown ni marcas alrededor de las fórmulas. ChatGPT escribe la respuesta de nuevo, así que compárala con la original. En un chat largo hay que repetirlo con cada respuesta.</p>
+<p>Si prefieres no usar la terminal, nuestro <a href="latex-a-word.html">convertidor gratuito de LaTeX a Word</a> hace esa conversión en el navegador: pega la respuesta y descarga el documento.</p>
 
 <h2 id="chat">4. El chat completo, con la extensión DocShift</h2>
 <p>DocShift agrega un botón <strong>Exportar</strong> a las páginas de ChatGPT, Gemini, Claude y DeepSeek en la computadora.</p>

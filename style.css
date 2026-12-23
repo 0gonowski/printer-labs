@@ -895,6 +895,65 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 #copied { color: var(--accent-text); font-size: 14px; font-weight: 560; }
 #code { max-height: 420px; margin: 0; padding: 16px 20px; overflow: auto; background: var(--surface-2); font: 13px/1.6 var(--mono); white-space: pre; tab-size: 2; }
 #code:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* The Word converter: the pasted text on the left, on the right the page it will become, which stands on white in both
+   themes, as in Word. Both boxes share one height, so neither pushes the other away while a long answer is read. */
+.conv-page { padding-top: clamp(32px, 3.6vw, 48px); }
+.conv-page .calc-head { max-width: 62em; }
+.conv-page h1 { margin-bottom: 14px; font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.6rem); }
+.conv-page .lead { font-size: 1.12rem; }
+.conv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin-top: 24px; }
+.conv > section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.conv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 52px; }
+.conv-bar > :first-child { flex: 1; margin: 0; }
+#conv-status { font-size: 15px; font-weight: 560; line-height: 1.4; }
+.conv :is(#answer, #preview) { box-sizing: border-box; height: clamp(300px, calc(100vh - 480px), 620px); margin: 0; border: 1px solid var(--line-strong); border-radius: 16px; }
+#answer { display: block; width: 100%; padding: 16px 20px; resize: vertical; background: var(--surface); color: var(--ink); font: 14px/1.6 var(--mono); }
+#answer::placeholder { color: var(--muted); opacity: 1; }
+.conv :is(#answer, #preview, .mini):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.conv .help { margin: 0; }
+#save[aria-busy="true"] { cursor: progress; }
+#conv-done { padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line)); border-radius: 12px; background: var(--tint); font-size: 15px; line-height: 1.5; }
+#conv-done:empty { display: none; }
+#conv-done p { margin: 0; overflow-wrap: anywhere; }
+#conv-done p + p { margin-top: 4px; }
+#conv-done a { color: var(--accent-text); }
+#conv-notes ul { display: grid; gap: 8px; margin: 0; padding: 0; font-size: 15px; line-height: 1.5; list-style: none; }
+#conv-notes:empty { display: none; }
+#conv-notes li { padding-left: 14px; border-left: 3px solid var(--line-strong); overflow-wrap: anywhere; }
+#conv-notes .bad, #conv-done:has(.bad) { border-color: #dc3d43; }
+#conv-done:has(.bad) { background: color-mix(in srgb, #dc3d43 8%, var(--surface)); }
+#conv-notes code { font: .9em var(--mono); }
+#preview { padding: 24px 28px; overflow: auto; background: #fff; color: #17181b; font-size: 15px; line-height: 1.6; overflow-wrap: break-word; }
+#preview .conv-empty { max-width: 30em; color: #5c6068; }
+#preview :is(h1, h2, h3, h4, h5, h6) { margin: 1.3em 0 .5em; font-size: 1.05rem; font-weight: 650; line-height: 1.3; }
+#preview h1 { font-size: 1.4rem; }
+#preview h2 { font-size: 1.25rem; }
+#preview > :first-child { margin-top: 0; }
+#preview :is(p, ul, ol, pre, blockquote, .conv-table) { margin: 0 0 .8em; }
+#preview :is(ul, ol) { padding-left: 1.6em; }
+#preview li[data-task] { list-style: none; }
+#preview pre { padding: 12px 14px; overflow-x: auto; border-radius: 8px; background: #f3f3f1; font: 13px/1.55 var(--mono); }
+#preview :not(pre) > code { font: .9em var(--mono); }
+#preview .kept { padding: 1px 4px; border-radius: 4px; background: #fdeaea; color: #991b1b; overflow-wrap: anywhere; }
+#preview blockquote { padding-left: 14px; border-left: 3px solid #d5d0c6; }
+#preview a { color: #0f766e; }
+#preview .conv-table { overflow-x: auto; }
+#preview table { border-collapse: collapse; }
+#preview :is(th, td) { padding: 6px 12px; border: 1px solid #bbb; text-align: left; vertical-align: top; }
+#preview math { font-size: 1.12em; }
+#preview math[display="block"] { max-width: 100%; margin: .6em 0; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
+/* Temml, which draws the formulas, marks the sides of aligned equations with these classes. */
+#preview mtd.tml-right { text-align: right; text-align: -webkit-right; }
+#preview mtd.tml-left { text-align: left; text-align: -webkit-left; }
+#preview .conv-more { padding-top: 12px; border-top: 1px solid #d5d0c6; color: #5c6068; }
+@media (max-width: 860px) {
+  .conv { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .conv #answer { height: 240px; font-size: 16px; }
+  .conv #preview { height: auto; min-height: 120px; max-height: 70vh; padding: 20px; }
+  .conv-out .conv-bar { flex-direction: column-reverse; align-items: stretch; }
+}
+@media (max-width: 350px) { .conv-in .conv-bar > label { flex-basis: 100%; } }
+.calc-prose section + p { margin-top: 28px; }
 .calc-prose { max-width: 40em; padding-top: clamp(56px, 7vw, 96px); }
 /* One column: the answer first, then the settings, then the days, so the answer is the first thing on a phone and the
    long list of days doesn't come between it and the settings. */

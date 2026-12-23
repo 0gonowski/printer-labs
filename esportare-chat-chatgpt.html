@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8e21b55205">
+<link rel="stylesheet" href="style.css?v=cdd96db2ac">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -123,7 +123,7 @@
 <li>In Word fai clic su <strong>Inserisci → Equazione</strong>. Nella scheda <strong>Equazione</strong> scegli <strong>LaTeX</strong>.</li>
 <li>Incolla il codice e scegli <strong>Converti → Professionale</strong>. Se è racchiuso tra due <code>$</code>, toglili.</li>
 </ol>
-<p>Il codice che contiene <code>\begin{…}</code>, frequente nelle matrici e nei sistemi di equazioni, non funziona: <a href="https://support.microsoft.com/it-it/word/linear-format-equations-using-unicodemath-and-latex-in-word">Word non accetta questa sintassi</a>. Per una matrice scrivi <code>\matrix{a &amp; b \\ c &amp; d}</code>.</p>
+<p>Il codice che contiene <code>\begin{…}</code>, frequente nelle matrici e nei sistemi di equazioni, funziona solo <a href="https://learn.microsoft.com/en-us/office/math/latex">dalla versione 2606 di Word per Microsoft 365</a>. In un Word meno recente scrivi una matrice così: <code>\matrix{a &amp; b \\ c &amp; d}</code>.</p>
 <p>Una tabella copiata con <strong>Copia risposta</strong> dovrebbe arrivare in Word come tabella. Se invece vedi righe di testo con barre verticali, selezionale e fai clic su <strong>Inserisci → Tabella → Converti il testo in tabella</strong>. In <strong>Separa il testo in corrispondenza di</strong> indica <code>|</code>, poi elimina la riga di trattini e le eventuali colonne vuote.</p>
 
 <h2 id="link">3. Condividere la chat con un link</h2>

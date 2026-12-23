@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8e21b55205">
+<link rel="stylesheet" href="style.css?v=cdd96db2ac">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -81,7 +81,7 @@
 <li>Paste the formula without the surrounding <code>$</code>, <code>\(</code> or <code>\[</code> delimiters.</li>
 <li>Choose <strong>Convert</strong>, then <strong>Professional</strong>.</li>
 </ol>
-<p>Free and built in, but slow for an answer with many formulas. Code with <code>\begin{…}</code>, common in matrices and systems of equations, does not work: <a href="https://support.microsoft.com/en-us/word/linear-format-equations-using-unicodemath-and-latex-in-word">Word does not support it</a>. For a matrix, write <code>\matrix{a &amp; b \\ c &amp; d}</code>.</p>
+<p>Free and built in, but slow for an answer with many formulas. Code with <code>\begin{…}</code>, common in matrices and systems of equations, needs <a href="https://learn.microsoft.com/en-us/office/math/latex">version 2606 of Word for Microsoft 365 or later</a>. In an older Word, write a matrix as <code>\matrix{a &amp; b \\ c &amp; d}</code>.</p>
 
 <h2>2. A whole answer, with pandoc</h2>
 <p>Pandoc is a free converter that needs the answer as Markdown. ChatGPT’s Copy button no longer gives you that: in our test, its plain-text copy had no heading marks and no signs around the formulas, so pandoc cannot tell where a formula starts. Get the Markdown this way:</p>
@@ -91,7 +91,7 @@
 <li>Run:</li>
 </ol>
 <pre>pandoc -f markdown+tex_math_single_backslash answer.md -o answer.docx</pre>
-<p>Pandoc reads formulas between dollar signs on its own. The option adds <code>\( \)</code> and <code>\[ \]</code>, so the .docx gets real Word equations either way. It needs pandoc installed and a terminal, and the assistant writes the answer again, so check it against the original. You can ask Gemini, Claude or DeepSeek for the same code block.</p>
+<p>Pandoc reads formulas between dollar signs on its own. The option adds <code>\( \)</code> and <code>\[ \]</code>, so the .docx gets real Word equations either way. It needs pandoc installed and a terminal, and the assistant writes the answer again, so check it against the original. You can ask Gemini, Claude or DeepSeek for the same code block. Without installing anything, our free <a href="latex-to-word-equation-converter.html">LaTeX to Word converter</a> does this for a text you paste into the page.</p>
 
 <h2>3. The whole chat, in one click</h2>
 <p>DocShift adds an Export button to chatgpt.com, gemini.google.com, claude.ai and chat.deepseek.com. You choose the whole chat, only the answers, or the messages you tick, and get a .docx in which:</p>
@@ -126,7 +126,7 @@
 </div>
 </section>
 
-<p>Related: <a href="export-claude-to-word.html">How to export a Claude chat to Word, with equations and artifacts</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a>.</p>
+<p>Related: <a href="latex-to-word-equation-converter.html">LaTeX to Word equation converter, free online</a> · <a href="export-claude-to-word.html">How to export a Claude chat to Word, with equations and artifacts</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a>.</p>
 
 </article>
 <aside class="guide-card" data-product="docshift" aria-label="DocShift">

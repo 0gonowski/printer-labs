@@ -1,0 +1,261 @@
+/*
+ * The LaTeX to Word converter (latex-to-word-equation-converter.html and its German and Spanish versions).
+ * What is pasted is read by read-answer.js, shown as it will look and turned into a .docx by the engine of the DocShift
+ * extension (math.js, normalize.js, formats.js and docx-out.js, copied from it by the site's build). Everything happens
+ * in the page: it sends nothing and stores nothing. The words shown are in the page itself, in #conv-words, so the
+ * pages in other languages share this script.
+ */
+(() => {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const DS = window.DocShift, { read, fromClipboard, isBroken } = window.ReadAnswer;
+  const WORDS = JSON.parse($('conv-words').textContent);
+  const box = $('answer'), preview = $('preview'), status = $('conv-status'), notes = $('conv-notes'), save = $('save'), done = $('conv-done'), clear = $('clear');
+  const hint = preview.firstElementChild;
+  const HERE = document.currentScript.src.replace(/[^/]*$/, '');
+  const VERSION = new URL(document.currentScript.src).search;
+  // The preview draws the start of a very long text; the file always gets all of it.
+  const PREVIEW_BLOCKS = 250;
+  const say = (key, values = {}) => {
+    const word = typeof WORDS[key] === 'string' ? WORDS[key] : WORDS[key][values.n === 1 ? 'one' : 'other'];
+    return word.replace(/\{(\w+)\}/g, (all, name) => values[name]);
+  };
+  const element = (tag, text, className) => { const e = document.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; return e; };
+  // A screen reader reads these lines out whenever they are written, so they are written only when they change.
+  const tell = text => { if (status.textContent !== text) status.textContent = text; };
+  const pause = () => new Promise(resolve => setTimeout(resolve));
+
+  let latest = 0;    // the number of the last change; a slower run that started before it stops
+  let answer = null; // what the box holds now: { html, formulas, loose, kept }
+  let typing = 0;
+  let before = '';   // the text that Clear or the example took out of the box, for Undo
+  const CLEAR = clear.textContent;
+
+  // ---- formulas -----------------------------------------------------------------------------------------------------
+  // latex -> { mathml } when Word gets an equation, { problem } when the formula stays as LaTeX text. The same two steps
+  // decide it in the engine when the file is made.
+  const checked = new Map();
+  function check({ latex, display }) {
+    const key = (display ? 'd' : 'i') + latex;
+    if (!checked.has(key)) {
+      let result;
+      try {
+        const mathml = DS.math.latexToMathml(latex, display);
+        DS.math.mathmlToOmml(mathml, display);
+        result = { mathml };
+      } catch (error) {
+        result = { problem: /Unsupported function name: (\\[a-zA-Z]+)/.exec(error.message)?.[1] || '' };
+      }
+      checked.set(key, result);
+    }
+    return checked.get(key);
+  }
+
+  // ---- what the page shows ----------------------------------------------------------------------------------------
+  // Each note is [text, kind]; what stands between backticks is code.
+  function showNotes(list) {
+    const ul = element('ul');
+    for (const [text, kind] of list) {
+      const li = element('li', '', kind);
+      text.split('`').forEach((part, i) => li.append(i % 2 ? element('code', part) : part));
+      ul.append(li);
+    }
+    const next = list.length ? ul.outerHTML : '';
+    if (notes.innerHTML !== next) notes.innerHTML = next;
+  }
+
+  // What the preview shows and Word does not get: frames, strokes, colours and the lines inside an array.
+  const UNDRAWN = /\\(?:boxed|fbox|[bx]?cancel|(?:text|f)?color(?:box)?|hline)\b|\{array\}\s*\{[^}]*\|/;
+  function counted({ formulas, kept }) {
+    const ready = formulas.length - kept.length;
+    if (!formulas.length) return say('none');
+    return kept.length ? say('some', { n: ready, total: formulas.length }) : say('found', { n: ready });
+  }
+
+  function showEmpty() {
+    preview.replaceChildren(hint);
+    tell(say('waiting'));
+    showNotes([]);
+  }
+
+  // The document as Word will get it.
+  async function draw(html, run) {
+    const page = document.createElement('template');
+    page.innerHTML = html;
+    const blocks = [...page.content.childNodes];
+    const shown = document.createDocumentFragment();
+    let last = performance.now();
+    for (const block of blocks.slice(0, PREVIEW_BLOCKS)) {
+      const holder = document.createElement('div');
+      holder.append(block);
+      for (const span of holder.querySelectorAll('span[data-latex]')) {
+        const latex = span.dataset.latex, result = check({ latex, display: span.dataset.display === 'block' });
+        if (result.mathml) { const t = document.createElement('template'); t.innerHTML = result.mathml; span.replaceWith(t.content); }
+        else span.replaceWith(element('code', latex, 'kept'));
+        if (performance.now() - last > 30) { await pause(); if (run !== latest) return; last = performance.now(); }
+      }
+      // A wide table scrolls inside the page instead of stretching it.
+      holder.querySelectorAll('table').forEach(table => { const frame = element('div', '', 'conv-table'); table.replaceWith(frame); frame.append(table); });
+      shown.append(...holder.childNodes);
+    }
+    if (blocks.length > PREVIEW_BLOCKS) shown.append(element('p', say('more'), 'conv-more'));
+    preview.replaceChildren(shown);
+  }
+
+  async function update() {
+    const run = ++latest;
+    answer = null;
+    done.replaceChildren();
+    const text = box.value;
+    if (!text.trim()) { showEmpty(); return; }
+    loadWriter().catch(() => {}); // fetched while the text is being read, so that the button answers at once
+    let next;
+    try {
+      next = read(text, WORDS.picture);
+    } catch (error) {
+      console.error(error);
+      showEmpty();
+      showNotes([[say('failed'), 'bad']]);
+      return;
+    }
+    let last = performance.now();
+    for (const formula of next.formulas) {
+      check(formula);
+      if (performance.now() - last > 30) { await pause(); if (run !== latest) return; last = performance.now(); }
+    }
+    next.kept = next.formulas.filter(formula => !check(formula).mathml);
+    answer = next;
+
+    tell(counted(next));
+    const list = [];
+    if (isBroken(text)) list.push([say('broken'), 'bad']);
+    else if (next.loose.length && !next.formulas.length) list.push([say('unmarked', { latex: next.loose[0] }), 'bad']);
+    else if (next.loose.length) list.push([say('loose', { n: next.loose.length, latex: next.loose[0] })]);
+    else if (!next.formulas.length) list.push([say('plain')]);
+    if (next.kept.length) {
+      const commands = [...new Set(next.kept.map(formula => check(formula).problem).filter(Boolean))];
+      list.push([commands.length ? say('unknown', { n: next.kept.length, commands: commands.map(c => `\`${c}\``).join(', ') }) : say('unreadable', { n: next.kept.length, latex: next.kept[0].latex.slice(0, 80) })]);
+      if (commands.includes('\\ce')) list.push([say('chemistry')]);
+    }
+    if (next.formulas.some(formula => UNDRAWN.test(formula.latex) && check(formula).mathml)) list.push([say('frames')]);
+    showNotes(list);
+    await draw(next.html, run);
+  }
+
+  // ---- the file -------------------------------------------------------------------------------------------------------
+  // The library that writes .docx files is large, so it comes only once there is something to convert.
+  let writer = null;
+  const script = name => new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = HERE + name + VERSION;
+    s.onload = resolve;
+    s.onerror = () => { s.remove(); reject(new Error(name)); };
+    document.head.append(s);
+  });
+  function loadWriter() {
+    writer ||= script('docx.iife.js').then(() => script('docx-out.js')).catch(error => { writer = null; throw error; });
+    return writer;
+  }
+
+  // The file and the document are called by the first heading.
+  function titleOf(html) {
+    const page = document.createElement('template');
+    page.innerHTML = html;
+    const heading = page.content.querySelector('h1, h2, h3');
+    heading?.querySelectorAll('span[data-latex]').forEach(s => s.remove());
+    return (heading?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) || say('title');
+  }
+
+  function finish(text, link) {
+    done.replaceChildren(element('p', text, link ? '' : 'bad'));
+    if (link) done.append($('conv-next').content.cloneNode(true));
+  }
+
+  async function download() {
+    if (save.getAttribute('aria-busy')) return; // pressed twice
+    if (!box.value.trim()) { finish(say('nothing')); box.focus(); return; }
+    save.setAttribute('aria-busy', 'true');
+    try {
+      clearTimeout(typing);
+      // A press right after a paste comes before the text has been read.
+      if (!answer) await update();
+      const converted = answer;
+      if (!converted) return; // the text changed meanwhile, and its own update is running
+      const { html } = converted;
+      tell(say('making'));
+      await Promise.all([loadWriter(), pause()]);
+      const title = titleOf(html);
+      const american = /-(US|CA|MX)\b/.test(navigator.language);
+      const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: american ? 'letter' : 'a4' });
+      const name = title.replace(/[\\/:*?"<>|.¿¡]+/g, ' ').replace(/\s+/g, ' ').trim() || say('title');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${name}.docx`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      finish(`${say('saved', { name: a.download })} ${equations ? say('equations', { n: equations }) : ''}`, true);
+    } catch (error) {
+      console.error(error);
+      finish(say(DS.docx ? 'failed' : 'offline'));
+    } finally {
+      if (answer) tell(counted(answer));
+      save.removeAttribute('aria-busy');
+    }
+  }
+
+  // ---- the controls ---------------------------------------------------------------------------------------------------
+  // On a phone the result starts below the box, so its first line and the button come into view.
+  function showResult() {
+    if (matchMedia('(max-width: 860px)').matches) document.querySelector('.conv-out .conv-bar').scrollIntoView({ block: 'nearest' });
+  }
+  function offerUndo(text) {
+    before = text;
+    clear.textContent = before ? say('undo') : CLEAR;
+  }
+
+  box.addEventListener('paste', event => {
+    const plain = event.clipboardData.getData('text/plain');
+    const markdown = fromClipboard(event.clipboardData.getData('text/html'), plain);
+    setTimeout(showResult, 50);
+    // An answer pasted below another one starts a paragraph of its own.
+    const above = box.value.slice(0, box.selectionStart);
+    if (above.trim() && box.selectionEnd === box.value.length && /\n/.test(markdown ?? plain) && !/\n\n$/.test(above)) {
+      document.execCommand('insertText', false, above.endsWith('\n') ? '\n' : '\n\n');
+    }
+    if (markdown === null) return;
+    event.preventDefault();
+    // The browser's own command keeps Ctrl+Z working, but takes seconds for a text of a thousand lines.
+    if (markdown.split('\n').length > 300 || !document.execCommand('insertText', false, markdown)) {
+      box.setRangeText(markdown, box.selectionStart, box.selectionEnd, 'end');
+      box.dispatchEvent(new Event('input'));
+    }
+  });
+  box.addEventListener('input', event => {
+    clearTimeout(typing);
+    offerUndo('');
+    answer = null;
+    typing = setTimeout(update, event.inputType === 'insertFromPaste' ? 0 : 250);
+  });
+  function replaceText(text, undo) {
+    box.value = text;
+    box.scrollTop = 0;
+    offerUndo(undo);
+    clearTimeout(typing);
+    update();
+  }
+  $('example').addEventListener('click', () => {
+    const example = $('conv-example').textContent.trim();
+    if (box.value !== example) replaceText(example, box.value);
+    showResult();
+  });
+  clear.addEventListener('click', () => {
+    if (before) replaceText(before, ''); else replaceText('', box.value);
+    box.focus({ preventScroll: true });
+  });
+  save.addEventListener('click', download);
+
+  for (const control of [box, save, $('example'), clear]) control.disabled = false;
+  // A browser that kept the text over a reload shows its preview again.
+  update();
+})();
