@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=cdd96db2ac">
+<link rel="stylesheet" href="style.css?v=9de81530cf">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -116,11 +116,13 @@
 <ol>
 <li>Reklamın <strong>⋯</strong> menüsünü açın, <strong>Reklam Bağlantısını Kopyala</strong>’yı seçin ve bağlantıyı yeni bir sekmede açın.</li>
 <li><strong>Ctrl+U</strong> tuşlarına basın (Mac’te <strong>Option+Command+U</strong>). Sayfanın kaynağı açılır. Sol üstteki <strong>Satır kaydır</strong> kutusunu işaretleyin.</li>
-<li><strong>Ctrl+F</strong> (Mac’te <strong>Command+F</strong>) ile <code>"original_image_url"</code> ifadesini tırnaklarıyla birlikte arayın. Hemen ardından adres gelir: <code>https:</code> ile başlar ve yaklaşık 400 karakterdir. <code>h</code> harfinin hemen önüne tıklayın, Shift tuşunu basılı tutun ve adresi kapatan tırnağın hemen önüne tıklayın. Seçilen bölümü kopyalayın.</li>
+<li><strong>Ctrl+F</strong> (Mac’te <strong>Command+F</strong>) ile <code>"original_image_url"</code> ifadesini tırnaklarıyla birlikte arayın ve <strong>Shift+Enter</strong> tuşlarına basın. Arama son sonuca gider. Sizin reklamınızın sonucu budur. Öncekiler aynı reklamverenin başka reklamlarına ait olabilir.</li>
+<li>Hemen ardından adres gelir: <code>https:</code> ile başlar ve yaklaşık 400 karakterdir. <code>h</code> harfinin hemen önüne tıklayın, Shift tuşunu basılı tutun ve adresi kapatan tırnağın hemen önüne tıklayın. Seçilen bölümü kopyalayın.</li>
 <li>Bir metin düzenleyiciye yapıştırın ve her <code>\/</code> yerine <code>/</code> yazın. Bunu yapmazsanız adres açılmaz.</li>
 <li>Düzelttiğiniz adresi tarayıcıda açın ve dosyayı sağ tıklayarak kaydedin.</li>
 </ol>
-<p>Döngü reklamlarda ve birden fazla versiyonu olan reklamlarda arama birkaç sonuç bulur. Sonuçlara sırayla bakın. Oynatıcıda dişli simgesini bulamazsanız videoyu da bu yolla indirebilirsiniz. Bu durumda <code>"video_hd_url"</code> ifadesini yine tırnaklarıyla arayın. Videonun adresi 1.000 karakteri aşabilir ve içinde <code>\u0025</code> da geçebilir. Onu <code>%</code> ile değiştirin. <code>"video_hd_url"</code> ifadesinden sonra <code>null</code> yazıyorsa o videonun yalnızca küçük sürümü vardır. Onu <code>"video_sd_url"</code> ile bulursunuz.</p>
+<p>Adresleri tek tek aramak istemiyorsanız sayfa kaynağının tamamını kopyalayıp ücretsiz çevrim içi aracımıza yapıştırın: <a href="facebook-ad-library-video-downloader.html" hreflang="en" lang="en">Facebook Ad Library Video Downloader</a> (İngilizce). Araç, reklamdaki videoları ve görselleri bulup en büyük sürümleriyle kaydeder. Eklenti gerekmez.</p>
+<p>Döngü reklamlarda ve birden fazla versiyonu olan reklamlarda son sonuçların birkaçı sizin reklamınıza aittir. Shift+Enter ile sondan geriye doğru ilerleyin. Oynatıcıda dişli simgesini bulamazsanız videoyu da bu yolla indirebilirsiniz. Bu durumda <code>"video_hd_url"</code> ifadesini yine tırnaklarıyla arayın ve burada da son sonuca gidin. Videonun adresi 1.000 karakteri aşabilir ve içinde <code>\u0025</code> da geçebilir. Onu <code>%</code> ile değiştirin. Adresin yerinde <code>null</code> yazıyorsa o videonun yalnızca küçük sürümü vardır. Onu <code>"video_sd_url"</code> ile bulursunuz.</p>
 
 <h2 id="eklenti">3. Tek tıkla: AdPluck eklentisi</h2>
 <p>AdPluck, kütüphanedeki sonuç listesinde her reklamın üzerine bir çubuk ekler. <strong>İndir</strong> düğmesi videoyu veya görseli kütüphanedeki en büyük sürümüyle kaydeder. Döngü reklamlarda bütün kartları indirir.</p>
@@ -143,7 +145,7 @@
 <p>Reklam Kütüphanesi satış sayısını göstermez. Elinizdeki ipucu reklamın yayın süresidir. Kazandırmayan bir reklama aylarca para ödeyen azdır, bu yüzden uzun süredir yayında olan bir reklam muhtemelen işe yarıyordur. Bu kesin bir kanıt değildir: büyük bir marka zayıf bir reklamı da uzun süre yayında tutabilir.</p>
 <p>Ürün ararken marka adı yerine mağazaların reklam metnine yazdığı sözcükleri arayın. <strong>kargo bedava</strong> araması 23 Aralık’ta Türkiye için yaklaşık 11.000, <strong>kapıda ödeme</strong> yaklaşık 50.000 sonuç verdi. Bu sözcüklere ürün türünü de ekleyin: <strong>kargo bedava tencere</strong> aynı gün yaklaşık 40 sonuç verdi. Geniş bir aramada öne çıkan reklamları bulmanın üç yolu var:</p>
 <ul>
-<li><strong>Yeni reklamları eleyin.</strong> Kütüphanede <strong>Filtreler</strong>’i açın ve pencerede en alttaki <strong>Tarihe Göre Gösterim</strong> bölümüne inin. <strong>Bitiş</strong> alanına üç ay önceki bir tarih girin ve takvimin dışına tıklayın. Sonra alttaki <strong>2 Filtreyi Uygula</strong> düğmesine basın (sayı, etkin filtrelere göre değişir). O tarihe kadar gösterilmiş ve bugün hâlâ yayında olan reklamlar kalır. <strong>kargo bedava</strong> için sonuç yaklaşık 1.100’e indi.</li>
+<li><strong>Yeni reklamları eleyin.</strong> Kütüphanede <strong>Filtreler</strong>’i açın ve pencerede en alttaki <strong>Tarihe Göre Gösterim</strong> bölümüne inin. <strong>Bitiş</strong> alanına üç ay önceki bir tarih girin. Takvim düğmeyi kapatıyorsa pencerede boş bir yere tıklayın. Sonra alttaki <strong>2 Filtreyi Uygula</strong> düğmesine basın (sayı, etkin filtrelere göre değişir). O tarihe kadar gösterilmiş ve bugün hâlâ yayında olan reklamlar kalır. <strong>kargo bedava</strong> için sonuç yaklaşık 1.100’e indi.</li>
 <li><strong>Yayın süresine göre sıralayın.</strong> Kütüphanenin <strong>Sırala</strong> menüsünde yalnızca <strong>Gösterimler: yüksekten düşüğe</strong> ve <strong>En yeniler</strong> var. AdPluck her reklamda yayın gününü gösterir, panelde yüklenen reklamları <strong>En uzun süredir yayında</strong> seçeneğiyle sıralar veya <strong>En az şu kadar süredir yayında</strong> ayarıyla 30, 60 ya da 90 günü doldurmamış olanları gizler. Bunlar ücretsizdir.</li>
 <li><strong>Birçok reklamda kullanılan kreatiflere bakın.</strong> Kütüphane bunu reklamın üstünde yazar, örneğin “3 reklam bu kreatifi ve metni kullanıyor”. Reklamveren o kreatife bütçe ayırıyor olabilir. Bu da yalnızca bir ipucudur. AdPluck’ta <strong>En çok sürüm</strong> bu reklamları üste taşır.</li>
 </ul>
@@ -164,7 +166,7 @@
 <li><strong>Arama kutusu gri ve yazılmıyor.</strong> Ülkeyi değiştirince reklam kategorisi sıfırlanır. Ülkenin yanındaki <strong>Reklam Kategorisi</strong> menüsünden <strong>Tüm Reklamlar</strong>’ı yeniden seçin.</li>
 <li><strong>Yanlış ülke seçili olabilir.</strong> Kütüphane yalnızca seçtiğiniz ülkede yayınlanan reklamları gösterir.</li>
 <li><strong>Marka adını anahtar sözcük olarak aramış olabilirsiniz.</strong> Birçok marka reklam metnine kendi adını yazmaz. Arama kutusunun altındaki önerilerden Sayfayı seçin.</li>
-<li><strong>Bir filtre açık kalmış olabilir.</strong> <strong>Filtreler</strong>’i açın, <strong>Tümünü Temizle</strong>’ye, ardından alttaki mavi düğmeye basın. Yoksa arama filtreli kalır. Ülkenin yanında <strong>Tüm Reklamlar</strong> yazdığını da kontrol edin.</li>
+<li><strong>Bir filtre açık kalmış olabilir.</strong> <strong>Filtreler</strong>’i açın, <strong>Tümünü Temizle</strong>’ye, ardından yanındaki mavi düğmeye basın. Yoksa arama filtreli kalır. Ülkenin yanında <strong>Tüm Reklamlar</strong> yazdığını da kontrol edin.</li>
 <li><strong>Reklam çok yeni olabilir.</strong> Meta’ya göre reklam, ilk gösterimden sonraki 24 saat içinde kütüphanede görünür.</li>
 <li><strong>Sayfa boş kalıyor veya sürekli yükleniyor.</strong> Adreste <code>/ads/</code> geçtiği için bazı reklam engelleyiciler sayfanın bir kısmını gizler. Gizli pencerede deneyin. Değişen bir şey olmazsa kütüphanenin menüsündeki <strong>Sistem durumu</strong>’na bakın. Sorun Meta’da olabilir.</li>
 </ul>

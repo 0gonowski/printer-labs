@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=cdd96db2ac">
+<link rel="stylesheet" href="style.css?v=9de81530cf">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -116,11 +116,13 @@
 <ol>
 <li>Apri il menu <strong>⋯</strong> dell’inserzione, scegli <strong>Copia il link dell’inserzione</strong> e apri il link in una nuova scheda.</li>
 <li>Premi <strong>Ctrl+U</strong> (su Mac <strong>Option+Command+U</strong>). Si apre il codice sorgente. Seleziona la casella <strong>Ritorno a capo automatico</strong> in alto a sinistra.</li>
-<li>Cerca con <strong>Ctrl+F</strong> (su Mac <strong>Command+F</strong>) <code>"original_image_url"</code>, virgolette comprese. Subito dopo c’è l’indirizzo: comincia con <code>https:</code> ed è lungo circa 400 caratteri. Clicca appena prima della <code>h</code>, tieni premuto Maiusc e clicca appena prima delle virgolette che chiudono l’indirizzo. Copia la parte selezionata.</li>
+<li>Cerca con <strong>Ctrl+F</strong> (su Mac <strong>Command+F</strong>) <code>"original_image_url"</code>, virgolette comprese, e premi <strong>Maiusc+Invio</strong>. Arrivi così all’ultimo risultato, che è quello della tua inserzione. I precedenti possono essere di altre inserzioni della stessa azienda.</li>
+<li>Subito dopo c’è l’indirizzo: comincia con <code>https:</code> ed è lungo circa 400 caratteri. Clicca appena prima della <code>h</code>, tieni premuto Maiusc e clicca appena prima delle virgolette che chiudono l’indirizzo. Copia la parte selezionata.</li>
 <li>Incollala in un editor di testo e sostituisci ogni <code>\/</code> con <code>/</code>, altrimenti l’indirizzo non funziona.</li>
 <li>Apri nel browser l’indirizzo così modificato e salva il file con il clic destro.</li>
 </ol>
-<p>Con un carosello, o con un’inserzione in più versioni, la ricerca trova più risultati: scorrili uno per uno. Lo stesso metodo vale per i video se nel player non trovi l’ingranaggio. In quel caso cerca <code>"video_hd_url"</code>, sempre con le virgolette. L’indirizzo di un video può superare i 1.000 caratteri e può contenere anche <code>\u0025</code>: sostituiscilo con <code>%</code>. Se dopo <code>"video_hd_url"</code> c’è <code>null</code>, esiste soltanto la versione piccola: la trovi cercando <code>"video_sd_url"</code>.</p>
+<p>Se non vuoi cercare gli indirizzi a mano, copia tutto il codice sorgente e incollalo nel nostro strumento online gratuito, in inglese: il <a href="facebook-ad-library-video-downloader.html" hreflang="en" lang="en">Facebook Ad Library Video Downloader</a>. Trova i video e le immagini dell’inserzione e li salva nella versione più grande, senza estensioni.</p>
+<p>Con un carosello, o con un’inserzione in più versioni, anche i risultati appena prima dell’ultimo sono della tua inserzione: torna indietro con Maiusc+Invio. Lo stesso metodo vale per i video se nel player non trovi l’ingranaggio. In quel caso cerca <code>"video_hd_url"</code>, sempre con le virgolette, e vai anche qui all’ultimo risultato. L’indirizzo di un video può superare i 1.000 caratteri e può contenere anche <code>\u0025</code>: sostituiscilo con <code>%</code>. Se al posto dell’indirizzo c’è <code>null</code>, esiste soltanto la versione piccola: la trovi cercando <code>"video_sd_url"</code>.</p>
 
 <h2 id="estensione">3. Con un clic: l’estensione AdPluck</h2>
 <p>AdPluck aggiunge una barra sopra ogni inserzione nell’elenco dei risultati della Libreria. Il pulsante <strong>Scarica</strong> salva il video o l’immagine nella versione più grande presente nella Libreria. Se l’inserzione è un carosello, salva tutte le schede.</p>
@@ -143,7 +145,7 @@
 <p>Ogni inserzione riporta la data di inizio, per esempio «Data di inizio della pubblicazione: 21 ott 2026». La Libreria però non le ordina per durata: in <strong>Ordina per</strong> trovi solo <strong>Impression: decrescenti</strong> e <strong>Più recenti</strong>.</p>
 <p>Pochi pagano per mesi un’inserzione che non rende. Una lunga durata è quindi un indizio, non una prova, che l’inserzione funziona: un grande marchio può tenere attiva a lungo anche un’inserzione debole. Le vendite nella Libreria non si vedono.</p>
 <p>La soglia dei 30 giorni, consigliata spesso, esclude poche inserzioni tra i primi risultati, perché la Libreria mette in cima quelle con più impression. Il 23 dicembre abbiamo cercato per l’Italia «spedizione gratuita», «materasso» e «crema viso» e abbiamo guardato le prime 357 inserzioni attive: 327 erano attive da almeno 30 giorni, 247 da almeno 90.</p>
-<p>Per nascondere le inserzioni recenti basta un filtro della Libreria, senza estensioni. Apri <strong>Filtri</strong>, vai a <strong>Impression per data</strong>, nel campo <strong>A</strong> metti una data di tre mesi fa e chiudi il calendario cliccando fuori. Poi premi <strong>Applica 2 filtri</strong> in basso (il numero dipende dai filtri attivi). Restano le inserzioni già mostrate entro quella data e ancora attive oggi. Per «spedizione gratuita» i risultati sono scesi da circa 48.000 a circa 8.900.</p>
+<p>Per nascondere le inserzioni recenti basta un filtro della Libreria, senza estensioni. Apri <strong>Filtri</strong>, vai a <strong>Impression per data</strong> e nel campo <strong>A</strong> metti una data di tre mesi fa. Se il calendario copre il pulsante, clicca in un punto vuoto della finestra. Poi premi <strong>Applica 2 filtri</strong> in basso (il numero dipende dai filtri attivi). Restano le inserzioni già mostrate entro quella data e ancora attive oggi. Per «spedizione gratuita» i risultati sono scesi da circa 48.000 a circa 8.900.</p>
 <figure><img class="ui ui-wide" src="files/scaricare-video-libreria-inserzioni-facebook/filtro-half.webp" srcset="files/scaricare-video-libreria-inserzioni-facebook/filtro-half.webp 600w, files/scaricare-video-libreria-inserzioni-facebook/filtro.webp 1200w" sizes="(max-width: 1000px) 92vw, 608px" width="600" height="202" alt="La finestra Filtri della Libreria inserzioni: Stato di attività su Inserzioni attive e, in Impression per data, il campo A con la data 22 settembre 2026." loading="lazy"><figcaption>Conta il campo «A». Il campo «Da» puoi lasciarlo com’è.</figcaption></figure>
 <p>AdPluck mostra su ogni inserzione da quanti giorni è attiva. Nel pannello puoi ordinare quelle caricate con <strong>Attivi da più tempo</strong> o impostare <strong>Attivo da almeno</strong> su 30, 60 o 90 giorni. <strong>Con più versioni</strong> porta in alto le creatività che un inserzionista usa in molte inserzioni o versioni. Anche questo è solo un indizio. Sono tutte funzioni gratuite.</p>
 
@@ -157,10 +159,10 @@
 
 <h2 id="non-funziona">Se la Libreria inserzioni non funziona o non mostra risultati</h2>
 <ul>
-<li><strong>Barra di ricerca grigia.</strong> Quando cambi paese, la Libreria azzera la categoria e blocca la ricerca. Scegli di nuovo <strong>Tutte le inserzioni</strong> accanto al paese.</li>
+<li><strong>Barra di ricerca grigia.</strong> Quando cambi paese, la Libreria azzera la categoria e blocca la ricerca. Apri <strong>Categoria di inserzioni</strong>, accanto al paese, e scegli di nuovo <strong>Tutte le inserzioni</strong>.</li>
 <li><strong>Paese sbagliato.</strong> La Libreria mostra solo le inserzioni pubblicate nel paese scelto. Un negozio che fa pubblicità solo in Germania non compare se hai scelto Italia.</li>
 <li><strong>Nome cercato come parola chiave.</strong> Molti marchi non scrivono il proprio nome nel testo dell’inserzione. Scegli la Pagina dai suggerimenti sotto la barra di ricerca.</li>
-<li><strong>Un filtro ancora attivo.</strong> Apri <strong>Filtri</strong>, clicca su <strong>Cancella tutto</strong> e poi sul pulsante blu sotto, altrimenti la ricerca resta filtrata. Controlla anche che accanto al paese ci sia <strong>Tutte le inserzioni</strong>.</li>
+<li><strong>Un filtro ancora attivo.</strong> Apri <strong>Filtri</strong>, clicca su <strong>Cancella tutto</strong> e poi sul pulsante blu accanto, altrimenti la ricerca resta filtrata. Controlla anche che accanto al paese ci sia <strong>Tutte le inserzioni</strong>.</li>
 <li><strong>Inserzione terminata.</strong> In <strong>Filtri</strong> imposta <strong>Stato di attività</strong> su <strong>Attive e non attive</strong> e applica il filtro. Meta conserva per un anno dall’ultima impression le inserzioni pubblicate nell’UE e nel Regno Unito e quelle recenti del Brasile, per sette anni quelle politiche. Tutte le altre spariscono quando finiscono.</li>
 <li><strong>Inserzione troppo recente.</strong> Secondo Meta compare entro 24 ore dalla prima impression.</li>
 <li><strong>Pagina vuota o caricamento infinito.</strong> Alcuni ad blocker nascondono parti della Libreria, perché nell’indirizzo c’è <code>/ads/</code>. Prova con una finestra in incognito. Se non cambia nulla, guarda <strong>Stato del sistema</strong> nel menu della Libreria: può essere un problema di Meta.</li>
