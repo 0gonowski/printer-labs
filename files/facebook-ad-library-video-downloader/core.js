@@ -4,6 +4,8 @@
   // reach: ads per search whose reach is revealed automatically; watch: advertisers a free user can watch;
   // winners: likely winners listed per search; rank: loaded ads that sorting and the days and versions filters cover.
   const FREE = { csvRows: 25, bulkAds: 10, swipe: 25, loadAds: 60, reach: 10, watch: 1, winners: 3, rank: 60 };
+  // The library also opens as /ads/library, with or without a question mark: the same addresses as in the manifest.
+  const LIBRARY_PAGES = 'https://www.facebook.com/ads/library*';
   const LOAD_TARGETS = [100, 250, 500, 1000]; // choices for "Ads to load"; free is capped at FREE.loadAds
   const WATCH_CAP = 300; // ads kept per snapshot of a watched advertiser
   // Spend estimate defaults: a typical cost per 1,000 impressions on Facebook and Instagram in the EU, and how many
@@ -113,6 +115,24 @@
   const adUrl = id => 'https://www.facebook.com/ads/library/?id=' + id;
   const advertiserUrl = pageId => 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id='
     + encodeURIComponent(pageId) + '&search_type=page&media_type=all';
+
+  // A ready search, for a first look at AdPluck: Meta's own start page has no ads on it, and its search box stays off
+  // until the user picks an ad category. The word is an everyday product in the user's language.
+  const exampleUrl = () => 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=' + exampleCountry()
+    + '&media_type=all&search_type=keyword_unordered&q=' + encodeURIComponent(t('exampleWord'));
+
+  // The country in the browser's language ("pt-BR"), or the one its language is most spoken in ("pl" is PL).
+  function exampleCountry() {
+    let region;
+    try {
+      const ui = new Intl.Locale(chrome.i18n.getUILanguage());
+      const own = navigator.languages.map(l => new Intl.Locale(l)).find(l => l.language === ui.language && /^[A-Z]{2}$/.test(l.region || ''));
+      ({ region } = own || ui.maximize());
+    } catch { return 'US'; } // a language tag that is no language tag: "en-US@posix", or one typed in by hand
+    // Spanish of Latin America names no country. Meta shows next to no ads in China, Russia and Iran, so there the search covers all countries.
+    const country = { 419: 'MX', CN: 'ALL', RU: 'ALL', IR: 'ALL' }[region] || region;
+    return /^[A-Z]{2,3}$/.test(country) ? country : 'US';
+  }
 
   // Two ads with the same advertiser, wording and link are treated as the same creative.
   function creativeKey(ad) {
@@ -321,8 +341,8 @@
   }
 
   self.AP = {
-    FREE, LOAD_TARGETS, WATCH_CAP, DEFAULTS, CURRENCIES, t, normalizeAd, versionsOf, daysRunning, WIN, winnersOf, audience, proBullets, formatDate,
-    adUrl, advertiserUrl, creativeKey, REGIONS, regionOf, reachBy, regionsIn, hasReach, reachLabels, reachRank, tRegion, topCountries, estimate,
+    FREE, LIBRARY_PAGES, LOAD_TARGETS, WATCH_CAP, DEFAULTS, CURRENCIES, t, normalizeAd, versionsOf, daysRunning, WIN, winnersOf, audience, proBullets, formatDate,
+    adUrl, advertiserUrl, exampleUrl, creativeKey, REGIONS, regionOf, reachBy, regionsIn, hasReach, reachLabels, reachRank, tRegion, topCountries, estimate,
     compact, whole, decimal, money, roughMoney, toCsv, toJson, csvOf, sanitize, mediaFiles, loadSettings, swipeKeys, watchKeys, saveTextFile,
   };
 })();
