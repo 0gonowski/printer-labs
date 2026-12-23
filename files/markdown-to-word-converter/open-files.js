@@ -16,7 +16,9 @@ window.OpenFiles = (() => {
 
   let page = null;             // what converter.js gives start(): { box, say, show, refresh, saveAs, finish }
   let files = [], current = -1; // [{ name, text }]; the text of the current one is in the box
-  let pictures = new Map();    // the file name of a picture, in small letters → File
+  let pictures = new Map();    // the file name of a picture, as key() writes it → File
+  // Small letters, and é, ế or が as one character: in names from a Mac the accents are often characters of their own.
+  const key = name => name.normalize('NFC').toLowerCase();
 
   // ---- reading a file ----------------------------------------------------------------------------------------------
   // The encoding of a text without a mark at its start: UTF-8, or else what older programs write in the page's language.
@@ -44,7 +46,7 @@ window.OpenFiles = (() => {
     const problems = [], opened = [];
     let found = false;
     for (const file of chosen) {
-      if (/^image\//.test(file.type) || PICTURE.test(file.name)) { pictures.set(file.name.toLowerCase(), file); found = true; continue; }
+      if (/^image\//.test(file.type) || PICTURE.test(file.name)) { pictures.set(key(file.name), file); found = true; continue; }
       if (file.size > LARGEST) { problems.push(page.say('large', { name: file.name })); continue; }
       let text = null;
       try { text = decode(new Uint8Array(await file.arrayBuffer())); } catch { /* a folder, or a file that is gone */ }
@@ -130,7 +132,7 @@ window.OpenFiles = (() => {
       }
       // The small icon of a Notion callout.
       if (/^\/icons\/[\w-]+\.svg/.test(src)) return doc.createTextNode('');
-      const data = /^data:image\/[\w+.-]+;base64,/i.test(src), name = lastPart(src), file = !data && pictures.get(name.toLowerCase());
+      const data = /^data:image\/[\w+.-]+;base64,/i.test(src), name = lastPart(src), file = !data && pictures.get(key(name));
       if (!data && !file) {
         if (name && !/^[a-z]+:/i.test(src)) {
           how.missing.add(name);

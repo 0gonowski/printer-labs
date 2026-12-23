@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8958bb9900">
+<link rel="stylesheet" href="style.css?v=a5056b2731">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -103,7 +103,7 @@
 <h2>Công cụ đọc được những gì</h2>
 <ul>
 <li><strong>Công thức</strong> trong <code>$ $</code>, <code>$$ $$</code>, <code>\( \)</code> và <code>\[ \]</code>, các khối như <code>\begin{align}</code> và công thức đứng một mình trên một dòng. Phân số, căn thức, tổng, tích phân, giới hạn, ma trận, hệ phương trình, vectơ, chữ Hy Lạp và các ký hiệu thường gặp đều thành công thức Word. Phương trình hóa học viết bằng <code>\ce</code>, đơn vị viết bằng <code>\SI</code> hoặc <code>\qty</code>, khung <code>\boxed</code> và nét gạch <code>\cancel</code> cũng vậy.</li>
-<li><strong>Markdown</strong>: tiêu đề, chữ đậm, chữ nghiêng, danh sách, bảng, liên kết và khối mã.</li>
+<li><strong>Markdown</strong>: tiêu đề, chữ đậm, chữ nghiêng, danh sách, bảng, liên kết và khối mã. Nếu có sẵn file .md, bạn dùng <a href="chuyen-markdown-sang-word.html">công cụ chuyển Markdown sang Word</a>, công cụ đó mở được cả file lẫn hình ảnh đi kèm.</li>
 <li><strong>Nội dung của một tài liệu LaTeX</strong>: <code>\section</code>, <code>\textbf</code>, danh sách, bảng đơn giản, <code>verbatim</code> và các lệnh bạn tự định nghĩa bằng <code>\newcommand</code>.</li>
 </ul>
 <p>Công cụ không biết một số lệnh, ví dụ <code>\bbox</code> và <code>\enclose</code>. Công thức có lệnh như vậy nằm trong file dưới dạng mã LaTeX, và trang báo trước khi bạn tải. Màu sắc không được giữ. Bảng <code>array</code> có đường kẻ ngang, như bảng chân trị, thành bảng Word với một công thức trong mỗi ô. Nếu <code>array</code> nằm trong ngoặc hoặc trong một công thức dài hơn, các đường kẻ ngang bị mất, đường kẻ dọc vẫn còn. Hình ảnh không được chuyển sang, trong file chỉ có tên hình đặt trong ngoặc vuông.</p>
@@ -163,7 +163,7 @@
 </div>
 </section>
 
-<p>Xem thêm: <a href="copy-tu-chatgpt-sang-word.html">copy từ ChatGPT sang Word không lỗi công thức, bảng và font</a> · <a href="chuyen-gemini-sang-word.html">chuyển công thức toán từ Gemini sang Word</a>.</p>
+<p>Xem thêm: <a href="chuyen-markdown-sang-word.html">chuyển file Markdown (.md) sang Word</a> · <a href="copy-tu-chatgpt-sang-word.html">copy từ ChatGPT sang Word không lỗi công thức, bảng và font</a> · <a href="chuyen-gemini-sang-word.html">chuyển công thức toán từ Gemini sang Word</a>.</p>
 <p class="meta">Cập nhật ngày 23 tháng 12 năm 2026. Bài của Tabfinch, nhà phát triển DocShift. <a href="latex-to-word-equation-converter.html" hreflang="en" lang="en">In English</a> · <a href="latex-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="latex-a-word.html" hreflang="es" lang="es">En español</a> · <a href="converter-latex-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a>. Trang dùng <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (cùng <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) và <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (cùng <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> và <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). ChatGPT là nhãn hiệu của OpenAI, Gemini của Google, Claude của Anthropic, Microsoft Word của Microsoft, MathType của Wiris. Tabfinch hoạt động độc lập, không liên kết với công ty nào trong số này.</p>
 </article>
 </div>
@@ -351,14 +351,14 @@ L &= v_0 \cos\theta \cdot t \\
 
 **Kết luận:** với cùng vận tốc ban đầu, bóng bay xa nhất khi \( \theta = 45^\circ \), khi đó \( L_{\max} = \frac{v_0^2}{g} \).
 </script>
-<script src="files/latex-to-word-equation-converter/marked.umd.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/temml.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/mhchem.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/math.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/normalize.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/formats.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/read-latex.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/read-answer.js?v=8958bb9900" defer></script>
-<script src="files/latex-to-word-equation-converter/converter.js?v=8958bb9900" defer></script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=a5056b2731" defer></script>
 </body>
 </html>

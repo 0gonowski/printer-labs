@@ -219,8 +219,10 @@
   // Makes the .docx and hands it to the browser; what it is called comes from the opened file, or from its first heading.
   async function saveWord({ html, images }, given) {
     const title = titleOf(html);
-    const american = /-(US|CA|MX)\b/.test(navigator.language);
-    const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: american ? 'letter' : 'a4', images });
+    // Letter paper for the USA, Canada and Mexico. On a page in another language a browser in American English says
+    // nothing about the country: in Vietnam, for example, it is common, and the paper there is A4.
+    const letter = /^(?:en|es|fr)$/.test(document.documentElement.lang) && /-(US|CA|MX)\b/.test(navigator.language);
+    const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: letter ? 'letter' : 'a4', images });
     const name = given || title.replace(/[\\/:*?"<>|.¿¡]+/g, ' ').replace(/\s+/g, ' ').trim() || say('title');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

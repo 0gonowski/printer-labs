@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=a5056b2731">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Chuyển file Markdown (.md) sang Word online, miễn phí</title>
+<meta name="description" content="Mở file .md, xem trước rồi tải file Word có đủ bảng, danh sách, công thức. Kèm cách chuyển sang PDF và Excel. File không rời khỏi máy, không cần tài khoản.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/markdown-to-word-converter.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/markdown-in-word-umwandeln.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/markdown-a-word.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/convertir-markdown-en-word.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/converter-markdown-para-word.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-markdown-sang-word.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/markdown-to-word-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/markdown-to-word-ko.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/markdown-to-word-converter.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<style>
+/* Short code such as --- stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/chuyen-markdown-sang-word.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/chuyen-markdown-sang-word.html">
+<meta property="og:title" content="Chuyển file Markdown (.md) sang Word online, miễn phí">
+<meta property="og:description" content="Mở file .md, xem trước rồi tải file Word có đủ bảng, danh sách, công thức. Kèm cách chuyển sang PDF và Excel. File không rời khỏi máy, không cần tài khoản.">
+<meta property="og:image" content="https://tabfinch.com/img/og/chuyen-markdown-sang-word.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Công cụ chuyển Markdown sang Word với kế hoạch vườn rau: tiêu đề và bảng các luống, đúng như trong file Word.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/chuyen-markdown-sang-word.png">
+<meta name="twitter:image:alt" content="Công cụ chuyển Markdown sang Word với kế hoạch vườn rau: tiêu đề và bảng các luống, đúng như trong file Word.">
+<meta property="og:locale" content="vi_VN">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"File .md là gì, mở bằng gì?","acceptedAnswer":{"@type":"Answer","text":"File .md là văn bản thuần viết theo quy ước Markdown: dấu # đầu dòng là tiêu đề, ** bao quanh chữ đậm, dấu | chia cột trong bảng. File README trên GitHub, ghi chú Obsidian và nhiều file do AI viết đều có đuôi này. Notepad mở được, nhưng bạn sẽ thấy nguyên các ký hiệu. Muốn đọc ở dạng đã trình bày, hãy mở file trên trang này, bản xem trước hiện ngay mà không cần tải file Word về."}},{"@type":"Question","name":"Có chuyển ngược từ Word sang Markdown được không?","acceptedAnswer":{"@type":"Answer","text":"Trang này chỉ chuyển từ Markdown sang Word. Để chuyển ngược, bạn mở tài liệu trong Google Tài liệu và chọn Tệp → Tải xuống → Markdown (.md), hoặc dùng Pandoc, có lấy cả hình ra một thư mục: pandoc bao-cao.docx -t gfm --extract-media=hinh -o bao-cao.md LibreOffice từ bản 26.2 cũng lưu được file .md. Các cách này lấy từ tài liệu của từng phần mềm, chúng tôi chưa thử."}},{"@type":"Question","name":"File của tôi có bị tải lên mạng không?","acceptedAnswer":{"@type":"Answer","text":"Không. Trang tải mã của công cụ từ website của chúng tôi, phần còn lại trình duyệt của bạn tự làm. Chính sách bảo mật đặt sẵn trong trang chặn việc gửi file đi và mọi kết nối tới website khác. Trang cũng không lưu lại gì."}},{"@type":"Question","name":"Có chuyển nhiều file .md cùng lúc được không?","acceptedAnswer":{"@type":"Answer","text":"Được. Mở tất cả cùng lúc, xem lại từng file nếu cần, rồi bấm nút tải tất cả. Mỗi file .md thành một file Word riêng có cùng tên. Trình duyệt có thể hỏi bạn có cho phép trang này tải xuống nhiều file không."}},{"@type":"Question","name":"Dùng trên điện thoại được không?","acceptedAnswer":{"@type":"Answer","text":"Trang hiển thị vừa màn hình điện thoại, bạn bấm Mở file .md và chọn file trong máy như bình thường. Chúng tôi mới thử với cỡ màn hình điện thoại trong Chrome trên máy tính, chưa thử trên điện thoại thật."}},{"@type":"Question","name":"Vì sao các dòng của tôi bị nối liền nhau?","acceptedAnswer":{"@type":"Answer","text":"Trong Markdown, một lần xuống dòng chỉ tính như dấu cách, phải có một dòng trống mới sang đoạn mới. Nhiều ứng dụng ghi chú vẫn hiện mọi chỗ xuống dòng. Hãy đánh dấu ô bên dưới khung nhập để giữ lại các chỗ đó."}},{"@type":"Question","name":"Thêm mục lục vào file Word thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trong Word, đặt con trỏ vào chỗ cần mục lục rồi chọn Tham khảo → Mục lục (References → Table of Contents). Các tiêu đề đã có kiểu Đầu đề nên mục lục tự điền. Dòng [TOC] trong file Markdown bị bỏ."}},{"@type":"Question","name":"Chuyển trang Notion sang Word thế nào?","acceptedAnswer":{"@type":"Answer","text":"Trong Notion, xuất trang ở dạng Markdown & CSV. Nếu nhận được file ZIP, hãy giải nén. Mở file .md ở đây, rồi mở các hình trong thư mục nằm cạnh file đó. Dãy ký tự dài mà Notion thêm vào tên file được bỏ đi."}},{"@type":"Question","name":"Có giới hạn gì không?","acceptedAnswer":{"@type":"Answer","text":"Mỗi file tối đa 5 MB, với Markdown thì bằng cả một cuốn sách rất dày. Số file và số lần chuyển không bị giới hạn."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiện ích","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Markdown sang Word","item":"https://tabfinch.com/chuyen-markdown-sang-word.html"}]},{"@type":"Article","headline":"Chuyển file Markdown sang Word","description":"Mở file .md, xem trước rồi tải file Word có đủ bảng, danh sách, công thức. Kèm cách chuyển sang PDF và Excel. File không rời khỏi máy, không cần tài khoản.","image":["https://tabfinch.com/img/og/chuyen-markdown-sang-word.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/chuyen-markdown-sang-word.html","inLanguage":"vi"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Hỗ trợ</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Tiện ích</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Markdown sang Word</li></ol>
+<h1>Chuyển file Markdown sang Word</h1>
+<p class="lead">Mở file .md, xem trước rồi tải về thành file Word (.docx). Miễn phí, chạy online, không cần tài khoản, và file của bạn không rời khỏi máy.</p>
+<p class="muted">Bạn cần PDF hoặc Excel? Xem cách <a href="#pdf">chuyển Markdown sang PDF</a> và <a href="#excel">chuyển bảng Markdown sang Excel</a>.</p>
+</header>
+
+<noscript><p class="calc-js">Công cụ chạy trong trình duyệt và cần JavaScript. Hãy bật JavaScript cho trang này rồi tải lại trang.</p></noscript>
+<section class="conv-open" id="drop" aria-label="File">
+<button type="button" class="btn btn-primary" id="choose" disabled>Mở file .md</button>
+<p>hoặc kéo thả vào bất cứ đâu trên trang này. Nếu văn bản có hình, hãy mở kèm cả file hình.</p>
+<input type="file" id="file" multiple accept=".md,.markdown,.mdown,.mkd,.mdx,.qmd,.rmd,.txt,text/markdown,text/plain,image/*" hidden>
+<div id="files" role="group" aria-label="Các file đã mở" hidden></div>
+<button type="button" class="btn btn-ghost" id="all" hidden></button>
+<p id="files-said" role="status"></p>
+</section>
+<div class="conv">
+<section class="conv-in" aria-label="Markdown của bạn">
+<div class="conv-bar"><label for="answer" class="field-label">Markdown</label><button type="button" class="mini" id="example" disabled>Dùng ví dụ</button><button type="button" class="mini" id="clear" disabled>Xóa</button></div>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="Hoặc dán Markdown vào đây: ghi chú, file README, câu trả lời của ChatGPT, Gemini." disabled></textarea>
+<label class="conv-option"><input type="checkbox" id="breaks" disabled><span>Giữ mọi chỗ xuống dòng trong văn bản. Bình thường Markdown nối các dòng liền nhau thành một đoạn.</span></label>
+<p class="help" id="conv-private">Trình duyệt của bạn tự đọc file và tạo file Word. Không có gì được gửi cho chúng tôi hay cho ai khác.</p>
+</section>
+
+<section class="conv-out" aria-label="File Word của bạn">
+<div class="conv-bar"><p id="conv-status" role="status">Chưa có gì để chuyển</p><button type="button" class="btn btn-primary" id="save" disabled>Tải file Word</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Xem trước file Word" tabindex="0"><p class="conv-empty">Tài liệu sẽ hiện ở đây để bạn xem trước khi tải về: tiêu đề, danh sách, bảng, code, hình ảnh và công thức.</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2>File Word giữ được những gì</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Trong file .md</th><th scope="col">Trong file Word</th></tr></thead>
+<tbody>
+<tr><td>Tiêu đề, từ <code>#</code> đến <code>######</code></td><td>Kiểu Đầu đề 1 đến Đầu đề 6 (Heading) của Word, nên ngăn dẫn hướng và mục lục tự động dùng được ngay</td></tr>
+<tr><td>Chữ đậm, chữ nghiêng, <code>~~gạch ngang~~</code></td><td>Giữ nguyên</td></tr>
+<tr><td>Danh sách, kể cả đánh số và nhiều cấp</td><td>Danh sách của Word, tối đa chín cấp</td></tr>
+<tr><td>Việc cần làm <code>- [x]</code></td><td>☑ hoặc ☐ ở đầu dòng</td></tr>
+<tr><td>Bảng</td><td>Bảng Word, hàng tiêu đề lặp lại ở mỗi trang</td></tr>
+<tr><td><code>`code`</code> và khối code</td><td>Font Consolas trên nền xám, dòng dài tự xuống dòng</td></tr>
+<tr><td>Liên kết, kể cả <code>[chữ][1]</code></td><td>Liên kết bấm được</td></tr>
+<tr><td>Công thức giữa hai dấu <code>$</code></td><td>Công thức Word, bấm vào là sửa được</td></tr>
+<tr><td>Chú thích <code>[^1]</code></td><td>Số viết nhỏ phía trên dòng, nội dung chú thích thành danh sách đánh số ở cuối file</td></tr>
+<tr><td>Trích dẫn và khung lưu ý như <code>&gt; [!NOTE]</code></td><td>Đoạn thụt vào, có vạch bên trái, tên khung in đậm</td></tr>
+<tr><td>Hình bạn mở cùng văn bản</td><td>Nằm trong file, tự thu nhỏ nếu rộng hơn trang</td></tr>
+<tr><td>Phần khai báo (front matter) giữa hai dòng <code>---</code></td><td>Bị bỏ. Nếu văn bản chưa có tiêu đề, <code>title</code> trong đó được dùng làm tiêu đề</td></tr>
+</tbody>
+</table></div>
+<p>Với ghi chú Obsidian, <code>[[liên kết]]</code> và <code>==chữ tô sáng==</code> thành chữ thường, còn <code>%%bình luận%%</code> bị bỏ.</p>
+
+<h2 id="font">Đổi font sang Times New Roman 13 hoặc 14</h2>
+<p>File tải về có khổ A4, font Calibri cỡ 11. Đừng bôi đen cả file để đổi font: phần code cũng đổi theo, còn chữ số trong công thức bị nghiêng. Hãy đổi trong kiểu (style) của Word:</p>
+<ol>
+<li>Trên tab <strong>Trang đầu</strong> (Home), bấm chuột phải vào kiểu <strong>Bình thường</strong> (Normal) rồi chọn <strong>Sửa đổi</strong> (Modify).</li>
+<li>Chọn Times New Roman, cỡ 13 hoặc 14 rồi bấm <strong>OK</strong>. Đoạn văn, danh sách và bảng đổi cùng một lúc.</li>
+<li>Làm tương tự với <strong>Đầu đề 1</strong>, <strong>Đầu đề 2</strong> (Heading 1, Heading 2), vì tiêu đề có font riêng.</li>
+</ol>
+<p>Chúng tôi đổi kiểu như vậy trong một báo cáo tiếng Việt, bằng Word cho Microsoft 365 phiên bản 2608 trên Windows, ngày 23 tháng 12 năm 2026. Phần code vẫn là Consolas và công thức vẫn sửa được.</p>
+
+<h2 id="pdf">Chuyển file Markdown sang PDF</h2>
+<p>Hãy tải file Word ở đây rồi lưu thành PDF từ Word. Nhờ vậy bạn chỉnh được font, lề và chỗ ngắt trang trước khi có bản PDF.</p>
+<ol>
+<li>Mở file vừa tải trong Word và chọn <strong>Tệp → Lưu bản sao</strong> (File → Save a Copy). Nếu không thấy mục này, chọn <strong>Lưu Như</strong> (Save As).</li>
+<li>Chọn nơi lưu, rồi chọn <strong>PDF</strong> trong danh sách loại file.</li>
+<li>Với tài liệu dài, bấm <strong>Tùy chọn khác → Tùy chọn</strong> (More options → Options) rồi bật phần tạo thẻ đánh dấu bằng <strong>Đầu đề</strong> (Create bookmarks using: Headings). Khi đó phần mềm đọc PDF hiện danh sách tiêu đề ở khung bên.</li>
+<li>Bấm <strong>Lưu</strong> (Save).</li>
+</ol>
+<p>Chúng tôi xuất chính báo cáo ở trên sang PDF bằng Word 2608: chữ tiếng Việt đủ dấu, bảng và công thức giữ nguyên, tiêu đề thành thẻ đánh dấu. Tên các mục lấy từ <a href="https://support.microsoft.com/vi-vn/office/d85416c5-7d77-4fd6-a216-6f4bf7c7c110">hướng dẫn của Microsoft</a>.</p>
+<p>Máy không có Word thì bạn có thể tải file .docx lên Google Drive, mở bằng Google Tài liệu, chọn <strong>Tệp → Tải xuống</strong> rồi chọn định dạng PDF. Khi đó file nằm trên máy chủ của Google. Chúng tôi chưa thử cách này, nên hãy xem lại công thức trong bản PDF.</p>
+
+<h2 id="excel">Chuyển file Markdown sang Excel</h2>
+<p>Chỉ các bảng trong file .md mới chuyển sang Excel được. Mở file bằng <a href="markdown-table-to-excel-converter.html" hreflang="en">công cụ chuyển bảng Markdown sang Excel</a> của chúng tôi (giao diện tiếng Anh). Công cụ tìm mọi bảng trong văn bản và lưu mỗi bảng thành một trang tính trong file .xlsx, hoặc lưu thành CSV. Mã như 00418 không bị mất số 0 ở đầu. Công cụ này cũng miễn phí và chạy ngay trong trình duyệt.</p>
+
+<h2>Những gì không giữ được</h2>
+<ul>
+<li><strong>Căn lề của từng cột trong bảng.</strong> Mọi cột đều căn trái. Trong Word, chọn cột số rồi nhấn <strong>Ctrl+R</strong> để căn phải.</li>
+<li><strong>Liên kết tới chỗ khác trong tài liệu hoặc tới file khác</strong>, như <code>#cai-dat</code> hay <code>docs/setup.md</code>. Chữ vẫn còn, liên kết thì mất.</li>
+<li><strong>Hình trên mạng.</strong> Trang không tải gì từ mạng về. Mỗi hình như vậy, ví dụ huy hiệu trong README, chỉ còn tên kèm liên kết.</li>
+<li><strong>Sơ đồ và màu sắc.</strong> Sơ đồ Mermaid vẫn là code, và code chỉ có một màu. Màu chữ, cỡ chữ, căn giữa và ô gộp viết bằng HTML đều bị bỏ.</li>
+<li><strong>Cú pháp riêng của từng phần mềm.</strong> Mã emoji như <code>:tada:</code> và danh sách định nghĩa vẫn nguyên như bạn gõ.</li>
+</ul>
+
+<h2 id="hinh-anh">Hình ảnh</h2>
+<p>File .md không chứa hình, chỉ ghi tên file hình. Khi bạn mở văn bản, trang liệt kê những hình còn thiếu. Hãy mở hoặc kéo thả các hình đó vào, thứ tự nào cũng được. Trang tìm hình theo tên file, nên hình nằm ở thư mục nào không quan trọng. Kích thước ghi trong văn bản, như <code>width="300"</code> hoặc <code>![[anh.png|300]]</code> của Obsidian, được giữ lại.</p>
+
+<h2 id="docshift">Lưu cả đoạn chat với AI sang Word: DocShift</h2>
+<p>Nhiều file Markdown bây giờ đến từ ChatGPT, Gemini, Claude hoặc DeepSeek. Một câu trả lời thì bạn chỉ cần copy rồi dán vào ô bên trên. Để lưu cả cuộc trò chuyện, bạn có thể dùng DocShift, tiện ích trình duyệt của chúng tôi. Tiện ích thêm nút <strong>Xuất</strong> vào trang chat và lưu cả đoạn chat thành Word, PDF hoặc Markdown, đủ công thức và bảng, không phải copy từng câu. Trang này dùng cùng bộ mã chuyển đổi với DocShift.</p>
+<p>Mỗi tuần bạn có năm lượt xuất Word hoặc PDF miễn phí, xuất Markdown thì không giới hạn. Bản Pro không giới hạn số lượt, giá 3,99 USD mỗi tháng hoặc 19,99 USD mua một lần. <a href="docshift.html" hreflang="en">Xem thêm về DocShift (tiếng Anh)</a>.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-markdown-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-markdown-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-markdown-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox</span></a><p class="touch-note">Tiện ích được cài trên máy tính, trong Chrome, Edge, Brave hoặc Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/chuyen-markdown-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fchuyen-markdown-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div></div>
+
+<h2 id="cach-khac">Các cách khác để chuyển file .md sang Word</h2>
+<h3>Mở thẳng bằng Word</h3>
+<p>Word cho Windows mở được file .md, nhưng chỉ như văn bản thuần. Ngày 23 tháng 12 năm 2026, chúng tôi mở một file tiếng Việt bằng Word cho Microsoft 365, phiên bản 2608: dấu tiếng Việt không bị lỗi, nhưng mọi ký hiệu <code>#</code>, <code>**</code> và <code>|</code> vẫn còn nguyên. Microsoft đang bổ sung tính năng này. Tháng 11 năm 2026, <a href="https://office-watch.com/2026/microsoft-word-markdown-support/" hreflang="en">trang Office Watch ghi nhận</a> Word cho web đổi được file .md thành tài liệu có định dạng nếu bạn dùng tài khoản doanh nghiệp.</p>
+<h3>Google Tài liệu</h3>
+<p>Nếu có tài khoản Google và không ngại tải file lên, bạn mở Google Tài liệu, chọn <strong>Tệp → Mở → Tải lên</strong> và chọn file .md. Sau đó chọn <strong>Tệp → Tải xuống → Microsoft Word (.docx)</strong>. Cách nhập file có trong <a href="https://support.google.com/docs/answer/12014036?hl=vi">trang trợ giúp của Google</a>.</p>
+<h3>LibreOffice</h3>
+<p>Writer, phần mềm soạn thảo miễn phí, mở được file .md <a href="https://whatsnew.libreoffice.org/26.2/" hreflang="en">từ phiên bản 26.2</a> bằng <strong>File → Open</strong>, theo <a href="https://help.libreoffice.org/latest/en-US/text/swriter/guide/markdown.html" hreflang="en">hướng dẫn của LibreOffice</a>. Sau đó bạn lưu lại thành file Word (.docx).</p>
+<h3>Pandoc</h3>
+<p>Đây là phần mềm miễn phí, chuyển đổi kỹ nhất, nhưng chạy bằng dòng lệnh:</p>
+<pre><code>pandoc ghi-chu.md -o ghi-chu.docx</code></pre>
+<p>Hãy dùng Pandoc cho sách, luận văn, cho hàng trăm file, hoặc khi bạn cần chú thích chân trang của Word, cột căn phải hay file mẫu của trường, của công ty (<code>--reference-doc=mau.docx</code>). Với file lấy từ GitHub, thêm <code>-f gfm</code>. Mọi tùy chọn có trong <a href="https://pandoc.org/MANUAL.html" hreflang="en">tài liệu của Pandoc</a>.</p>
+<p>Chúng tôi chỉ tự thử cách dùng Word. Các bước cho Google Tài liệu, LibreOffice và Pandoc lấy từ tài liệu của chính các phần mềm đó.</p>
+
+<h2>Văn bản nhiều công thức hoặc file .tex</h2>
+<p>Trang này đọc công thức nằm giữa hai dấu <code>$</code>. Nếu văn bản của bạn viết bằng LaTeX, có <code>\section</code> và <code>\begin{…}</code>, hoặc bạn cần công thức MathType, hãy xem <a href="chuyen-latex-sang-word.html">công cụ chuyển LaTeX sang Word</a>. Công cụ đó kiểm tra từng công thức và cho biết công thức nào còn là mã.</p>
+
+<section>
+<h2>Câu hỏi thường gặp</h2>
+<div class="faq" data-faq>
+<details>
+<summary>File .md là gì, mở bằng gì?</summary>
+<div class="answer"><p>File .md là văn bản thuần viết theo quy ước Markdown: dấu <code>#</code> đầu dòng là tiêu đề, <code>**</code> bao quanh chữ đậm, dấu <code>|</code> chia cột trong bảng. File README trên GitHub, ghi chú Obsidian và nhiều file do AI viết đều có đuôi này. Notepad mở được, nhưng bạn sẽ thấy nguyên các ký hiệu. Muốn đọc ở dạng đã trình bày, hãy mở file trên trang này, bản xem trước hiện ngay mà không cần tải file Word về.</p></div>
+</details>
+<details>
+<summary>Có chuyển ngược từ Word sang Markdown được không?</summary>
+<div class="answer"><p>Trang này chỉ chuyển từ Markdown sang Word. Để chuyển ngược, bạn mở tài liệu trong Google Tài liệu và chọn <strong>Tệp → Tải xuống → Markdown (.md)</strong>, hoặc dùng Pandoc, có lấy cả hình ra một thư mục:</p>
+<pre><code>pandoc bao-cao.docx -t gfm --extract-media=hinh -o bao-cao.md</code></pre>
+<p>LibreOffice từ bản 26.2 cũng lưu được file .md. Các cách này lấy từ tài liệu của từng phần mềm, chúng tôi chưa thử.</p></div>
+</details>
+<details>
+<summary>File của tôi có bị tải lên mạng không?</summary>
+<div class="answer"><p>Không. Trang tải mã của công cụ từ website của chúng tôi, phần còn lại trình duyệt của bạn tự làm. Chính sách bảo mật đặt sẵn trong trang chặn việc gửi file đi và mọi kết nối tới website khác. Trang cũng không lưu lại gì.</p></div>
+</details>
+<details>
+<summary>Có chuyển nhiều file .md cùng lúc được không?</summary>
+<div class="answer"><p>Được. Mở tất cả cùng lúc, xem lại từng file nếu cần, rồi bấm nút tải tất cả. Mỗi file .md thành một file Word riêng có cùng tên. Trình duyệt có thể hỏi bạn có cho phép trang này tải xuống nhiều file không.</p></div>
+</details>
+<details>
+<summary>Dùng trên điện thoại được không?</summary>
+<div class="answer"><p>Trang hiển thị vừa màn hình điện thoại, bạn bấm <strong>Mở file .md</strong> và chọn file trong máy như bình thường. Chúng tôi mới thử với cỡ màn hình điện thoại trong Chrome trên máy tính, chưa thử trên điện thoại thật.</p></div>
+</details>
+<details>
+<summary>Vì sao các dòng của tôi bị nối liền nhau?</summary>
+<div class="answer"><p>Trong Markdown, một lần xuống dòng chỉ tính như dấu cách, phải có một dòng trống mới sang đoạn mới. Nhiều ứng dụng ghi chú vẫn hiện mọi chỗ xuống dòng. Hãy đánh dấu ô bên dưới khung nhập để giữ lại các chỗ đó.</p></div>
+</details>
+<details>
+<summary>Thêm mục lục vào file Word thế nào?</summary>
+<div class="answer"><p>Trong Word, đặt con trỏ vào chỗ cần mục lục rồi chọn <strong>Tham khảo → Mục lục</strong> (References → Table of Contents). Các tiêu đề đã có kiểu Đầu đề nên mục lục tự điền. Dòng <code>[TOC]</code> trong file Markdown bị bỏ.</p></div>
+</details>
+<details>
+<summary>Chuyển trang Notion sang Word thế nào?</summary>
+<div class="answer"><p>Trong Notion, xuất trang ở dạng <strong>Markdown &amp; CSV</strong>. Nếu nhận được file ZIP, hãy giải nén. Mở file .md ở đây, rồi mở các hình trong thư mục nằm cạnh file đó. Dãy ký tự dài mà Notion thêm vào tên file được bỏ đi.</p></div>
+</details>
+<details>
+<summary>Có giới hạn gì không?</summary>
+<div class="answer"><p>Mỗi file tối đa 5 MB, với Markdown thì bằng cả một cuốn sách rất dày. Số file và số lần chuyển không bị giới hạn.</p></div>
+</details>
+</div>
+</section>
+
+<p>Xem thêm: <a href="copy-tu-chatgpt-sang-word.html">copy từ ChatGPT sang Word không lỗi công thức, bảng và font</a> · <a href="chuyen-gemini-sang-word.html">chuyển công thức toán từ Gemini sang Word</a> · <a href="chuyen-latex-sang-word.html">chuyển LaTeX sang Word</a>.</p>
+<p class="meta">Cập nhật ngày 23 tháng 12 năm 2026. Bài của Tabfinch, nhà phát triển DocShift. <a href="markdown-to-word-converter.html" hreflang="en" lang="en">In English</a> · <a href="markdown-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="markdown-a-word.html" hreflang="es" lang="es">En español</a> · <a href="convertir-markdown-en-word.html" hreflang="fr" lang="fr">En français</a> · <a href="converter-markdown-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="markdown-to-word-ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="markdown-to-word-ko.html" hreflang="ko" lang="ko">한국어</a>. Trang dùng <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (cùng <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) và <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (cùng <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> và <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). Microsoft Word là nhãn hiệu của Microsoft, Google Tài liệu của Google, ChatGPT của OpenAI, các tên khác thuộc về chủ sở hữu của chúng. Tabfinch hoạt động độc lập, không liên kết với công ty nào trong số này.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>Văn bản lấy từ một đoạn chat với AI? <a href="#docshift">DocShift</a>, tiện ích trình duyệt của chúng tôi, lưu cả đoạn chat ngay từ trang chat.</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "Chưa có gì để chuyển",
+  "reading": "Đang đọc văn bản…",
+  "ready": "Sẵn sàng tải về",
+  "headings": { "one": "{n} tiêu đề", "other": "{n} tiêu đề" },
+  "tables": { "one": "{n} bảng", "other": "{n} bảng" },
+  "code": { "one": "{n} khối code", "other": "{n} khối code" },
+  "pictures": { "one": "{n} hình", "other": "{n} hình" },
+  "formulas": { "one": "{n} công thức", "other": "{n} công thức" },
+  "missing": { "one": "Còn thiếu một hình: {names}. Hãy mở hoặc kéo thả hình đó vào đây để đưa vào file Word.", "other": "Còn thiếu {n} hình: {names}. Hãy mở hoặc kéo thả các hình đó vào đây để đưa vào file Word." },
+  "web": { "one": "Có một hình trên mạng, trang không tải về. File Word có liên kết tới hình đó.", "other": "Có {n} hình trên mạng, trang không tải về. File Word có liên kết tới từng hình." },
+  "front": "Phần khai báo (front matter) ở đầu file bị bỏ.",
+  "broken": "Công thức trong văn bản này đã rời thành từng chữ cái. Điều này xảy ra khi câu trả lời được bôi đen bằng chuột rồi dán qua một chương trình chỉ nhận văn bản thuần. Hãy bấm nút sao chép dưới câu trả lời trong đoạn chat và dán thẳng vào đây.",
+  "unmarked": "Văn bản này có mã LaTeX như `{latex}`, nhưng không có gì cho biết công thức bắt đầu và kết thúc ở đâu. Hãy đặt dấu `$` ở trước và sau mỗi công thức.",
+  "loose": { "one": "Một dòng có mã LaTeX chưa được đổi thành công thức: `{latex}`. Nếu đó là công thức, hãy đặt dấu `$` ở trước và sau.", "other": "{n} dòng có mã LaTeX chưa được đổi thành công thức, ví dụ `{latex}`. Nếu đó là công thức, hãy đặt dấu `$` ở trước và sau." },
+  "unknown": { "one": "1 công thức vẫn là mã LaTeX vì công cụ không biết {commands}.", "other": "{n} công thức vẫn là mã LaTeX vì công cụ không biết {commands}." },
+  "unreadable": { "one": "1 công thức vẫn là mã LaTeX vì không đọc được: `{latex}`. Hãy xem có thiếu dấu `}` hoặc `$` không.", "other": "{n} công thức vẫn là mã LaTeX vì không đọc được. Công thức đầu tiên là `{latex}`. Hãy xem có thiếu dấu `}` hoặc `$` không." },
+  "colours": "Công thức trong Word không giữ màu.",
+  "lines": "Một `array` nằm trong ngoặc hoặc trong một công thức dài hơn bị mất các đường kẻ ngang khi sang Word. Đường kẻ dọc vẫn còn.",
+  "undo": "Hoàn tác",
+  "picture": "hình",
+  "more": "Phần xem trước dừng ở đây. File Word có toàn bộ văn bản.",
+  "title": "Tài liệu",
+  "nothing": "Chưa có gì để chuyển. Hãy mở file, dán Markdown hoặc dùng ví dụ.",
+  "making": "Đang tạo file Word…",
+  "saved": "Xong: {name} đã nằm trong thư mục tải xuống.",
+  "equations": { "one": "File có {n} công thức sửa được.", "other": "File có {n} công thức sửa được." },
+  "offline": "Phần tạo file Word của trang chưa tải được. Hãy kiểm tra kết nối mạng rồi bấm nút lần nữa.",
+  "failed": "Không tạo được file Word từ văn bản này. Hãy chia nhỏ văn bản, hoặc viết cho support@tabfinch.com và cho chúng tôi biết đó là loại văn bản gì.",
+  "all": { "one": "Tải {n} file Word", "other": "Tải tất cả {n} file Word" },
+  "makingAll": "Đang tạo file {i} trên {n}…",
+  "savedAll": { "one": "Xong: {n} file Word đã nằm trong thư mục tải xuống.", "other": "Xong: {n} file Word đã nằm trong thư mục tải xuống." },
+  "notSaved": "Không chuyển được các file này: {names}.",
+  "large": "{name} lớn hơn 5 MB. Hãy chia file thành nhiều phần.",
+  "notText": "{name} không phải file văn bản nên không có Markdown để đọc."
+}
+</script>
+<script type="text/markdown" id="conv-example">
+---
+title: Vườn rau sân thượng, kế hoạch vụ đông xuân
+tags: [vườn rau, họp nhóm]
+---
+
+Ghi chép buổi họp ngày 14 tháng 11. Buổi sau: **28 tháng 11**, 18 giờ, ở phòng sinh hoạt chung.
+
+## Luống và cây trồng
+
+| Luống | Cây trồng | Số cây | Chi phí |
+|:------|:----------|-------:|--------:|
+| Sát tường bắc | Đậu cô ve | 24 | 60.000 đ |
+| Ở giữa | Cà chua *bi* | 30 | 150.000 đ |
+| Cạnh cầu thang | Húng quế | 12 | 48.000 đ |
+
+Luống ở giữa dài 4 m, rộng 1,5 m. Mỗi cây cần 0,2 m² nên trồng được
+
+$$n = \frac{4 \cdot 1{,}5}{0{,}2} = 30$$
+
+## Phân công
+
+- [x] Đặt mua phân hữu cơ (Hà)
+- [ ] Sửa bồn chứa nước mưa (Tuấn)
+  - [ ] thay vòi mới
+  - [ ] lưới chắn lá
+- [ ] Cắm biển tên cho từng luống
+
+> [!TIP] Mẹo
+> Làm giàn cho đậu **trước** khi gieo hạt.[^1]
+
+1. Cắm cọc
+2. Buộc lưới
+3. Tưới đẫm nước
+
+Lịch tưới tự động chạy bằng dòng này trong `crontab`:
+
+```bash
+0 6 * 11-12 * /home/vuon/tuoi.sh --luong bac --phut 12
+```
+
+[^1]: Giàn cao ít nhất 1,8 m và phải buộc chắc, nếu không gió sẽ làm đổ.
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=a5056b2731" defer></script>
+<script src="files/markdown-to-word-converter/read-markdown.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=a5056b2731" defer></script>
+<script src="files/markdown-to-word-converter/open-files.js?v=a5056b2731" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=a5056b2731" defer></script>
+</body>
+</html>
