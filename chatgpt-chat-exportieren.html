@@ -78,22 +78,23 @@
 
 <h2 id="drucken">1. ChatGPT mit der Druckfunktion als PDF speichern</h2>
 <ol>
-<li>Öffne den Chat am Computer auf chatgpt.com. Scrolle bis zur ersten Nachricht und wieder nach unten, damit alles geladen ist.</li>
-<li>Drücke <strong>Strg+P</strong> (am Mac <strong>Cmd+P</strong>) und wähle in Chrome unter <strong>Ziel</strong> den Eintrag <strong>Als PDF speichern</strong>.</li>
-<li>Öffne <strong>Weitere Einstellungen</strong> und setze ein Häkchen bei <strong>Hintergrundgrafiken</strong>. So behalten Codeblöcke ihren Hintergrund.</li>
-<li>Klicke auf <strong>Speichern</strong> und prüfe im PDF, ob die erste und die letzte Nachricht da sind.</li>
+<li>Öffne den Chat am Computer auf chatgpt.com. Drücke <strong>Strg+P</strong> (am Mac <strong>Cmd+P</strong>) und wähle in Chrome unter <strong>Ziel</strong> den Eintrag <strong>Als PDF speichern</strong>.</li>
+<li>Öffne <strong>Weitere Einstellungen</strong>. Wähle unter <strong>Skalieren</strong> den Eintrag <strong>Benutzerdefiniert</strong> und gib <strong>70</strong> ein. Setze ein Häkchen bei <strong>Hintergrundgrafiken</strong>, damit Codeblöcke ihren Hintergrund behalten.</li>
+<li>Prüfe in der Vorschau die erste und die letzte Nachricht, die Zeilenenden rechts und den oberen und unteren Rand jeder Seite. Klicke dann auf <strong>Speichern</strong>.</li>
 </ol>
-<p>Für einen kurzen Chat reicht das. Der Browser druckt aber die Webseite und nicht das Gespräch:</p>
+<p>Die 70 Prozent stammen aus einem Test: Am 23. Dezember 2026 haben wir drei öffentliche Chats über ihren Freigabelink geöffnet und in A4 gedruckt, mit Chromium, dem Browser, auf dem Chrome aufbaut. Der Browser druckt die Webseite und nicht das Gespräch, und das sieht man:</p>
 <ul>
-<li>Lange Codezeilen sind am Seitenrand abgeschnitten.</li>
+<li>Bei 100 Prozent war die Seite breiter als das Blatt, und bei den meisten Zeilen fehlte das Ende. Bei 70 Prozent waren die Zeilen vollständig.</li>
+<li>Bei beiden Einstellungen stand das Eingabefeld unten auf den Seiten und verdeckte die Zeilen dahinter.</li>
 <li>Tabellen und Codeblöcke können auf zwei Seiten verteilt sein.</li>
-<li>Manchmal gerät die Seitenleiste mit ins PDF.</li>
-<li>Bei einem langen Chat kann der Anfang fehlen, weil nur geladene Nachrichten gedruckt werden.</li>
+<li>Bei 70 Prozent stand außerdem auf jeder Seite die Seitenleiste, und auf manchen Seiten war die erste Zeile angeschnitten.</li>
 </ul>
+<p>Das Drucken aus einem angemeldeten Konto konnten wir nicht testen. Dort <strong>können auch Nachrichten fehlen</strong>: ChatGPT <a href="https://help.openai.com/de-de/articles/6825453-chatgpt-release-notes">lädt lange Chats in kleineren Abschnitten</a>, und laut <a href="https://community.openai.com/t/1401668" hreflang="en">Berichten im OpenAI-Forum</a> kommen ältere Nachrichten immer nur zehn auf einmal dazu, wenn du ganz nach oben scrollst. Einmal hoch- und wieder runterzuscrollen genügt also nicht unbedingt. Die Berichte vom Dezember 2026 widersprechen sich: Jemand hat vor <strong>Strg+P</strong> mit <strong>Strg+A</strong> alles markiert und <a href="https://community.openai.com/t/feature-request-export-individual-chats-to-pdf-word-or-other-readable-formats/1402477/9" hreflang="en">233 Seiten erhalten, den ganzen Chat</a>. Bei jemand anderem <a href="https://community.openai.com/t/multiple-chatgpt-web-regressions-after-recent-ui-changes-keyboard-navigation-and-print-to-pdf-broken/1401223/29" hreflang="en">fehlten ganze Antworten</a>, in Firefox und in Edge.</p>
+<p>Fehlt bei dir etwas, dann klicke im Chat auf <strong>Teilen</strong>, erstelle einen Link, öffne ihn und drucke diese Seite. In unseren drei Tests waren dort alle Nachrichten da, nur das Eingabefeld verdeckte trotzdem Zeilen. Wer den Link hat, kann den Chat lesen. Lösche ihn deshalb danach unter <strong>Einstellungen → Datenkontrollen → Geteilte Links → Verwalten</strong>.</p>
 
 <h2 id="kopieren">2. ChatGPT in Word kopieren</h2>
-<p>Markiere eine Antwort mit der Maus, kopiere sie und füge sie in Word oder Google Docs ein. Tabellen kommen meist als echte Tabellen an. Danach passt du die Seitenumbrüche an und speicherst das Dokument als Word-Datei oder PDF.</p>
-<p>Einen ganzen Chat kopierst du so Antwort für Antwort. Formeln kommen nicht als Word-Formeln an, und Bilder musst du eventuell einzeln einfügen.</p>
+<p>Klicke unter der Antwort auf das Symbol <strong>Antwort kopieren</strong> und füge sie in Word oder Google Docs ein. Tabellen kommen meist als echte Tabellen an. Danach passt du die Seitenumbrüche an und speicherst das Dokument als Word-Datei oder PDF.</p>
+<p>Einen ganzen Chat kopierst du so Antwort für Antwort, und Bilder musst du eventuell einzeln einfügen. Ob <a href="#formeln">Formeln</a> als echte Word-Formeln ankommen, hängt unter anderem von deiner Word-Version ab.</p>
 
 <h2 id="verlauf">3. Den ganzen ChatGPT-Verlauf exportieren</h2>
 <p>ChatGPT schickt dir auf Wunsch eine Kopie deiner Daten mit allen Chats:</p>
@@ -122,7 +123,7 @@
 <table>
 <thead><tr><th scope="col">Weg</th><th scope="col">Datei</th><th scope="col">Langer Chat</th><th scope="col">Ohne Login</th></tr></thead>
 <tbody>
-<tr><th scope="row">Drucken</th><td>PDF</td><td>nur, was geladen ist</td><td>ja</td></tr>
+<tr><th scope="row">Drucken</th><td>PDF</td><td>Nachrichten können fehlen</td><td>ja</td></tr>
 <tr><th scope="row">Kopieren</th><td>Word oder PDF</td><td>Antwort für Antwort</td><td>ja</td></tr>
 <tr><th scope="row">Verlauf</th><td>ZIP</td><td>ganz, mit allen anderen</td><td>nein</td></tr>
 <tr><th scope="row">DocShift</th><td>Word, PDF und mehr</td><td>ganz</td><td>nein</td></tr>
@@ -131,11 +132,17 @@
 <p class="meta">„Ohne Login“ heißt: ohne Anmeldung bei ChatGPT. Die ersten drei Wege sind kostenlos, bei DocShift sind 5 Word- oder PDF-Exporte pro Woche kostenlos.</p>
 
 <h2 id="formeln">Formeln aus ChatGPT in Word</h2>
-<p>Kopierst du eine Antwort mit Formeln, steht in Word meist LaTeX-Code mit Backslashes und Dollarzeichen. Einzelne Formeln wandelst du in Word für Microsoft 365 selbst um: Füge mit <strong>Einfügen → Formel</strong> ein leeres Formelfeld ein, stelle das Format auf <strong>LaTeX</strong>, füge den Code ohne die Zeichen davor und danach ein (<code>$</code>, <code>\(</code> <code>\)</code> oder <code>\[</code> <code>\]</code>) und wähle <strong>Konvertieren → Professionell</strong>.</p>
-<p>DocShift übernimmt das für den ganzen Chat. Die Formeln sind danach echte Word-Formeln, die du anklicken und ändern kannst. Kann Word eine Formel nicht darstellen, bleibt sie als LaTeX-Text stehen, und DocShift sagt dir das. Tabellen bleiben Tabellen, Code behält seine Einrückung.</p>
+<p>Mit einem aktuellen Word können kopierte Formeln echte Formeln bleiben. Der Button <strong>Antwort kopieren</strong> gibt sie als MathML weiter, ein Format, das Word lesen kann. Wir haben gespeichert, was er bei sieben Antworten aus öffentlichen Chats kopiert, und die Dateien in Word für Microsoft 365 geöffnet: Alle 70 Formeln waren echte Formeln, die man bearbeiten kann, und die drei Tabellen echte Tabellen. Das Einfügen selbst haben wir nicht getestet. Der Button hat sich auch schon geändert: In <a href="https://clarishot.ai/guides/copy-chatgpt-to-word/" hreflang="en">einem Test vom Oktober 2026</a> kopierte er die Formeln als Text, und so kamen sie in Word für Mac an.</p>
+<p>Formeln von einer Webseite zu übernehmen, ist <a href="https://techcommunity.microsoft.com/blog/microsoft365insiderblog/make-math-inclusive-for-everyone-with-microsoft-365/4489147" hreflang="en">eine Neuerung in Word</a>. In einer älteren Version, oder wenn du nur den Text einfügst, siehst du LaTeX-Code oder verstreute Zeichen. Einzelne Formeln wandelst du dann in Word für Microsoft 365 selbst um:</p>
+<ol>
+<li>Füge die Antwort in den Windows-Editor ein. Dort stehen die Formeln als Code, zum Beispiel <code>\frac{E}{RC}</code>. Kopiere den Code einer Formel, ohne <code>$</code>, <code>\(</code> oder <code>\[</code> davor und danach.</li>
+<li>Klicke in Word auf <strong>Einfügen → Formel</strong> und stelle das Format auf <strong>LaTeX</strong>.</li>
+<li>Füge den Code ein und wähle <strong>Konvertieren → Professionell</strong>. Code mit <code>\begin{…}</code>, zum Beispiel für Matrizen, <a href="https://support.microsoft.com/de-de/word/linear-format-equations-using-unicodemath-and-latex-in-word">unterstützt Word nicht</a>.</li>
+</ol>
+<p>DocShift übernimmt das für den ganzen Chat, unabhängig davon, wie deine Word-Version eingefügte Formeln behandelt. Die Formeln sind danach echte Word-Formeln, die du anklicken und ändern kannst. Kann Word eine Formel nicht darstellen, bleibt sie als LaTeX-Text stehen, und DocShift sagt dir das. Tabellen bleiben Tabellen, Code behält seine Einrückung.</p>
 
 <h2 id="handy">Am Handy</h2>
-<p>Auf Android öffnest du den Chat in Chrome und tippst auf <strong>Mehr → Teilen → Drucken → Als PDF speichern</strong>. Auf dem iPhone tippst du in Safari auf <strong>Teilen</strong> (je nach Einstellung im <strong>Seitenmenü</strong>), dann auf <strong>Markierung → Fertig → Datei sichern in → Sichern</strong>. Auch hier fehlt, was die Seite nicht geladen hat.</p>
+<p>Auf Android öffnest du den Chat in Chrome und tippst auf <strong>Mehr → Teilen → Drucken → Als PDF speichern</strong>. Auf dem iPhone tippst du in Safari auf <strong>Teilen</strong> (je nach Einstellung im <strong>Seitenmenü</strong>), dann auf <strong>Markierung → Fertig → Datei sichern in → Sichern</strong>. Prüfe das PDF: Wie am Computer können Zeilen oder Nachrichten fehlen.</p>
 <p>Den Datenexport gibt es auch in der ChatGPT-App unter <strong>Datenkontrollen</strong>. DocShift läuft nur am Computer. Melde dich dort bei ChatGPT mit demselben Konto an wie am Handy, dann findest du den Chat in deinem Verlauf.</p>
 
 <h2 id="preis">Was DocShift kostet</h2>
