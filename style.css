@@ -692,6 +692,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .prose .crumbs li { margin: 0; padding: 0; }
 .prose a { color: var(--accent-text); }
 .prose a.btn { color: var(--face-ink); }
+@media (max-width: 360px) { .prose .btn { max-width: 100%; white-space: normal; text-align: center; } } /* "DocShift zu Chrome hinzufügen" */
 .prose table { width: 100%; margin: 24px 0; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; line-height: 1.5; }
 .prose th, .prose td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .prose tr:last-child td, .prose tbody tr:last-child th { border-bottom: 0; }
