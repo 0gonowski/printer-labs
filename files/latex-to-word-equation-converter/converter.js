@@ -1,11 +1,12 @@
 /*
  * The LaTeX to Word converter (latex-to-word-equation-converter.html and its versions in other languages) and the
  * Markdown to Word converter (markdown-to-word-converter.html and its versions in other languages), where files can be
- * opened too: open-files.js, loaded before this script, does that part. What is pasted or opened is read by
- * read-answer.js, shown as it will look and turned into a .docx by the engine of the DocShift extension (math.js,
- * normalize.js, formats.js and docx-out.js, copied from it by the site's build). Everything happens in the page: it
- * sends nothing and stores nothing. The words shown are in the page itself, in #conv-words, so the pages in other
- * languages share this script.
+ * opened too: open-files.js, loaded before this script, does that part. On latex-to-google-docs.html, the page with the
+ * words for it, the file is made for Google Docs, and the formulas that Google Docs will change are named. What is
+ * pasted or opened is read by read-answer.js, shown as it will look and turned into a .docx by the engine of the
+ * DocShift extension (math.js, normalize.js, formats.js and docx-out.js, copied from it by the site's build).
+ * Everything happens in the page: it sends nothing and stores nothing. The words shown are in the page itself, in
+ * #conv-words, so the pages in other languages share this script.
  */
 (() => {
   'use strict';
@@ -16,6 +17,7 @@
   const box = $('answer'), preview = $('preview'), status = $('conv-status'), notes = $('conv-notes'), save = $('save'), done = $('conv-done'), clear = $('clear');
   const hint = preview.firstElementChild;
   const files = window.OpenFiles || null; // only where files can be opened
+  const forGoogleDocs = 'lostRows' in WORDS;
   const HERE = document.currentScript.src.replace(/[^/]*$/, '');
   const VERSION = new URL(document.currentScript.src).search;
   // The preview draws the start of a very long text; the file always gets all of it.
@@ -56,6 +58,27 @@
     return checked.get(key);
   }
 
+  // What Google Docs changes in an equation without saying so, found by the elements the file gets. Rows: matrices, cases
+  // and other formulas in lines end up on one line. Binomial: it gets a fraction line. Note: what stands at a brace or
+  // an arrow moves. Frame: \boxed and \cancel lose their lines. Hat: a wide hat or tilde covers one letter. Seen in
+  // Google Docs on 23 December 2026.
+  const LOST = {
+    lostRows: omml => /<\/m:mr><m:mr>|<m:eqArr>/.test(omml),
+    lostBinomial: omml => /m:val="noBar"/.test(omml),
+    lostNote: omml => /<m:groupChr>/.test(omml),
+    lostFrame: omml => /<m:borderBox>/.test(omml),
+    lostHat: omml => [...omml.matchAll(/<m:chr m:val="[\u0302\u0303\u030c]"\/><\/m:accPr><m:e>(.*?)<\/m:e><\/m:acc>/gs)].some(([, base]) => base.replace(/<[^>]*>/g, '').length > 1),
+  };
+  const lostBy = new Map();
+  function lostIn({ latex, display }) {
+    const key = (display ? 'd' : 'i') + latex;
+    if (!lostBy.has(key)) {
+      const parts = (display && (DS.math.linedArray(latex, true)?.flat() || DS.math.equationLines(latex))) || [{ omml: DS.math.latexToOmml(latex, display, true) }];
+      lostBy.set(key, Object.keys(LOST).filter(kind => parts.some(({ omml }) => LOST[kind](omml))));
+    }
+    return lostBy.get(key);
+  }
+
   // ---- what the page shows ----------------------------------------------------------------------------------------
   // Each note is [text, kind]; what stands between backticks is code.
   function showNotes(list) {
@@ -72,7 +95,7 @@
   // What the preview shows and Word does not get: colours, and the horizontal lines of an array unless the array is the
   // whole formula, which goes into a table.
   const isColoured = ({ latex }) => /\\(?:text|f)?color(?:box)?\b/.test(latex);
-  const losesLines = ({ latex, display }) => /\\(?:hline|hdashline|(?:top|mid|bottom)rule)\b/.test(latex) && !(display && DS.math.linedArray(latex));
+  const losesLines = ({ latex, display }) => /\\(?:hline|hdashline|(?:top|mid|bottom)rule)\b/.test(latex) && !(display && DS.math.linedArray(latex, forGoogleDocs));
   function counted({ html, formulas, kept, images }) {
     if (WORDS.ready) {
       const page = document.createElement('template');
@@ -94,6 +117,8 @@
 
   const shortList = names => names.slice(0, 4).map(name => `\`${name.replace(/`/g, '')}\``).join(', ') + (names.length > 4 ? ' …' : '');
 
+  const shortened = latex => { const line = latex.replace(/\s+/g, ' ').trim(); return line.length > 48 ? `${line.slice(0, 48).replace(/\s\S*$/, '')} …` : line; };
+
   // The document as Word will get it.
   let shownPictures = [];
   async function draw({ html, how, images }, run) {
@@ -103,12 +128,22 @@
     const blocks = [...page.content.childNodes];
     const shown = document.createDocumentFragment();
     let last = performance.now();
-    for (const block of blocks.slice(0, PREVIEW_BLOCKS)) {
+    // Past the end of the preview, the blocks with a formula to correct in Google Docs still come.
+    const isLost = block => [...(block.querySelectorAll?.('span[data-latex]') || [])].some(({ dataset }) => check({ latex: dataset.latex, display: dataset.display === 'block' }).mathml && lostIn({ latex: dataset.latex, display: dataset.display === 'block' }).length);
+    const later = forGoogleDocs ? blocks.slice(PREVIEW_BLOCKS).filter(isLost) : [];
+    const ending = () => element('p', say(later.length ? 'moreLost' : 'more'), 'conv-more');
+    for (const [i, block] of [...blocks.slice(0, PREVIEW_BLOCKS), ...later].entries()) {
+      if (i === PREVIEW_BLOCKS) shown.append(ending());
       const holder = document.createElement('div');
       holder.append(block);
       for (const span of holder.querySelectorAll('span[data-latex]')) {
-        const latex = span.dataset.latex, result = check({ latex, display: span.dataset.display === 'block' });
-        if (result.mathml) { const t = document.createElement('template'); t.innerHTML = result.mathml; span.replaceWith(t.content); }
+        const latex = span.dataset.latex, display = span.dataset.display === 'block', result = check({ latex, display });
+        if (result.mathml) {
+          const t = document.createElement('template');
+          t.innerHTML = result.mathml;
+          if (forGoogleDocs && lostIn({ latex, display }).length) t.content.firstElementChild.classList.add('lost');
+          span.replaceWith(t.content);
+        }
         else span.replaceWith(element('code', latex, 'kept'));
         if (performance.now() - last > 30) { await pause(); if (run !== latest) return; last = performance.now(); }
       }
@@ -121,7 +156,7 @@
       holder.querySelectorAll('table').forEach(table => { const frame = element('div', '', 'conv-table'); table.replaceWith(frame); frame.append(table); });
       shown.append(...holder.childNodes);
     }
-    if (blocks.length > PREVIEW_BLOCKS) shown.append(element('p', say('more'), 'conv-more'));
+    if (blocks.length > PREVIEW_BLOCKS && !later.length) shown.append(ending());
     preview.replaceChildren(shown);
     shownPictures.forEach(address => URL.revokeObjectURL(address));
     shownPictures = addresses;
@@ -176,6 +211,15 @@
       list.push([commands.length ? say('unknown', { n: next.kept.length, commands: commands.map(c => `\`${c}\``).join(', ') }) : say('unreadable', { n: next.kept.length, latex: next.kept[0].latex.slice(0, 80) })]);
     }
     const drawn = next.formulas.filter(formula => check(formula).mathml);
+    if (forGoogleDocs) {
+      for (const kind of Object.keys(LOST)) {
+        const lost = drawn.filter(formula => lostIn(formula).includes(kind));
+        if (lost.length) list.push([say(kind, { n: lost.length, names: shortList([...new Set(lost.map(({ latex }) => shortened(latex)))]) }), 'bad']);
+      }
+      const lost = drawn.filter(formula => lostIn(formula).length);
+      if (lost.length) list.push([say('lostFix', { n: lost.length }), 'bad']);
+      if (lost.some(({ latex }) => /\\begin\s*\{(?:[dr]?cases|aligned|split|gathered)\*?\}/.test(latex))) list.push([say('lostCases'), 'bad']);
+    }
     if (drawn.some(isColoured)) list.push([say('colours')]);
     if (drawn.some(losesLines)) list.push([say('lines')]);
     if (next.how?.missing.size) list.push([say('missing', { n: next.how.missing.size, names: shortList([...next.how.missing]) })]);
@@ -227,7 +271,7 @@
     // Letter paper for the USA, Canada and Mexico. On a page in another language a browser in American English says
     // nothing about the country: in Vietnam, for example, it is common, and the paper there is A4.
     const letter = /^(?:en|es|fr)$/.test(document.documentElement.lang) && /-(US|CA|MX)\b/.test(navigator.language);
-    const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: letter ? 'letter' : 'a4', style: STYLE, images });
+    const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: letter ? 'letter' : 'a4', style: STYLE, images, forGoogleDocs });
     const name = given || title.replace(/[\\/:*?"<>|.¿¡]+/g, ' ').replace(/\s+/g, ' ').trim() || say('title');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

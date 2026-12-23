@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=f52aff8019">
+<link rel="stylesheet" href="style.css?v=02836d03e0">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/avif-to-jpg-converter.png">
 <meta name="twitter:image:alt" content="The converter’s list with two finished pictures, a mug and a hanging plant: their size in pixels, the AVIF’s and the JPG’s file size, and a Download button for each.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my pictures uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads its code from our site, and your browser does the rest. The page’s own security policy blocks uploads and every connection to another site, and the page stores nothing. There is no account and no watermark."}},{"@type":"Question","name":"How many AVIF files can I convert at once?","acceptedAnswer":{"@type":"Answer","text":"We set no limit. The page converts one picture after the other, and a hundred photos of 12 megapixels worked in our test. The finished files stay in memory until you press Clear or close the page. PNG takes the most, so convert very large collections in parts. A ZIP file holds up to 4 GB."}},{"@type":"Question","name":"How do I convert AVIF to PNG?","acceptedAnswer":{"@type":"Answer","text":"Choose PNG under “Save as”. Pictures you have already added are converted again on their own."}},{"@type":"Question","name":"Can I convert HEIC photos too?","acceptedAnswer":{"@type":"Answer","text":"Only in Safari, because the page relies on what your browser can open. Chromium and Firefox refused our HEIC file. In Safari we have not tried it."}},{"@type":"Question","name":"Can I just rename .avif to .jpg?","acceptedAnswer":{"@type":"Answer","text":"No. Only the name changes, and the file inside is still an AVIF. Some programs open it anyway, others refuse."}},{"@type":"Question","name":"Why does Windows not open my AVIF file?","acceptedAnswer":{"@type":"Answer","text":"It needs two free extensions from Microsoft, AV1 Video Extension and HEIF Image Extension. Many computers already have them. This page works without both."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my pictures uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads its code from our site, and your browser does the rest. The page’s own security policy blocks uploads and every connection to another site, and the page stores nothing. There is no account and no watermark."}},{"@type":"Question","name":"How many AVIF files can I convert at once?","acceptedAnswer":{"@type":"Answer","text":"We set no limit. The page converts one picture after the other, and a hundred photos of 12 megapixels worked in our test. The finished files stay in memory until you press Clear or close the page. PNG takes the most, so convert very large collections in parts. A ZIP file holds up to 4 GB."}},{"@type":"Question","name":"How do I convert AVIF to PNG?","acceptedAnswer":{"@type":"Answer","text":"Choose PNG under “Save as”. Pictures you have already added are converted again on their own."}},{"@type":"Question","name":"Can I convert HEIC photos too?","acceptedAnswer":{"@type":"Answer","text":"Only in Safari, because the page relies on what your browser can open. Chromium and Firefox refused our HEIC file. In Safari we have not tried it."}},{"@type":"Question","name":"Can I just rename .avif to .jpg?","acceptedAnswer":{"@type":"Answer","text":"No. Only the name changes, and the file inside is still an AVIF. Some programs open it anyway, others refuse. With .jfif files a new name is enough, because they are JPEGs: see our JFIF to JPG converter."}},{"@type":"Question","name":"Why does Windows not open my AVIF file?","acceptedAnswer":{"@type":"Answer","text":"It needs two free extensions from Microsoft, AV1 Video Extension and HEIF Image Extension. Many computers already have them. This page works without both."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"AVIF to JPG","item":"https://tabfinch.com/avif-to-jpg-converter.html"}]},{"@type":"Article","headline":"AVIF to JPG converter","description":"Convert AVIF to JPG, PNG or WebP online, free and in bulk. Your own browser does the work, so nothing is uploaded. Set the quality, download all as a ZIP.","image":["https://tabfinch.com/img/og/avif-to-jpg-converter.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/avif-to-jpg-converter.html"}]}</script>
 </head>
 <body data-section="extensions">
@@ -60,7 +60,7 @@
 <noscript><p class="calc-js">The converter runs in your browser and needs JavaScript. Turn it on for this page and load it again.</p></noscript>
 <div class="conv-open" id="drop">
 <button type="button" class="btn btn-primary" id="choose" disabled>Choose pictures</button>
-<input type="file" id="file" multiple accept="image/*,.avif,.heic,.heif" hidden>
+<input type="file" id="file" multiple accept="image/*,.avif,.heic,.heif,.jfif,.jpe,.pjpeg" hidden>
 <p>Or drop them here, a whole folder too, or paste them with Ctrl+V, on a Mac ⌘V. Takes AVIF, WebP, PNG, JPG, GIF and BMP. HEIC works only in Safari.</p>
 <p id="files-said" role="status"></p>
 </div>
@@ -145,7 +145,7 @@
 </details>
 <details>
 <summary>Can I just rename .avif to .jpg?</summary>
-<div class="answer"><p>No. Only the name changes, and the file inside is still an AVIF. Some programs open it anyway, others refuse.</p></div>
+<div class="answer"><p>No. Only the name changes, and the file inside is still an AVIF. Some programs open it anyway, others refuse. With .jfif files a new name is enough, because they are JPEGs: see our <a href="jfif-to-jpg-converter.html">JFIF to JPG converter</a>.</p></div>
 </details>
 <details>
 <summary>Why does Windows not open my AVIF file?</summary>
@@ -320,8 +320,8 @@
   "failed": "This picture could not be converted. Try it alone, or in another browser."
 }
 </script>
-<script src="files/avif-to-jpg-converter/picture-core.js?v=f52aff8019" defer></script>
-<script src="files/avif-to-jpg-converter/zip-out.js?v=f52aff8019" defer></script>
-<script src="files/avif-to-jpg-converter/convert-pictures.js?v=f52aff8019" defer></script>
+<script src="files/avif-to-jpg-converter/picture-core.js?v=02836d03e0" defer></script>
+<script src="files/avif-to-jpg-converter/zip-out.js?v=02836d03e0" defer></script>
+<script src="files/avif-to-jpg-converter/convert-pictures.js?v=02836d03e0" defer></script>
 </body>
 </html>

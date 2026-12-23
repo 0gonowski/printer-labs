@@ -36,7 +36,7 @@ window.ZipOut = (() => {
 
   // Names every system can unpack, each used once: Windows forbids some signs and names, and takes A.jpg and a.jpg for
   // one file.
-  const PICTURE = /(?:\.(?:avifs?|webp|a?png|jpe?g|jfif|gif|bmp|dib|ico|hei[cf]s?|tiff?))+$/i;
+  const PICTURE = /(?:\.(?:avifs?|webp|a?png|p?jpe?g|jpe|pjp|jfif|gif|bmp|dib|ico|hei[cf]s?|tiff?))+$/i;
   function names(files, extension, fallback) {
     const used = new Set();
     return files.map(file => {

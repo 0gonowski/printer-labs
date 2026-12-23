@@ -76,19 +76,39 @@ const PictureCore = (() => {
   }
 
   // `tools` says how to decode a file and how to make a canvas: the worker and the page have different ways.
-  async function convert(file, { format, quality, background }, tools) {
+  // With `keep`, a JPEG asked for as JPG goes out as it came, byte for byte: saving it again would only cost quality. One
+  // the browser cannot show goes out too, marked `unseen`: it may be too large for this browser and not for others.
+  async function convert(file, { format, quality, background, keep }, tools) {
     let bytes;
     try { bytes = new Uint8Array(await file.arrayBuffer()); } catch { throw problem('gone'); }
     if (!bytes.length) throw problem('empty');
-    const type = kind(bytes), moves = animated(bytes, type);
-    bytes = null;
+    const type = kind(bytes), moves = animated(bytes, type), kept = !!keep && format === 'jpg' && type === 'jpg';
+    if (!kept) bytes = null;
 
     let picture;
-    try { picture = await tools.decode(file); } catch (error) { console.warn(file.name, error); throw problem('unread', { kind: type }); }
+    try { picture = await tools.decode(file); } catch (error) {
+      console.warn(file.name, error);
+      if (kept) return { blob: new Blob([bytes], { type: TYPES.jpg }), crc: crc32(bytes), kind: type, kept, unseen: true };
+      throw problem('unread', { kind: type });
+    }
     const width = picture.naturalWidth || picture.width, height = picture.naturalHeight || picture.height;
     if (!width || !height) throw problem('unread', { kind: type });
     // WebP ends there, and Chrome would cut the rest of the picture off without a word.
     if (format === 'webp' && Math.max(width, height) > 16383) { picture.close?.(); throw problem('webp', { width, height }); }
+
+    const scale = Math.min(1, 160 / Math.max(width, height));
+    const small = tools.canvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+    const result = (blob, crc, shown) => {
+      const brush = small.getContext('2d');
+      brush.imageSmoothingQuality = 'high';
+      brush.drawImage(shown, 0, 0, small.width, small.height);
+      return { blob, crc, kind: type, kept, width, height, moves, preview: small.transferToImageBitmap ? small.transferToImageBitmap() : small };
+    };
+    if (kept) {
+      const same = result(new Blob([bytes], { type: TYPES.jpg }), crc32(bytes), picture);
+      picture.close?.();
+      return same;
+    }
 
     // In memory of its own, not on the graphics card: many large pictures in a row would fill that.
     const canvas = tools.canvas(width, height), context = canvas.getContext('2d', { willReadFrequently: true });
@@ -106,13 +126,9 @@ const PictureCore = (() => {
     const blob = await tools.encode(canvas, TYPES[format], quality / 100).catch(() => null);
     if (blob?.type !== TYPES[format]) throw problem('large', { width, height });
 
-    const scale = Math.min(1, 160 / Math.max(width, height));
-    const small = tools.canvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale))), brush = small.getContext('2d');
-    brush.imageSmoothingQuality = 'high';
-    brush.drawImage(canvas, 0, 0, small.width, small.height);
-    const crc = crc32(new Uint8Array(await blob.arrayBuffer()));
+    const made = result(blob, crc32(new Uint8Array(await blob.arrayBuffer())), canvas);
     canvas.width = canvas.height = 0; // gives the memory back at once
-    return { blob, crc, width, height, moves, preview: small.transferToImageBitmap ? small.transferToImageBitmap() : small };
+    return made;
   }
 
   // ---- the worker --------------------------------------------------------------------------------------------------------
@@ -125,7 +141,7 @@ const PictureCore = (() => {
     self.onmessage = async ({ data: { id, file, options } }) => {
       try {
         const result = await convert(file, options, tools);
-        self.postMessage({ id, result }, [result.preview]);
+        self.postMessage({ id, result }, result.preview ? [result.preview] : []);
       } catch (error) {
         self.postMessage({ id, error: { code: error.code || 'failed', kind: error.kind, width: error.width, height: error.height, said: String(error) } });
       }

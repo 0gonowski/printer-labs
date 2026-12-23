@@ -268,9 +268,10 @@
   const isScript = n => /^(msub|msup|msubsup)$/.test(name(n));
   const unwrap = n => { while (n && name(n) === 'mrow' && n.children.length === 1) n = n.children[0]; return n; };
 
-  // whole: the one element a display formula consists of, or null.
+  // whole: the one element a display formula consists of, or null. forGoogleDocs: brackets in one part (see fence()) and
+  // nothing written that is not to be seen.
   class Converter {
-    constructor(whole) { this.whole = whole; }
+    constructor(whole, forGoogleDocs) { this.whole = whole; this.forGoogleDocs = forGoogleDocs; }
 
     run(text, { sty, nor } = {}) {
       if (!text) return '';
@@ -478,6 +479,9 @@
     isFence(n) { return n && name(n) === 'mo' && n.getAttribute('fence') === 'true'; }
 
     fence(open, close, parts, separator = '|') {
+      // Of brackets in several parts, such as P(A | B), Google Docs shows only the last one. There the bar is a sign
+      // like any other and does not grow with the brackets.
+      if (parts.length > 1 && this.forGoogleDocs) return this.fence(open, close, [parts.join(this.run(separator))]);
       return `<m:d><m:dPr><m:begChr m:val="${esc(open)}"/>${parts.length > 1 ? `<m:sepChr m:val="${esc(separator)}"/>` : ''}<m:endChr m:val="${esc(close)}"/></m:dPr>` +
         `${parts.map(xml => `<m:e>${this.part(xml)}</m:e>`).join('')}</m:d>`;
     }
@@ -514,30 +518,37 @@
       return (/tml-(left|right)/.exec(c ? cls(c) : '') || [])[1] || 'center';
     }
 
+    // The rows of equations, and beside them the cell with the \tag of each, or null. Equations that can be numbered
+    // stand between two empty columns, the second of which holds the \tag.
+    numbered(t) {
+      const rows = this.rows(t);
+      if (!rows.every(r => r.length > 2 && /(^|;)width:/.test(css(r[0])))) return [rows, rows.map(() => null)];
+      return [rows.map(r => r.slice(1, -1)), rows.map(r => (txt(r[r.length - 1]).trim() ? r[r.length - 1] : null))];
+    }
+
+    // One row of equations, with the mark in front of every column but the first. LaTeX puts a gap where a
+    // right-aligned column follows a left-aligned one (a &= b & c &= d), for which an em space stands in.
+    line(r, mark) {
+      return r.map((c, i) => {
+        if (i === 0) return this.row(kids(c));
+        const gap = /tml-right/.test(cls(c)) && /tml-left/.test(cls(r[i - 1])) && !/padding-left:\s*0em/.test(css(c)) ? '\u2003' : '';
+        return this.run(mark + gap) + this.row(kids(c));
+      }).join('');
+    }
+
     table(t) {
       if (!this.isLines(t)) return this.matrix(t);
-      let rows = this.rows(t);
-      let numbers = rows.map(() => '');
-      // Equations that can be numbered stand between two empty columns, the second of which holds the \tag.
-      if (rows.every(r => r.length > 2 && /(^|;)width:/.test(css(r[0])))) {
-        numbers = rows.map(r => (r.length > 1 && txt(r[r.length - 1]).trim() ? this.conv(r[r.length - 1]) : ''));
-        rows = rows.map(r => r.slice(1, -1));
-      }
+      const [rows, tags] = this.numbered(t);
       // Word sets what follows a "#" at the right margin, as its own equation editor does, but only where the array is
       // the whole formula. Elsewhere the number goes behind a gap.
       const margin = t === this.whole;
-      const number = xml => (xml ? this.run(margin ? '#' : '\u2003\u2003') + xml : '');
+      const number = cell => (cell ? this.run(margin ? '#' : '\u2003\u2003') + this.conv(cell) : '');
       const isMultline = rows.length > 1 && rows.every(r => r.length === 1) && /tml-left/.test(cls(rows[0][0]));
       // Word lines up the rows of an equation array at a literal "&" in the text, as its own equation editor saves
-      // them; it ignores m:aln. It leaves no gap between pairs of columns (a &= b & c &= d), so an em space stands in
-      // for the one LaTeX puts where a right-aligned column follows a left-aligned one.
-      const lines = rows.map((r, line) => (isMultline ? this.run('&' + (line ? '\u2003\u2003' : '')) + this.row(kids(r[0]))
-        : r.map((c, i) => {
-          if (i === 0) return this.row(kids(c));
-          const gap = /tml-right/.test(cls(c)) && /tml-left/.test(cls(r[i - 1])) && !/padding-left:\s*0em/.test(css(c)) ? '\u2003' : '';
-          return (rows.length > 1 ? this.run('&' + gap) : this.run(gap)) + this.row(kids(c));
-        }).join('')) + number(numbers[line]));
-      const numbered = numbers.some(Boolean) && margin;
+      // them; it ignores m:aln.
+      const lines = rows.map((r, i) => (isMultline ? this.run('&' + (i ? '\u2003\u2003' : '')) + this.row(kids(r[0]))
+        : this.line(r, rows.length > 1 ? '&' : '')) + number(tags[i]));
+      const numbered = tags.some(Boolean) && margin;
       if (lines.length === 1 && !numbered) return lines[0];
       return `<m:eqArr>${numbered ? '<m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>' : ''}${lines.map(xml => `<m:e>${this.part(xml)}</m:e>`).join('')}</m:eqArr>`;
     }
@@ -556,7 +567,7 @@
       const cells = rows.map(r => Array.from({ length: cols }, (_, i) => (r[i] ? this.row(kids(r[i])) : '')));
       // Beside a fraction, the rows of the other blocks need its height, or they would not stand level.
       const isTall = xml => /<m:(f|m|rad|nary|eqArr|limLow|limUpp)>/.test(xml);
-      const strut = blocks.length < 2 ? () => '' : r => {
+      const strut = blocks.length < 2 || this.forGoogleDocs ? () => '' : r => {
         const tall = cells[r].filter(isTall).join('');
         return tall && `<m:phant><m:phantPr><m:show m:val="0"/><m:zeroWid m:val="1"/></m:phantPr><m:e>${tall}</m:e></m:phant>`;
       };
@@ -655,7 +666,7 @@
         case 'annotation': case 'annotation-xml': return '';
         case 'mphantom': {
           // Room for something not shown. Temml also uses it without any width or height, as a prop.
-          const inner = /^0(\.1)?px$/.test(n.parentElement.getAttribute('width') || '') || n.parentElement.getAttribute('height') === '0px' ? '' : this.row(k);
+          const inner = this.forGoogleDocs || /^0(\.1)?px$/.test(n.parentElement.getAttribute('width') || '') || n.parentElement.getAttribute('height') === '0px' ? '' : this.row(k);
           return inner && `<m:phant><m:phantPr><m:show m:val="0"/></m:phantPr><m:e>${inner}</m:e></m:phant>`;
         }
         case 'merror': throw new Error('math error');
@@ -717,25 +728,27 @@
   const wholeOf = math => { let n = math; while (n && /^(math|semantics|mrow)$/.test(name(n))) { const k = kids(n).filter(c => name(c) !== 'annotation'); n = k.length === 1 ? k[0] : null; } return n; };
 
   // MathML string -> OMML string (<m:oMath> for inline, <m:oMathPara> for display).
-  function mathmlToOmml(mathml, display) {
+  function mathmlToOmml(mathml, display, forGoogleDocs) {
     const math = parseMath(mathml);
-    const inner = new Converter(display ? wholeOf(math) : null).conv(math);
+    const inner = new Converter(display ? wholeOf(math) : null, forGoogleDocs).conv(math);
     if (!inner) throw new Error('empty formula');
     const om = `<m:oMath>${inner}</m:oMath>`;
     return display ? `<m:oMathPara>${om}</m:oMathPara>` : om;
   }
 
-  function latexToOmml(latex, display) {
-    return mathmlToOmml(latexToMathml(latex, display), display);
+  function latexToOmml(latex, display, forGoogleDocs) {
+    return mathmlToOmml(latexToMathml(latex, display), display, forGoogleDocs);
   }
 
   // A display formula that is an array with horizontal lines, such as a truth table or a written addition. Word's
   // equations have no such lines, so it goes into a Word table: rows of cells { omml, align, lines } with the sides
   // that have a line. Null for any other formula.
-  function linedArray(latex) {
+  function linedArray(latex, forGoogleDocs) {
     const t = wholeOf(parseMath(latexToMathml(latex, true)));
     if (!t || name(t) !== 'mtable') return null;
-    const converter = new Converter(null), rows = converter.rows(t);
+    // The frame of a \boxed around the array is not in the table: for Google Docs it stays an equation, which is warned of.
+    if (forGoogleDocs) for (let n = t.parentElement; n; n = n.parentElement) if (/border/.test(css(n))) return null;
+    const converter = new Converter(null, forGoogleDocs), rows = converter.rows(t);
     if (!rows.some(r => r.some(c => /border-(top|bottom)/.test(css(c))))) return null;
     const cols = Math.max(...rows.map(r => r.length));
     return rows.map(r => Array.from({ length: cols }, (_, i) => {
@@ -744,5 +757,29 @@
     }));
   }
 
-  DS.math = { protectMath, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, linedArray, mathSpan };
+  // The lines of a display formula, for Google Docs, which would put the lines of one equation behind each other: an
+  // equation { omml, number } for each, the \tag as text. What follows the lines, such as a full stop or a \tag for all of
+  // them, goes to the last one. Null for a formula of one line without a number.
+  function equationLines(latex) {
+    const converter = new Converter(null, true);
+    // What the element holds, without the wrappers and the parts that show nothing. The frame of \boxed is no wrapper.
+    const partsOf = n => kids(n).filter(c => name(c) !== 'annotation' && txt(c).trim())
+      .flatMap(c => (/^(semantics|mrow)$/.test(name(c)) && !/border/.test(css(c)) ? partsOf(c) : [c]));
+    const linesOf = n => {
+      const [t, ...rest] = partsOf(n);
+      if (!t || name(t) !== 'mtable' || !converter.isLines(t) || !rest.every(c => /^\s*[.,;:]\s*$/.test(txt(c)))) return null;
+      const [rows, tags] = converter.numbered(t);
+      const lines = rows.flatMap((r, i) => {
+        const inner = (r.length === 1 && linesOf(r[0])) || [{ xml: converter.line(r, ''), number: '' }];
+        if (tags[i]) inner[inner.length - 1].number ||= txt(tags[i]).trim();
+        return inner;
+      }).filter(line => line.xml);
+      if (lines.length) lines[lines.length - 1].xml += rest.map(c => converter.conv(c)).join('');
+      return lines;
+    };
+    const lines = linesOf(parseMath(latexToMathml(latex, true)));
+    return lines && (lines.length > 1 || lines[0]?.number) ? lines.map(({ xml, number }) => ({ omml: `<m:oMath>${xml}</m:oMath>`, number })) : null;
+  }
+
+  DS.math = { protectMath, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, linedArray, equationLines, mathSpan };
 })();

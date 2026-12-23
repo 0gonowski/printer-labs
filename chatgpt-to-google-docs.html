@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=f52aff8019">
+<link rel="stylesheet" href="style.css?v=02836d03e0">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -46,7 +46,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/chatgpt-to-google-docs.png">
 <meta name="twitter:image:alt" content="A note in Google Docs made from a ChatGPT answer: the range of a throw as a fraction and an integral, both as equations.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do ChatGPT equations appear twice in Google Docs?","acceptedAnswer":{"@type":"Answer","text":"The Copy button hands over each formula as MathML, a format for web pages, with its LaTeX code attached. A current Word turns that into an equation. Google Docs keeps only the text inside, so you get the symbols without their layout and then the code."}},{"@type":"Question","name":"Is there an extension from ChatGPT to Google Docs?","acceptedAnswer":{"@type":"Answer","text":"DocShift saves a chat as a Word file that Google Docs opens, but it does not write into Google Docs. If you paste answers with formulas into Google Docs all the time, look at Equation Paste for Google Docs, a free extension by another developer for Chrome and Edge. By its description it turns the formulas into Google Docs equations as you press Ctrl+V and leaves matrices and piecewise functions as LaTeX text. We have not tested it."}},{"@type":"Question","name":"Can I edit the equations in Google Docs afterwards?","acceptedAnswer":{"@type":"Answer","text":"Yes, if they came from the Word file. Click an equation and type. The symbols are under Insert → Symbols → Equation, and View → Show equation toolbar brings back the toolbar."}},{"@type":"Question","name":"How do I put a matrix into Google Docs?","acceptedAnswer":{"@type":"Answer","text":"The equation menus in Google Docs have none. Paste a picture of it, or use an add-on that makes pictures from LaTeX, such as Auto-LaTeX Equations. If people have to edit the matrix, keep the document in Word."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"We tested only on a computer. If something looks wrong after pasting on a phone, open the chat and the document on a computer with the same accounts."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do ChatGPT equations appear twice in Google Docs?","acceptedAnswer":{"@type":"Answer","text":"The Copy button hands over each formula as MathML, a format for web pages, with its LaTeX code attached. A current Word turns that into an equation. Google Docs keeps only the text inside, so you get the symbols without their layout and then the code."}},{"@type":"Question","name":"Is there an extension from ChatGPT to Google Docs?","acceptedAnswer":{"@type":"Answer","text":"DocShift saves a chat as a Word file that Google Docs opens, but it does not write into Google Docs. If you paste answers with formulas into Google Docs all the time, look at Equation Paste for Google Docs, an extension by another developer for Chrome and Edge. By its description it turns the formulas into Google Docs equations as you press Ctrl+V and leaves matrices and piecewise functions as LaTeX text. We have not tested it."}},{"@type":"Question","name":"Can I edit the equations in Google Docs afterwards?","acceptedAnswer":{"@type":"Answer","text":"Yes, if they came from the Word file. Click an equation and type. The symbols are under Insert → Symbols → Equation, and View → Show equation toolbar brings back the toolbar."}},{"@type":"Question","name":"How do I put a matrix into Google Docs?","acceptedAnswer":{"@type":"Answer","text":"The equation menus in Google Docs have none. Paste a picture of it, or use an add-on that makes pictures from LaTeX, such as Auto-LaTeX Equations. If people have to edit the matrix, keep the document in Word."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"We tested only on a computer. If something looks wrong after pasting on a phone, open the chat and the document on a computer with the same accounts."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/chatgpt-to-google-docs.html"}]},{"@type":"Article","headline":"How to copy from ChatGPT to Google Docs and keep the equations, tables and formatting","description":"Pasting keeps headings, lists and bold, but every equation turns into text twice and tables lose their lines. What to paste, and when a Word file works better.","image":["https://tabfinch.com/img/og/chatgpt-to-google-docs.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/chatgpt-to-google-docs.html"}]}</script>
 </head>
 <body data-product="docshift">
@@ -67,7 +67,8 @@
 <ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Guide</li></ol>
 
 <h1>How to copy from ChatGPT to Google Docs and keep the equations, tables and formatting</h1>
-<p class="lead">For text, click <strong>Copy response</strong> under the answer and paste it into Google Docs. Headings, bold text, lists and tables come across, the tables without lines. Equations do not: in our test each one turned into text twice, first as loose symbols and then as LaTeX code. For an answer with equations, make a Word file of it and open that file in Google Docs. Most formulas then become equations you can edit. Matrices and piecewise functions do not, and you have to correct them by hand.</p>
+<p class="lead"><strong>With equations:</strong> copy the answer, paste it into our free <a href="latex-to-google-docs.html">LaTeX to Google Docs converter</a>, download the Word file and open it from Google Drive. Most formulas arrive as equations you can edit.</p>
+<p class="lead"><strong>Without equations:</strong> click <strong>Copy response</strong> under the answer and paste it into the document. Headings, bold text and lists come across, and tables without their lines. Pasted equations turn into text, each one twice.</p>
 <p class="muted">Updated 23 December 2026, the day of our tests. By Tabfinch, the maker of DocShift and of the free converter below.</p>
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
@@ -92,28 +93,28 @@
 <p>The range on flat ground is <mark>R=v02sin(2θ)gR = \frac{v_0^2 \sin(2\theta)}{g}</mark>, with <mark>v0=20v_0 = 20</mark> m/s and <mark>g=9.81g = 9.81</mark> m/s².</p>
 <p><mark>∫0∞e−x2dx=π2\int_0^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}</mark></p>
 </div><figcaption>Pasted. We drew this one from the pattern of our test pastes; the red marks are ours.</figcaption></figure>
-<figure><picture><source media="(max-width: 600px)" srcset="files/chatgpt-to-google-docs/docs-phone-half.webp 340w, files/chatgpt-to-google-docs/docs-phone.webp 680w" sizes="92vw" width="340" height="105"><img class="ui ui-wide" src="files/chatgpt-to-google-docs/docs-half.webp" srcset="files/chatgpt-to-google-docs/docs-half.webp 520w, files/chatgpt-to-google-docs/docs.webp 1040w" sizes="(max-width: 1000px) 92vw, 608px" width="520" height="150" alt="The same note in Google Docs: the range as a fraction with powers and indices, and below it the integral with its limits and a root." loading="lazy" decoding="async"></picture><figcaption>From a Word file. A picture of the document in Google Docs.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/chatgpt-to-google-docs/docs-phone-half.webp 270w, files/chatgpt-to-google-docs/docs-phone.webp 540w" sizes="92vw" width="270" height="50"><img class="ui ui-wide" src="files/chatgpt-to-google-docs/docs-half.webp" srcset="files/chatgpt-to-google-docs/docs-half.webp 520w, files/chatgpt-to-google-docs/docs.webp 1040w" sizes="(max-width: 1000px) 92vw, 608px" width="520" height="150" alt="The same note in Google Docs. The formula for the range is an equation with a real fraction, powers and indices." loading="lazy" decoding="async"></picture><figcaption>From a Word file. A picture of the document in Google Docs.</figcaption></figure>
 <ul>
 <li><strong>Kept:</strong> headings, bold text, bulleted lists, code inside a sentence, and tables as real tables.</li>
 <li><strong>Tables lose their lines.</strong> The rows and columns are there, the borders are not.</li>
-<li><strong>Every equation is there twice, as text.</strong> <code>P(z)</code> became <code>P(z)P(z)</code>, and a fraction becomes a row of digits followed by its LaTeX code.</li>
+<li><strong>Every equation is there twice, as text.</strong> <code>P(z)</code> became <code>P(z)P(z)</code>, and a fraction becomes a run of characters, then its LaTeX code.</li>
 <li><strong>Powers lose their height.</strong> 10⁻¹² became 10-12, which reads as a different number. Look for this in answers about physics, chemistry and computing even when you see no LaTeX.</li>
 </ul>
 
 <h2 id="background">Text without the grey or dark background</h2>
-<p>If the pasted text has a coloured background, the answer was probably marked with the mouse. The browser then copies the colours of the page along with the words. The <strong>Copy response</strong> icon does not. On 23 December we took 301 answers from 79 public chats with it, and none held a colour. Each of the 83 tables we marked on the page instead brought a background along, in the light theme an almost white one.</p>
+<p>If the pasted text has a coloured background, the answer was probably selected on the page. The browser then copies the colours of the page along with the words. The <strong>Copy response</strong> icon does not. On 23 December we copied 301 answers from 79 public chats with it, and none carried a background colour. Each of the 83 tables we selected on the page did, in the light theme an almost white one.</p>
 <ol>
 <li>Undo the paste with <strong>Ctrl+Z</strong> (<strong>⌘+Z</strong> on a Mac).</li>
 <li>In ChatGPT, click <strong>Copy response</strong> under the answer and paste again.</li>
-<li>If you need only one paragraph and have to use the mouse, paste with <strong>Ctrl+Shift+V</strong> (<strong>⌘+Shift+V</strong>). Google calls it <a href="https://support.google.com/docs/answer/179738?hl=en">Paste without formatting</a>.</li>
+<li>If you need only one paragraph and have to select it, paste with <strong>Ctrl+Shift+V</strong> (<strong>⌘+Shift+V</strong>). Google calls it <a href="https://support.google.com/docs/answer/179738?hl=en">Paste without formatting</a>.</li>
 </ol>
-<p>Pasting a whole answer without formatting costs you more than the colour. The plain text behind ChatGPT’s button has no headings and no bold, each table row becomes a line with <code>|</code> between the cells, and each formula becomes LaTeX code, once this time. It is fine for a few paragraphs of prose.</p>
+<p>Pasting a whole answer without formatting costs you more than the colour. The plain text behind ChatGPT’s button has no headings and no bold, each table row becomes a line with <code>|</code> between the cells, and each formula appears once, as LaTeX code. It is fine for a few paragraphs of prose.</p>
 
 <h2 id="tables">Copy a ChatGPT table to Google Docs</h2>
 <ol>
 <li>Click <strong>Copy response</strong> under the answer. The separate <strong>Copy table</strong> icon above some tables holds plain text for Excel and Google Sheets.</li>
 <li>Paste into the document and delete the text you do not need.</li>
-<li>Add the lines: mark all cells of the table, then pick a <strong>Border color</strong> and a <strong>Border width</strong> <a href="https://support.google.com/docs/answer/1696711?hl=en">in the toolbar</a>.</li>
+<li>Add the lines: select all cells of the table, then pick a <strong>Border color</strong> and a <strong>Border width</strong> <a href="https://support.google.com/docs/answer/1696711?hl=en">in the toolbar</a>.</li>
 </ol>
 <p>With several tables, or with formulas in the cells, the Word file below is less work: in our test the table arrived with its lines and a shaded heading row. For Excel, Google Sheets and codes that turn into dates, see <a href="copy-table-from-chatgpt.html">how to copy a table from ChatGPT</a>.</p>
 
@@ -121,36 +122,43 @@
 <p>Google Docs cannot read the formulas ChatGPT copies, but it can read the equations in a Word file.</p>
 <ol>
 <li>Click <strong>Copy response</strong> under the answer.</li>
-<li>Open our free <a href="latex-to-word-equation-converter.html">LaTeX to Word converter</a>, paste into the box and compare the number of formulas it shows with the answer. Then click <strong>Download Word file</strong>. The page works in your browser and sends your text nowhere.</li>
-<li>In <a href="https://drive.google.com/">Google Drive</a>, choose <strong>New → File upload</strong>, pick the file and open it. It opens in Google Docs with a <strong>.DOCX</strong> mark beside its name, and you can edit it there.</li>
+<li>Open our free <a href="latex-to-google-docs.html">LaTeX to Google Docs converter</a>, paste into the box and compare the number of formulas it shows with the answer. If Google Docs will change one of them, the page names it. Then click <strong>Download Word file</strong>. The page works in your browser and sends your text nowhere.</li>
+<li>In <a href="https://drive.google.com/">Google Drive</a>, choose <strong>New → File upload</strong>, pick the file and open it. It opens in Google Docs with a <strong>.DOCX</strong> label beside its name, and you can edit it there.</li>
 <li>If you want a native Google Docs document, choose <strong>File → Save as Google Docs</strong>. You get a second copy; the Word file stays in Drive.</li>
 </ol>
-<p>In our test, fractions, roots, powers, an integral, sums and products with limits, accents, Greek letters and a chemical reaction arrived as Google Docs equations. Click one to edit it. The headings, a numbered list with bullets inside, a code block with its grey background, a quote and a link came through as well. Words inside a formula turn italic.</p>
+<p>In our test, fractions, roots, powers, an integral, sums and products with limits, accents, Greek letters and a chemical reaction arrived as Google Docs equations. Click one to edit it. Units, chemical symbols, names such as sin and words inside a formula turn italic, and a small gap follows each decimal point: 9. 81. The headings, a numbered list with bullets inside, a code block with its grey background, a quote and a link came through as well.</p>
 <p>Uploading many files? Google Drive can <a href="https://support.google.com/drive/answer/2424368?hl=en">convert every Word file as it arrives</a>: in Drive’s settings, tick <strong>Convert uploads to Google Docs editor format</strong>. We have not tested that setting.</p>
 
-<h2 id="matrices">Check matrices, piecewise functions and conditions</h2>
+<h2 id="matrices">Check matrices and piecewise functions</h2>
 <p>The equations in Google Docs have no matrices and no lines below each other. Whatever stood in rows ends up on one line. A few other formulas change too, and Google Docs gives no warning. These are two formulas from the same note, as they were and as Google Docs shows them:</p>
 <figure><div class="twin">
 <div><p>In the answer</p><div class="pasted"><math display="block"><mi>A</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo separator="true">,</mo><mspace width="0.7em"></mspace><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>i</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></math><math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><msup><mi>x</mi><mn>2</mn></msup></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo form="prefix">−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo>&lt;</mo><mn>0</mn></mtd></mtr></mtable></mrow></math></div></div>
 <div><p>In Google Docs</p><div class="pasted"><img src="files/chatgpt-to-google-docs/matrix-half.webp" srcset="files/chatgpt-to-google-docs/matrix-half.webp 230w, files/chatgpt-to-google-docs/matrix.webp 460w" sizes="230px" width="230" height="85" alt="A = (1 2 3 4) with all four numbers on one line, and f(x) = {x² x ≥ 0 − x x &lt; 0 on one line." loading="lazy" decoding="async"></div></div>
 </div></figure>
-<p>Our test files showed this and a few smaller faults:</p>
+<p>These are the formulas the converter warns you about:</p>
 <table>
 <thead><tr><th scope="col">In the answer</th><th scope="col">In Google Docs</th></tr></thead>
 <tbody>
-<tr><td>A bar inside brackets that grow, P(A | B)</td><td>P( B): what stood before the bar is missing</td></tr>
 <tr><td>A 2 × 2 matrix, a determinant, a column vector</td><td>(1 2 3 4), |1 2 3 4|, (3 5)</td></tr>
+<tr><td>A matrix with a dividing line, rows 1 2 | 5 and 3 4 | 6</td><td>[1 2 3 4 | 5 6]: the 5 and the 6 have left their rows</td></tr>
 <tr><td>A function with two cases: x² for x ≥ 0, −x for x &lt; 0</td><td>{x² x ≥ 0 − x x &lt; 0</td></tr>
-<tr><td>Steps lined up below each other</td><td>One long line</td></tr>
-<tr><td>An equation number, (3)</td><td>#(3), right behind the equation</td></tr>
+<tr><td>Two conditions below a sum</td><td>Side by side</td></tr>
 <tr><td>A binomial, 5 over 2</td><td>With a fraction line, so it reads as 5/2</td></tr>
 <tr><td>A brace or an arrow with a note</td><td>The note in the wrong place</td></tr>
 <tr><td>A framed result, a crossed-out term</td><td>No frame, no stroke</td></tr>
+<tr><td>A hat over several letters, as in an angle ABC</td><td>A hat over one letter</td></tr>
 </tbody>
 </table>
-<p>What you can do about them:</p>
+<p>Three more kinds came out right only because the converter writes them for Google Docs. If your Word file comes from somewhere else, our own <a href="latex-to-word-equation-converter.html">converter for Word</a> and DocShift included, check them as well:</p>
 <ul>
-<li><strong>Put in a picture.</strong> Take a screenshot of the formula in the chat (<strong>Windows+Shift+S</strong>, on a Mac <strong>Control+Shift+⌘+4</strong>) and paste it over the broken one. Nobody can edit it in the document later.</li>
+<li>Steps lined up below each other ran together on one line.</li>
+<li>An equation number (3) became #(3), right behind the equation.</li>
+<li>A condition with a bar that grows, P(A | B), became P( B). The A was gone.</li>
+</ul>
+<p>What you can do about a broken formula:</p>
+<ul>
+<li><strong>Put in a picture.</strong> Take a screenshot of the formula in the chat (<strong>Windows+Shift+S</strong>, on a Mac <strong>Control+Shift+⌘+4</strong>) and paste it over the broken one. A picture cannot be edited later.</li>
+<li><strong>Write the rows of a system or a piecewise function one by one.</strong> In the converter’s text box, make each row a formula of its own.</li>
 <li><strong>Use an add-on if you have many.</strong> <a href="https://workspace.google.com/marketplace/app/autolatex_equations/850293439076">Auto-LaTeX Equations</a> turns LaTeX between <code>$$</code> signs into pictures inside the document and, by its description, takes any function of LaTeX. We have not tested it.</li>
 <li><strong>Keep the file in Word</strong> if the matrices matter. Word shows and edits them properly.</li>
 </ul>
@@ -159,15 +167,15 @@
 <p>The copy icon takes one answer at a time. For a long chat, our extension DocShift adds an <strong>Export</strong> button to ChatGPT, Gemini, Claude and DeepSeek on a computer:</p>
 <ol>
 <li>Open the chat and click <strong>Export</strong> in the corner of the page.</li>
-<li>Take everything, choose <strong>Only answers</strong>, or untick the messages you do not need.</li>
+<li>Keep all messages, choose <strong>Only answers</strong>, or untick the messages you do not need.</li>
 <li>Choose <strong>Word document (.docx)</strong> and click <strong>Export</strong>.</li>
 <li>Upload the file to Google Drive and open it, as above.</li>
 </ol>
-<p>DocShift writes its Word files with the same code as the converter, so the same formulas need a look. It saves a file to your computer and does not put anything into Google Docs itself. The file is made in your browser and nothing is uploaded by us. Five Word or PDF exports a week are free; Pro is $3.99 a month or $19.99 once.</p>
+<p>DocShift makes its files for Word, so in Google Docs also check the steps, the numbers and the conditions named above. It saves a file to your computer and does not put anything into Google Docs itself. The file is made in your browser and nothing is uploaded by us. Five Word or PDF exports a week are free; Pro is $3.99 a month or $19.99 once.</p>
 <div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-to-google-docs"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-to-google-docs"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-to-google-docs"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><span class="muted">5 Word or PDF exports a week free, no account</span></div>
 
 <h2 id="own">ChatGPT’s own link to Google Docs</h2>
-<p>ChatGPT can also write a Google Doc itself. According to <a href="https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt">OpenAI’s help</a>, you connect the Google Drive app, ask for a Google Doc, choose the account or file and approve the action. Whether you have it depends on your plan, your country and, at work or school, on the administrator.</p>
+<p>ChatGPT can also write a Google Doc itself. According to <a href="https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt">OpenAI’s help</a>, you connect the Google Drive app, open the <strong>Work</strong> tab if ChatGPT shows one, ask for a Google Doc and approve the action. Whether you have it depends on your plan, your location and, at work or school, on the administrator, says <a href="https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt">the page on its Google Drive app</a>.</p>
 <p>We have not tried this, so we cannot say how equations arrive. ChatGPT writes the document as a new task, so compare it with the answer you wanted to keep.</p>
 
 <h2 id="gemini">Gemini and Claude to Google Docs</h2>
@@ -183,14 +191,14 @@
 <tr><th scope="row">Paste</th><td>Text, twice</td><td>Real, without lines</td><td>Nothing</td></tr>
 <tr><th scope="row">Paste without formatting</th><td>LaTeX code</td><td>Lines of text</td><td>Nothing</td></tr>
 <tr><th scope="row">Word file from our converter</th><td>Editable, except those above</td><td>Real, with lines</td><td>Nothing; one answer or several</td></tr>
-<tr><th scope="row">Word file from DocShift</th><td>The same</td><td>The same</td><td>An extension; whole chats</td></tr>
+<tr><th scope="row">Word file from DocShift</th><td>The same, but check steps and P(A | B) too</td><td>The same</td><td>An extension; whole chats</td></tr>
 <tr><th scope="row">ChatGPT’s Google Drive app</th><td>Not tested</td><td>Not tested</td><td>A connected account</td></tr>
 <tr><th scope="row">Gemini’s Export to Docs</th><td>May be code</td><td>Not tested</td><td>A Google account</td></tr>
 </tbody>
 </table>
 
 <h2 id="test">How we tested</h2>
-<p>On 23 December 2026, on a computer and in a free Google account, we uploaded Word files made by our converter: an invented physics note and test files with about 60 formulas of many kinds. Saving the note as a native document gave the same result as opening it. We also gave Google Docs the content that ChatGPT’s Copy button puts on the clipboard, for two answers from public chats, without pressing Ctrl+V. Our Google Docs was in Polish; the menu names here are the English ones.</p>
+<p>On 23 December 2026, on a computer and in a free Google account, we uploaded Word files made by our converter: an invented physics note and five test files with about 90 formulas of many kinds. Saving the note as a native document gave the same result as opening it. We also gave Google Docs the content that ChatGPT’s Copy button puts on the clipboard, for two answers from public chats, without pressing Ctrl+V. Our Google Docs was in Polish; the menu names here are the English ones.</p>
 <p>Not tested: Google Docs on a phone, chats in ChatGPT’s dark theme, and the exports and add-ons marked above.</p>
 
 <section>
@@ -202,7 +210,7 @@
 </details>
 <details>
 <summary>Is there an extension from ChatGPT to Google Docs?</summary>
-<div class="answer"><p>DocShift saves a chat as a Word file that Google Docs opens, but it does not write into Google Docs. If you paste answers with formulas into Google Docs all the time, look at <a href="https://chromewebstore.google.com/detail/equation-paste-for-google/nhdaajppjmdacjkjmkkenmajpbmndeli">Equation Paste for Google Docs</a>, a free extension by another developer for Chrome and Edge. By its description it turns the formulas into Google Docs equations as you press Ctrl+V and leaves matrices and piecewise functions as LaTeX text. We have not tested it.</p></div>
+<div class="answer"><p>DocShift saves a chat as a Word file that Google Docs opens, but it does not write into Google Docs. If you paste answers with formulas into Google Docs all the time, look at <a href="https://chromewebstore.google.com/detail/equation-paste-for-google/nhdaajppjmdacjkjmkkenmajpbmndeli">Equation Paste for Google Docs</a>, an extension by another developer for Chrome and Edge. By its description it turns the formulas into Google Docs equations as you press Ctrl+V and leaves matrices and piecewise functions as LaTeX text. We have not tested it.</p></div>
 </details>
 <details>
 <summary>Can I edit the equations in Google Docs afterwards?</summary>
@@ -219,7 +227,7 @@
 </div>
 </section>
 
-<p>Related: <a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a> · <a href="copy-table-from-chatgpt.html">copy a table from ChatGPT</a> · <a href="save-chatgpt-chat-as-pdf.html">save a ChatGPT chat as PDF</a> · <a href="latex-to-word-equation-converter.html">LaTeX to Word converter</a>.</p>
+<p>Related: <a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a> · <a href="copy-table-from-chatgpt.html">copy a table from ChatGPT</a> · <a href="save-chatgpt-chat-as-pdf.html">save a ChatGPT chat as PDF</a> · <a href="latex-to-google-docs.html">LaTeX to Google Docs converter</a>.</p>
 
 <p class="meta">DocShift is independent software, not affiliated with OpenAI, Google, Anthropic or Microsoft.</p>
 </article>

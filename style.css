@@ -918,6 +918,10 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 .conv-page .calc-head { max-width: 62em; }
 .conv-page h1 { margin-bottom: 14px; font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.6rem); }
 .conv-page .lead { font-size: 1.12rem; }
+/* The steps after the download, beside the heading of latex-to-google-docs.html. */
+.conv-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 24px 32px; }
+.conv-steps { display: grid; gap: 6px; margin: 0; padding: 18px 22px 18px 40px; border-radius: 16px; background: var(--tint); font-size: 15px; line-height: 1.5; }
+.conv-steps li::marker { color: var(--accent-text); font-weight: 650; }
 .conv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin-top: 24px; }
 .conv > section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .conv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 52px; }
@@ -952,6 +956,9 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 #preview pre { padding: 12px 14px; overflow-x: auto; border-radius: 8px; background: #f3f3f1; font: 13px/1.55 var(--mono); }
 #preview :not(pre) > code { font: .9em var(--mono); }
 #preview .kept { padding: 1px 4px; border-radius: 4px; background: #fdeaea; color: #991b1b; overflow-wrap: anywhere; }
+/* A formula that Google Docs will not show as it is here. */
+#preview .lost { outline: 2px dashed #dc3d43; outline-offset: 2px; border-radius: 2px; }
+#preview math[display="block"].lost { width: fit-content; margin: 1.7em auto; padding: 4px 0; outline-offset: 8px; }
 #preview blockquote { padding-left: 14px; border-left: 3px solid #d5d0c6; }
 #preview a { color: #0f766e; }
 #preview .conv-table { overflow-x: auto; }
@@ -1038,6 +1045,12 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 }
 @media (max-width: 860px) {
   #files { flex-basis: 100%; }
+  /* On a phone the text box comes first and the steps after it. */
+  .conv-page:has(.conv-top) { display: flex; flex-direction: column; }
+  .conv-top { display: contents; }
+  .conv-page > * { min-width: 0; }
+  .conv-steps { order: 1; margin-top: 24px; }
+  .conv-page:has(.conv-top) > .calc-prose { order: 2; }
   .conv { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .conv #answer { height: 240px; font-size: 16px; }
   .conv #preview { height: auto; min-height: 120px; max-height: 70vh; padding: 20px; }

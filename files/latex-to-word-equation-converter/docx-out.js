@@ -83,7 +83,7 @@
     // as a display equation, so it is written as an equation paragraph aligned left instead.
     math(latex, display, alone) {
       try {
-        const comp = this.equation(DS.math.latexToOmml(latex, display), alone && 'left');
+        const comp = this.equation(DS.math.latexToOmml(latex, display, this.opts.forGoogleDocs), alone && 'left');
         this.equations++;
         return comp;
       } catch {
@@ -101,7 +101,7 @@
     // the same lines, or null for any other formula.
     linedArray(latex) {
       let rows;
-      try { rows = DS.math.linedArray(latex); } catch { return null; }
+      try { rows = DS.math.linedArray(latex, this.opts.forGoogleDocs); } catch { return null; }
       if (!rows) return null;
       this.equations++;
       const none = { style: D.BorderStyle.NONE, size: 0, color: 'auto' }, line = { style: D.BorderStyle.SINGLE, size: 6, color: '000000' };
@@ -118,6 +118,16 @@
           })),
         })),
       });
+    }
+
+    // For Google Docs: the lines of a formula as the contents of a paragraph each, a number behind its line as text, or
+    // null for a formula of one line.
+    equationLines(latex) {
+      let lines;
+      try { lines = DS.math.equationLines(latex); } catch { return null; }
+      if (!lines) return null;
+      this.equations++;
+      return lines.map(({ omml, number }) => (number ? [this.equation(omml), new D.TextRun(`\u2003${number}`)] : [this.equation(`<m:oMathPara>${omml}</m:oMathPara>`)]));
     }
 
     // ---- inline content -------------------------------------------------------------------------------------
@@ -168,6 +178,8 @@
         if (!Array.isArray(line)) {
           const table = this.linedArray(line.latex);
           if (table) { this.addTable(table, out); continue; }
+          const steps = this.opts.forGoogleDocs && this.equationLines(line.latex);
+          if (steps) { for (const children of steps) out.push(new D.Paragraph({ ...paraProps(), alignment: D.AlignmentType.CENTER, children })); continue; }
           out.push(new D.Paragraph({ ...paraProps(), alignment: D.AlignmentType.CENTER, children: [this.math(line.latex, true)] }));
           continue;
         }
@@ -439,7 +451,8 @@
 
   // conv: { title, dateText, names: { user, assistant }, messages: [{ role, html }], appendix: html or null }
   // opts: { includeTitle, labels, pageSize: 'a4'|'letter', style: null | { font, size, margins, header, footer },
-  //         images: Map(src -> { data, type, width, height }) }
+  //         images: Map(src -> { data, type, width, height }),
+  //         forGoogleDocs: true writes the equations in forms Google Docs can read }
   async function toDocx(source, opts) {
     const conv = writable(source);
     const w = new Writer(writable(opts));

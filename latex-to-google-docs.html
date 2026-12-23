@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=02836d03e0">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>LaTeX to Google Docs converter: equations you can edit</title>
+<meta name="description" content="Paste LaTeX or a ChatGPT answer and get a file Google Docs opens with equations you can edit. It names the matrices and cases Google Docs will flatten.">
+<link rel="canonical" href="https://tabfinch.com/latex-to-google-docs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/latex-to-google-docs.html">
+<meta property="og:title" content="LaTeX to Google Docs converter: equations you can edit">
+<meta property="og:description" content="Paste LaTeX or a ChatGPT answer and get a file Google Docs opens with equations you can edit. It names the matrices and cases Google Docs will flatten.">
+<meta property="og:image" content="https://tabfinch.com/img/og/latex-to-google-docs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two steps of a calculation in Google Docs, both as equations: P(W) = 0.096 and P(S | W) as a fraction, about 0.83.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/latex-to-google-docs.png">
+<meta name="twitter:image:alt" content="Two steps of a calculation in Google Docs, both as equations: P(W) = 0.096 and P(S | W) as a fraction, about 0.83.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I paste LaTeX straight into Google Docs?","acceptedAnswer":{"@type":"Answer","text":"The LaTeX in the answers we pasted stayed as text. Google Docs makes equations from the names you type inside its equation box and from the equations of a Word file, which is what this page gives you."}},{"@type":"Question","name":"Can I edit the equations afterwards?","acceptedAnswer":{"@type":"Answer","text":"Yes. They are Google Docs equations: click one and type. We did that in the uploaded Word file. In the native copy we compared only the look."}},{"@type":"Question","name":"Do I have to save it as Google Docs?","acceptedAnswer":{"@type":"Answer","text":"No. Google Docs edits the Word file as it is and marks it .DOCX beside the name. The native copy is a second file; the one we made looked the same."}},{"@type":"Question","name":"Can I use the file in Word too?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the LaTeX to Word converter makes a better one for that. There, steps line up at the equals signs and the number stands at the right margin."}},{"@type":"Question","name":"Do you see what I paste?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads the converter’s code from our site and then works in your browser. It sends no text and stores none. The file goes to Google only when you upload it to your own Drive."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"LaTeX to Google Docs","item":"https://tabfinch.com/latex-to-google-docs.html"}]},{"@type":"Article","headline":"LaTeX to Google Docs equation converter","description":"Paste LaTeX or a ChatGPT answer and get a file Google Docs opens with equations you can edit. It names the matrices and cases Google Docs will flatten.","image":["https://tabfinch.com/img/og/latex-to-google-docs.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/latex-to-google-docs.html"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<div class="conv-top">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">LaTeX to Google Docs</li></ol>
+<h1>LaTeX to Google Docs equation converter</h1>
+<p class="lead">Paste LaTeX or an answer from ChatGPT and get a file that Google Docs opens with equations you can edit. Free, no account.</p>
+<p class="muted">Google Docs has no matrices and no piecewise functions. If your text has one, this page tells you before you download.</p>
+</header>
+<ol class="conv-steps">
+<li>Paste your text and click <strong>Download Word file</strong>.</li>
+<li>In <a href="https://drive.google.com/">Google Drive</a>, choose <strong>New → File upload</strong> and pick the file.</li>
+<li>Open it. Google Docs shows it and lets you edit it.</li>
+<li>For a native document, choose <strong>File → Save as Google Docs</strong>.</li>
+</ol>
+</div>
+
+<noscript><p class="calc-js">The converter runs in your browser and needs JavaScript. Turn it on for this page and load it again.</p></noscript>
+<div class="conv">
+<section class="conv-in" aria-label="Your text">
+<div class="conv-bar"><label for="answer" class="field-label">Your text</label><button type="button" class="mini" id="example" disabled>Fill in an example</button><button type="button" class="mini" id="clear" disabled>Clear</button></div>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="Paste here: a formula such as \frac{a}{b}, Markdown or LaTeX text with formulas between $ signs, or an answer copied in a chat." disabled></textarea>
+<p class="help" id="conv-private">Your text stays on this page. Your own browser makes the file, and nothing you paste is sent to us or anyone else.</p>
+</section>
+
+<section class="conv-out" aria-label="Your file">
+<div class="conv-bar"><p id="conv-status" role="status">Nothing to convert yet</p><button type="button" class="btn btn-primary" id="save" disabled>Download Word file</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Preview of the file" tabindex="0"><p class="conv-empty">Here you will see your text before you download it. A dashed red frame marks each formula that Google Docs will change.</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2 id="arrives">What arrives in Google Docs</h2>
+<p>Google Docs reads the equations of a Word file and turns them into its own. So this page writes a Word file, in the forms that came out right when we opened such files in Google Docs on 23 December 2026:</p>
+<figure><picture><source media="(max-width: 600px)" srcset="files/latex-to-google-docs/steps-phone-half.webp 300w, files/latex-to-google-docs/steps-phone.webp 600w" sizes="92vw" width="300" height="155"><img class="ui ui-wide" src="files/latex-to-google-docs/steps-half.webp" srcset="files/latex-to-google-docs/steps-half.webp 520w, files/latex-to-google-docs/steps.webp 1040w" sizes="(max-width: 1000px) 92vw, 608px" width="520" height="180" alt="A Google Docs page: the rule P(S | W) = P(W | S) · P(S) / P(W) as an equation with a fraction, and two steps of a calculation below each other." loading="lazy" decoding="async"></picture><figcaption>The first two parts of the example above, opened in Google Docs.</figcaption></figure>
+<ul>
+<li><strong>Formulas:</strong> fractions, roots, powers and indices, sums and products with limits, integrals, limits, Greek letters, brackets that grow, vectors and accents, units, chemical formulas and reactions.</li>
+<li><strong>Aligned steps</strong> (<code>align</code>, <code>aligned</code>, <code>split</code>, <code>gather</code>, <code>eqnarray</code>): each line is an equation of its own, below the last one. The lines are centred, not lined up at the equals signs. Steps in a table cell or inside a longer formula still run together, and the page warns you.</li>
+<li><strong>Equation numbers</strong> from <code>\tag{1}</code>: written as (1) behind the equation, not at the right margin.</li>
+<li><strong>Truth tables</strong> and other arrays with lines: a table with an equation in each cell.</li>
+<li><strong>The text around them:</strong> headings, bold text, lists, tables with their borders, code blocks, quotes and links.</li>
+</ul>
+<p>A few things look different, and the page does not warn about them:</p>
+<ul>
+<li>A small gap follows each decimal point: 0. 2.</li>
+<li>Units, chemical symbols, names such as sin, and words inside a formula turn italic.</li>
+<li>What <code>\overset</code> puts above a sign becomes a power, and what <code>\underset</code> puts below becomes an index.</li>
+<li>The arrow of <code>\overrightarrow{AB}</code> is shorter than the letters.</li>
+</ul>
+
+<h2 id="breaks">What Google Docs changes, and what to do</h2>
+<p>Google Docs equations support fewer structures than LaTeX or Word, and Google Docs gives no warning. This page lists the affected formulas above the preview and frames them in red. The example’s last formula is one of them. It has two cases below each other, and Google Docs shows this:</p>
+<figure><img class="ui" src="files/latex-to-google-docs/cases-half.webp" srcset="files/latex-to-google-docs/cases-half.webp 320w, files/latex-to-google-docs/cases.webp 640w" sizes="320px" width="320" height="38" alt="f(p) = {keep p &lt; 0.9 move to spam p ≥ 0.9, all on one line." loading="lazy" decoding="async"></figure>
+<table>
+<thead><tr><th scope="col">In LaTeX</th><th scope="col">In Google Docs</th></tr></thead>
+<tbody>
+<tr><td>A matrix, determinant or column vector</td><td>All entries on one line: (1 2 3 4)</td></tr>
+<tr><td>A matrix with a dividing line, rows 1 2 | 5 and 3 4 | 6</td><td>[1 2 3 4 | 5 6], which can be read as something else</td></tr>
+<tr><td><code>cases</code>, a system behind a brace</td><td>All rows on one line</td></tr>
+<tr><td>Two conditions below a sum</td><td>Side by side</td></tr>
+<tr><td><code>\binom</code></td><td>With a fraction line, like an ordinary fraction</td></tr>
+<tr><td><code>\underbrace</code>, <code>\overbrace</code>, an arrow with a note</td><td>The note in the wrong place, the brace tiny</td></tr>
+<tr><td><code>\boxed</code>, <code>\cancel</code></td><td>No frame, no stroke</td></tr>
+<tr><td><code>\widehat{ABC}</code></td><td>The hat over one letter</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Only a few:</strong> take a screenshot of the formula in the preview above (<strong>Windows+Shift+S</strong>, on a Mac <strong>Control+Shift+⌘+4</strong>), inside the red frame, and paste it over the broken one in Google Docs.</li>
+<li><strong>A system or a piecewise function:</strong> write each row as a formula of its own, one below the other, and convert again.</li>
+<li><strong>Many matrices:</strong> stay in Word, or use an add-on that makes pictures, as described below.</li>
+</ul>
+
+<h2 id="other">Other ways to get LaTeX into Google Docs</h2>
+<h3>One short formula: type it</h3>
+<p>In Google Docs, choose <strong>Insert → Symbols → Equation</strong>. Inside the equation box, type a backslash, the name of a symbol and a space: <code>\alpha</code> becomes α. That is how <a href="https://support.google.com/docs/answer/160749?hl=en">Google’s help</a> describes it. <a href="https://www.freecodecamp.org/news/write-math-equations-in-google-docs/">A guide by freeCodeCamp</a> lists <code>\frac</code> and <code>\sqrt</code> among the names that work. You type the formula piece by piece. We took this from the two guides and have not tested it.</p>
+<h3>Many formulas, matrices included: Auto-LaTeX Equations</h3>
+<p><a href="https://workspace.google.com/marketplace/app/autolatex_equations/850293439076">Auto-LaTeX Equations</a> is an add-on for Google Docs with more than 34 million installs. It turns LaTeX between <code>$$</code> signs into pictures and back into LaTeX when you want to change something. If you write LaTeX in Google Docs every day, or need matrices there, it suits you better than this page. The formulas are pictures, so you cannot click into them, and they are drawn by services on the internet, such as CodeCogs.</p>
+<h3>Answers you paste every day: Equation Paste</h3>
+<p><a href="https://chromewebstore.google.com/detail/equation-paste-for-google/nhdaajppjmdacjkjmkkenmajpbmndeli">Equation Paste for Google Docs</a> is an extension for Chrome and Edge by another developer. Formulas copied from ChatGPT or Gemini become Google Docs equations as you press Ctrl+V, without a file in between, and matrices and <code>cases</code> stay as LaTeX text. It is new, with a first version from November 2026.</p>
+<p>What we say about the two comes from their own descriptions. We have not tested either.</p>
+
+<h2 id="chats">Answers from ChatGPT, Gemini and Claude</h2>
+<p>Click the copy button under the answer and paste it into the box above, not through Notepad on the way: a plain text program loses the marks around the formulas. Then compare the number of formulas above the preview with the answer. What a plain paste into Google Docs does to an answer, and how to handle tables and coloured backgrounds, is in <a href="chatgpt-to-google-docs.html">ChatGPT to Google Docs</a>.</p>
+
+<h2 id="docshift">Whole chats: DocShift</h2>
+<p>DocShift, our browser extension, puts an <strong>Export</strong> button into ChatGPT, Gemini, Claude and DeepSeek and saves a whole chat as a Word file in one go. Its files are made for Word. In Google Docs their aligned steps run together on one line, and a condition written with a growing bar, P(A | B), loses the part before the bar. For an answer with such formulas, copy it into this page instead.</p>
+<p>Five Word or PDF exports a week are free. Pro has no limit and costs $3.99 a month or $19.99 once. <a href="docshift.html">See what DocShift does</a>.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=latex-to-google-docs"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=latex-to-google-docs"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=latex-to-google-docs"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div></div>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Can I paste LaTeX straight into Google Docs?</summary>
+<div class="answer"><p>The LaTeX in the answers we pasted stayed as text. Google Docs makes equations from the names you type inside its equation box and from the equations of a Word file, which is what this page gives you.</p></div>
+</details>
+<details>
+<summary>Can I edit the equations afterwards?</summary>
+<div class="answer"><p>Yes. They are Google Docs equations: click one and type. We did that in the uploaded Word file. In the native copy we compared only the look.</p></div>
+</details>
+<details>
+<summary>Do I have to save it as Google Docs?</summary>
+<div class="answer"><p>No. Google Docs edits the Word file as it is and marks it <strong>.DOCX</strong> beside the name. The native copy is a second file; the one we made looked the same.</p></div>
+</details>
+<details>
+<summary>Can I use the file in Word too?</summary>
+<div class="answer"><p>Yes, but the <a href="latex-to-word-equation-converter.html">LaTeX to Word converter</a> makes a better one for that. There, steps line up at the equals signs and the number stands at the right margin.</p></div>
+</details>
+<details>
+<summary>Do you see what I paste?</summary>
+<div class="answer"><p>No. The page loads the converter’s code from our site and then works in your browser. It sends no text and stores none. The file goes to Google only when you upload it to your own Drive.</p></div>
+</details>
+</div>
+</section>
+
+<h2 id="test">How we tested</h2>
+<p>On 23 December 2026 we uploaded six files with about 100 formulas to Google Drive and opened them in Google Docs, on a computer, in a free account. Three of them, with 39 formulas, were made exactly as this page makes them now; one is the example. We have not tested Google Docs on a phone. What LaTeX and Markdown the converter reads is described on <a href="latex-to-word-equation-converter.html">its page for Word</a>; the two share their code.</p>
+
+<p>Related: <a href="chatgpt-to-google-docs.html">ChatGPT to Google Docs</a> · <a href="latex-to-word-equation-converter.html">LaTeX to Word converter</a> · <a href="markdown-to-word-converter.html">Markdown to Word converter</a> · <a href="chatgpt-equations-to-word.html">ChatGPT and Gemini equations in Word</a>.</p>
+<p class="meta">Updated 23 December 2026. By Tabfinch, the maker of DocShift. The page is built with <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (with <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) and <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (with <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> and <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). Google Docs, Google Drive and Gemini are trademarks of Google, ChatGPT of OpenAI, Claude of Anthropic, and Microsoft Word of Microsoft. Tabfinch is independent and not affiliated with or endorsed by any of them.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>Next: in <a href="https://drive.google.com/">Google Drive</a>, choose <strong>New → File upload</strong>, pick the file and open it.</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "Nothing to convert yet",
+  "found": { "one": "{n} formula found", "other": "{n} formulas found" },
+  "some": "{n} of {total} formulas can be converted",
+  "none": "No formulas found",
+  "plain": "Without formulas, the file still gets the headings, lists and tables of your text. If it has a formula, put `$` before and after it.",
+  "broken": "The formulas in this text have fallen apart into single letters, as happens when an answer selected on the page goes through a plain text program. Press Copy under the answer in the chat and paste it here directly.",
+  "unmarked": "This text has LaTeX such as `{latex}`, but nothing shows where the formula starts and ends. Put `$` before and after each formula.",
+  "loose": { "one": "One line has LaTeX that stays as text: `{latex}`. If it is a formula, put `$` before and after it.", "other": "{n} lines have LaTeX that stays as text, for example `{latex}`. If it is a formula, put `$` before and after it." },
+  "unknown": { "one": "1 formula stays as LaTeX text, because the converter does not know {commands}.", "other": "{n} formulas stay as LaTeX text, because the converter does not know {commands}." },
+  "unreadable": { "one": "1 formula stays as LaTeX text, because it could not be read: `{latex}`. Look there for a missing `}` or `$`.", "other": "{n} formulas stay as LaTeX text, because they could not be read. The first is `{latex}`. Look there for a missing `}` or `$`." },
+  "lostRows": { "one": "Google Docs will put the rows of 1 formula on one line: {names}", "other": "Google Docs will put the rows of {n} formulas on one line: {names}" },
+  "lostBinomial": { "one": "Google Docs will show the binomial in 1 formula as a fraction: {names}", "other": "Google Docs will show the binomials in {n} formulas as fractions: {names}" },
+  "lostNote": { "one": "Google Docs will move the note at a brace or an arrow in 1 formula: {names}", "other": "Google Docs will move the notes at braces or arrows in {n} formulas: {names}" },
+  "lostFrame": { "one": "Google Docs will leave out the frame or the strokes of 1 formula: {names}", "other": "Google Docs will leave out the frames or the strokes of {n} formulas: {names}" },
+  "lostHat": { "one": "Google Docs will put the hat of 1 formula over one letter only: {names}", "other": "Google Docs will put the hats of {n} formulas over one letter only: {names}" },
+  "lostFix": { "one": "The preview marks it with a dashed red frame. After opening the file in Google Docs, take a screenshot of the formula here, inside the frame, and paste it over the broken one.", "other": "The preview marks them with dashed red frames. After opening the file in Google Docs, take a screenshot of each formula here, inside its frame, and paste it over the broken one." },
+  "lostCases": "A system or a function with cases also comes out right if you write each row as a formula of its own in the text box, one below the other.",
+  "colours": "The file gets the formulas without their colours.",
+  "lines": "An `array` in brackets or inside a longer formula loses its horizontal lines.",
+  "undo": "Undo",
+  "picture": "picture",
+  "more": "The preview ends here. The file has the whole text.",
+  "moreLost": "The preview ends here. The file has the whole text. From the rest of it, these are the parts with formulas that Google Docs will change:",
+  "title": "Answer",
+  "nothing": "The box is empty. Paste your text first, or fill in the example.",
+  "making": "Making the file…",
+  "saved": "Done: {name} is in your downloads.",
+  "equations": { "one": "It has {n} equation.", "other": "It has {n} equations." },
+  "offline": "The part of the page that writes the file did not load. Check your connection and press the button again.",
+  "failed": "No file could be made from this text. Convert it in smaller parts, or write to support@tabfinch.com and tell us what kind of text it was."
+}
+</script>
+<script type="text/markdown" id="conv-example">
+## How sure is a spam filter?
+
+One e-mail in five is spam, so \( P(S) = 0.2 \). The word “prize” (\( W \)) appears in 40% of the spam and in 2% of the other mail.
+
+### 1. The rule
+
+\[
+P\left( S \,\middle|\, W \right) = \frac{P\left( W \,\middle|\, S \right) \cdot P(S)}{P(W)}
+\]
+
+### 2. The numbers
+
+\[
+\begin{aligned}
+P(W) &= 0.4 \cdot 0.2 + 0.02 \cdot 0.8 = 0.096 \\
+P\left( S \,\middle|\, W \right) &= \frac{0.4 \cdot 0.2}{0.096} \approx 0.83
+\end{aligned}
+\]
+
+### 3. More spam, more certainty
+
+| Share of spam \( P(S) \) | \( P(W) \) | \( P(S \mid W) \) |
+|---|---|---|
+| 5% | \( 0.039 \) | \( 0.51 \) |
+| 20% | \( 0.096 \) | \( 0.83 \) |
+| 50% | \( 0.21 \) | \( 0.95 \) |
+
+### 4. What the filter does
+
+\[
+f(p) = \begin{cases} \text{keep} & p < 0.9 \\ \text{move to spam} & p \ge 0.9 \end{cases}
+\]
+
+**Result:** one word is not enough. Even at \( p = 0.83 \) the message stays in the inbox.
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=02836d03e0" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=02836d03e0" defer></script>
+</body>
+</html>

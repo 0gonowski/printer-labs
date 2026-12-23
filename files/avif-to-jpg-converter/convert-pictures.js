@@ -1,5 +1,6 @@
 /*
- * The page of the AVIF to JPG converter (avif-to-jpg-converter.html and its versions in other languages).
+ * The page of the AVIF to JPG converter (avif-to-jpg-converter.html), of the JFIF to JPG converter
+ * (jfif-to-jpg-converter.html) and of their versions in other languages.
  * picture-core.js converts one picture, zip-out.js packs the finished ones; this script takes the files, sends them to
  * the converter one at a time, so that a hundred large photos never sit in memory together, and shows the results.
  * It sends nothing and stores nothing. The words shown are in the page itself, in #conv-words.
@@ -12,6 +13,7 @@
   const drop = $('drop'), choose = $('choose'), input = $('file'), said = $('files-said'), panel = $('pics');
   const format = $('format'), quality = $('quality'), background = $('background');
   const status = $('conv-status'), spoken = $('spoken'), list = $('pictures'), stop = $('stop'), clear = $('clear'), save = $('save'), done = $('conv-done');
+  const KEEP = panel.dataset.jpeg === 'keep'; // the JFIF page: a JPEG asked for as JPG only gets another name
   const CODE = document.currentScript.src.replace('convert-pictures.js', 'picture-core.js');
 
   const plural = new Intl.PluralRules(LANG);
@@ -22,6 +24,8 @@
   const element = (tag, text, className) => { const e = document.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; return e; };
   const unit = (n, name, digits) => new Intl.NumberFormat(LANG, { style: 'unit', unit: name, maximumFractionDigits: digits }).format(n);
   const size = bytes => (bytes < 1000 * 1024 ? unit(Math.max(1, Math.round(bytes / 1024)), 'kilobyte', 0) : unit(bytes / 1024 / 1024, 'megabyte', 1));
+
+  const JPEG_NAME = /\.(?:p?jpe?g|jfif|jpe|pjp)$/i;
 
   let items = [];       // { file, state: 'waiting' | 'done' | 'failed', name, result, row, … }
   let current = null;   // the item being converted
@@ -66,7 +70,7 @@
   }
 
   // ---- one after the other ------------------------------------------------------------------------------------------------
-  const options = () => ({ format: format.value, quality: Number(quality.value), background: background.value });
+  const options = () => ({ format: format.value, quality: Number(quality.value), background: background.value, keep: KEEP });
 
   async function run() {
     if (current || stopped) return;
@@ -79,9 +83,11 @@
       item.state = result ? 'done' : 'failed';
       item.result = result;
       item.error = error;
+      if (result) item.kind = result.kind; // stays while the file waits to be converted again
       showItem(item);
     }
     name();
+    showFields();
     showProgress();
   }
 
@@ -134,9 +140,11 @@
     if (state === 'waiting') facts.textContent = say('waiting', { size: size(item.file.size) });
     if (state === 'failed') { facts.textContent = reason(item.error); item.shown.replaceChildren(); list.prepend(row); }
     if (state !== 'done') return;
-    facts.textContent = say('facts', { width: String(result.width), height: String(result.height), before: size(item.file.size), after: size(result.blob.size) });
+    facts.textContent = say(result.unseen ? 'unseen' : result.kept ? 'same' : 'facts', { width: String(result.width), height: String(result.height), before: size(item.file.size), after: size(result.blob.size) });
+    if (KEEP && item.asked.format === 'jpg' && result.kind && result.kind !== 'jpg' && JPEG_NAME.test(item.file.name)) facts.append(element('span', say('inside', { kind: result.kind.toUpperCase() })));
     if (result.moves) facts.append(element('span', say('moves')));
     let preview = result.preview;
+    if (!preview) { item.shown.replaceChildren(); return; }
     if (!(preview instanceof HTMLCanvasElement)) {
       const canvas = Object.assign(document.createElement('canvas'), { width: preview.width, height: preview.height });
       canvas.getContext('2d').drawImage(preview, 0, 0);
@@ -255,8 +263,10 @@
 
   // ---- the controls ----------------------------------------------------------------------------------------------------------------
   function showFields() {
-    $('quality-field').hidden = format.value === 'png';
-    $('background-field').hidden = format.value !== 'jpg';
+    // On the JFIF page a JPEG keeps its quality, so the choice is shown only for other files.
+    const saves = !KEEP || format.value !== 'jpg' || items.some(item => item.kind && item.kind !== 'jpg');
+    $('quality-field').hidden = format.value === 'png' || !saves;
+    $('background-field').hidden = format.value !== 'jpg' || !saves;
     $('quality-shown').textContent = quality.value;
   }
   format.addEventListener('change', () => { showFields(); again(); });
@@ -270,6 +280,7 @@
     done.replaceChildren();
     said.textContent = '';
     stopped = false;
+    showFields();
     showProgress();
     choose.focus({ preventScroll: true });
   });
