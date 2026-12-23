@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=c7f6358e07">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>ChatGPT export viewer: open conversations.json, save as Word</title>
+<meta name="description" content="Open the ZIP from ChatGPT’s data export in your browser: read and search all chats, save one as Word or Markdown, or all of them at once. Nothing is uploaded.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/chatgpt-export-viewer.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/exportar-chats-de-chatgpt.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/chatgpt-export-viewer.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; worker-src blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://tabfinch.com/chatgpt-export-viewer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/chatgpt-export-viewer.html">
+<meta property="og:title" content="ChatGPT export viewer: open conversations.json, save as Word">
+<meta property="og:description" content="Open the ZIP from ChatGPT’s data export in your browser: read and search all chats, save one as Word or Markdown, or all of them at once. Nothing is uploaded.">
+<meta property="og:image" content="https://tabfinch.com/img/og/chatgpt-export-viewer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The ChatGPT export viewer: a list of chats with their dates and numbers of messages, two of them ticked to be saved.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/chatgpt-export-viewer.png">
+<meta name="twitter:image:alt" content="The ChatGPT export viewer: a list of chats with their dates and numbers of messages, two of them ticked to be saved.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my chats uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. There is no server behind this page, and its security policy does not let your browser send them anywhere. The page stores nothing either: close it, and the chats are gone from it."}},{"@type":"Question","name":"How do I open conversations.json?","acceptedAnswer":{"@type":"Answer","text":"Drop it on this page, or drop the whole ZIP without unpacking it. A text editor opens the file too, but shows it as one endless line of code."}},{"@type":"Question","name":"How do I turn all my ChatGPT chats into Markdown?","acceptedAnswer":{"@type":"Answer","text":"Open the export and press the button under the list. You get a ZIP with one .md file for each chat, named by its date and title. Unpacked into an Obsidian vault, each file is a note with its date, model and address in the properties."}},{"@type":"Question","name":"Can I save all chats as Word files?","acceptedAnswer":{"@type":"Answer","text":"Not in one go: Word files are made one chat at a time. For all chats at once there is Markdown, and our Markdown to Word converter takes several .md files together."}},{"@type":"Question","name":"How do I get the chats into Notion?","acceptedAnswer":{"@type":"Answer","text":"Save them as Markdown, unpack the ZIP and import the .md files in Notion as text or Markdown. Each chat becomes a page."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"It should in a current mobile browser, for exports of a moderate size. Download the ZIP in the same browser, then choose it here from the phone’s files. We tested the page at a phone’s width on a computer, not on a phone itself."}},{"@type":"Question","name":"Can I get a PDF?","acceptedAnswer":{"@type":"Answer","text":"Save the chat as Word and choose File → Save As → PDF there. In Google Docs it is File → Download → PDF Document."}},{"@type":"Question","name":"How large may the export be?","acceptedAnswer":{"@type":"Answer","text":"The page reads the file bit by bit, so the size of the ZIP matters little, and pictures are read only when they are shown. What must fit into your computer’s memory is the text of the chats. We tried 700 MB of it, about 24,000 chats, on a desktop computer: the list was there after 17 seconds, and saving them all as Markdown took a little over a minute. A phone can handle less."}},{"@type":"Question","name":"The page says that my ZIP is not complete. What now?","acceptedAnswer":{"@type":"Answer","text":"The end of the file is missing, usually because the download broke off. Download it again within the 24 hours. If the link has expired, ask for a new export."}},{"@type":"Question","name":"Does it open exports from Claude, Gemini or DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"No, only ChatGPT’s. Their files are built differently, even where they have the same name."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"ChatGPT export viewer","item":"https://tabfinch.com/chatgpt-export-viewer.html"}]},{"@type":"Article","headline":"ChatGPT export viewer","description":"Open the ZIP from ChatGPT’s data export in your browser: read and search all chats, save one as Word or Markdown, or all of them at once. Nothing is uploaded.","image":["https://tabfinch.com/img/og/chatgpt-export-viewer.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/chatgpt-export-viewer.html"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">ChatGPT export viewer</li></ol>
+<h1>ChatGPT export viewer</h1>
+<p class="lead">Open the ZIP file from ChatGPT’s data export, or the <code>conversations.json</code> in it. Read and search all your chats. Save one as a Word file, or as many as you like as Markdown. Free, without an account, and nothing is uploaded.</p>
+</header>
+
+<noscript><p class="calc-js">The viewer runs in your browser and needs JavaScript. Turn it on for this page and load it again.</p></noscript>
+<section class="conv-open" id="drop" aria-label="Your export">
+<button type="button" class="btn btn-primary" id="choose" disabled>Open the export</button>
+<p>or drop the ZIP anywhere on this page. An unpacked <button type="button" class="linkish" id="choose-folder" disabled>folder</button> works too, and so do single <code>conversations.json</code> files.</p>
+<button type="button" class="mini" id="example" disabled>Try it with invented chats</button>
+<button type="button" class="mini" id="close" disabled hidden>Close all chats</button>
+<input type="file" id="file" multiple accept=".zip,.json,.html,application/zip,application/json" hidden>
+<input type="file" id="folder" webkitdirectory hidden>
+<progress id="progress" aria-label="Reading the export" hidden></progress>
+<div id="files-said" role="status"></div>
+</section>
+
+<div class="conv conv-chats" id="viewer" hidden>
+<fieldset class="chat-options" id="options">
+<legend>Also show and save</legend>
+<label class="conv-option" id="others-row"><input type="checkbox" id="others"><span>Older versions of edited prompts and regenerated answers</span></label>
+<label class="conv-option" id="steps-row"><input type="checkbox" id="steps"><span>ChatGPT’s working: reasoning, code it ran, hidden instructions</span></label>
+</fieldset>
+<section class="chat-side" aria-label="Chats">
+<label class="field-label" for="find">Search titles and messages</label>
+<input type="search" id="find" autocomplete="off" spellcheck="false">
+<p class="help" id="found" role="status"></p>
+<div class="chat-tools">
+<label>Show <select id="group"></select></label>
+<label>Sort <select id="sort"><option value="newest">Latest first</option><option value="oldest">Oldest first</option><option value="title">By title</option><option value="longest">Longest first</option></select></label>
+</div>
+<label class="conv-option"><input type="checkbox" id="every"><span id="every-label"></span></label>
+<ul id="list" aria-label="Chats"></ul>
+<p class="help" id="none" hidden>No chats match. Change the search, or set Show to All chats.</p>
+<div class="chat-save">
+<label class="conv-option" id="things-row"><input type="checkbox" id="things"><span>Put the pictures and files of these chats in the ZIP too</span></label>
+<label class="conv-option"><input type="checkbox" id="single"><span>One long file instead of a file for each chat</span></label>
+<button type="button" class="btn btn-primary" id="save-many"></button>
+<div id="many-done" role="status"></div>
+</div>
+</section>
+
+<section class="chat-open" id="chat" aria-labelledby="chat-title">
+<div class="conv-bar"><div><h2 id="chat-title"></h2><p id="chat-meta"></p></div><button type="button" class="btn btn-primary" id="word">Save as Word</button><button type="button" class="btn btn-ghost" id="markdown">Save as Markdown</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Messages of the chat" tabindex="0"></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2 id="ask">How to get the export from ChatGPT</h2>
+<ol>
+<li>On chatgpt.com, click your name, then <strong>Settings → Data controls</strong>.</li>
+<li>Next to <strong>Export data</strong>, click <strong>Export</strong>, then <strong>Confirm export</strong>.</li>
+<li>Wait for an e-mail or text message with a link. OpenAI says it can take up to 7 days.</li>
+<li>Download the ZIP while you are signed in to the same account. The link stops working after 24 hours.</li>
+</ol>
+<p>In the apps the same <strong>Export data</strong> is under <strong>Data controls</strong> too. ChatGPT Business, Enterprise and Healthcare workspaces have no such button, and in an Edu workspace it depends on the settings: ask your administrator. All of this comes from <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data">OpenAI’s help</a>, as it stood on 23 December 2026.</p>
+
+<h3 id="late">The export does not arrive</h3>
+<ul>
+<li>Look in the spam and promotions folders, and in your text messages if you signed up with a phone number.</li>
+<li>Do not ask again while a request is running. OpenAI wants the first one to finish.</li>
+<li>If nothing has come after 7 days, ask through OpenAI’s <a href="https://privacy.openai.com/">Privacy Portal</a>: <strong>Make a Privacy Request</strong>, then that you have a consumer ChatGPT account, then <strong>Download my data</strong>. That also works if you can no longer sign in.</li>
+<li>If the link has expired, there is no way to renew it. Ask for a new export.</li>
+</ul>
+<p>If you need only one or two chats today, you do not need the export at all. See <a href="save-chatgpt-chat-as-pdf.html">five ways to save a single chat</a>.</p>
+
+<h2 id="inside">What is in the ZIP</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td><code>conversations.json</code>, or <code>conversations-000.json</code>, <code>-001.json</code> and so on</td><td>All your chats. Large exports are cut into numbered files. Open them together, or the whole ZIP</td></tr>
+<tr><td><code>index.html</code></td><td>OpenAI’s own viewer. Unpack the ZIP, open this file and choose the unpacked folder. It shows and searches your chats. Older exports have <code>chat.html</code> instead: one long page, which this viewer opens too</td></tr>
+<tr><td>Files named <code>file-…</code> or <code>file_…</code>, often ending in <code>.dat</code></td><td>Your pictures, uploads and recordings, without their real names. This page puts names and pictures back where the export says which is which</td></tr>
+<tr><td>Other <code>.json</code> files</td><td>Your account, settings, ratings and lists of files. This page uses only the lists</td></tr>
+</tbody>
+</table></div>
+<p>OpenAI’s viewer is enough if you only want to look something up. This page is for taking chats out of the export: as a Word document with real tables and equations, or as Markdown files for Obsidian, Notion or another AI.</p>
+
+<h2 id="kept">What is shown, and what is not</h2>
+<ul>
+<li><strong>Edited prompts and regenerated answers.</strong> You see the version ChatGPT showed last. The page says how many messages are in older versions, and a tick adds them.</li>
+<li><strong>ChatGPT’s working.</strong> Notes on its reasoning, code it ran, search queries and hidden instructions are left out until you tick the box for them.</li>
+<li><strong>Pictures</strong> appear in the chat and in the Word file if they are in the ZIP. Readers of other people’s exports report that some are missing there. The page says how many a chat lacks.</li>
+<li><strong>Uploaded files and recordings</strong> are named in the chat. With a tick they go into the ZIP of Markdown files. A voice chat shows the transcript.</li>
+<li><strong>Canvas documents</strong> appear in the chat where they were written. Where ChatGPT changed only part of one, you see the part it put in, not the whole text again.</li>
+<li><strong>Maps, shopping lists and charts</strong> have no text of their own. Their data comes with the second tick.</li>
+<li><strong>Projects and custom GPTs</strong> have no names in the export, only an ID. Choose a project under <strong>Show</strong>: it is named after its latest chat.</li>
+<li><strong>Group chats</strong> are in a file of their own, <code>group_chats.json</code>. We do not know how it is built, so the page only tells you when there is one.</li>
+<li><strong>Deleted chats</strong> cannot be brought back with an export, OpenAI says. Empty chats are counted and not listed.</li>
+</ul>
+<p>With both boxes ticked, the Markdown files hold all the text of the messages.</p>
+
+<h2 id="move">Move your ChatGPT chats to Claude or Gemini</h2>
+<h3>Claude</h3>
+<p>Claude cannot import another assistant’s chat history: <a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">its help</a> says so. It offers two other things:</p>
+<ul>
+<li><strong>What ChatGPT knows about you.</strong> In Claude, on the web or in the desktop app, open <strong>Settings → Your Claude</strong> and choose <strong>Import</strong> for the memory. Claude gives you a prompt to run in ChatGPT, and you paste the answer back. This <a href="https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-chatgpt-and-other-ai-providers">works on the free plan too</a>. It moves no chats, only facts about you, and Claude may leave out personal details that have nothing to do with work.</li>
+<li><strong>The chats you still work with.</strong> Search for them above, save them and add the files to a chat or a project in Claude. <a href="https://support.claude.com/en/articles/8241126-uploading-files-to-claude">Its limits</a>: 20 files in a chat, each up to 500 MB, and 30 MB for a file in a project. For more than 20 chats, tick <strong>One long file</strong>. Claude’s list of file types names Word and text files, but not Markdown. If it refuses an <code>.md</code> file, change the ending to <code>.txt</code>.</li>
+</ul>
+<h3>Gemini</h3>
+<p>Gemini takes the export as it is. On gemini.google.com, open <strong>Settings → Import memory to Gemini</strong> and click <strong>Add</strong> under <strong>Import chats</strong>. It accepts <code>.zip</code> files of up to 5 GB, five a day, and may need a day to read them. It is meant for personal accounts and people of 18 or older, and it is <strong>not available in the EEA, Switzerland and the UK</strong>. Google also says that it uses imported chats to train its models. The rules are in <a href="https://support.google.com/gemini/answer/16868299?hl=en">Google’s help</a>. Where the import is missing, attach the saved files to a new Gemini chat.</p>
+<h3>A new ChatGPT account</h3>
+<p>An export cannot be loaded into another account. <a href="https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts">OpenAI suggests</a> attaching the file with your chats to a new chat, so that ChatGPT can look things up in it. Only the chats you need, saved as one Markdown file, are smaller than the JSON file and hold no technical data.</p>
+<p>We read these help pages on 23 December 2026 and did not try the imports themselves.</p>
+
+<h2 id="docshift">One chat with formulas, without the export: DocShift</h2>
+<p>The export is good for an archive. For the chat in front of you there is DocShift, our browser extension. It adds an <strong>Export</strong> button to chatgpt.com, and also to Gemini, Claude and DeepSeek, and saves the open chat as Word, PDF or Markdown at once, with formulas and tables. This page makes its Word files with the same code.</p>
+<p>Five Word or PDF exports a week are free, and Markdown has no limit. Pro has no limit at all and costs $3.99 a month or $19.99 once. <a href="docshift.html">See what DocShift does</a>.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-export-viewer"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-export-viewer"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chatgpt-export-viewer"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div></div>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Are my chats uploaded?</summary>
+<div class="answer"><p>No. There is no server behind this page, and its security policy does not let your browser send them anywhere. The page stores nothing either: close it, and the chats are gone from it.</p></div>
+</details>
+<details>
+<summary>How do I open conversations.json?</summary>
+<div class="answer"><p>Drop it on this page, or drop the whole ZIP without unpacking it. A text editor opens the file too, but shows it as one endless line of code.</p></div>
+</details>
+<details>
+<summary>How do I turn all my ChatGPT chats into Markdown?</summary>
+<div class="answer"><p>Open the export and press the button under the list. You get a ZIP with one <code>.md</code> file for each chat, named by its date and title. Unpacked into an Obsidian vault, each file is a note with its date, model and address in the properties.</p></div>
+</details>
+<details>
+<summary>Can I save all chats as Word files?</summary>
+<div class="answer"><p>Not in one go: Word files are made one chat at a time. For all chats at once there is Markdown, and our <a href="markdown-to-word-converter.html">Markdown to Word converter</a> takes several <code>.md</code> files together.</p></div>
+</details>
+<details>
+<summary>How do I get the chats into Notion?</summary>
+<div class="answer"><p>Save them as Markdown, unpack the ZIP and import the <code>.md</code> files in Notion as text or Markdown. Each chat becomes a page.</p></div>
+</details>
+<details>
+<summary>Does it work on a phone?</summary>
+<div class="answer"><p>It should in a current mobile browser, for exports of a moderate size. Download the ZIP in the same browser, then choose it here from the phone’s files. We tested the page at a phone’s width on a computer, not on a phone itself.</p></div>
+</details>
+<details>
+<summary>Can I get a PDF?</summary>
+<div class="answer"><p>Save the chat as Word and choose <strong>File → Save As → PDF</strong> there. In Google Docs it is <strong>File → Download → PDF Document</strong>.</p></div>
+</details>
+<details>
+<summary>How large may the export be?</summary>
+<div class="answer"><p>The page reads the file bit by bit, so the size of the ZIP matters little, and pictures are read only when they are shown. What must fit into your computer’s memory is the text of the chats. We tried 700 MB of it, about 24,000 chats, on a desktop computer: the list was there after 17 seconds, and saving them all as Markdown took a little over a minute. A phone can handle less.</p></div>
+</details>
+<details>
+<summary>The page says that my ZIP is not complete. What now?</summary>
+<div class="answer"><p>The end of the file is missing, usually because the download broke off. Download it again within the 24 hours. If the link has expired, ask for a new export.</p></div>
+</details>
+<details>
+<summary>Does it open exports from Claude, Gemini or DeepSeek?</summary>
+<div class="answer"><p>No, only ChatGPT’s. Their files are built differently, even where they have the same name.</p></div>
+</details>
+</div>
+</section>
+
+<p id="tested">Tested on 23 December 2026 in Chrome’s engine and in Firefox, with invented exports in every form we found described: a single JSON file, numbered files, a ZIP within a ZIP, an old <code>chat.html</code>. OpenAI does not publish the format, and we ask nobody for their real chats. If yours does not open, email <a href="mailto:support@tabfinch.com">support@tabfinch.com</a> and tell us what the page said. Please do not send the export itself.</p>
+<p>Related: <a href="save-chatgpt-chat-as-pdf.html">save a ChatGPT chat as PDF</a> · <a href="chatgpt-to-google-docs.html">from ChatGPT to Google Docs</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a> · <a href="markdown-to-word-converter.html">Markdown to Word converter</a> · <a href="free-tools.html">all free tools</a>.</p>
+<p class="meta">Updated 23 December 2026. By Tabfinch, the maker of DocShift. <a href="exportar-chats-de-chatgpt.html" hreflang="es" lang="es">En español</a>. The page is built with <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (with <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) and <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (with <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> and <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). ChatGPT is a trademark of OpenAI, Claude of Anthropic, Gemini of Google, Microsoft Word of Microsoft; the other names belong to their owners. Tabfinch is independent and not affiliated with or endorsed by any of them.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>Need the chat you are in right now? <a href="#docshift">DocShift</a> saves it from the ChatGPT page, without an export.</p></template>
+<script type="application/json" id="conv-words">
+{
+  "reading": "Opening the files…",
+  "readingChats": { "one": "Reading… {n} chat so far", "other": "Reading… {n} chats so far" },
+  "opened": { "one": "{n} chat is open.", "other": "{n} chats are open. Open another export, and its chats join this list." },
+  "empty": { "one": "{n} empty chat is not listed.", "other": "{n} empty chats are not listed." },
+  "untitled": "Untitled chat",
+  "groupAll": { "one": "All chats ({n})", "other": "All chats ({n})" },
+  "groupProject": { "one": "Project with “{title}” ({n})", "other": "Project with “{title}” ({n})" },
+  "groupArchived": { "one": "Archived ({n})", "other": "Archived ({n})" },
+  "messages": { "one": "{n} message", "other": "{n} messages" },
+  "choose": "Select {title}",
+  "chooseAll": { "one": "Select this chat", "other": "Select all {n} below" },
+  "chosen": { "one": "{n} chat selected", "other": "{n} chats selected" },
+  "saveAll": { "one": "Save the chat as Markdown", "other": "Save all {n} as Markdown" },
+  "saveShown": { "one": "Save this chat as Markdown", "other": "Save these {n} as Markdown" },
+  "saveChosen": { "one": "Save the selected chat as Markdown", "other": "Save the {n} selected as Markdown" },
+  "found": { "one": "Found in {n} chat", "other": "Found in {n} chats" },
+  "withGpt": "with a custom GPT",
+  "inProject": "in a project",
+  "archived": "archived",
+  "others": "Other versions",
+  "leftOthers": { "one": "{n} message in an older version is not shown.", "other": "{n} messages in older versions are not shown." },
+  "leftSteps": { "one": "{n} step of ChatGPT’s working is not shown.", "other": "{n} steps of ChatGPT’s working are not shown." },
+  "foundOlder": "What you searched for is in an older version. Tick the first box above to see it.",
+  "leftThings": { "one": "{n} picture or file is only named, because it is not in what you opened.", "other": "{n} pictures and files are only named, because they are not in what you opened." },
+  "lostPicture": "This picture could not be read",
+  "further": { "one": "{n} more message", "other": "{n} more messages" },
+  "earlier": { "one": "{n} earlier message", "other": "{n} earlier messages" },
+  "making": "Making the file…",
+  "makingPictures": { "one": "Adding picture {n}…", "other": "Adding picture {n}…" },
+  "makingMany": { "one": "Chat {i} of {n}…", "other": "Chat {i} of {n}…" },
+  "saved": "Done: {name} is in your downloads.",
+  "equations": { "one": "It has {n} editable equation.", "other": "It has {n} editable equations." },
+  "savedMany": { "one": "Done: a ZIP with {n} chat is in your downloads.", "other": "Done: a ZIP with {n} chats is in your downloads." },
+  "savedSingle": { "one": "Done: a file with {n} chat is in your downloads.", "other": "Done: a file with {n} chats is in your downloads." },
+  "savedThings": { "one": "{n} picture or file is included.", "other": "{n} pictures and files are included." },
+  "lostThings": { "one": "{n} picture or file is missing from the export; only its name is saved.", "other": "{n} pictures or files are missing from the export; only their names are saved." },
+  "failed": "The file could not be made. Try it with fewer chats. If that does not help, email support@tabfinch.com and tell us what you pressed.",
+  "tooMuch": "Together these pictures and files are larger than 4 GB. Select fewer chats, or leave the pictures and files out.",
+  "tooMany": "A ZIP made here can hold 65,535 files. Select fewer chats, or leave the pictures and files out.",
+  "offline": "A part of the page did not load. Check your connection and press the button again.",
+  "oldBrowser": "This browser is too old to open ZIP files here. Update it, or use a current Chrome, Edge, Firefox or Safari.",
+  "note_cut": "{name} is not a complete ZIP file. The download probably broke off. Download it again.",
+  "note_damaged": "{name} is damaged and could not be read. Download it again. If that happens again, email support@tabfinch.com.",
+  "note_locked": "{name} is protected with a password. Unpack it and drop the folder here.",
+  "note_method": "{name} was packed in a way browsers cannot open. Unpack it on your computer and drop the folder here.",
+  "note_large": "{name} is too large for this page. Unpack it on your computer and drop the folder here.",
+  "note_other": "{name} is not a ChatGPT export. Open the ZIP that OpenAI sent you, or conversations.json from it.",
+  "note_nothing": "{name} is empty.",
+  "note_noChats": "There are no chats in {name}: it has no conversations.json. If OpenAI gave you several files, open them all together.",
+  "note_without": "There are no ChatGPT chats in {name}.",
+  "note_part": "{name} holds only pictures and files. The chats are in another part of your export. Open the parts together.",
+  "note_viewer": "{name} is OpenAI’s own viewer and holds no chats. Open the whole ZIP or its conversations.json.",
+  "note_foreign": { "one": "This is an export from {by}, not from ChatGPT. This page cannot read it.", "other": "This is an export from {by}, not from ChatGPT. This page cannot read its {n} chats." },
+  "note_unknown": { "one": "{n} entry in {name} was skipped because it is not a ChatGPT chat.", "other": "{n} entries in {name} were skipped because they are not ChatGPT chats." },
+  "note_jsonCut": "{name} ends in the middle. The chats before that point are listed, the rest is missing. Download the export again.",
+  "note_broken": { "one": "{n} chat in {name} is damaged and could not be read.", "other": "{n} chats in {name} are damaged and could not be read." },
+  "note_missing": { "one": "A part of the export is not here: {names}. Open it too, and its chats join the list.", "other": "{n} parts of the export are not here: {names}. Open them too, and their chats join the list." },
+  "note_unread": "The export also has {name}. This page cannot read that file, so its content is not shown.",
+  "engine": { "srcHeading": "Sources" },
+  "file": {
+    "user": "You", "assistant": "ChatGPT", "untitled": "Untitled chat", "sources": "Sources", "others": "Other versions", "versions": { "prompt": "Another version of the prompt “{text}”", "answer": "Another answer to “{text}”", "loose": "Another version" },
+    "picture": "Picture", "file": "File", "voice": "Voice recording", "new": "new version", "piece": "changed part",
+    "kinds": { "reasoning": "Reasoning", "ran": "Code ChatGPT ran", "output": "Result", "call": "Request to a tool", "tool": "Answer from a tool", "hidden": "Hidden message", "widget": "Interactive element" }
+  }
+}
+</script>
+<script type="application/json" id="conv-example">
+[{"id":"69430000-0000-4000-8000-000000000001","title":"Watering plan for the harbour garden","create_time":1781165520,"update_time":1781165870,"default_model_slug":"gpt-5-2","current_node":"m7","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1781165520,"content":{"content_type":"text","parts":["How much water does a raised bed of 4 m by 1.5 m need in a dry week? Show the formula and compare our three beds."]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1781165570,"content":{"content_type":"thoughts","thoughts":[{"summary":"Finding the area","content":"The bed measures 6 square metres. A dry week asks for about 25 litres per square metre."}]},"metadata":{}}},"m3":{"id":"m3","parent":"m2","message":{"id":"m3","author":{"role":"assistant"},"create_time":1781165620,"content":{"content_type":"text","parts":["With about 25 litres per square metre and week, the bed needs\n\n\\[\nV = 25\\,\\frac{\\text{l}}{\\text{m}^2} \\cdot 4\\,\\text{m} \\cdot 1.5\\,\\text{m} = 150\\,\\text{l}\n\\]\n\nor three cans of 10 l on five days.\n\n| Bed | Area | Water per week | Cans of 10 l |\n|---|---:|---:|---:|\n| North wall | 6.0 m² | 150 l | 15 |\n| Middle | 7.2 m² | 180 l | 18 |\n| By the gate | 3.6 m² | 90 l | 9 |\n\n**Water in the morning** and slowly, so that it sinks in instead of running off."]},"metadata":{}}},"m4":{"id":"m4","parent":"m3","message":{"id":"m4","author":{"role":"user"},"create_time":1781165670,"content":{"content_type":"text","parts":["And if it rains?"]},"metadata":{}}},"m5":{"id":"m5","parent":"m4","message":{"id":"m5","author":{"role":"assistant"},"create_time":1781165720,"content":{"content_type":"text","parts":["Then water less. Put a jar in the bed to see how much came down."]},"metadata":{}}},"m6":{"id":"m6","parent":"m3","message":{"id":"m6","author":{"role":"user"},"create_time":1781165770,"content":{"content_type":"text","parts":["And if we get 10 mm of rain on Wednesday?"]},"metadata":{}}},"m7":{"id":"m7","parent":"m6","message":{"id":"m7","author":{"role":"assistant"},"create_time":1781165820,"content":{"content_type":"text","parts":["One millimetre of rain is one litre per square metre, so \\( 10\\,\\text{mm} \\) bring 60 l to the north bed. That leaves\n\n\\[\n150\\,\\text{l} - 60\\,\\text{l} = 90\\,\\text{l}\n\\]\n\nfor the rest of the week, or nine cans."]},"metadata":{}}}}},
+{"id":"69430000-0000-4000-8000-000000000002","title":"Mail to Ines about the beans","create_time":1779298800,"update_time":1779299000,"default_model_slug":"gpt-5-2","current_node":"m4","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1779298800,"content":{"content_type":"text","parts":["Write a short mail to Ines: the beans are up, the frame has to go in this week, who has a mallet?"]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1779298850,"content":{"content_type":"text","parts":["Here it is:\n\n:::writing{variant=\"email\" subject=\"The beans are up\" id=\"51020\"}\nHi Ines,\n\nthe runner beans came up over the weekend, all but two. The frame should go in **before Friday**, or they will start climbing the fence.\n\nDo you have a mallet we can borrow? Tom broke ours.\n\nSee you on Thursday\n:::\n\nShall I add a list of what to bring?"]},"metadata":{}}},"m3":{"id":"m3","parent":"m2","message":{"id":"m3","author":{"role":"user"},"create_time":1779298900,"content":{"content_type":"text","parts":["No, that is fine. Thanks!"]},"metadata":{}}},"m4":{"id":"m4","parent":"m3","message":{"id":"m4","author":{"role":"assistant"},"create_time":1779298950,"content":{"content_type":"text","parts":["You’re welcome. Enjoy the beans! 🌱"]},"metadata":{}}}}},
+{"id":"69430000-0000-4000-8000-000000000003","title":"Rename photos by date","create_time":1772478300,"update_time":1772478450,"default_model_slug":"gpt-5-2","current_node":"m3","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1772478300,"content":{"content_type":"text","parts":["I have a folder of photos called IMG_0001.jpg and so on. Give me a Python script that renames them by the day they were taken."]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1772478350,"content":{"content_type":"reasoning_recap","content":"Thought for 8s"},"metadata":{}}},"m3":{"id":"m3","parent":"m2","message":{"id":"m3","author":{"role":"assistant"},"create_time":1772478400,"content":{"content_type":"text","parts":["This script reads the date from each picture and tries nothing out on your files until you change `DRY_RUN`:\n\n```python\nfrom pathlib import Path\nfrom PIL import Image\n\nDRY_RUN = True\nTAKEN = 306  # the EXIF field with the date\n\nfor photo in sorted(Path(\"photos\").glob(\"*.jpg\")):\n    with Image.open(photo) as image:\n        taken = image.getexif().get(TAKEN)\n    if not taken:\n        continue\n    name = taken.replace(\":\", \"-\").replace(\" \", \"_\")\n    target = photo.with_name(f\"{name}.jpg\")\n    print(photo.name, \"->\", target.name)\n    if not DRY_RUN and not target.exists():\n        photo.rename(target)\n```\n\n1. Install Pillow with `pip install pillow`.\n2. Run the script and read what it prints.\n3. Set `DRY_RUN = False` and run it again."]},"metadata":{}}}}},
+{"id":"69430000-0000-4000-8000-000000000004","title":"Bean frame: posts and netting","create_time":1777372200,"update_time":1777372300,"default_model_slug":"gpt-5-2","current_node":"m2","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1777372200,"content":{"content_type":"text","parts":["What do I need for a bean frame of 3 m, 1.8 m high?"]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1777372250,"content":{"content_type":"text","parts":["- 4 posts of 2.4 m, 60 cm of each in the ground\n- 2 rails of 3 m\n- netting of 3 m by 1.8 m\n- 16 screws of 5 × 80 mm\n\nAt $6 a post and $4 a rail, the wood comes to $32."]},"metadata":{}}}},"gizmo_id":"g-p-68f1a2b3c4d5"},
+{"id":"69430000-0000-4000-8000-000000000005","title":"Budget for the spring","create_time":1776002400,"update_time":1776002500,"default_model_slug":"gpt-5-2","current_node":"m2","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1776002400,"content":{"content_type":"text","parts":["Add up: compost 48, seeds 23.50, wood 32, netting 18.90"]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1776002450,"content":{"content_type":"text","parts":["| Item | Cost |\n|---|---:|\n| Compost | $48.00 |\n| Seeds | $23.50 |\n| Wood | $32.00 |\n| Netting | $18.90 |\n| **Total** | **$122.40** |"]},"metadata":{}}}},"gizmo_id":"g-p-68f1a2b3c4d5"},
+{"id":"69430000-0000-4000-8000-000000000006","title":"When to sow runner beans","create_time":1745049300,"update_time":1745049400,"default_model_slug":"gpt-5-2","current_node":"m2","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1745049300,"content":{"content_type":"text","parts":["When can I sow runner beans outdoors near the coast?"]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1745049350,"content":{"content_type":"text","parts":["Once the soil stays above 12 °C, which near the coast is usually in the middle of May. \ue200cite\ue202turn0search0\ue201 Indoors you can start four weeks earlier."]},"metadata":{"content_references":[{"type":"grouped_webpages","matched_text":"\ue200cite\ue202turn0search0\ue201","items":[{"title":"Sowing calendar","url":"https://example.org/sowing-calendar"}]}]}}}}}]
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=c7f6358e07" defer></script>
+<script src="files/chatgpt-export-viewer/viewer.js?v=c7f6358e07" defer></script>
+</body>
+</html>
