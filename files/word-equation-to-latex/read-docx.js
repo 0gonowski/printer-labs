@@ -144,6 +144,9 @@
       // Where the whole text is set in a typewriter font, the font does not mean code.
       const usual = [...this.chain(this.normal).map(s => s.rpr), child(child(child(xml, 'docDefaults'), 'rPrDefault'), 'rPr')].map(r => child(r, 'rFonts')).find(Boolean);
       this.typewriter = MONO.test(attribute(usual, 'ascii') || '');
+      // How much text there is in each language Word checks the spelling in; the usual one is not written at every run.
+      this.usualTongue = [...this.chain(this.normal).map(s => s.rpr), child(child(child(xml, 'docDefaults'), 'rPrDefault'), 'rPr')].map(r => val(r, 'lang')).find(Boolean) || '';
+      this.tongues = {};
     }
     // A style and those it is based on, nearest first.
     chain(id) { const out = []; for (let s = this.styles.get(id); s && !out.includes(s); s = this.styles.get(s.based)) out.push(s); return out; }
@@ -353,6 +356,8 @@
         if (!text) return;
         const field = this.fields.find(f => !f.result);
         if (field) { field.code += text; return; }
+        const tongue = (val(pr, 'lang') || this.usualTongue).slice(0, 2).toLowerCase();
+        this.tongues[tongue] = (this.tongues[tongue] || 0) + text.length;
         out.push({ t: 'text', text, ...(raw !== undefined && { raw }), ...look });
       };
       for (const c of elements(r)) {

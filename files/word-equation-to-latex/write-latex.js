@@ -208,6 +208,7 @@
       const letters = (title + body).replace(KNOWN, ''), script = SCRIPTS.find(([, test]) => test.test(letters))?.[0], font = FONTS[script], asian = /^(ja|ko|zh)$/.test(script);
       this.beyond = !!letters;
       const has = p => this.packages.has(p);
+      const tongue = Object.entries(f.tongues || {}).sort((a, b) => b[1] - a[1])[0]?.[0];
       return [
         `% ${said}`,
         ...(letters ? ['% Compile with XeLaTeX or LuaLaTeX: this text has letters or signs that pdfLaTeX does not know without more packages.'] : []),
@@ -224,6 +225,8 @@
         ...(font && !asian ? [`  \\setmainfont{${font}} % or another font of your computer that has these letters`] : []),
         '\\fi',
         ...(asian ? [`\\ifXeTeX \\usepackage{xeCJK}\\setCJKmainfont{${font}}\\fi % or another font of your computer`, `\\ifLuaTeX \\usepackage{luatexja-fontspec}\\setmainjfont{${font}}\\fi`] : []),
+        // Without its shorthands, which would turn a straight quotation mark and the letter after it into one sign.
+        ...(tongue === 'de' ? ['\\usepackage[ngerman,shorthands=off]{babel} % "Abbildung", "Tabelle" and German hyphenation'] : []),
         `\\usepackage{amsmath,amssymb${has('esint') ? ',esint' : ''}${has('cancel') ? ',cancel' : ''}}`,
         ...['mathtools', 'mathrsfs', 'bm', 'braket', 'physics', 'siunitx', 'bbm', 'dsfont', 'xcolor'].filter(has).map(p => `\\usepackage{${p}}`),
         ...(has('mhchem') ? ['\\usepackage[version=4]{mhchem}'] : []),
