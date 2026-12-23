@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0c5e4784f6">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Cách copy từ ChatGPT sang Word: công thức toán, bảng, font</title>
+<meta name="description" content="Nút Sao chép phản hồi của ChatGPT có thể đưa công thức vào Word thành công thức sửa được. Cách xử lý khi công thức hiện mã LaTeX, bảng bị vỡ hoặc sai font.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/chatgpt-equations-to-word.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/pasar-chatgpt-a-word.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/copy-tu-chatgpt-sang-word.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/chatgpt-equations-to-word.html">
+<link rel="canonical" href="https://tabfinch.com/copy-tu-chatgpt-sang-word.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/copy-tu-chatgpt-sang-word.html">
+<meta property="og:title" content="Cách copy từ ChatGPT sang Word: công thức toán, bảng, font">
+<meta property="og:description" content="Nút Sao chép phản hồi của ChatGPT có thể đưa công thức vào Word thành công thức sửa được. Cách xử lý khi công thức hiện mã LaTeX, bảng bị vỡ hoặc sai font.">
+<meta property="og:image" content="https://tabfinch.com/img/og/copy-tu-chatgpt-sang-word.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Câu trả lời của ChatGPT được DocShift xuất sang Word: phương trình chuyển động của con lắc lò xo là công thức Word sửa được.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/copy-tu-chatgpt-sang-word.png">
+<meta name="twitter:image:alt" content="Câu trả lời của ChatGPT được DocShift xuất sang Word: phương trình chuyển động của con lắc lò xo là công thức Word sửa được.">
+<meta property="og:locale" content="vi_VN">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao copy công thức từ ChatGPT sang Word bị lỗi?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT viết công thức bằng mã LaTeX, còn Word có định dạng công thức riêng. Nếu bạn dán dưới dạng văn bản, hoặc Word của bạn chưa nhận được công thức copy từ trang web, Word chỉ nhận được mã hoặc các ký tự rời. Hãy copy lại bằng nút Sao chép phản hồi và chọn Giữ Định dạng Nguồn. Nếu vẫn lỗi, chuyển mã LaTeX như ở mục 2."}},{"@type":"Question","name":"Chuyển công thức từ ChatGPT sang MathType được không?","acceptedAnswer":{"@type":"Answer","text":"Được, nếu máy bạn đã cài MathType 7. Dán mã LaTeX không kèm dấu $ vào Word, gõ $ ở hai đầu, bôi đen rồi nhấn Alt+\\ (Toggle TeX). Nếu đã có công thức Word, dùng Convert Equations trên tab MathType. Theo tài liệu của MathType 7, tùy chọn này không có trong mọi phiên bản Word. Chúng tôi chưa thử hai cách này."}},{"@type":"Question","name":"Copy công thức từ Gemini sang Word thì sao?","acceptedAnswer":{"@type":"Answer","text":"Theo Google, khi copy công thức LaTeX từ câu trả lời của Gemini, bạn nhận được mã. Bạn chuyển mã đó như ở mục 2, hoặc xuất cả đoạn chat Gemini bằng DocShift."}},{"@type":"Question","name":"Có thể nhờ ChatGPT tạo file Word không?","acceptedAnswer":{"@type":"Answer","text":"Có, bạn yêu cầu ChatGPT đưa câu trả lời vào một file Word. ChatGPT sẽ viết lại thành tài liệu mới, nên nội dung có thể khác câu trả lời ban đầu. Hãy kiểm tra lại, nhất là công thức. OpenAI cũng có phần bổ trợ ChatGPT cho Word, dùng được với mọi gói, kể cả gói miễn phí."}},{"@type":"Question","name":"DocShift có gửi đoạn chat của tôi đi đâu không?","acceptedAnswer":{"@type":"Answer","text":"Không. DocShift đọc đoạn chat bằng phiên đăng nhập ChatGPT trên trình duyệt của bạn, tạo file ngay tại đó và lưu vào máy. Tiện ích không thu thập dữ liệu sử dụng."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiện ích","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Hướng dẫn","item":"https://tabfinch.com/copy-tu-chatgpt-sang-word.html"}]},{"@type":"Article","headline":"Cách copy từ ChatGPT sang Word không lỗi công thức, bảng và font","description":"Nút Sao chép phản hồi của ChatGPT có thể đưa công thức vào Word thành công thức sửa được. Cách xử lý khi công thức hiện mã LaTeX, bảng bị vỡ hoặc sai font.","image":["https://tabfinch.com/img/og/copy-tu-chatgpt-sang-word.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/copy-tu-chatgpt-sang-word.html","inLanguage":"vi"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Hỗ trợ</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/copy-tu-chatgpt-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fcopy-tu-chatgpt-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Tiện ích</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Hướng dẫn</li></ol>
+
+<h1>Cách copy từ ChatGPT sang Word không lỗi công thức, bảng và font</h1>
+<p class="lead">Bấm nút <strong>Sao chép phản hồi</strong> ngay dưới câu trả lời của ChatGPT rồi dán vào Word. Với Word bản mới, công thức toán có thể vào thẳng thành công thức Word sửa được, và bảng có thể giữ nguyên dạng bảng. Nếu công thức hiện ra thành mã LaTeX, bảng bị vỡ hoặc sai font, hãy xem cách xử lý từng lỗi bên dưới.</p>
+<p class="muted">Cập nhật ngày 23 tháng 12 năm 2026. Bài của Tabfinch, nhà phát triển DocShift, tiện ích được giới thiệu ở mục 5. Ngôn ngữ khác: <a href="chatgpt-equations-to-word.html" hreflang="en" lang="en">English</a> · <a href="pasar-chatgpt-a-word.html" hreflang="es" lang="es">Español</a></p>
+<nav class="toc" aria-label="Nội dung">
+<p>Nội dung</p>
+<ul>
+<li><a href="#sao-chep">1. Dùng nút Sao chép phản hồi</a></li>
+<li><a href="#cong-thuc">2. Công thức hiện thành mã LaTeX</a></li>
+<li><a href="#bang">3. Copy và chỉnh bảng</a></li>
+<li><a href="#font">4. Sửa lỗi font</a></li>
+<li><a href="#docshift">5. Xuất cả đoạn chat bằng DocShift</a></li>
+<li><a href="#pdf">Lưu đoạn chat thành PDF</a></li>
+<li><a href="#dien-thoai">Trên điện thoại</a></li>
+<li><a href="#gia">Giá của DocShift</a></li>
+<li><a href="#cau-hoi">Câu hỏi thường gặp</a></li>
+</ul>
+</nav>
+
+<h2 id="sao-chep">1. Dùng nút Sao chép phản hồi</h2>
+<ol>
+<li>Dưới câu trả lời, bấm biểu tượng <strong>Sao chép phản hồi</strong>.</li>
+<li>Trong Word, nhấn <strong>Ctrl+V</strong> (<strong>Cmd+V</strong> trên máy Mac). Nếu tiêu đề và bảng mất định dạng, mở tùy chọn dán rồi chọn <strong>Giữ Định dạng Nguồn</strong> (Keep Source Formatting).</li>
+<li>Bấm vào một công thức. Nếu có khung bao quanh và Word hiện tab <strong>Phương trình</strong> (Equation), đó là công thức thật, sửa được.</li>
+</ol>
+<p>Đừng dán bằng <strong>Ctrl+Shift+V</strong> hay chọn <strong>Chỉ Giữ Văn bản</strong> (Keep Text Only), dù nhiều bài viết khuyên như vậy. Khi đó Word chỉ nhận chữ: công thức chỉ còn là mã LaTeX, bảng chỉ còn là các dòng chữ.</p>
+<p>Ngày 23 tháng 12 năm 2026, chúng tôi lưu lại nội dung mà nút này sao chép từ bảy câu trả lời trong các đoạn chat công khai, rồi mở bằng Word cho Microsoft 365 trên Windows. Cả 70 công thức đều là công thức Word sửa được, cả ba bảng đều là bảng Word. Lý do là nút này gửi kèm công thức ở dạng MathML mà Word đọc được. Chúng tôi chưa thử thao tác dán trực tiếp.</p>
+
+<h2 id="cong-thuc">2. Công thức toán hiện thành mã LaTeX trong Word</h2>
+<p>Khả năng dán công thức từ trang web thành công thức Word <a href="https://techcommunity.microsoft.com/blog/microsoft365insiderblog/make-math-inclusive-for-everyone-with-microsoft-365/4489147" hreflang="en">mới được Microsoft bổ sung gần đây</a>. Ở Word cũ hơn, bạn có thể thấy mã như <code>\frac{d^2x}{dt^2}</code> hoặc các ký tự rời rạc. Word cho Microsoft 365 chuyển được mã đó thành công thức:</p>
+<ol>
+<li>Dán câu trả lời vào Notepad để thấy mã, rồi copy mã của một công thức. Bỏ dấu <code>$</code>, <code>\(</code> hoặc <code>\[</code> ở hai đầu nếu có.</li>
+<li>Trong Word, nhấn <strong>Alt+=</strong> hoặc chọn <strong>Chèn → Phương trình</strong> (Insert → Equation).</li>
+<li>Trên tab <strong>Phương trình</strong>, chọn <strong>LaTeX</strong> rồi dán mã vào khung.</li>
+<li>Chọn <strong>Chuyển đổi → Chuyên nghiệp</strong> (Convert → Professional).</li>
+</ol>
+<p>Từ phiên bản 2606 (16.110 trên máy Mac), Word cho Microsoft 365 còn <a href="https://learn.microsoft.com/en-us/office/math/latex" hreflang="en">tự nhận ra mã LaTeX khi dán</a>. Mã phải nằm giữa hai dấu <code>$</code>, ví dụ <code>$\frac{m}{k}$</code>, hoặc trong <code>\(…\)</code> hay <code>\[…\]</code>. Với cách này bạn giữ nguyên các dấu đó, chỉ copy đoạn mã rồi dán vào Word. Mã có <code>\begin{…}</code>, thường gặp ở ma trận và hệ phương trình, cũng cần từ phiên bản này. Ở bản cũ hơn, viết ma trận là <code>\matrix{a &amp; b \\ c &amp; d}</code>.</p>
+<p>Nếu câu trả lời có nhiều công thức hoặc Word của bạn không có nút LaTeX, hãy dán cả câu trả lời vào <a href="latex-to-word-equation-converter.html" hreflang="en">công cụ chuyển LaTeX sang Word online</a> của chúng tôi và tải file Word về. Công cụ miễn phí, giao diện bằng tiếng Anh.</p>
+
+<h2 id="bang">3. Copy và chỉnh bảng từ ChatGPT sang Word</h2>
+<p>Trong thử nghiệm ở mục 1, cả ba bảng sao chép bằng nút <strong>Sao chép phản hồi</strong> đều thành bảng Word. Nếu bảng tràn ra ngoài lề, bấm vào bảng rồi chọn <strong>Bố trí Bảng → Tự Khớp → Tự Khớp Cửa sổ</strong> (Table Layout → AutoFit → AutoFit Window).</p>
+<p>Nếu bạn chỉ thấy các dòng chữ ngăn nhau bằng dấu <code>|</code>, thử dán lại với <strong>Giữ Định dạng Nguồn</strong>. Vẫn không được thì chuyển bằng tay:</p>
+<ol>
+<li>Chọn các dòng đó, rồi chọn <strong>Chèn → Bảng → Chuyển đổi Văn bản thành Bảng</strong> (Insert → Table → Convert Text to Table).</li>
+<li>Trong phần ký tự phân tách, chọn <strong>Khác</strong> (Other) và gõ <code>|</code>.</li>
+<li>Xóa hàng chỉ có dấu gạch ngang và các cột trống, nếu có.</li>
+</ol>
+
+<h2 id="font">4. Copy từ ChatGPT sang Word không bị lỗi font</h2>
+<p>Bôi đen phần vừa dán (nhấn <strong>Ctrl+A</strong> nếu file chỉ có phần này), rồi chọn font và cỡ chữ của bài, ví dụ Times New Roman 13. Công thức vẫn là công thức: chúng tôi đổi font của bốn câu trả lời theo cách này, và cả 59 công thức trong đó vẫn sửa được. Tiêu đề cũng đổi sang cùng một cỡ chữ, nên hãy định dạng lại nếu cần.</p>
+
+<h2 id="docshift">5. Xuất cả đoạn chat ChatGPT sang Word bằng DocShift</h2>
+<p>Nút sao chép chỉ lấy từng câu trả lời. Với đoạn chat dài, bạn có thể dùng DocShift, tiện ích do chúng tôi làm. Tiện ích thêm nút <strong>Xuất</strong> vào ChatGPT, trong Chrome, Edge, Brave và Firefox trên máy tính.</p>
+<ol>
+<li>Mở đoạn chat rồi bấm <strong>Xuất</strong> ở góc trang. Nếu trang đã mở từ trước khi cài tiện ích, hãy tải lại trang.</li>
+<li>Giữ nguyên tất cả tin nhắn, chọn <strong>Chỉ câu trả lời</strong>, hoặc bỏ chọn những tin nhắn không cần.</li>
+<li>Ở mục <strong>Định dạng</strong>, chọn <strong>Tài liệu Word (.docx)</strong> rồi bấm <strong>Xuất</strong>. File nằm trong thư mục Tải xuống.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/copy-tu-chatgpt-sang-word/cua-so-dien-thoai-half.webp 368w, files/copy-tu-chatgpt-sang-word/cua-so-dien-thoai.webp 736w" sizes="92vw" width="368" height="240"><img class="ui ui-wide" src="files/copy-tu-chatgpt-sang-word/cua-so-half.webp" srcset="files/copy-tu-chatgpt-sang-word/cua-so-half.webp 728w, files/copy-tu-chatgpt-sang-word/cua-so.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="560" alt="Cửa sổ Xuất cuộc trò chuyện của DocShift: bốn tin nhắn về con lắc lò xo đều được chọn, định dạng Tài liệu Word, khổ giấy A4." loading="lazy"></picture><figcaption>Cửa sổ xuất, với một đoạn chat minh họa.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/copy-tu-chatgpt-sang-word/word-dien-thoai-half.webp 368w, files/copy-tu-chatgpt-sang-word/word-dien-thoai.webp 736w" sizes="92vw" width="368" height="224"><img class="ui ui-wide" src="files/copy-tu-chatgpt-sang-word/word-half.webp" srcset="files/copy-tu-chatgpt-sang-word/word-half.webp 728w, files/copy-tu-chatgpt-sang-word/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="682" alt="File Word đã xuất: phương trình chuyển động và công thức chu kỳ của con lắc lò xo ở dạng công thức Word, bên dưới là bảng khối lượng, chu kỳ và tần số." loading="lazy"></picture><figcaption>Một phần của file Word. Cả 14 công thức trong đoạn chat đều sửa được trong Word.</figcaption></figure>
+<p>Công thức nằm sẵn trong file ở dạng công thức Word, nên không phụ thuộc vào cách Word của bạn xử lý khi dán. Công thức nào Word không hiển thị được sẽ giữ mã LaTeX, và DocShift báo cho bạn biết. Bảng vẫn là bảng, code giữ nguyên thụt đầu dòng, hình ảnh và nguồn trích dẫn cũng có trong file.</p>
+<p>File được tạo ngay trong trình duyệt, không tải lên máy chủ nào. Tiện ích cũng chạy trên Gemini, Claude và DeepSeek.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox</span></a><p class="touch-note">Tiện ích được cài trên máy tính, trong Chrome, Edge, Brave hoặc Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/copy-tu-chatgpt-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fcopy-tu-chatgpt-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div><span class="muted">Miễn phí 5 lượt xuất Word hoặc PDF mỗi tuần, không cần đăng ký tài khoản DocShift</span></div>
+
+<h2 id="pdf">Lưu đoạn chat ChatGPT thành PDF</h2>
+<p>ChatGPT không có nút lưu đoạn chat thành PDF. Trên máy tính, bạn mở đoạn chat, nhấn <strong>Ctrl+P</strong> và chọn <strong>Lưu dưới dạng PDF</strong> ở mục <strong>Máy in đích</strong>. Mở <strong>Chế độ cài đặt khác</strong>, đặt <strong>Tỷ lệ</strong> là <strong>Tùy chỉnh</strong> và gõ <strong>70</strong>.</p>
+<p>Chúng tôi chọn mức 70% sau khi in thử ba đoạn chat công khai trên khổ A4. Ở mức 100%, phần lớn các dòng bị cắt mất bên phải. Ở mức 70%, các dòng đủ chiều ngang, nhưng ô nhập tin nhắn vẫn che vài dòng ở cuối trang. Đoạn chat dài mở từ tài khoản của bạn có thể thiếu tin nhắn, nên hãy xem kỹ bản xem trước. DocShift cũng xuất được PDF: chọn <strong>PDF (bản xem trước khi in)</strong> ở mục <strong>Định dạng</strong>.</p>
+
+<h2 id="dien-thoai">Copy từ ChatGPT sang Word trên điện thoại</h2>
+<p>Bạn vẫn có thể bấm nút sao chép dưới câu trả lời rồi dán vào ứng dụng Word, nhưng chúng tôi chưa thử công thức và bảng theo cách này. Nếu bài có nhiều công thức, nên làm trên máy tính: đăng nhập ChatGPT bằng cùng tài khoản, đoạn chat trên điện thoại sẽ có trong lịch sử. DocShift chỉ chạy trên máy tính.</p>
+
+<h2 id="gia">Giá của DocShift</h2>
+<p>Mỗi tuần bạn có 5 lượt xuất Word hoặc PDF miễn phí, công thức và bảng đầy đủ như bản Pro. Số lượt được tính lại vào thứ Hai hằng tuần. Xuất Markdown, trang web và văn bản thuần thì miễn phí, không giới hạn. Bản Pro có giá 19,99 USD mua một lần hoặc 3,99 USD mỗi tháng, xuất không giới hạn và cho chọn font, lề, đầu trang, chân trang.</p>
+
+<section>
+<h2 id="cau-hoi">Câu hỏi thường gặp</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Vì sao copy công thức từ ChatGPT sang Word bị lỗi?</summary>
+<div class="answer"><p>ChatGPT viết công thức bằng mã LaTeX, còn Word có định dạng công thức riêng. Nếu bạn dán dưới dạng văn bản, hoặc Word của bạn chưa nhận được công thức copy từ trang web, Word chỉ nhận được mã hoặc các ký tự rời. Hãy copy lại bằng nút Sao chép phản hồi và chọn Giữ Định dạng Nguồn. Nếu vẫn lỗi, chuyển mã LaTeX như ở mục 2.</p></div>
+</details>
+<details>
+<summary>Chuyển công thức từ ChatGPT sang MathType được không?</summary>
+<div class="answer"><p>Được, nếu máy bạn đã cài MathType 7. Dán mã LaTeX không kèm dấu <code>$</code> vào Word, gõ <code>$</code> ở hai đầu, bôi đen rồi nhấn <strong>Alt+\</strong> (Toggle TeX). Nếu đã có công thức Word, dùng <strong>Convert Equations</strong> trên tab MathType. Theo <a href="https://docs.wiris.com/en_US/using-mathtype-other-applications-and-websites/mathtype-7-with-microsoft-office-2016-or-later" hreflang="en">tài liệu của MathType 7</a>, tùy chọn này không có trong mọi phiên bản Word. Chúng tôi chưa thử hai cách này.</p></div>
+</details>
+<details>
+<summary>Copy công thức từ Gemini sang Word thì sao?</summary>
+<div class="answer"><p>Theo Google, <a href="https://workspaceupdates.googleblog.com/2025/10/new-latex-features-in-gemini-app.html" hreflang="en">khi copy công thức LaTeX từ câu trả lời của Gemini, bạn nhận được mã</a>. Bạn chuyển mã đó như ở mục 2, hoặc xuất cả đoạn chat Gemini bằng DocShift.</p></div>
+</details>
+<details>
+<summary>Có thể nhờ ChatGPT tạo file Word không?</summary>
+<div class="answer"><p>Có, bạn yêu cầu ChatGPT đưa câu trả lời vào một file Word. ChatGPT sẽ viết lại thành tài liệu mới, nên nội dung có thể khác câu trả lời ban đầu. Hãy kiểm tra lại, nhất là công thức. OpenAI cũng có <a href="https://help.openai.com/vi-vn/articles/20001526-chatgpt-for-word">phần bổ trợ ChatGPT cho Word</a>, dùng được với mọi gói, kể cả gói miễn phí.</p></div>
+</details>
+<details>
+<summary>DocShift có gửi đoạn chat của tôi đi đâu không?</summary>
+<div class="answer"><p>Không. DocShift đọc đoạn chat bằng phiên đăng nhập ChatGPT trên trình duyệt của bạn, tạo file ngay tại đó và lưu vào máy. Tiện ích không thu thập dữ liệu sử dụng.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Hướng dẫn khác, bằng tiếng Anh: <a href="save-chatgpt-chat-as-pdf.html" hreflang="en" lang="en">How to save a ChatGPT chat as PDF</a> · <a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html" hreflang="en" lang="en">Export a DeepSeek chat to Word or PDF</a>.</p>
+<p class="meta">DocShift là phần mềm độc lập, không liên kết với OpenAI, Google, Anthropic, DeepSeek, Microsoft hay Wiris (nhà phát triển MathType).</p>
+
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>Xuất đoạn chat ChatGPT, Gemini, Claude và DeepSeek sang Word, công thức vẫn sửa được.</p>
+    <p class="touch-note">Tiện ích được cài trên máy tính, trong Chrome, Edge, Brave hoặc Firefox.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-tu-chatgpt-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/copy-tu-chatgpt-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fcopy-tu-chatgpt-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div>
+    <p>Miễn phí: 5 lượt xuất Word hoặc PDF mỗi tuần, Markdown không giới hạn. <a class="arrow-link" href="docshift.html" hreflang="en">Tìm hiểu DocShift (tiếng Anh)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

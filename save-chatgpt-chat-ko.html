@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0c5e4784f6">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>챗GPT 대화 저장 방법: PDF·워드 파일로 내보내기, 수식 복사</title>
+<meta name="description" content="챗GPT에는 대화를 PDF나 워드 파일로 저장하는 버튼이 없어요. 인쇄, 워드로 복사, 공유 링크, 데이터 내보내기로 어디까지 되는지, 수식이 깨지면 어떻게 하는지 직접 테스트해 정리했어요.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/save-chatgpt-chat-as-pdf.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/chatgpt-chat-exportieren.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/exporter-conversation-chatgpt.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/esportare-chat-chatgpt.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/exportar-conversa-chatgpt.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/save-chatgpt-chat-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/save-chatgpt-chat-ko.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/save-chatgpt-chat-as-pdf.html">
+<style>
+/* The comparison fits the smallest phones, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 350px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 8px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/save-chatgpt-chat-ko.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/save-chatgpt-chat-ko.html">
+<meta property="og:title" content="챗GPT 대화 저장 방법: PDF·워드 파일로 내보내기, 수식 복사">
+<meta property="og:description" content="챗GPT에는 대화를 PDF나 워드 파일로 저장하는 버튼이 없어요. 인쇄, 워드로 복사, 공유 링크, 데이터 내보내기로 어디까지 되는지, 수식이 깨지면 어떻게 하는지 직접 테스트해 정리했어요.">
+<meta property="og:image" content="https://tabfinch.com/img/og/save-chatgpt-chat-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DocShift로 워드에 내보낸 ChatGPT 답변. 용수철 진자의 주기 공식이 편집할 수 있는 워드 수식으로 들어 있다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/save-chatgpt-chat-ko.png">
+<meta name="twitter:image:alt" content="DocShift로 워드에 내보낸 ChatGPT 답변. 용수철 진자의 주기 공식이 편집할 수 있는 워드 수식으로 들어 있다.">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"챗GPT 대화를 한글(HWP) 파일로 저장할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"챗GPT 화면에는 HWP로 저장하는 버튼이 없고, DocShift도 HWP 파일은 만들지 않아요. 대신 워드 파일로 저장한 다음 한글에서 불러오고, 다른 이름으로 저장하기 에서 파일 형식을 한/글 문서(*.hwp) 로 고르세요. 한/워드가 설치된 컴퓨터에서는 워드 문서가 한/워드로 열릴 수 있어요. 수식이 한글에서도 그대로 편집되는지는 테스트하지 않았어요."}},{"@type":"Question","name":"챗GPT에게 워드나 PDF 파일로 만들어 달라고 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. \"이 답변을 워드 파일로 만들어 줘\"처럼 부탁하면 돼요. 다만 챗GPT가 문서를 새로 쓰기 때문에 원래 대화와 내용이 달라질 수 있어요. 심층 리서치 보고서는 완성된 뒤 워드, PDF, Markdown으로 다운로드할 수 있어요."}},{"@type":"Question","name":"챗GPT 대화는 언제까지 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"로그인해서 쓴 일반 채팅은 직접 삭제할 때까지 계정에 남아요. 회사나 학교 워크스페이스에서는 정해진 기간이 지나면 삭제될 수도 있어요. 삭제한 채팅은 되돌릴 수 없어요. 임시 채팅은 저장하지 않으면 기록에 나오지 않아요( OpenAI 도움말 )."}},{"@type":"Question","name":"대화의 일부만 저장할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"답변 하나라면 복사해서 워드에 붙여 넣는 것이 간단해요. 인쇄할 때는 인쇄 창의 \"페이지\"에서 범위를 정하세요. DocShift에서는 남기고 싶은 메시지만 체크하면 돼요."}},{"@type":"Question","name":"DocShift가 대화를 서버로 보내나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 브라우저에서 챗GPT에 로그인된 상태를 이용해 대화를 읽고, 브라우저 안에서 파일을 만들어 컴퓨터에 저장해요. 사용 기록도 수집하지 않아요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"확장 프로그램","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"가이드","item":"https://tabfinch.com/save-chatgpt-chat-ko.html"}]},{"@type":"Article","headline":"챗GPT 대화를 PDF나 워드로 저장하는 방법","description":"챗GPT에는 대화를 PDF나 워드 파일로 저장하는 버튼이 없어요. 인쇄, 워드로 복사, 공유 링크, 데이터 내보내기로 어디까지 되는지, 수식이 깨지면 어떻게 하는지 직접 테스트해 정리했어요.","image":["https://tabfinch.com/img/og/save-chatgpt-chat-ko.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-chatgpt-chat-ko.html","inLanguage":"ko"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">고객 지원</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-chatgpt-chat-ko.html" data-share-title="DocShift" data-share-text="DocShift, 컴퓨터에 설치할 확장 프로그램" href="mailto:?subject=DocShift%2C%20%EC%BB%B4%ED%93%A8%ED%84%B0%EC%97%90%20%EC%84%A4%EC%B9%98%ED%95%A0%20%ED%99%95%EC%9E%A5%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-chatgpt-chat-ko.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">확장 프로그램</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">가이드</li></ol>
+
+<h1>챗GPT 대화를 PDF나 워드로 저장하는 방법</h1>
+<p class="lead">챗GPT에는 대화를 PDF나 워드 파일로 저장하는 버튼이 없어요. 아무것도 설치하지 않는다면 브라우저에서 인쇄해 PDF로 저장하거나, 답변을 워드에 붙여 넣거나, 공유 링크를 만들거나, 전체 대화 데이터를 내보낼 수 있어요. 긴 대화를 한 번에 워드나 PDF로 저장하려면 저희가 만든 DocShift 같은 확장 프로그램을 쓸 수 있어요.</p>
+<p class="muted">2026년 12월 23일 업데이트. DocShift(방법 5)를 만드는 Tabfinch 작성. 다른 언어: <a href="save-chatgpt-chat-as-pdf.html" hreflang="en" lang="en">English</a> · <a href="chatgpt-chat-exportieren.html" hreflang="de" lang="de">Deutsch</a> · <a href="exporter-conversation-chatgpt.html" hreflang="fr" lang="fr">Français</a> · <a href="esportare-chat-chatgpt.html" hreflang="it" lang="it">Italiano</a> · <a href="exportar-conversa-chatgpt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="pasar-chatgpt-a-word.html" hreflang="es" lang="es">Español</a> · <a href="save-chatgpt-chat-ja.html" hreflang="ja" lang="ja">日本語</a></p>
+<nav class="toc" aria-label="목차">
+<p>목차</p>
+<ul>
+<li><a href="#choose">어떤 방법이 맞을까요?</a></li>
+<li><a href="#print">1. 인쇄해서 PDF로 저장</a></li>
+<li><a href="#word">2. 워드로 복사</a></li>
+<li><a href="#math">수식이나 표가 깨질 때</a></li>
+<li><a href="#link">3. 공유 링크</a></li>
+<li><a href="#export">4. 전체 대화 내보내기</a></li>
+<li><a href="#docshift">5. DocShift로 대화 전체 저장</a></li>
+<li><a href="#phone">휴대폰에서 저장</a></li>
+<li><a href="#price">DocShift 가격</a></li>
+<li><a href="#questions">자주 묻는 질문</a></li>
+</ul>
+</nav>
+
+<h2 id="choose">어떤 방법이 맞을까요?</h2>
+<table>
+<thead><tr><th scope="col">방법</th><th scope="col">결과</th><th scope="col">단점</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. 인쇄</th><td>PDF</td><td>줄이나 메시지가 빠질 수 있음</td></tr>
+<tr><th scope="row">2. 복사</th><td>워드 문서</td><td>답변을 하나씩 붙여 넣어야 함</td></tr>
+<tr><th scope="row">3. 공유 링크</th><td>웹페이지</td><td>파일이 아님</td></tr>
+<tr><th scope="row">4. 데이터 내보내기</th><td>전체 대화 ZIP</td><td>PDF나 워드가 아님. 최대 7일 걸림</td></tr>
+<tr><th scope="row">5. DocShift</th><td>대화 전체를 담은 워드나 PDF</td><td>무료는 주 5회. 컴퓨터에서만</td></tr>
+</tbody>
+</table>
+<p>답변 한두 개만 남기려면 워드로 복사하는 것으로 충분해요. 표나 수식이 많은 긴 대화라면 확장 프로그램을 쓰는 편이 답변을 하나씩 붙여 넣는 것보다 편해요. 아이폰과 안드로이드에서 저장하는 순서는 <a href="#phone">휴대폰에서 저장하기</a>에 있어요.</p>
+
+<h2 id="print">1. 챗GPT 대화를 인쇄해서 PDF로 저장하기</h2>
+<ol>
+<li>컴퓨터에서 chatgpt.com의 대화를 열고 <strong>Ctrl+P</strong>(Mac은 <strong>Cmd+P</strong>)를 누르세요. 긴 대화는 미리보기가 나올 때까지 시간이 걸릴 수 있어요.</li>
+<li>Chrome에서는 <strong>대상</strong>에서 <strong>PDF로 저장</strong>을 고르세요.</li>
+<li><strong>설정 더보기</strong>를 열고 <strong>배율</strong>을 <strong>맞춤설정</strong>으로 바꾼 뒤 <strong>70</strong>을 입력하세요. 코드의 배경색도 남기려면 <strong>배경 그래픽</strong>을 체크하세요.</li>
+<li>미리보기에서 첫 메시지와 마지막 메시지, 줄의 오른쪽 끝, 각 페이지의 위아래를 확인한 다음 <strong>저장</strong>을 누르세요.</li>
+</ol>
+<p>배율 70은 직접 테스트해 보고 정했어요. 2026년 12월 23일에 공개된 대화 3개를 공유 링크로 열고, Chrome의 기반인 Chromium 브라우저에서 A4로 인쇄했어요.</p>
+<ul>
+<li>100%에서는 페이지가 용지보다 넓어 대부분의 줄이 오른쪽에서 잘렸어요.</li>
+<li>70%에서는 줄이 오른쪽 끝까지 다 들어갔어요.</li>
+<li>두 배율 모두 메시지 입력창이 페이지 아래쪽에 함께 인쇄되어 겹친 줄을 읽을 수 없었어요.</li>
+<li>70%에서는 사이드바도 모든 페이지에 인쇄됐고, 첫 줄이 잘린 페이지도 있었어요.</li>
+</ul>
+<h3>PDF가 잘리거나 대화 일부가 빠질 때</h3>
+<p>입력창에 가려진 줄은 그 부분만 워드로 복사하거나, 확장 프로그램으로 저장하세요.</p>
+<p>내 계정에서 연 대화를 인쇄하는 것은 테스트하지 못했어요. 이 경우에는 <strong>메시지가 통째로 빠질 수도 있어요</strong>. 챗GPT가 <a href="https://help.openai.com/ko-kr/articles/6825453-chatgpt-release-notes">긴 대화를 조금씩 불러오기</a> 때문일 수 있지만, OpenAI의 설명은 찾지 못했어요. 2026년 12월 OpenAI 포럼에 올라온 경험담도 서로 달라요. <strong>Ctrl+A</strong>로 전체를 선택한 뒤 <strong>Ctrl+P</strong>를 누른 사용자는 <a href="https://community.openai.com/t/feature-request-export-individual-chats-to-pdf-word-or-other-readable-formats/1402477/9" hreflang="en">긴 대화가 233쪽으로 나왔다</a>고 했고, Firefox와 Edge에서 <a href="https://community.openai.com/t/multiple-chatgpt-web-regressions-after-recent-ui-changes-keyboard-navigation-and-print-to-pdf-broken/1401223/29" hreflang="en">답변 일부가 통째로 빠졌다</a>는 사용자도 있어요. 같은 사용자의 다른 대화는 약 143쪽이 모두 저장됐다고 해요.</p>
+<p>대화의 일부만 인쇄되면 공유 링크(방법 3)를 만들어 열고, 그 페이지를 인쇄해 보세요. 저희가 테스트한 3개는 메시지가 모두 들어 있었어요. 다만 입력창이 줄을 가리는 문제는 그대로예요. PDF로 저장한 뒤에는 링크를 삭제하세요.</p>
+
+<h2 id="word">2. 챗GPT 답변을 워드로 복사하기</h2>
+<ol>
+<li>답변 아래의 <strong>응답 복사</strong> 아이콘을 누르세요.</li>
+<li>워드에서 <strong>Ctrl+V</strong>로 붙여 넣으세요. 서식이 사라졌다면 붙여넣기 옵션에서 <strong>원본 서식 유지</strong>를 고르세요.</li>
+<li>남기고 싶은 답변마다 반복한 다음, 워드 문서나 PDF로 저장하세요.</li>
+</ol>
+<p>복사한 내용에는 제목, 글머리 기호, 표 서식도 들어 있어요. 붙여 넣은 뒤 그대로인지 확인하세요. 내가 쓴 질문과 이미지는 따로 복사해야 해요.</p>
+
+<h2 id="math">챗GPT 수식이나 표가 워드에서 깨질 때</h2>
+<p>최신 워드에서는 복사한 수식이 바로 워드 수식이 될 수 있어요. <strong>응답 복사</strong> 버튼이 수식을 워드가 읽을 수 있는 MathML 형식으로도 넘겨주기 때문이에요. 저희는 공개된 대화의 답변 7개에서 이 버튼이 복사하는 내용을 파일로 저장하고, Windows용 Microsoft 365 워드에서 열어 봤어요. 수식 70개는 모두 편집할 수 있는 워드 수식이 됐고, 표 3개도 워드 표가 됐어요. 실제로 붙여 넣어 보지는 않았어요.</p>
+<p>붙여 넣을 때 <strong>텍스트만 유지</strong>를 고르면 수식은 LaTeX 코드로, 표는 글자로 바뀌어요. 웹페이지의 수식을 워드 수식으로 붙여 넣는 기능은 <a href="https://techcommunity.microsoft.com/blog/microsoft365insiderblog/make-math-inclusive-for-everyone-with-microsoft-365/4489147" hreflang="en">최근에 추가됐기</a> 때문에, 예전 워드에서도 수식이 흩어진 글자나 LaTeX 코드로 나올 수 있어요. Microsoft 365 워드라면 이 코드를 수식으로 바꿀 수 있어요.</p>
+<ol>
+<li>답변을 메모장에 붙여 넣으세요. 수식이 <code>\frac{d^2x}{dt^2}</code> 같은 코드로 보이면 하나만 복사하세요. 앞뒤의 <code>$</code>, <code>\(</code>, <code>\[</code> 기호는 빼세요.</li>
+<li>워드에서 <strong>삽입 → 수식</strong>을 누르고, <strong>수식</strong> 탭에서 <strong>LaTeX</strong>를 고르세요.</li>
+<li>코드를 붙여 넣고 <strong>변환 → 현재 - 전문가</strong>를 고르세요. 버전에 따라 이름이 <strong>2차원 형식</strong>일 수 있어요.</li>
+</ol>
+<p>버전 2606(Mac은 16.110)부터는 <code>$\frac{m}{k}$</code>처럼 <code>$…$</code>, <code>\(…\)</code>, <code>\[…\]</code>로 감싼 코드만 복사해 붙여 넣으면 <a href="https://learn.microsoft.com/en-us/office/math/latex" hreflang="en">자동으로 수식이 된다</a>고 Microsoft는 설명해요. 행렬이나 연립방정식에 쓰는 <code>\begin{…}</code>도 이 버전부터 바뀌어요. 그보다 오래된 버전에서는 <a href="https://support.microsoft.com/ko-kr/office/2e00618d-b1fd-49d8-8cb4-8d17f25754f8">Microsoft의 안내</a>대로 행렬을 <code>\matrix{a &amp; b \\ c &amp; d}</code>로 쓰세요.</p>
+<p>수식이 많은 답변은 저희가 만든 무료 온라인 도구 <a href="latex-to-word-equation-converter.html" hreflang="en">LaTeX to Word converter</a>(영어)에 통째로 붙여 넣으면 워드 파일로 받을 수 있어요.</p>
+<p>표가 세로줄 <code>|</code>로 나뉜 글자로 나왔다면, 그 줄을 선택하고 <strong>삽입 → 표 → 텍스트를 표로 변환</strong>을 누른 뒤 텍스트 구분 기호에 <code>|</code>를 입력하세요.</p>
+
+<h2 id="link">3. 공유 링크로 대화 남기기</h2>
+<p>대화를 열고 <strong>공유</strong>를 누른 다음 링크를 만들어 복사하세요. 링크를 열면 대화가 웹페이지로 보여요. 다른 사람에게 보여 줄 때는 편하지만 보관용으로는 맞지 않아요.</p>
+<ul>
+<li>링크를 만든 시점까지의 대화만 보여요. 그 뒤의 메시지는 링크를 업데이트해야 추가돼요.</li>
+<li>링크를 아는 사람은 누구나 대화를 읽을 수 있어요. 이름은 원칙적으로 표시되지 않지만, 메시지와 함께 올린 이미지나 파일이 보일 수 있어요.</li>
+<li>원래 대화를 삭제하면 링크도 열리지 않아요.</li>
+</ul>
+<p>개인 계정 기준이에요. Business, Enterprise, Edu 워크스페이스에서는 구성원만 링크를 열 수 있고, 나중에 보낸 메시지도 보일 수 있어요.</p>
+<p>링크는 <strong>설정 → 데이터 제어 → 공유 링크 → 관리</strong>에서 삭제할 수 있어요(<a href="https://help.openai.com/ko-kr/articles/7925741">OpenAI 도움말</a>).</p>
+
+<h2 id="export">4. 챗GPT 대화 전체 내보내기</h2>
+<p>OpenAI에 요청하면 모든 대화가 담긴 데이터 사본을 받을 수 있어요.</p>
+<ol>
+<li>프로필 메뉴에서 <strong>설정 → 데이터 제어</strong>를 여세요.</li>
+<li><strong>데이터 내보내기</strong> 옆의 <strong>내보내기</strong>를 누르고 <strong>내보내기 확인</strong>을 누르세요.</li>
+<li>이메일이나 문자가 올 때까지 기다리세요. 최대 7일이 걸려요. 링크는 24시간 뒤에 만료되니, 그 전에 같은 계정으로 로그인해 ZIP 파일을 받으세요.</li>
+<li>받은 대화를 보려면 ZIP의 압축을 풀고 안에 있는 <code>index.html</code>을 브라우저에서 여세요. <strong>폴더 선택</strong>을 누르고 압축을 푼 폴더를 고르세요.</li>
+</ol>
+<p>지난 대화를 컴퓨터에서 읽고 검색할 수 있어요. 대화는 JSON 형식이고 PDF나 워드 파일은 들어 있지 않아요. 대화 하나만 골라 내보낼 수도 없어요. <a href="https://community.openai.com/t/ajouter-une-fonction-exporter-toute-la-discussion/1400880" hreflang="en">OpenAI 고객 지원도 2026년 11월에 그렇게 답했어요</a>(영어). 무료, Go, Plus, Pro와 일부 Edu 계정에서 쓸 수 있고, Business와 Enterprise에서는 쓸 수 없어요(<a href="https://help.openai.com/ko-kr/articles/7260999">OpenAI 도움말</a>).</p>
+
+<h2 id="docshift">5. DocShift로 대화 전체를 워드나 PDF로 저장하기</h2>
+<p>DocShift는 저희가 만든 확장 프로그램이에요. 컴퓨터의 Chrome, Edge, Brave, Firefox에서 챗GPT 화면에 <strong>내보내기</strong> 버튼을 추가해요.</p>
+<ol>
+<li>대화를 열고 페이지 구석의 <strong>내보내기</strong>를 누르세요. 설치하기 전부터 열려 있던 페이지는 먼저 새로고침하세요.</li>
+<li>모든 메시지가 선택된 상태로 두거나 <strong>답변만</strong>을 고르세요. 필요 없는 메시지는 체크를 해제하면 돼요.</li>
+<li><strong>형식</strong>에서 <strong>Word 문서 (.docx)</strong>나 <strong>PDF (인쇄 보기)</strong>를 고르고 <strong>내보내기</strong>를 누르세요.</li>
+<li>워드 파일은 다운로드 폴더에 저장돼요. PDF를 고르면 새 탭에 인쇄용 페이지가 열리니, 대상에서 <strong>PDF로 저장</strong>을 고르세요.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/save-chatgpt-chat-ko/window-phone-half.webp 368w, files/save-chatgpt-chat-ko/window-phone.webp 736w" sizes="92vw" width="368" height="240"><img class="ui ui-wide" src="files/save-chatgpt-chat-ko/window-half.webp" srcset="files/save-chatgpt-chat-ko/window-half.webp 728w, files/save-chatgpt-chat-ko/window.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="560" alt="DocShift의 대화 내보내기 창. 용수철 진자에 대한 대화의 메시지 4개가 모두 선택되어 있고, 형식은 Word 문서, 페이지 크기는 A4예요." loading="lazy"></picture><figcaption>내보내기 창. 대화는 예시로 만든 것이에요.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/save-chatgpt-chat-ko/word-phone-half.webp 368w, files/save-chatgpt-chat-ko/word-phone.webp 736w" sizes="92vw" width="368" height="246"><img class="ui ui-wide" src="files/save-chatgpt-chat-ko/word-half.webp" srcset="files/save-chatgpt-chat-ko/word-half.webp 728w, files/save-chatgpt-chat-ko/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="772" alt="내보낸 워드 문서. 운동 방정식과 주기 공식이 워드 수식으로 들어 있고, 아래에 질량, 주기, 진동수 표가 있어요." loading="lazy"></picture><figcaption>내보낸 워드 문서의 일부. 대화에 있는 수식 14개를 모두 워드에서 편집할 수 있어요.</figcaption></figure>
+<p>DocShift는 화면이 아니라 챗GPT의 데이터에서 대화를 읽어요. 그래서 긴 대화도 맨 위까지 스크롤할 필요가 없어요. 표는 표로, 코드는 들여쓰기 그대로 들어가고, 이미지와 함께 답변에 달린 출처도 문서에 담겨요. 워드로 나타낼 수 없는 수식은 LaTeX 코드로 남기고 창에서 알려 줘요.</p>
+<p>파일은 브라우저 안에서 만들어지고 어디에도 업로드되지 않아요. Gemini, Claude, DeepSeek에서도 쓸 수 있어요.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 DocShift 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 DocShift 추가</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 DocShift 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 DocShift 추가</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 DocShift 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 DocShift 추가</span></a><p class="touch-note">확장 프로그램은 컴퓨터의 Chrome, Edge, Brave, Firefox에 설치할 수 있어요.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-chatgpt-chat-ko.html" data-share-title="DocShift" data-share-text="DocShift, 컴퓨터에 설치할 확장 프로그램" href="mailto:?subject=DocShift%2C%20%EC%BB%B4%ED%93%A8%ED%84%B0%EC%97%90%20%EC%84%A4%EC%B9%98%ED%95%A0%20%ED%99%95%EC%9E%A5%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-chatgpt-chat-ko.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기</span></a></div><span class="muted">워드와 PDF는 주 5회까지 무료. DocShift 가입 필요 없음</span></div>
+
+<h2 id="phone">아이폰과 안드로이드에서 저장하기</h2>
+<p><strong>아이폰</strong>에서는 Safari로 대화를 열고 <strong>페이지 메뉴 버튼 → 공유 → 마크업</strong>을 누르세요. 탭 막대가 화면 위나 아래에 있으면 공유 버튼이 바로 보여요. <strong>완료</strong>를 누르고 <strong>다음 위치에 파일 저장</strong>을 고른 다음, 이름을 입력하고 <strong>저장</strong>을 누르세요.</p>
+<p><strong>안드로이드</strong>에서는 Chrome으로 대화를 열고 <strong>더보기(⋮) → 공유 → 인쇄</strong>를 누른 뒤 <strong>PDF로 저장</strong>을 고르세요.</p>
+<p>이 순서는 Apple과 Google의 도움말을 따른 것이고, 휴대폰에서 직접 테스트하지는 않았어요. 컴퓨터에서처럼 줄이 빠질 수 있으니 저장한 PDF를 확인하세요. DocShift는 컴퓨터에서만 쓸 수 있어요. 휴대폰에서 시작한 대화도 컴퓨터 브라우저에서 같은 계정으로 로그인하면 기록에서 열어 저장할 수 있어요.</p>
+
+<h2 id="price">DocShift 가격</h2>
+<p>워드와 PDF 내보내기는 주 5회까지 무료예요. 수식과 표는 Pro와 똑같이 저장되고, 횟수는 매주 월요일에 초기화돼요. Markdown, 웹페이지, 텍스트로 저장하는 것은 무료이고 횟수 제한이 없어요. Pro는 횟수 제한이 없고 글꼴, 여백, 머리글, 바닥글도 바꿀 수 있어요. 가격은 1회 결제 $19.99 또는 월 $3.99예요.</p>
+
+<section>
+<h2 id="questions">자주 묻는 질문</h2>
+<div class="faq" data-faq>
+<details>
+<summary>챗GPT 대화를 한글(HWP) 파일로 저장할 수 있나요?</summary>
+<div class="answer"><p>챗GPT 화면에는 HWP로 저장하는 버튼이 없고, DocShift도 HWP 파일은 만들지 않아요. 대신 워드 파일로 저장한 다음 한글에서 <a href="https://help.hancom.com/hoffice/multi/ko_kr/hwp/file/open/open(other).htm">불러오고</a>, <strong>다른 이름으로 저장하기</strong>에서 파일 형식을 <a href="https://help.hancom.com/hoffice/multi/ko_kr/hwp/file/save_as/save_as.htm">한/글 문서(*.hwp)</a>로 고르세요. 한/워드가 설치된 컴퓨터에서는 워드 문서가 한/워드로 열릴 수 있어요. 수식이 한글에서도 그대로 편집되는지는 테스트하지 않았어요.</p></div>
+</details>
+<details>
+<summary>챗GPT에게 워드나 PDF 파일로 만들어 달라고 할 수 있나요?</summary>
+<div class="answer"><p>네. "이 답변을 워드 파일로 만들어 줘"처럼 부탁하면 돼요. 다만 챗GPT가 문서를 새로 쓰기 때문에 원래 대화와 내용이 달라질 수 있어요. 심층 리서치 보고서는 <a href="https://help.openai.com/ko-kr/articles/10500283-deep-research-in-chatgpt">완성된 뒤 워드, PDF, Markdown으로 다운로드할 수 있어요</a>.</p></div>
+</details>
+<details>
+<summary>챗GPT 대화는 언제까지 저장되나요?</summary>
+<div class="answer"><p>로그인해서 쓴 일반 채팅은 직접 삭제할 때까지 계정에 남아요. 회사나 학교 워크스페이스에서는 정해진 기간이 지나면 삭제될 수도 있어요. 삭제한 채팅은 되돌릴 수 없어요. 임시 채팅은 저장하지 않으면 기록에 나오지 않아요(<a href="https://help.openai.com/ko-kr/articles/8983778">OpenAI 도움말</a>).</p></div>
+</details>
+<details>
+<summary>대화의 일부만 저장할 수 있나요?</summary>
+<div class="answer"><p>답변 하나라면 복사해서 워드에 붙여 넣는 것이 간단해요. 인쇄할 때는 인쇄 창의 "페이지"에서 범위를 정하세요. DocShift에서는 남기고 싶은 메시지만 체크하면 돼요.</p></div>
+</details>
+<details>
+<summary>DocShift가 대화를 서버로 보내나요?</summary>
+<div class="answer"><p>아니요. 브라우저에서 챗GPT에 로그인된 상태를 이용해 대화를 읽고, 브라우저 안에서 파일을 만들어 컴퓨터에 저장해요. 사용 기록도 수집하지 않아요.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">영어 가이드: <a href="chatgpt-equations-to-word.html" hreflang="en" lang="en">How to get ChatGPT and Gemini equations into Word</a> · <a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html" hreflang="en" lang="en">Export a DeepSeek chat to Word or PDF</a></p>
+<p class="meta">DocShift는 독립 소프트웨어이며 OpenAI, Google, Anthropic, DeepSeek, Microsoft, 한글과컴퓨터와 관계가 없어요.</p>
+
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>챗GPT, Gemini, Claude, DeepSeek 대화를 수식을 편집할 수 있는 워드 파일로 저장해요.</p>
+    <p class="touch-note">확장 프로그램은 컴퓨터의 Chrome, Edge, Brave, Firefox에 설치할 수 있어요.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-chatgpt-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-chatgpt-chat-ko.html" data-share-title="DocShift" data-share-text="DocShift, 컴퓨터에 설치할 확장 프로그램" href="mailto:?subject=DocShift%2C%20%EC%BB%B4%ED%93%A8%ED%84%B0%EC%97%90%20%EC%84%A4%EC%B9%98%ED%95%A0%20%ED%99%95%EC%9E%A5%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-chatgpt-chat-ko.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기</span></a></div>
+    <p>무료: 워드나 PDF 주 5회, Markdown은 제한 없음. <a class="arrow-link" href="docshift.html" hreflang="en">DocShift 소개(영어)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
