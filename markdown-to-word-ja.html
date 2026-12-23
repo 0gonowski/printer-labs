@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=ddabb99215">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>MarkdownをWordに変換：無料のオンラインツール（md→docx）</title>
+<meta name="description" content=".mdファイルを開くだけで、見出し、リスト、表、コード、数式の入ったWord文書としてダウンロードできます。変換はブラウザーの中で行われ、アップロードも登録も不要です。">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/markdown-to-word-converter.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/markdown-in-word-umwandeln.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/markdown-a-word.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/convertir-markdown-en-word.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/converter-markdown-para-word.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/markdown-to-word-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/markdown-to-word-ko.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/markdown-to-word-converter.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://tabfinch.com/markdown-to-word-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/markdown-to-word-ja.html">
+<meta property="og:title" content="MarkdownをWordに変換：無料のオンラインツール（md→docx）">
+<meta property="og:description" content=".mdファイルを開くだけで、見出し、リスト、表、コード、数式の入ったWord文書としてダウンロードできます。変換はブラウザーの中で行われ、アップロードも登録も不要です。">
+<meta property="og:image" content="https://tabfinch.com/img/og/markdown-to-word-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarkdownをWordに変換するツールの画面。菜園の計画の見出しと表が、Wordに渡る形で表示されている。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/markdown-to-word-ja.png">
+<meta name="twitter:image:alt" content="MarkdownをWordに変換するツールの画面。菜園の計画の見出しと表が、Wordに渡る形で表示されている。">
+<meta property="og:locale" content="ja_JP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ファイルはアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。当サイトから読み込むのは変換用のコードだけで、あとはブラウザーが処理します。アップロードとほかのサイトへの接続は、ページのセキュリティ設定で止めてあります。ページには何も保存されません。"}},{"@type":"Question","name":"複数の.mdファイルをまとめて変換できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。まとめて開き、必要なら1つずつ確認してから、すべてをダウンロードするボタンを押してください。それぞれ、元のファイルと同じ名前のWordファイルになります。複数のファイルを保存してよいか、ブラウザーが確認することがあります。"}},{"@type":"Question","name":"改行が消えてしまうのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"Markdownでは、改行が1つだけなら同じ段落の続きとみなされ、空行を入れると新しい段落になります。メモアプリの多くは、それでも改行をそのまま表示します。残したいときは、入力欄の下のチェックボックスにチェックを入れてください。"}},{"@type":"Question","name":"目次はどうやって作りますか？","acceptedAnswer":{"@type":"Answer","text":"Wordで目次を入れたい場所をクリックし、 参考資料 → 目次 を選びます。見出しにはWordのスタイルが付いているので、目次は自動で作られます。Markdownの [TOC] という行は取り除かれます。"}},{"@type":"Question","name":"Notionのページはどう変換しますか？","acceptedAnswer":{"@type":"Answer","text":"Notionから マークダウンとCSV の形式でエクスポートし、ZIPファイルなら展開します。このページで.mdファイルを開き、続けて隣のフォルダーにある画像を開いてください。Notionがファイル名に付ける長い英数字のIDは取り除かれます。"}},{"@type":"Question","name":"制限はありますか？","acceptedAnswer":{"@type":"Answer","text":"1つのファイルは5 MBまでです。Markdownなら、とても厚い本1冊分にあたります。ファイルの数にも、変換の回数にも制限はありません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"MarkdownをWordに","item":"https://tabfinch.com/markdown-to-word-ja.html"}]},{"@type":"Article","headline":"MarkdownをWordに変換","description":".mdファイルを開くだけで、見出し、リスト、表、コード、数式の入ったWord文書としてダウンロードできます。変換はブラウザーの中で行われ、アップロードも登録も不要です。","image":["https://tabfinch.com/img/og/markdown-to-word-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/markdown-to-word-ja.html","inLanguage":"ja"}]}</script>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">サポート</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main">
+<div class="container calc-page conv-page" data-product="docshift">
+<header class="calc-head">
+<ol class="crumbs"><li><a href="./">拡張機能</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">MarkdownをWordに</li></ol>
+<h1>MarkdownをWordに変換</h1>
+<p class="lead">.mdファイルを開いて、Word文書（.docx）としてダウンロードできるオンラインツールです。無料で登録もいらず、ファイルがパソコンの外に出ることはありません。</p>
+</header>
+
+<noscript><p class="calc-js">変換はブラウザーの中で行うため、JavaScriptが必要です。このページで有効にして、読み込み直してください。</p></noscript>
+<section class="conv-open" id="drop" aria-label="ファイル">
+<button type="button" class="btn btn-primary" id="choose" disabled>.mdファイルを開く</button>
+<p>または、ファイルをこのページにドロップしてください。ページ内ならどこでもかまいません。文中で使う画像も一緒に開けます。</p>
+<input type="file" id="file" multiple accept=".md,.markdown,.mdown,.mkd,.mdx,.qmd,.rmd,.txt,text/markdown,text/plain,image/*" hidden>
+<div id="files" role="group" aria-label="開いているファイル" hidden></div>
+<button type="button" class="btn btn-ghost" id="all" hidden></button>
+<p id="files-said" role="status"></p>
+</section>
+<div class="conv">
+<section class="conv-in" aria-label="Markdown">
+<div class="conv-bar"><label for="answer" class="field-label">Markdown</label><button type="button" class="mini" id="example" disabled>例を入れる</button><button type="button" class="mini" id="clear" disabled>クリア</button></div>
+<textarea id="answer" spellcheck="false" autocomplete="off" aria-describedby="conv-private" placeholder="Markdownをここに貼り付けることもできます。メモ、README、AIチャットの回答など。" disabled></textarea>
+<label class="conv-option"><input type="checkbox" id="breaks" disabled><span>改行をそのまま残す。Markdownでは、続いた行はひとつの段落にまとめられます。</span></label>
+<p class="help" id="conv-private">ファイルを読み込んでWord文書を作るのは、お使いのブラウザーです。当サイトにもほかのどこにも送信されません。</p>
+</section>
+
+<section class="conv-out" aria-label="Wordファイル">
+<div class="conv-bar"><p id="conv-status" role="status">変換する文章はまだありません</p><button type="button" class="btn btn-primary" id="save" disabled>Wordファイルをダウンロード</button></div>
+<div id="conv-done" role="status"></div>
+<div id="conv-notes" role="status"></div>
+<div id="preview" role="region" aria-label="Wordファイルのプレビュー" tabindex="0"><p class="conv-empty">ダウンロードする前に、ここで文書を確認できます。見出し、リスト、表、コード、画像、数式が表示されます。</p></div>
+</section>
+</div>
+
+<article class="prose calc-prose">
+<h2>MarkdownはWordでどうなるか</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">.mdファイル</th><th scope="col">Word文書</th></tr></thead>
+<tbody>
+<tr><td>見出し <code>#</code>〜<code>######</code></td><td>Wordのスタイル「見出し 1」〜「見出し 6」。ナビゲーション ウィンドウや自動の目次がそのまま使えます</td></tr>
+<tr><td>太字、斜体、<code>~~取り消し線~~</code></td><td>同じ書式</td></tr>
+<tr><td>リスト（番号付き、入れ子）</td><td>Wordのリスト。9階層まで</td></tr>
+<tr><td>タスク <code>- [x]</code></td><td>文の前に☑または☐</td></tr>
+<tr><td>表</td><td>Wordの表。見出し行は各ページの先頭に繰り返されます</td></tr>
+<tr><td><code>`コード`</code>とコードブロック</td><td>灰色の背景にConsolas。長い行は折り返します</td></tr>
+<tr><td>リンク（<code>[文字][1]</code>の形も）</td><td>クリックできるリンク</td></tr>
+<tr><td><code>$</code>で囲んだ数式</td><td>編集できるWordの数式</td></tr>
+<tr><td>脚注 <code>[^1]</code></td><td>上付きの番号。注の本文は、文書の最後に番号付きリストで並びます</td></tr>
+<tr><td>引用と<code>&gt; [!NOTE]</code>のようなコールアウト</td><td>左に線の付いた、インデントされた文章。コールアウトのタイトルは太字</td></tr>
+<tr><td>文章と一緒に開いた画像</td><td>文書の中に入ります。ページの幅より大きければ縮小します</td></tr>
+<tr><td><code>---</code>で挟んだフロントマター</td><td>取り除きます。本文に見出しがなければ、<code>title</code>を見出しにします</td></tr>
+</tbody>
+</table></div>
+<p>Obsidianの<code>[[リンク]]</code>と<code>==ハイライト==</code>は普通の文字になり、<code>%%コメント%%</code>は取り除かれます。</p>
+
+<h2>引き継がれないもの</h2>
+<ul>
+<li><strong>表の列ごとの文字揃え。</strong>すべて左揃えになります。Wordで列を選び、<strong>Ctrl+R</strong>を押すと右揃えになります。</li>
+<li><strong>文書内や別のファイルへのリンク。</strong><code>#install</code>や<code>docs/setup.md</code>などです。文字は残りますが、リンクは外れます。</li>
+<li><strong>インターネット上の画像。</strong>このページは画像を取りに行きません。READMEのバッジのような画像は、名前とリンクに置き換わります。</li>
+<li><strong>図と色。</strong>Mermaidの図はコードのまま残り、コードの色分けはありません。HTMLで指定した色、文字サイズ、中央揃え、セルの結合は失われます。</li>
+<li><strong>特定のアプリだけの記法。</strong><code>:tada:</code>のような絵文字コードや定義リストは、入力したまま残ります。</li>
+</ul>
+
+<h2 id="images">画像の入れ方</h2>
+<p>.mdファイルに入っているのは画像の名前だけで、画像そのものは入っていません。文章を開くと、足りない画像の名前が表示されます。その画像も開くかドロップしてください。順番は自由です。ファイル名で照合するので、元のフォルダーは関係ありません。<code>width="300"</code>や、Obsidianの<code>![[photo.png|300]]</code>で指定したサイズは保たれます。</p>
+
+<h2 id="other">MarkdownをWordにするほかの方法</h2>
+<h3>Wordで開く</h3>
+<p>Windows版のWordでも.mdファイルは開けますが、ただのテキストとして扱われます。2026年12月23日にMicrosoft 365のWord（バージョン2608）で試したところ、<code>#</code>も<code>**</code>も<code>|</code>もそのまま残りました。Microsoftは対応を進めています。<a href="https://office-watch.com/2026/microsoft-word-markdown-support/" hreflang="en">Office Watch（英語）</a>は2026年11月に、法人アカウントならWeb版のWordで.mdファイルが書式付きの文書に変換されると伝えています。</p>
+<h3>Googleドキュメント</h3>
+<p>Googleアカウントがあり、ファイルをアップロードしてもかまわなければ、<strong>ファイル → 開く → アップロード</strong>で.mdファイルを選び、続けて<strong>ファイル → ダウンロード → Microsoft Word (.docx)</strong>を選びます。読み込みの手順は<a href="https://support.google.com/docs/answer/12014036?hl=ja">Googleのヘルプ</a>にあります。</p>
+<h3>LibreOffice</h3>
+<p>無料のワープロソフトWriterは、<a href="https://whatsnew.libreoffice.org/26.2/" hreflang="en">バージョン26.2</a>から.mdファイルを開けます。<a href="https://help.libreoffice.org/latest/ja/text/swriter/guide/markdown.html" hreflang="en">ヘルプ（英語）</a>のとおり<strong>ファイル → 開く</strong>で開き、Word形式（.docx）で保存してください。</p>
+<h3>Pandoc</h3>
+<p>いちばん細かいところまで変換できるのは、コマンドラインで使う無料のソフトPandocです。</p>
+<pre><code>pandoc notes.md -o notes.docx</code></pre>
+<p>本や論文、何百ものファイルを変換するときや、Wordの脚注、列ごとの文字揃え、会社のテンプレート（<code>--reference-doc=template.docx</code>）が必要なときに向いています。GitHubのファイルなら、コマンドに<code>-f gfm</code>を加えます。すべてのオプションは<a href="https://pandoc.org/MANUAL.html" hreflang="en">マニュアル（英語）</a>にあります。</p>
+<p>Wordで開く方法は実際に試しました。Googleドキュメント、LibreOffice、Pandocの手順は、それぞれの公式の説明に沿ったものです。</p>
+
+<h2>数式が多い文章や.texファイル</h2>
+<p>このページが読むのは、<code>$</code>で囲んだ数式です。文章そのものが<code>\section</code>や<code>\begin{…}</code>を使ったLaTeXの場合や、どの数式をWordが読めるか確かめたい場合は、<a href="latex-to-word-equation-converter.html" hreflang="en">LaTeXをWordに変換するツール（英語）</a>をお使いください。数式をひとつずつ調べ、文字のまま残るものを知らせます。</p>
+
+<h2 id="docshift">AIチャットの回答をまとめて保存：DocShift</h2>
+<p>いまのMarkdownの多くは、ChatGPT、Gemini、Claude、DeepSeekの回答です。回答がひとつなら、コピーして上の欄に貼り付ければ変換できます。会話を丸ごと保存するなら、私たちが作っているブラウザー拡張機能のDocShiftがあります。チャットの画面に<strong>エクスポート</strong>ボタンを追加し、数式や表も含めて、会話をWord、PDF、Markdownで保存します。回答をひとつずつコピーする必要はありません。このページの変換にも、DocShiftと同じコードを使っています。</p>
+<p>WordとPDFへのエクスポートは週5回まで無料、Markdownは回数の制限がありません。Pro版はすべて無制限で、月額US$3.99、または買い切りでUS$19.99です。<a href="docshift.html" hreflang="en">DocShiftの詳細（英語）</a></p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-to-word-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-to-word-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=markdown-to-word-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Firefox に追加</span></a><p class="touch-note">拡張機能は、パソコンの Chrome、Edge、Brave、Firefox にインストールします。</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/markdown-to-word-ja.html" data-share-title="DocShift" data-share-text="DocShift（パソコンに入れる拡張機能）" href="mailto:?subject=DocShift%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fmarkdown-to-word-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div></div>
+
+<section>
+<h2>よくある質問</h2>
+<div class="faq" data-faq>
+<details>
+<summary>ファイルはアップロードされますか？</summary>
+<div class="answer"><p>いいえ。当サイトから読み込むのは変換用のコードだけで、あとはブラウザーが処理します。アップロードとほかのサイトへの接続は、ページのセキュリティ設定で止めてあります。ページには何も保存されません。</p></div>
+</details>
+<details>
+<summary>複数の.mdファイルをまとめて変換できますか？</summary>
+<div class="answer"><p>できます。まとめて開き、必要なら1つずつ確認してから、すべてをダウンロードするボタンを押してください。それぞれ、元のファイルと同じ名前のWordファイルになります。複数のファイルを保存してよいか、ブラウザーが確認することがあります。</p></div>
+</details>
+<details>
+<summary>改行が消えてしまうのはなぜですか？</summary>
+<div class="answer"><p>Markdownでは、改行が1つだけなら同じ段落の続きとみなされ、空行を入れると新しい段落になります。メモアプリの多くは、それでも改行をそのまま表示します。残したいときは、入力欄の下のチェックボックスにチェックを入れてください。</p></div>
+</details>
+<details>
+<summary>目次はどうやって作りますか？</summary>
+<div class="answer"><p>Wordで目次を入れたい場所をクリックし、<strong>参考資料 → 目次</strong>を選びます。見出しにはWordのスタイルが付いているので、目次は自動で作られます。Markdownの<code>[TOC]</code>という行は取り除かれます。</p></div>
+</details>
+<details>
+<summary>Notionのページはどう変換しますか？</summary>
+<div class="answer"><p>Notionから<strong>マークダウンとCSV</strong>の形式でエクスポートし、ZIPファイルなら展開します。このページで.mdファイルを開き、続けて隣のフォルダーにある画像を開いてください。Notionがファイル名に付ける長い英数字のIDは取り除かれます。</p></div>
+</details>
+<details>
+<summary>制限はありますか？</summary>
+<div class="answer"><p>1つのファイルは5 MBまでです。Markdownなら、とても厚い本1冊分にあたります。ファイルの数にも、変換の回数にも制限はありません。</p></div>
+</details>
+</div>
+</section>
+
+<p>関連：<a href="save-chatgpt-chat-ja.html">ChatGPTの会話をPDFやWordに保存する方法</a></p>
+<p class="meta">2026年12月23日更新。作成：Tabfinch（DocShiftの開発元）。<a href="markdown-to-word-converter.html" hreflang="en" lang="en">In English</a> · <a href="markdown-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="markdown-a-word.html" hreflang="es" lang="es">En español</a> · <a href="convertir-markdown-en-word.html" hreflang="fr" lang="fr">En français</a> · <a href="converter-markdown-para-word.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="markdown-to-word-ko.html" hreflang="ko" lang="ko">한국어</a>。このページは<a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>、<a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a>（<a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>を含む）、<a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a>（<a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a>と<a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>を含む）を使っています。Microsoft WordはMicrosoft、GoogleドキュメントはGoogle、ChatGPTはOpenAIの商標です。その他の名称は各所有者に帰属します。Tabfinchは独立した事業者で、これらの会社とは関係ありません。</p>
+</article>
+</div>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<template id="conv-next"><p>AIチャットの文章ですか？　私たちが作っているブラウザー拡張機能の<a href="#docshift">DocShift</a>なら、チャットの画面から会話を丸ごと保存できます。</p></template>
+<script type="application/json" id="conv-words">
+{
+  "waiting": "変換する文章はまだありません",
+  "reading": "文章を読み込んでいます…",
+  "ready": "Wordに変換できます",
+  "headings": { "one": "見出し{n}個", "other": "見出し{n}個" },
+  "tables": { "one": "表{n}個", "other": "表{n}個" },
+  "code": { "one": "コードブロック{n}個", "other": "コードブロック{n}個" },
+  "pictures": { "one": "画像{n}枚", "other": "画像{n}枚" },
+  "formulas": { "one": "数式{n}個", "other": "数式{n}個" },
+  "missing": { "one": "足りない画像があります：{names}。開くかドロップすると、文書に入ります。", "other": "足りない画像が{n}枚あります：{names}。開くかドロップすると、文書に入ります。" },
+  "web": { "one": "インターネット上の画像は取得しません。文書にはリンクが入ります。", "other": "インターネット上の画像{n}枚は取得しません。文書にはそれぞれのリンクが入ります。" },
+  "front": "先頭のフロントマターは取り除きます。",
+  "broken": "この文章の数式は、1文字ずつばらばらになっています。マウスで選んだ回答を、テキストだけを扱うアプリに一度貼り付けるとこうなります。チャットの回答の下にあるコピーボタンを使い、ここに直接貼り付けてください。",
+  "unmarked": "この文章には`{latex}`のようなLaTeXがありますが、数式の始まりと終わりがわかりません。それぞれの数式の前後に`$`を付けてください。",
+  "loose": { "one": "LaTeXが文字のまま残る行があります：`{latex}`。数式なら、前後に`$`を付けてください。", "other": "LaTeXが文字のまま残る行が{n}行あります。例：`{latex}`。数式なら、前後に`$`を付けてください。" },
+  "unknown": { "one": "1つの数式はLaTeXのコードのまま残ります。{commands}に対応していないためです。", "other": "{n}個の数式はLaTeXのコードのまま残ります。{commands}に対応していないためです。" },
+  "unreadable": { "one": "1つの数式は読み取れず、LaTeXのコードのまま残ります：`{latex}`。`}`や`$`が抜けていないか確認してください。", "other": "{n}個の数式は読み取れず、LaTeXのコードのまま残ります。最初のものは`{latex}`です。`}`や`$`が抜けていないか確認してください。" },
+  "colours": "数式の色はWordに引き継がれません。",
+  "lines": "かっこの中や長い数式の中の`array`は、Wordで横線が消えます。縦線は残ります。",
+  "undo": "元に戻す",
+  "picture": "画像",
+  "more": "プレビューはここまでです。Wordファイルにはすべての文章が入ります。",
+  "title": "文書",
+  "nothing": "変換する文章がまだありません。ファイルを開くか、Markdownを貼り付けるか、例を入れてください。",
+  "making": "Wordファイルを作成しています…",
+  "saved": "完了：{name}をダウンロードしました。",
+  "equations": { "one": "編集できる数式が{n}個入っています。", "other": "編集できる数式が{n}個入っています。" },
+  "offline": "Wordファイルを作る部分を読み込めませんでした。接続を確認して、もう一度ボタンを押してください。",
+  "failed": "この文章からWordファイルを作れませんでした。短く分けて変換するか、どんな文章だったかをsupport@tabfinch.comまでお知らせください。",
+  "all": { "one": "Wordファイルを{n}件ダウンロード", "other": "{n}件すべてをWordでダウンロード" },
+  "makingAll": "{n}件中{i}件目を作成しています…",
+  "savedAll": { "one": "完了：Wordファイルを{n}件ダウンロードしました。", "other": "完了：Wordファイルを{n}件ダウンロードしました。" },
+  "notSaved": "変換できなかったファイル：{names}。",
+  "large": "{name}は5 MBを超えています。分割してください。",
+  "notText": "{name}はテキストファイルではないため、Markdownとして読めません。"
+}
+</script>
+<script type="text/markdown" id="conv-example">
+---
+title: 港の菜園 春の計画
+tags: [菜園, 打ち合わせ]
+---
+
+3月14日の打ち合わせのメモです。次回は**3月28日**の18時、艇庫で行います。
+
+## 畝と植えるもの
+
+| 畝 | 植物 | 苗の数 | 費用 |
+|:---|:-----|-------:|-----:|
+| 北の壁ぞい | つるありインゲン | 24 | 2,400円 |
+| 中央 | トマト（*ローマ*） | 30 | 6,000円 |
+| 門のそば | ラベンダー | 12 | 5,400円 |
+
+中央の畝は4 m × 1.5 mです。0.2 m²に1株とすると、植えられる数は次のとおりです。
+
+$$n = \frac{4 \cdot 1.5}{0.2} = 30$$
+
+## 担当
+
+- [x] 堆肥を注文する（井上）
+- [ ] 雨水タンクを直す（田中）
+  - [ ] 新しい蛇口
+  - [ ] 落ち葉よけの網
+- [ ] 畝に名札を立てる
+
+> [!TIP] ヒント
+> インゲンの支柱は、種をまく**前**に立てます。[^1]
+
+1. 支柱を立てる
+2. ネットを張る
+3. たっぷり水をやる
+
+自動の水やりは、`crontab`の次の行で動いています。
+
+```bash
+0 6 * 4-9 * /home/garden/water.sh --bed north --minutes 12
+```
+
+[^1]: 高さは1.8 m以上。しっかり固定しないと風で倒れます。
+</script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=ddabb99215" defer></script>
+<script src="files/markdown-to-word-converter/read-markdown.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=ddabb99215" defer></script>
+<script src="files/markdown-to-word-converter/open-files.js?v=ddabb99215" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=ddabb99215" defer></script>
+</body>
+</html>

@@ -1,9 +1,11 @@
 /*
- * The LaTeX to Word converter (latex-to-word-equation-converter.html and its German and Spanish versions).
- * What is pasted is read by read-answer.js, shown as it will look and turned into a .docx by the engine of the DocShift
- * extension (math.js, normalize.js, formats.js and docx-out.js, copied from it by the site's build). Everything happens
- * in the page: it sends nothing and stores nothing. The words shown are in the page itself, in #conv-words, so the
- * pages in other languages share this script.
+ * The LaTeX to Word converter (latex-to-word-equation-converter.html and its German and Spanish versions) and the
+ * Markdown to Word converter (markdown-to-word-converter.html and its versions in other languages), where files can be
+ * opened too: open-files.js, loaded before this script, does that part. What is pasted or opened is read by
+ * read-answer.js, shown as it will look and turned into a .docx by the engine of the DocShift extension (math.js,
+ * normalize.js, formats.js and docx-out.js, copied from it by the site's build). Everything happens in the page: it
+ * sends nothing and stores nothing. The words shown are in the page itself, in #conv-words, so the pages in other
+ * languages share this script.
  */
 (() => {
   'use strict';
@@ -13,6 +15,7 @@
   const WORDS = JSON.parse($('conv-words').textContent);
   const box = $('answer'), preview = $('preview'), status = $('conv-status'), notes = $('conv-notes'), save = $('save'), done = $('conv-done'), clear = $('clear');
   const hint = preview.firstElementChild;
+  const files = window.OpenFiles || null; // only where files can be opened
   const HERE = document.currentScript.src.replace(/[^/]*$/, '');
   const VERSION = new URL(document.currentScript.src).search;
   // The preview draws the start of a very long text; the file always gets all of it.
@@ -28,9 +31,9 @@
   const pause = () => new Promise(resolve => setTimeout(resolve));
 
   let latest = 0;    // the number of the last change; a slower run that started before it stops
-  let answer = null; // what the box holds now: { html, formulas, loose, kept }
+  let answer = null; // what the box holds now: { html, formulas, loose, front, kept, how, images }
   let typing = 0;
-  let before = '';   // the text that Clear or the example took out of the box, for Undo
+  let before = null; // what Clear or the example took out of the box, for Undo: { text }, and the opened files
   const CLEAR = clear.textContent;
 
   // ---- formulas -----------------------------------------------------------------------------------------------------
@@ -70,7 +73,14 @@
   // whole formula, which goes into a table.
   const isColoured = ({ latex }) => /\\(?:text|f)?color(?:box)?\b/.test(latex);
   const losesLines = ({ latex, display }) => /\\(?:hline|hdashline|(?:top|mid|bottom)rule)\b/.test(latex) && !(display && DS.math.linedArray(latex));
-  function counted({ formulas, kept }) {
+  function counted({ html, formulas, kept, images }) {
+    if (WORDS.ready) {
+      const page = document.createElement('template');
+      page.innerHTML = html;
+      const count = selector => page.content.querySelectorAll(selector).length;
+      const found = { headings: count('h1, h2, h3, h4, h5, h6'), tables: count('table'), code: count('pre'), pictures: images?.size || 0, formulas: formulas.length - kept.length };
+      return [say('ready'), ...Object.keys(found).filter(key => found[key]).map(key => say(key, { n: found[key] }))].join(' · ');
+    }
     const ready = formulas.length - kept.length;
     if (!formulas.length) return say('none');
     return kept.length ? say('some', { n: ready, total: formulas.length }) : say('found', { n: ready });
@@ -82,8 +92,12 @@
     showNotes([]);
   }
 
+  const shortList = names => names.slice(0, 4).map(name => `\`${name.replace(/`/g, '')}\``).join(', ') + (names.length > 4 ? ' …' : '');
+
   // The document as Word will get it.
-  async function draw(html, run) {
+  let shownPictures = [];
+  async function draw({ html, how, images }, run) {
+    const addresses = [];
     const page = document.createElement('template');
     page.innerHTML = html;
     const blocks = [...page.content.childNodes];
@@ -98,12 +112,29 @@
         else span.replaceWith(element('code', latex, 'kept'));
         if (performance.now() - last > 30) { await pause(); if (run !== latest) return; last = performance.now(); }
       }
+      for (const img of holder.querySelectorAll('img')) {
+        const picture = images.get(img.getAttribute('src'));
+        addresses.push(img.src = URL.createObjectURL(new Blob([picture.data], { type: picture.mime })));
+        img.width = picture.width;
+      }
       // A wide table scrolls inside the page instead of stretching it.
       holder.querySelectorAll('table').forEach(table => { const frame = element('div', '', 'conv-table'); table.replaceWith(frame); frame.append(table); });
       shown.append(...holder.childNodes);
     }
     if (blocks.length > PREVIEW_BLOCKS) shown.append(element('p', say('more'), 'conv-more'));
     preview.replaceChildren(shown);
+    shownPictures.forEach(address => URL.revokeObjectURL(address));
+    shownPictures = addresses;
+  }
+
+  // The text as the engine takes it, with the pictures that were opened along with it.
+  async function convert(text) {
+    const how = files?.reading();
+    const next = read(text, WORDS.picture, how);
+    if (!how) return next;
+    const images = await files.load(how);
+    const html = next.html.replace(/<img src="(asset:\d+)"(?: alt="([^"]*)")?>/g, (all, address, name) => (images.has(address) ? all : `<em>[${name || WORDS.picture}]</em>`));
+    return { ...next, html, how, images };
   }
 
   async function update() {
@@ -115,13 +146,17 @@
     loadWriter().catch(() => {}); // fetched while the text is being read, so that the button answers at once
     let next;
     try {
-      next = read(text, WORDS.picture);
+      // A long file takes seconds, in which the page cannot answer.
+      if (WORDS.reading && text.length > 300000) { tell(say('reading')); await pause(); if (run !== latest) return; }
+      next = await convert(text);
     } catch (error) {
       console.error(error);
+      if (run !== latest) return;
       showEmpty();
       showNotes([[say('failed'), 'bad']]);
       return;
     }
+    if (run !== latest) return;
     let last = performance.now();
     for (const formula of next.formulas) {
       check(formula);
@@ -135,7 +170,7 @@
     if (isBroken(text)) list.push([say('broken'), 'bad']);
     else if (next.loose.length && !next.formulas.length) list.push([say('unmarked', { latex: next.loose[0] }), 'bad']);
     else if (next.loose.length) list.push([say('loose', { n: next.loose.length, latex: next.loose[0] })]);
-    else if (!next.formulas.length) list.push([say('plain')]);
+    else if (!next.formulas.length && WORDS.plain) list.push([say('plain')]);
     if (next.kept.length) {
       const commands = [...new Set(next.kept.map(formula => check(formula).problem).filter(Boolean))];
       list.push([commands.length ? say('unknown', { n: next.kept.length, commands: commands.map(c => `\`${c}\``).join(', ') }) : say('unreadable', { n: next.kept.length, latex: next.kept[0].latex.slice(0, 80) })]);
@@ -143,8 +178,11 @@
     const drawn = next.formulas.filter(formula => check(formula).mathml);
     if (drawn.some(isColoured)) list.push([say('colours')]);
     if (drawn.some(losesLines)) list.push([say('lines')]);
+    if (next.how?.missing.size) list.push([say('missing', { n: next.how.missing.size, names: shortList([...next.how.missing]) })]);
+    if (next.how?.web) list.push([say('web', { n: next.how.web })]);
+    if (next.front && WORDS.front) list.push([say('front')]);
     showNotes(list);
-    await draw(next.html, run);
+    await draw(next, run);
   }
 
   // ---- the file -------------------------------------------------------------------------------------------------------
@@ -168,12 +206,28 @@
     page.innerHTML = html;
     const heading = page.content.querySelector('h1, h2, h3');
     heading?.querySelectorAll('span[data-latex]').forEach(s => s.remove());
+    // A logo in the heading left its name in brackets.
+    if (files) heading?.querySelectorAll('em').forEach(name => { if (/^\[.*\]$/.test(name.textContent) && heading.textContent.trim() !== name.textContent) name.remove(); });
     return (heading?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) || say('title');
   }
 
   function finish(text, link) {
     done.replaceChildren(element('p', text, link ? '' : 'bad'));
     if (link) done.append($('conv-next').content.cloneNode(true));
+  }
+
+  // Makes the .docx and hands it to the browser; what it is called comes from the opened file, or from its first heading.
+  async function saveWord({ html, images }, given) {
+    const title = titleOf(html);
+    const american = /-(US|CA|MX)\b/.test(navigator.language);
+    const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: american ? 'letter' : 'a4', images });
+    const name = given || title.replace(/[\\/:*?"<>|.¿¡]+/g, ' ').replace(/\s+/g, ' ').trim() || say('title');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${name}.docx`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    return { name: a.download, equations };
   }
 
   async function download() {
@@ -186,19 +240,10 @@
       if (!answer) await update();
       const converted = answer;
       if (!converted) return; // the text changed meanwhile, and its own update is running
-      const { html } = converted;
       tell(say('making'));
       await Promise.all([loadWriter(), pause()]);
-      const title = titleOf(html);
-      const american = /-(US|CA|MX)\b/.test(navigator.language);
-      const { blob, equations } = await DS.docx.toDocx({ title, names: {}, messages: [{ role: 'assistant', html }] }, { pageSize: american ? 'letter' : 'a4' });
-      const name = title.replace(/[\\/:*?"<>|.¿¡]+/g, ' ').replace(/\s+/g, ' ').trim() || say('title');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${name}.docx`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      finish(`${say('saved', { name: a.download })} ${equations ? say('equations', { n: equations }) : ''}`, true);
+      const { name, equations } = await saveWord(converted, files?.name());
+      finish(`${say('saved', { name })} ${equations ? say('equations', { n: equations }) : ''}`, true);
     } catch (error) {
       console.error(error);
       finish(say(DS.docx ? 'failed' : 'offline'));
@@ -213,8 +258,10 @@
   function showResult() {
     if (matchMedia('(max-width: 860px)').matches) document.querySelector('.conv-out .conv-bar').scrollIntoView({ block: 'nearest' });
   }
-  function offerUndo(text) {
-    before = text;
+  // What the box holds, with the opened files, for Undo.
+  const taken = () => (files ? files.take() : { text: box.value });
+  function offerUndo(state) {
+    before = state?.text.trim() ? state : null;
     clear.textContent = before ? say('undo') : CLEAR;
   }
 
@@ -237,29 +284,40 @@
   });
   box.addEventListener('input', event => {
     clearTimeout(typing);
-    offerUndo('');
+    offerUndo(null);
     answer = null;
     typing = setTimeout(update, event.inputType === 'insertFromPaste' ? 0 : 250);
   });
-  function replaceText(text, undo) {
+  function showText(text, undo) {
     box.value = text;
     box.scrollTop = 0;
     offerUndo(undo);
     clearTimeout(typing);
     update();
   }
+  // Another text comes in, without the files or with those of an Undo.
+  function replaceAll(state, undo) {
+    files?.give(state);
+    showText(state.text, undo);
+  }
   $('example').addEventListener('click', () => {
     const example = $('conv-example').textContent.trim();
-    if (box.value !== example) replaceText(example, box.value);
+    if (box.value !== example) replaceAll({ text: example }, taken());
     showResult();
   });
   clear.addEventListener('click', () => {
-    if (before) replaceText(before, ''); else replaceText('', box.value);
+    if (before) replaceAll(before, null); else replaceAll({ text: '' }, taken());
     box.focus({ preventScroll: true });
   });
   save.addEventListener('click', download);
 
   for (const control of [box, save, $('example'), clear]) control.disabled = false;
+  files?.start({
+    box, say, finish,
+    show(text, undo) { showText(text, undo); showResult(); },
+    refresh: update,
+    async saveAs(text, name) { const next = await convert(text); await loadWriter(); await saveWord(next, name); },
+  });
   // A browser that kept the text over a reload shows its preview again.
   update();
 })();

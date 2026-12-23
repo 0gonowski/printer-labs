@@ -1,5 +1,6 @@
 /*
- * Reads what people paste into the LaTeX to Word converter (latex-to-word-equation-converter.html) and gives
+ * Reads what people paste into the LaTeX to Word converter (latex-to-word-equation-converter.html) or open in the
+ * Markdown to Word one (markdown-to-word-converter.html), and gives
  * DocShift's engine (math.js, normalize.js, formats.js and docx-out.js beside this file, copied from the extension) the
  * Markdown it understands. Two jobs:
  *  - fromClipboard: an answer copied in a chat brings formatted text (HTML) along with the plain text. The HTML still
@@ -12,11 +13,14 @@
 
   const DS = window.DocShift;
   // Parsed in a template, which loads and runs nothing. A picture leaves only its name, so that the site it lies on does
-  // not learn that somebody converts the answer; one without a name (a site's small icon) leaves the given word.
-  function parse(html, picture) {
+  // not learn that somebody converts the answer; one without a name (a site's small icon) leaves the given word. A page
+  // that takes pictures too says with own(img) what stands in the picture's place.
+  function parse(html, picture, own) {
     const t = document.createElement('template');
     t.innerHTML = html;
     t.content.querySelectorAll('img').forEach(img => {
+      const instead = own?.(img);
+      if (instead) { if (instead !== img) img.replaceWith(instead); return; }
       const name = document.createElement('em');
       // Wikipedia shows a formula as a picture beside its MathML. Where only the picture was copied, its text is the LaTeX.
       if (/mwe-math-fallback-image/.test(img.className)) {
@@ -162,7 +166,7 @@
 
   // ---- the clipboard ------------------------------------------------------------------------------------------------
   // Characters a line-by-line reading trips over: old line ends, and the mark a PDF viewer puts where a word was divided.
-  const clean = text => text.replace(/\r\n?|[\u2028\u2029]/g, '\n').replace(/[\ufffe\uffff]/g, '');
+  const clean = text => text.replace(/^\ufeff/, '').replace(/\r\n?|[\u2028\u2029]/g, '\n').replace(/[\ufffe\uffff]/g, '');
   const formulasIn = markdown => DS.math.protectMath(markdown).math.length;
   const isMarkdown = text => /^#{1,6} |^```|\*\*\S|^\s*\|.*\|.*\|/m.test(text) || formulasIn(text) > 0;
 
@@ -219,21 +223,88 @@
   window.marked.use({ tokenizer: { code(src) { return /^(?:(?: {4}|\t).*(?:\n|$))+/.exec(src)?.[0].includes(OPEN) ? undefined : false; } } });
   const SPAN = ['\ue1f4', '\ue1f5'];
 
-  // Markdown -> { html, formulas: [{ latex, display }], loose: LaTeX left in the text }
-  function read(markdown, picture) {
-    const latexText = window.ReadLatex.is(markdown);
-    const { text, math } = DS.math.protectMath(latexText ? window.ReadLatex.open(clean(markdown)) : clean(markdown));
+  // The engine takes \[ … \], \( … \) and $ … $ for a formula wherever they stand. In Markdown a backslash also escapes a
+  // bracket, as in \[draft\] or \[1\], and a dollar may start a variable: $HOME/bin:$PATH. Those signs are hidden, and the
+  // text is read again, until every formula left looks like one.
+  const HIDDEN = { '\ue1f6': '$', '\ue1f7': '\\[', '\ue1f8': '\\(' };
+  const [DOLLAR, SQUARE, ROUND] = Object.keys(HIDDEN);
+  const reveal = text => text.replace(/[\ue1f6-\ue1f8]/g, sign => HIDDEN[sign]);
+  const MARK = new RegExp(`${OPEN}(\\d+)${CLOSE}`, 'g');
+  function isProse({ source, latex }, before, after) {
+    if (/`|\]\(|:\/\/|\n[ \t]*(?:[-*+>#|]|\d+[.)])[ \t]/.test(latex) && !COMMAND.test(latex)) return true;
+    if (source.startsWith('$$')) return false;
+    if (source[0] === '$') return (/^(?:\{|[A-Za-z_]{3})/.test(latex) && /^[A-Za-z_{(]/.test(after)) || (/^\d/.test(latex) && !/[\\^_=]/.test(latex) && hasWords(latex));
+    const bare = latex.replace(/\\[^a-zA-Z]/g, ' ');
+    if (/\\[a-zA-Z]|[\^_=+<>≤≥≈·×]/.test(bare)) return false;
+    if (source[1] === '(') return hasWords(bare.replace(/\b[A-Z]{3,4}\b/g, ' '));
+    return hasWords(bare) || /[^\s>]/.test(before) || /^[^\n]*\S/.test(after);
+  }
+  function setAside(source) {
+    let from = source, found = DS.math.protectMath(from);
+    for (let round = 0; round < 10; round++) {
+      let hidden = 0;
+      const { text, math } = found;
+      from = text.replace(MARK, (all, n, at) => {
+        const formula = math[n].source;
+        if (!isProse(math[n], text.slice(text.lastIndexOf('\n', at - 1) + 1, at), text.slice(at + all.length, at + all.length + 200))) return formula;
+        hidden++;
+        return formula[0] === '$' ? DOLLAR + formula.slice(1) : (formula[1] === '[' ? SQUARE : ROUND) + formula.slice(2);
+      });
+      if (!hidden) break;
+      found = DS.math.protectMath(from);
+    }
+    return { text: found.text, math: found.math.map(m => ({ ...m, latex: reveal(m.latex), source: reveal(m.source) })) };
+  }
+
+  // The text cut at its blocks of code, which stay as they are: [text, code, text, …]. A block has a fence, which may
+  // stand in a list or a quote, or, in a text that is Markdown for certain, an indent of four outside a list or footnote.
+  function splitCode(text, indents) {
+    const parts = [''];
+    let fence = null, code = false, list = false, blank = true;
+    const next = line => { parts.push(line); };
+    for (const line of text.split(/(?<=\n)/)) {
+      if (fence && fence.quoted && !/^[ \t]*>/.test(line)) { fence = null; next(''); }
+      if (fence) {
+        parts[parts.length - 1] += line;
+        const end = /^[ \t>]*(`{3,}|~{3,})[ \t]*\n?$/.exec(line);
+        if (end && end[1][0] === fence.mark[0] && end[1].length >= fence.mark.length) { fence = null; next(''); }
+        continue;
+      }
+      const empty = !line.trim(), indented = /^(?: {4}| {0,3}\t)/.test(line);
+      if (code && !empty && !indented) { code = false; next(''); }
+      if (!code && !empty) {
+        const start = /^(?:[ \t>]|[-*+][ \t]|\d{1,9}[.)][ \t])*(`{3,}(?=[^`\n]*\n?$)|~{3,})/.exec(line);
+        if (start) { fence = { mark: start[1], quoted: start[0].includes('>') }; next(line); blank = false; continue; }
+        if (!indented) list = /^ {0,3}(?:[-*+]|\d{1,9}[.)]|\[\^[^\]\n]+\]:)[ \t]/.test(line) || (list && !blank && !/^ {0,3}#/.test(line));
+        else if (indents && blank && !list) { code = true; next(line); blank = false; continue; }
+      }
+      parts[parts.length - 1] += line;
+      blank = empty;
+    }
+    return parts;
+  }
+
+  // Markdown -> { html, formulas: [{ latex, display }], loose: LaTeX left in the text, front: settings above the text were
+  // left out }. how: { breaks: every line break is kept, image(img): see parse }. A page that loads read-markdown.js
+  // reads the Markdown of notes and READMEs too.
+  function read(markdown, picture, how = {}) {
+    const latexText = window.ReadLatex.is(markdown), notes = latexText ? null : window.ReadMarkdown;
+    const { text: source, front } = notes ? notes.open(clean(markdown), splitCode) : { text: clean(markdown) };
+    const { text, math } = setAside(latexText ? window.ReadLatex.open(source) : source);
     const add = (latex, display) => { math.push({ latex: latex.trim(), display }); return OPEN + (math.length - 1) + CLOSE; };
     for (const m of math) if (DISPLAY_ONLY.test(m.latex)) m.display = true;
     // Text that lost the backslashes of \( \) and \[ \] on its way still has the spaces inside the brackets.
     const stripped = /(?:^|\s)\( [^()\n]*\\[a-zA-Z]|^[ \t]*\[(?:[ \t]*$| .*\\[a-zA-Z])/m.test(text);
     const loose = [];
-    const out = text.split(/(^ {0,3}(?:```|~~~)[\s\S]*?(?:^ {0,3}(?:```|~~~)[ \t]*$|$(?![\s\S])))/m).map((part, i) => {
-      if (i % 2) return part; // a fenced block of code
+    const parts = splitCode(text, !!notes);
+    const inNotes = notes?.collect(parts);
+    const out = parts.map((part, i) => {
+      if (i % 2) return reveal(part); // a block of code
       const code = [];
-      let s = part.replace(/(?<![\\`])(`{1,3})(?!`)[^`\n]+\1(?!`)/g, span => SPAN[0] + (code.push(span) - 1) + SPAN[1]);
+      let s = part.replaceAll(DOLLAR, '$').replaceAll(SQUARE, BRACKETS[0]).replaceAll(ROUND, '&#40;').replace(/(?<![\\`])(`{1,3})(?!`)[^`\n]+\1(?!`)/g, span => SPAN[0] + (code.push(span) - 1) + SPAN[1]);
       s = s.replace(LINES, (all, lead, body) => (!body.includes(OPEN) && (body.match(/\\begin\{/g).length === body.match(/\\end\{/g).length) && !hasWords(body) && known(body) ? lead + add(body, true) : all))
         .replace(BLOCK, block => add(block, true));
+      if (notes) s = inNotes(s);
       s = latexText ? window.ReadLatex.close(s) : window.ReadLatex.styles(s);
       if (stripped) {
         s = s.replace(/^([ \t]*)\[[ \t]*\n([^\n][\s\S]{0,2000}?)\n[ \t]*\][ \t]*$/gm, (all, indent, body) => (!/\n\s*\n/.test(body) && wasMarked(body) ? indent + add(body, true) : all))
@@ -255,14 +326,15 @@
       return s.replace(new RegExp(`${SPAN[0]}(\\d+)${SPAN[1]}`, 'g'), (all, n) => code[n]);
     }).join('');
 
-    const page = parse(window.marked.parse(out, { gfm: true, breaks: false, async: false }), picture);
+    const page = parse(window.marked.parse(out, { gfm: true, breaks: !!how.breaks, async: false }), picture, how.image);
+    notes?.finish(page.content);
     page.content.querySelectorAll('p').forEach(p => {
       for (const n of p.childNodes) if (n.nodeType === 3) n.data = n.data.replace(n.previousSibling ? /(\n)[ \t]+/g : /(^|\n)[ \t]+/g, '$1');
     });
-    const html = DS.normalize.sanitize(DS.math.restoreMath(page.innerHTML, math));
+    const html = DS.normalize.sanitize(DS.math.restoreMath(page.innerHTML, math)).replaceAll(BRACKETS[0], '[');
     // Counted in the finished text, so the number shown is the number Word gets.
     const formulas = [...parse(html, picture).content.querySelectorAll('span[data-latex]')].map(n => ({ latex: n.dataset.latex, display: n.dataset.display === 'block' }));
-    return { html, formulas, loose };
+    return { html, formulas, loose, front };
   }
 
   // A selection made with the mouse that reached the box as plain text: KaTeX's zero-width spaces and formulas fallen

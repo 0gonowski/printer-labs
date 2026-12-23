@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=ddabb99215">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Copy a table from ChatGPT to Excel, Word or Google Docs</title>
+<meta name="description" content="Copy table is for Excel and Google Sheets, Copy response for Word and Google Docs. What to do when a table has no copy icon, and when codes turn into dates.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/copy-table-from-chatgpt.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/chatgpt-tabelle-kopieren.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/copiar-tabla-de-chatgpt.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/copiar-tabela-do-chatgpt.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/copy-table-from-chatgpt.html">
+<style>
+/* The tables fit the smallest phones, so that their last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 350px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 8px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/copy-table-from-chatgpt.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/copy-table-from-chatgpt.html">
+<meta property="og:title" content="Copy a table from ChatGPT to Excel, Word or Google Docs">
+<meta property="og:description" content="Copy table is for Excel and Google Sheets, Copy response for Word and Google Docs. What to do when a table has no copy icon, and when codes turn into dates.">
+<meta property="og:image" content="https://tabfinch.com/img/og/copy-table-from-chatgpt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A table from a ChatGPT answer that DocShift exported to Word: item codes, sizes, prices and totals in a table with lines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/copy-table-from-chatgpt.png">
+<meta name="twitter:image:alt" content="A table from a ChatGPT answer that DocShift exported to Word: item codes, sizes, prices and totals in a table with lines.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does a table from ChatGPT paste into Word as text?","acceptedAnswer":{"@type":"Answer","text":"Because the Copy table icon copies plain text with tabs. Use Copy response under the answer, or turn the text into a table with Insert → Table → Convert Text to Table."}},{"@type":"Question","name":"Why does my table have no Copy table icon?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT now shows many tables in a newer look without it. In the public chats we opened in December 2026, most tables from the last two months had none. OpenAI’s help says you can select Copy table for a table in a chat response, so your own chats may show it more often. Without the icon, select the table with the mouse and press Ctrl+C."}},{"@type":"Question","name":"Can I download a table from ChatGPT as an Excel file?","acceptedAnswer":{"@type":"Answer","text":"Not from the table itself: none of the tables we opened had a download button. Ask ChatGPT to put the table into an Excel file, or copy the table and paste it into Excel."}},{"@type":"Question","name":"How do I copy only a few rows?","acceptedAnswer":{"@type":"Answer","text":"Drag over those rows with the mouse and press Ctrl+C. Start in the first cell of the first row you want and end in the last cell of the last one."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/copy-table-from-chatgpt.html"}]},{"@type":"Article","headline":"How to copy a table from ChatGPT to Excel, Google Sheets, Word or Google Docs","description":"Copy table is for Excel and Google Sheets, Copy response for Word and Google Docs. What to do when a table has no copy icon, and when codes turn into dates.","image":["https://tabfinch.com/img/og/copy-table-from-chatgpt.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/copy-table-from-chatgpt.html"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>How to copy a table from ChatGPT to Excel, Google Sheets, Word or Google Docs</h1>
+<p class="lead">For Excel or Google Sheets, click the <strong>Copy table</strong> icon above the table, click once on the cell where the table should start, and paste. No icon, as on many newer tables? Select the table with the mouse, from the first heading to the last cell, and press Ctrl+C. For Word or Google Docs, use <strong>Copy response</strong> under the answer: Copy table holds only plain text, and Word does not make a table of that.</p>
+<p class="muted">Updated 23 December 2026. By Tabfinch, the maker of DocShift (last section). <a href="chatgpt-tabelle-kopieren.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="copiar-tabla-de-chatgpt.html" hreflang="es" lang="es">En español</a> · <a href="copiar-tabela-do-chatgpt.html" hreflang="pt-BR" lang="pt-BR">Em português</a></p>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#buttons">What each way of copying gives you</a></li>
+<li><a href="#excel">To Excel or Google Sheets</a></li>
+<li><a href="#values">Codes, sizes and decimals in Excel</a></li>
+<li><a href="#one-column">Everything is in one column</a></li>
+<li><a href="#word">To Word</a></li>
+<li><a href="#docs">To Google Docs</a></li>
+<li><a href="#phone">On a phone</a></li>
+<li><a href="#file">As an Excel or CSV file</a></li>
+<li><a href="#docshift">A chat full of tables</a></li>
+<li><a href="#test">How we tested</a></li>
+</ul>
+</nav>
+
+<h2 id="buttons">What each way of copying gives you</h2>
+<table>
+<thead><tr><th scope="col">How you copy</th><th scope="col">What you get</th><th scope="col">Paste it into</th></tr></thead>
+<tbody>
+<tr><th scope="row">Copy table, the icon above the table</th><td>Plain text: one line per row, a tab between the cells</td><td>Excel, Google Sheets</td></tr>
+<tr><th scope="row">Copy response, the icon under the answer</th><td>The whole answer, with every table as a real table</td><td>Word, Google Docs</td></tr>
+<tr><th scope="row">Selecting the table with the mouse</th><td>Only the table, as a real table</td><td>Any of them</td></tr>
+</tbody>
+</table>
+<p>We checked this on 623 tables from public chats (<a href="#test">how we tested</a>). Only 111 of them had the Copy table icon.</p>
+
+<h2 id="excel">Copy a ChatGPT table to Excel or Google Sheets</h2>
+<ol>
+<li>Look above the top right corner of the table. If you see the <strong>Copy table</strong> icon, two overlapping squares, click it.</li>
+<li>If there is no icon, press the mouse button in front of the first heading, drag to the end of the last cell and press <strong>Ctrl+C</strong> (<strong>Cmd+C</strong> on a Mac).</li>
+<li>In Excel or Google Sheets, click once on the cell where the table should start and press <strong>Ctrl+V</strong>. Do not double-click the cell: with the cursor blinking inside it, the whole table goes into that one cell.</li>
+</ol>
+<p>Each value then has a cell of its own. We opened the copied text of all 111 tables with the icon in Excel, and each had the right rows and columns. Of 82 tables selected with the mouse, 81 were right too. In the other one, the first heading was empty and the heading row shifted. We could not test Google Sheets, but tab-separated text is <a href="https://support.google.com/docs/answer/40608?hl=en">one of the formats it reads</a>.</p>
+<p>Two things to check afterwards:</p>
+<ul>
+<li>If a cell cites a source, the name of the source stays at the end of its text, for example “… before the war. Statistics Office +1”. Delete it by hand.</li>
+<li>Math formulas from Copy table fall apart into loose characters. If you need them, use Copy response and paste into Word, where they <a href="chatgpt-equations-to-word.html">can stay equations</a>.</li>
+</ul>
+
+<h2 id="values">Stop Excel from changing codes, sizes and numbers</h2>
+<p>Excel reads every value as if you had typed it, and changes some of them. This is what it made of our test table, with a point as the decimal separator:</p>
+<table>
+<thead><tr><th scope="col">In ChatGPT</th><th scope="col">In Excel</th><th scope="col">What happened</th></tr></thead>
+<tbody>
+<tr><td>00418</td><td>418</td><td>The zeros at the front are gone</td></tr>
+<tr><td>2-4</td><td>4-Feb</td><td>A size became a date (2-Apr where the day comes first), and so does 3/4</td></tr>
+<tr><td>1:3</td><td>1:03</td><td>A ratio became a time</td></tr>
+<tr><td>8.0</td><td>8</td><td>A version number lost its zero</td></tr>
+<tr><td>12345678<wbr>90123456</td><td>1.23E+15</td><td>Only 15 digits are kept, the last one is now 0</td></tr>
+<tr><td>=D2*E2</td><td>102</td><td>The formula runs, on whatever is in those cells</td></tr>
+<tr><td>~45%</td><td>~45%</td><td>Stays text, so Excel cannot add it up</td></tr>
+</tbody>
+</table>
+<p>Changing the cell format afterwards does not bring the old value back. Decide before you paste:</p>
+<ul>
+<li><strong>A few columns:</strong> select the empty columns, press <strong>Ctrl+1</strong>, choose <strong>Text</strong> on the <strong>Number</strong> tab and click <strong>OK</strong>. Then paste what the Copy table icon gave you. This is <a href="https://support.microsoft.com/en-us/excel/stop-automatically-changing-numbers-to-dates">Microsoft’s own advice</a> against unwanted dates. We tried it with entered values only, so check the first rows after pasting. If your table has no icon, use the steps below instead.</li>
+<li><strong>Zeros and long numbers only:</strong> in Excel for Microsoft 365 and Excel 2024, open <strong>File → Options → Data</strong> and find <strong>Automatic Data Conversion</strong>. Turn off the options for leading zeros and for long numbers. According to <a href="https://support.microsoft.com/en-us/excel/set-automatic-data-conversions">Microsoft</a> this covers pasting too. A size such as 2-4 can still become a date.</li>
+</ul>
+<h3 id="as-text">Keep every value as it is</h3>
+<p>This works without the Copy table icon too:</p>
+<ol>
+<li>Paste into Notepad what Copy table or Copy response gave you, delete any other text and save the file as .txt.</li>
+<li>In Excel choose <strong>File → Open → Browse</strong>, set the file type to <strong>Text Files</strong> and open the file.</li>
+<li>Choose <strong>Delimited</strong> and set <strong>File origin</strong> to <strong>65001 : Unicode (UTF-8)</strong>. Without that, accented letters and € came out garbled in our test. Click <strong>Next</strong>.</li>
+<li>Tick only <strong>Tab</strong> for a table from Copy table, or only <strong>Other</strong> with a | for one from Copy response. Click <strong>Next</strong>.</li>
+<li>Click the first column in the preview, hold Shift and click the last one. Choose <strong>Text</strong> and click <strong>Finish</strong>.</li>
+<li>Save the result as an Excel workbook (.xlsx).</li>
+</ol>
+<p>In our test no value changed. A table from Copy response keeps a space around each value, which <code>=TRIM(B2)</code> removes.</p>
+<p>In Google Sheets, set the empty columns to plain text before you paste, under <strong>Format → Number</strong>. We have not tested which values Sheets changes.</p>
+<h3>Decimal points in a European Excel</h3>
+<p>ChatGPT writes 3.14 with a point when you ask in English. An Excel that expects a decimal comma does not read that as a number. With Polish regional settings, 3.14 became March 2014, 12.50 became December 1950 and 1,234.56 stayed text. Before you paste, open <strong>File → Options → Advanced</strong>, clear <strong>Use system separators</strong> and enter a point for decimals and a comma for thousands. With that change all three came out as the right numbers. Tick the box again when you are done. In Google Sheets the same setting is <strong>File → Settings → Locale</strong>.</p>
+
+<h2 id="one-column">The whole table landed in one column</h2>
+<p><strong>You see a | between the values.</strong> That is the plain-text version of an answer, or a table in Markdown. In Excel, select the column and choose <strong>Data → Text to Columns → Delimited → Next</strong>. Tick only <strong>Other</strong>, type <strong>|</strong> into the box and click <strong>Next</strong>. Here you can set columns with codes to <strong>Text</strong>. Then click <strong>Finish</strong>. Spaces stay around the text, and <code>=TRIM(B2)</code> removes them. A Markdown table also leaves an empty first column and a row of dashes, which you delete. In Google Sheets the command is <strong>Data → Split text to columns</strong>, with | as a custom separator.</p>
+<p><strong>Each value has a line of its own.</strong> You selected a table with the mouse and pasted it as text only. In newer answers, the plain text of a selected table holds one cell per line. Copy it again and paste with plain <strong>Ctrl+V</strong>, not Ctrl+Shift+V.</p>
+
+<h2 id="word">Copy a ChatGPT table to Word</h2>
+<ol>
+<li>Click <strong>Copy response</strong> under the answer, or select only the table with the mouse and press <strong>Ctrl+C</strong>.</li>
+<li>Paste into Word with <strong>Ctrl+V</strong> and delete the text you do not need.</li>
+<li>If the table has no lines, click inside it, then on the small cross at its top left corner to select it all. Choose <strong>Table Design → Borders → All Borders</strong>. In our test no table from Copy response had lines.</li>
+</ol>
+<p>We opened 197 copied answers in Word. Their 618 tables arrived as 616 Word tables: in two answers, two neighboring tables became one. Word leaves the values alone, so 00418 and 2-4 stay as they are.</p>
+<p>If you already used Copy table, Word shows lines of text with gaps instead of a table. Select them and choose <strong>Insert → Table → Convert Text to Table</strong>. Under <strong>Separate text at</strong> pick <strong>Tabs</strong> and click <strong>OK</strong>. We tried this with a table of 16 rows from a real chat, and every cell was in its place. For a table with | signs, type | into the <strong>Other</strong> box instead.</p>
+
+<h2 id="docs">Copy a ChatGPT table to Google Docs</h2>
+<p>Click <strong>Copy response</strong> under the answer, paste into the document and delete the rest of the text. We have not tested Google Docs ourselves. In <a href="https://clarishot.ai/guides/copy-chatgpt-to-word/">a test published in October 2026</a>, ChatGPT’s Copy pasted a real table there, without borders. If yours arrives as text, there are two more ways:</p>
+<ul>
+<li>Paste the table into Google Sheets first. Then copy the cells there and paste them into the document. Google Docs <a href="https://support.google.com/docs/answer/7009814?hl=en">asks whether to link them</a> to the spreadsheet.</li>
+<li>In Google Docs, tick <strong>Enable Markdown</strong> under <strong>Tools → Preferences</strong> (<a href="https://support.google.com/docs/answer/12014036?hl=en">Google’s help</a>). Ask ChatGPT: “Give me this table as Markdown in a code block.” Click <strong>Copy code</strong>, then right-click in the document and choose <strong>Paste from Markdown</strong>.</li>
+</ul>
+
+<h2 id="phone">Copy a table from ChatGPT on a phone</h2>
+<ol>
+<li>Open chatgpt.com in the phone’s browser and find the chat.</li>
+<li>For Excel or Google Sheets, tap <strong>Copy table</strong> above the table. For Word or Google Docs, tap <strong>Copy response</strong> under the answer.</li>
+<li>Open the other app, touch and hold the cell or the place in the document, and tap <strong>Paste</strong>.</li>
+</ol>
+<p>If you need the table in Excel and there is no icon, use a computer, where you can select it with the mouse, or <a href="#file">ask ChatGPT for a file</a>.</p>
+<p>We checked the first two steps in a phone-sized browser on a computer: both icons are there without hovering, and they copy the same as on a computer. We have not tested the ChatGPT app or pasting on a phone. If the result is a mess, sign in with the same account on a computer and open the chat there.</p>
+
+<h2 id="file">Ask ChatGPT for an Excel or CSV file</h2>
+<p>For a long table a file is easier than copying. Write, for example: “Put this table into an Excel file and store the codes as text.” ChatGPT <a href="https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt">can create spreadsheets</a>, though what it can do depends on your plan. The file appears as a button in the chat. ChatGPT writes it anew, so compare a few rows with the table. We have not tried this ourselves.</p>
+<p>If you get CSV text in a code block instead, paste it into Notepad, save it as .txt and open it with <a href="#as-text">the steps above</a>, ticking <strong>Comma</strong> this time. The codes then stay as they are. When we saved such text as .csv and opened that file, 00418 turned into 418, and an Excel with a decimal comma put everything into one column. In Google Sheets, use <strong>File → Import</strong>.</p>
+
+<h2 id="docshift">A chat full of tables: into Word with DocShift</h2>
+<p>For one table, ChatGPT’s own icons are quicker, and DocShift has no Excel or CSV export. It helps when a chat holds many tables and you want them in a document. The extension adds an <strong>Export</strong> button to ChatGPT, Gemini, Claude and DeepSeek on a computer:</p>
+<ol>
+<li>Open the chat and click <strong>Export</strong> in the corner of the page.</li>
+<li>Untick the messages you do not need, or choose <strong>Only answers</strong>.</li>
+<li>Choose <strong>Word document (.docx)</strong> and click <strong>Export</strong>.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/copy-table-from-chatgpt/window-phone-half.webp 368w, files/copy-table-from-chatgpt/window-phone.webp 736w" sizes="92vw" width="368" height="252"><img class="ui ui-wide" src="files/copy-table-from-chatgpt/window-half.webp" srcset="files/copy-table-from-chatgpt/window-half.webp 728w, files/copy-table-from-chatgpt/window.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="580" alt="DocShift’s Export chat window over a ChatGPT chat: a list of four ticked messages, the format Word document (.docx) and the Export button." loading="lazy" decoding="async"></picture><figcaption>The export window on the free plan.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/copy-table-from-chatgpt/word-phone-half.webp 368w, files/copy-table-from-chatgpt/word-phone.webp 736w" sizes="92vw" width="368" height="262"><img class="ui ui-wide" src="files/copy-table-from-chatgpt/word-half.webp" srcset="files/copy-table-from-chatgpt/word-half.webp 728w, files/copy-table-from-chatgpt/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="442" alt="A Word page headed Reorder list with a bordered table: item codes 00418 to 01135, sizes, prices, quantities and totals. The heading row is shaded." loading="lazy" decoding="async"></picture><figcaption>The exported Word file. The chat is an invented example.</figcaption></figure>
+<p>Every table in those messages becomes a Word table with lines and a shaded heading row, which Word repeats at the top of the next page. Codes and sizes stay as ChatGPT wrote them. If you do need the numbers in Excel, export <strong>Plain text (.txt)</strong>: it puts a tab between the cells, and Excel opened our test file with every value in a cell of its own. Open it with <a href="#as-text">the steps above</a> to keep codes and sizes.</p>
+<p>The file is made in your browser and nothing is uploaded. Five Word or PDF exports a week are free, and plain text, Markdown and web page have no limit. Pro is $3.99 a month or $19.99 once.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><span class="muted">5 Word or PDF exports a week free, no account</span></div>
+
+<h2 id="test">How we tested</h2>
+<p>On 23 December 2026 we opened 80 public ChatGPT chats with 623 tables from their share links, without signing in, and read what each way of copying hands over. In 41 of the 51 chats from November and December, no table had the Copy table icon. We opened the copied content as files in Excel and Word for Microsoft 365 on Windows: 111 tables from Copy table, 82 selected with the mouse and 197 answers from Copy response. We did not test pasting itself, or chats inside an account, where the icon may appear more often.</p>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Why does a table from ChatGPT paste into Word as text?</summary>
+<div class="answer"><p>Because the Copy table icon copies plain text with tabs. Use Copy response under the answer, or turn the text into a table with Insert → Table → Convert Text to Table.</p></div>
+</details>
+<details>
+<summary>Why does my table have no Copy table icon?</summary>
+<div class="answer"><p>ChatGPT now shows many tables in a newer look without it. In the public chats we opened in December 2026, most tables from the last two months had none. OpenAI’s help says you can <a href="https://help.openai.com/en/articles/9213685">select Copy table for a table in a chat response</a>, so your own chats may show it more often. Without the icon, select the table with the mouse and press Ctrl+C.</p></div>
+</details>
+<details>
+<summary>Can I download a table from ChatGPT as an Excel file?</summary>
+<div class="answer"><p>Not from the table itself: none of the tables we opened had a download button. Ask ChatGPT to put the table into an Excel file, or copy the table and paste it into Excel.</p></div>
+</details>
+<details>
+<summary>How do I copy only a few rows?</summary>
+<div class="answer"><p>Drag over those rows with the mouse and press Ctrl+C. Start in the first cell of the first row you want and end in the last cell of the last one.</p></div>
+</details>
+</div>
+</section>
+
+<p>Related: <a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a> · <a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a>.</p>
+
+<p class="meta">DocShift is independent software, not affiliated with OpenAI, Microsoft or Google.</p>
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>Exports ChatGPT, Gemini, Claude and DeepSeek chats to Word, with the math as equations you can edit.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=copy-table-from-chatgpt"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div>
+    <p>Free: 5 Word or PDF exports a week, Markdown without a limit. <a class="arrow-link" href="docshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -961,7 +961,23 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 #preview mtd.tml-right { text-align: right; text-align: -webkit-right; }
 #preview mtd.tml-left { text-align: left; text-align: -webkit-left; }
 #preview .conv-more { padding-top: 12px; border-top: 1px solid #d5d0c6; color: #5c6068; }
+#preview img { max-width: 100%; height: auto; vertical-align: middle; }
+/* The Markdown converter opens files first: a band over both boxes, which is also where files are dropped. */
+.conv-open { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; padding: 20px 24px; border: 2px dashed color-mix(in srgb, var(--accent) 50%, var(--line-strong)); border-radius: 16px; background: var(--tint); }
+.conv-open.over { border-style: solid; border-color: var(--accent); }
+.conv-open > p { flex: 1 1 18em; margin: 0; font-size: 15px; line-height: 1.5; }
+.conv-open #files-said { flex-basis: 100%; }
+.conv-open #files-said:empty { display: none; }
+#files { display: flex; flex: 1 1 calc(100% - 300px); min-width: 0; flex-wrap: wrap; gap: 8px; }
+#files[hidden], .conv-open [hidden] { display: none; }
+#files .mini { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#files .mini[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); color: var(--accent-text); }
+#files .mini:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.conv-open + .conv #answer { flex: none; }
+.conv-option { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; }
+.conv-option input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
 @media (max-width: 860px) {
+  #files { flex-basis: 100%; }
   .conv { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .conv #answer { height: 240px; font-size: 16px; }
   .conv #preview { height: auto; min-height: 120px; max-height: 70vh; padding: 20px; }
