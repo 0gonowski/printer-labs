@@ -13,8 +13,41 @@
   const mdUrl = u => u.replace(/[()\s]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
 
   // Markdown reads ** and * as marks only right next to the text and within one paragraph: spaces at the ends stay
-  // outside, and a blank piece or one with display math in it goes without marks.
-  const mdMark = (mark, s) => { const t = s.trim(); return !t || s.includes('\n\n') ? s : s.replace(t, () => mark + t + mark); };
+  // outside, and a blank piece or one with display math in it goes without marks. Nor does it read them between a
+  // letter and a sign ("**Note:**text"), so there a sign at the end goes outside too, and what still cannot be marked
+  // (a formula or code at the end) gets an HTML tag, which Markdown allows.
+  const LETTER = /[\p{L}\p{N}]/u;
+  function mdMark(n, mark, s) {
+    const t = s.trim();
+    if (!t || s.includes('\n\n')) return s;
+    const before = s.startsWith(t) ? beside(n, 'previousSibling') : ' ', after = s.endsWith(t) ? beside(n, 'nextSibling') : ' ';
+    const lead = LETTER.test(before) && !LETTER.test(t[0]) ? (/^[("'“‘„«¿¡]+/.exec(t) || [''])[0] : '';
+    const rest = t.slice(lead.length);
+    let tail = LETTER.test(after) && !LETTER.test(rest.at(-1)) ? (/[)"'”’»:;,.!?…]+$/.exec(rest) || [''])[0] : '';
+    if (/\]\([^()\s]*$/.test(rest.slice(0, rest.length - tail.length))) tail = tail.slice(1); // the bracket that closes a link's address
+    const core = rest.slice(0, rest.length - tail.length);
+    if (!core) return s;
+    const reads = (lead || !LETTER.test(before) || LETTER.test(core[0])) && (tail || !LETTER.test(after) || LETTER.test(core.at(-1)));
+    return s.replace(t, () => lead + (reads ? mark + core + mark : `<${n.localName}>${core}</${n.localName}>`) + tail);
+  }
+
+  // The character next to a piece of text, or '' at the edge of its paragraph and beside a link, code or a formula,
+  // whose own signs come first.
+  function beside(n, side) {
+    while (n && !n[side] && /^(strong|em|del|a|span|sub|sup)$/.test(n.parentNode?.localName || '')) n = n.parentNode;
+    const next = n && n[side];
+    if (!next || (next.nodeType === 1 && (!/^(strong|em|del|span|sub|sup)$/.test(next.localName) || next.hasAttribute('data-latex')))) return '';
+    return (side === 'nextSibling' ? next.textContent.at(0) : next.textContent.at(-1)) || '';
+  }
+
+  // Two bold texts that touch, or one inside another, are one bold text: "**a****b**" would show its stars.
+  function joinMarks(root) {
+    for (const n of root.querySelectorAll('strong, em, del')) {
+      if (n.parentElement?.closest(n.localName)) { n.replaceWith(...n.childNodes); continue; }
+      while (n.nextSibling?.localName === n.localName) { n.append(...n.nextSibling.childNodes); n.nextSibling.remove(); }
+    }
+    return root;
+  }
 
   function mdInline(node, plain) {
     let s = '';
@@ -39,9 +72,9 @@
       }
       if (tag === 'br') s += plain ? '\n' : '  \n';
       else if (plain) s += inner();
-      else if (tag === 'strong') s += mdMark('**', inner());
-      else if (tag === 'em') s += mdMark('*', inner());
-      else if (tag === 'del') s += mdMark('~~', inner());
+      else if (tag === 'strong') s += mdMark(n, '**', inner());
+      else if (tag === 'em') s += mdMark(n, '*', inner());
+      else if (tag === 'del') s += mdMark(n, '~~', inner());
       else if (tag === 'code') {
         const t = n.textContent;
         const ticks = '`'.repeat(Math.max(0, ...(t.match(/`+/g) || []).map(x => x.length)) + 1);
@@ -100,10 +133,24 @@
     return items.join('\n');
   }
 
+  // A row of a Markdown table is one line, so the paragraphs, list items and lines of a cell are divided by <br>.
+  const BREAK = '\ue1f2';
+  function mdCell(c, plain) {
+    c.querySelectorAll('br').forEach(n => n.replaceWith(BREAK));
+    c.querySelectorAll('p, li, ul, ol, pre, blockquote, h1, h2, h3, h4, h5, h6').forEach(n => { if (n.previousElementSibling || n.previousSibling?.nodeValue.trim()) n.before(BREAK); });
+    // A bar ends a cell, also inside a formula, and \| would become a bar there. A bar among the columns of an array has
+    // no other name, so it is written \| like one in the text.
+    if (!plain) c.querySelectorAll('span[data-latex]').forEach(n => n.setAttribute('data-latex', n.getAttribute('data-latex').replace(/(\\\\)|\\\|/g, (all, row) => row || '\\Vert ')
+      .replace(/(\{array\}\s*(?:\[\w\]\s*)?\{[^{}]*\}|\\text\w*\s*\{[^{}]*\})|\|/g, (all, kept) => kept || '\\vert ')));
+    const s = mdInline(c, plain).replace(/\s+/g, ' ').replace(new RegExp(`(?:\\s*${BREAK})+\\s*`, 'g'), BREAK);
+    return s.replace(new RegExp(`^${BREAK}|${BREAK}$`, 'g'), '').trim().replaceAll(BREAK, plain ? ' ' : '<br>');
+  }
+
   function mdTable(t, plain) {
-    const rows = [...t.querySelectorAll('tr')].map(r => [...r.children].map(c => mdInline(c, plain).trim().replace(/\|/g, '\\|').replace(/\n+/g, ' ')));
+    const rows = [...t.querySelectorAll('tr')].map(r => [...r.children].map(c => mdCell(c, plain)));
     if (!rows.length) return '';
     if (plain) return rows.map(r => r.join('\t')).join('\n');
+    for (const r of rows) r.forEach((s, i) => { r[i] = s.replace(/\|/g, '\\|'); });
     const cols = Math.max(...rows.map(r => r.length));
     const line = r => '| ' + Array.from({ length: cols }, (_, i) => r[i] || '').join(' | ') + ' |';
     return [line(rows[0]), '|' + ' --- |'.repeat(cols), ...rows.slice(1).map(line)].join('\n');
@@ -127,11 +174,11 @@
     }
     for (const m of conv.messages) {
       if (opts.labels) parts.push(plain ? `[${m.role === 'user' ? conv.names.user : conv.names.assistant}]` : `**${mdEscape(m.role === 'user' ? conv.names.user : conv.names.assistant)}**`);
-      parts.push(mdBlocks(parse(m.html), plain));
+      parts.push(mdBlocks(joinMarks(parse(m.html)), plain));
       if (!opts.labels) parts.push(plain ? '—' : '---');
     }
     if (!opts.labels) parts.pop();
-    if (conv.appendix) parts.push(plain ? '———' : '---', mdBlocks(parse(conv.appendix), plain));
+    if (conv.appendix) parts.push(plain ? '———' : '---', mdBlocks(joinMarks(parse(conv.appendix)), plain));
     return parts.filter(Boolean).join('\n\n').replace(/\n{3,}/g, '\n\n') + '\n';
   }
 
@@ -158,12 +205,35 @@
         s.replaceWith(c);
       }
     });
-    const box = document.createElement('div');
+    const box = frag.ownerDocument.createElement('div'); // still the inert document: no picture loads here
     box.append(frag);
     return { html: box.innerHTML, fallbacks };
   }
 
-  const DOC_CSS = `
+  // What browsers that draw plain MathML Core leave out of Temml's formulas: the strokes of \cancel, the frame of \fbox,
+  // the lines of \overline, \underline and \longdiv, the width of a long hat and the place of a \tag at the margin. From
+  // Temml's own style sheet (dist/Temml-Local.css of the npm package); Firefox and Safari draw most of these themselves.
+  const MATH_CSS = `
+    math.tml-display > semantics { display: block math; } mtd:has(> .tml-tag) { text-align: right; text-align: -webkit-right; } .tml-tag { padding-left: 1em; }
+    .menclose { display: inline-block; position: relative; padding: .5ex 0; }
+    .tml-cancelto { position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor calc(50% - .03em), currentColor calc(50% + .03em), transparent calc(50% + .04em)); }
+    menclose, .tml-cancel, .tml-cancelto { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
+      menclose { position: relative; padding: .5ex 0; }
+      .tml-overline { padding: .1em 0 0; border-top: .065em solid; } .tml-underline { padding: 0 0 .1em; border-bottom: .065em solid; }
+      .tml-cancel { display: inline-block; position: absolute; left: .5px; bottom: 0; width: 100%; height: 100%; background-color: currentColor; }
+      .upstrike { clip-path: polygon(.05em 100%, 0 calc(100% - .05em), calc(100% - .05em) 0, 100% .05em); }
+      .downstrike { clip-path: polygon(0 .05em, .05em 0, 100% calc(100% - .05em), calc(100% - .05em) 100%); }
+      .sout { clip-path: polygon(0 calc(55% + .033em), 0 calc(55% - .033em), 100% calc(55% - .033em), 100% calc(55% + .033em)); }
+      .tml-xcancel { clip-path: polygon(.05em 0, 0 .05em, calc(50% - .05em) 50%, 0 calc(100% - .05em), .05em 100%, 50% calc(50% + .05em), calc(100% - .05em) 100%, 100% calc(100% - .05em), calc(50% + .05em) 50%, 100% .05em, calc(100% - .05em) 0, 50% calc(50% - .05em)); }
+      .tml-fbox { padding: 3pt; border: 1px solid; } .actuarial { padding: .04em .04em 0; border: solid; border-width: .08em .08em 0 0; }
+      .longdiv-top { border-top: .067em solid; padding: .1em .2em .2em .433em; }
+      .longdiv-arc { position: absolute; top: 0; bottom: .1em; left: -.4em; width: .7em; border: .067em solid; transform: translateY(-.067em); border-radius: 70%; clip-path: inset(0 0 0 .4em); box-sizing: border-box; }
+      .tml-tilde-2 { transform: scale(2, 1.1); } .tml-tilde-3 { transform: scale(3, 1.1); } .tml-tilde-4 { transform: scale(4, 1.1); }
+      .tml-hat-1 { transform: scaleX(1.9); } .tml-hat-2 { transform: scaleX(3.9); } .tml-hat-3 { transform: scaleX(5.8); } .tml-hat-4 { transform: scaleX(7.8); }
+    }`;
+
+  const DOC_CSS = MATH_CSS + `
     body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; max-width: 820px; margin: 40px auto; padding: 0 20px; }
     h1.title { font-size: 30px; margin: 0 0 4px; } .meta { color: #64748b; margin: 0 0 28px; }
     .label { font-weight: 700; color: #2563eb; margin: 28px 0 6px; font-size: 14px; }
@@ -201,5 +271,5 @@
     return { html, fallbacks };
   }
 
-  DS.formats = { toMarkdown, toText, toHtml, withMathml, DOC_CSS };
+  DS.formats = { toMarkdown, toText, toHtml, withMathml, DOC_CSS, MATH_CSS };
 })();

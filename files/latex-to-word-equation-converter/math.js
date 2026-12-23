@@ -1,6 +1,7 @@
 // Math: finds LaTeX in Markdown, renders LaTeX to MathML (temml) and converts MathML to Word's native
 // equation format (OMML). The MathML -> OMML converter is our own; it covers what chat answers use:
-// fractions, scripts, roots, n-ary operators with limits, delimiters, accents, matrices, aligned rows, text.
+// fractions, scripts, roots, n-ary operators with limits, delimiters, accents, matrices, aligned and numbered rows,
+// frames and strokes, arrows with a text, chemistry, text.
 (() => {
   const DS = self.DocShift = self.DocShift || {};
 
@@ -14,7 +15,13 @@
     let out = '';
     let i = 0;
     const n = md.length;
-    const keep = (latex, display) => { math.push({ latex: latex.trim(), display }); return PH_OPEN + (math.length - 1) + PH_CLOSE; };
+    const keep = (latex, display, source) => {
+      // In a quote, every line of a formula starts with the mark of the quote.
+      const quote = latex.includes('\n') && /^(?:[ \t]*>)+/.exec(md.slice(md.lastIndexOf('\n', i - 1) + 1, i));
+      if (quote) latex = latex.replace(new RegExp(`\\n(?:[ \\t]*>){1,${quote[0].split('>').length - 1}}[ \\t]?`, 'g'), '\n');
+      math.push({ latex: latex.trim(), display, source });
+      return PH_OPEN + (math.length - 1) + PH_CLOSE;
+    };
     while (i < n) {
       const lineStart = i === 0 || md[i - 1] === '\n';
       if (lineStart) {
@@ -44,7 +51,7 @@
         if (nx === '(' || nx === '[') {
           const closer = nx === '(' ? '\\)' : '\\]';
           const j = md.indexOf(closer, i + 2);
-          if (j > i + 2) { out += keep(md.slice(i + 2, j), nx === '['); i = j + 2; continue; }
+          if (j > i + 2) { out += keep(md.slice(i + 2, j), nx === '[', md.slice(i, j + 2)); i = j + 2; continue; }
         }
         out += md.slice(i, i + 2); i += 2; continue; // any other escape stays for the Markdown parser
       }
@@ -58,12 +65,12 @@
             const before = md.slice(md.lastIndexOf('\n', i - 1) + 1, i);
             const after = md.slice(j + 2, lineEnd < 0 ? n : lineEnd);
             const display = md.slice(i + 2, j).includes('\n') || (/^[ \t>]*(?:[-*+]|\d+[.)])?[ \t]*$/.test(before) && !after.trim());
-            out += keep(md.slice(i + 2, j), display); i = j + 2; continue;
+            out += keep(md.slice(i + 2, j), display, md.slice(i, j + 2)); i = j + 2; continue;
           }
           out += '$$'; i += 2; continue;
         }
         const j = findInlineDollar(md, i);
-        if (j > 0) { out += keep(md.slice(i + 1, j), false); i = j + 1; continue; }
+        if (j > 0) { out += keep(md.slice(i + 1, j), false, md.slice(i, j + 1)); i = j + 1; continue; }
       }
       out += c; i++;
     }
@@ -89,11 +96,13 @@
   const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const mathSpan = (latex, display) => `<span data-latex="${escAttr(latex)}" data-display="${display ? 'block' : 'inline'}"></span>`;
 
+  // In code, and in an address (where the marks arrive percent-encoded) or a title, a formula goes back to the way it
+  // was written.
   function restoreMath(html, math) {
-    return html.replace(new RegExp(PH_OPEN + '(\\d+)' + PH_CLOSE, 'g'), (_, k) => {
-      const m = math[+k];
-      return m ? mathSpan(m.latex, m.display) : '';
-    });
+    const marks = new RegExp(`(?:${PH_OPEN}|${encodeURI(PH_OPEN)})(\\d+)(?:${PH_CLOSE}|${encodeURI(PH_CLOSE)})`, 'g');
+    const put = (text, write) => text.replace(marks, (_, k) => (math[+k] ? write(math[+k]) : ''));
+    const written = m => escAttr(m.source ?? (m.display ? `$$${m.latex}$$` : `$${m.latex}$`));
+    return html.split(/(<code\b[^>]*>[\s\S]*?<\/code>|<[^>]*>)/).map((piece, i) => put(piece, i % 2 ? written : m => mathSpan(m.latex, m.display))).join('');
   }
 
   // Markdown (as written by the assistant) -> semantic HTML with math spans.
@@ -105,7 +114,129 @@
 
   // ---- LaTeX -> MathML ------------------------------------------------------------------------------------
   function latexToMathml(latex, display) {
-    return self.temml.renderToString(latex, { displayMode: !!display, throwOnError: true, annotate: true });
+    addCommands();
+    return self.temml.renderToString(prepare(latex, display), { displayMode: !!display, throwOnError: true, annotate: true });
+  }
+
+  // Commands that the chats draw, or that their answers use, and Temml does not know. \ce and \pu (chemistry) come from
+  // Temml's own mhchem file in the same vendor folder.
+  const SAME_AS = {
+    // Temml knows \overset, but writes \overset{a}{X} as X^a, a different formula, unless X is a relation.
+    overset: '\\stackrel{#1}{{#2}}',
+    // KaTeX, which draws the formulas in the chats, knows the names Wikipedia uses.
+    R: '\\mathbb{R}', N: '\\mathbb{N}', Z: '\\mathbb{Z}', Q: '\\mathbb{Q}', C: '\\mathbb{C}', E: '\\mathbb{E}', reals: '\\mathbb{R}', Reals: '\\mathbb{R}',
+    natnums: '\\mathbb{N}', cnums: '\\mathbb{C}', Complex: '\\mathbb{C}', infin: '\\infty', isin: '\\in', exist: '\\exists', empty: '\\emptyset', plusmn: '\\pm',
+    sdot: '\\cdot', bull: '\\bullet', sub: '\\subset', sube: '\\subseteq', supe: '\\supseteq', lang: '\\langle', rang: '\\rangle', alef: '\\aleph',
+    larr: '\\leftarrow', rarr: '\\rightarrow', harr: '\\leftrightarrow', uarr: '\\uparrow', darr: '\\downarrow', lArr: '\\Leftarrow', rArr: '\\Rightarrow',
+    hArr: '\\Leftrightarrow', Larr: '\\Leftarrow', Rarr: '\\Rightarrow', Harr: '\\Leftrightarrow', Dagger: '\\ddagger', image: '\\Im', real: '\\Re', weierp: '\\wp',
+    textdegree: '°', textmu: 'µ', celsius: '°C', micro: 'µ', ohm: '\\Omega', angstrom: 'Å', mathbbm: '\\mathbb{#1}', mathds: '\\mathbb{#1}',
+    abs: '\\left|#1\\right|', norm: '\\left\\|#1\\right\\|', ceil: '\\left\\lceil#1\\right\\rceil', floor: '\\left\\lfloor#1\\right\\rfloor',
+    dd: '\\mathrm{d}', mbox: '\\text{#1}', nicefrac: '{#1}/{#2}', textsuperscript: '^{\\text{#1}}', textsubscript: '_{\\text{#1}}', hdots: '\\ldots', hfill: '\\quad',
+    toprule: '\\hline', midrule: '\\hline', bottomrule: '\\hline', ensuremath: '#1', strut: '', noindent: '', centering: '',
+  };
+  const NAMES = 'Var Cov Corr tr Tr rank diag sign erf erfc lcm sech csch arccot arcsec arccsc arsinh arcosh artanh Res';
+  const added = new Set();
+  function addCommands() {
+    if (added.size) return;
+    const define = (command, meaning) => { added.add(command); self.temml.__defineMacro('\\' + command, meaning); };
+    for (const command in SAME_AS) define(command, SAME_AS[command]);
+    for (const command of NAMES.split(' ')) define(command, `\\operatorname{${command}}`);
+    for (const command of ['cline', 'require']) define(command, context => { context.consumeArgs(1); return ''; });
+    // An argument as LaTeX. Its tokens come last first, and without the space that ends a command.
+    const written = tokens => tokens.map(t => t.text + (/^\\[a-zA-Z]+$/.test(t.text) ? ' ' : '')).reverse().join('');
+    const option = context => { context.consumeSpaces(); return context.future().text === '[' ? written(context.consumeArgs(1, [['['], [']']])[0]) : ''; };
+    const next = context => { context.consumeSpaces(); return context.future().text; };
+    // Derivatives: \dv{y}{x}, \dv{x}, \dv[2]{y}{x}, and with \pdv also \pdv{f}{x}{y} and \pdv{f}{x,y}.
+    const derivative = d => context => {
+      const order = option(context), args = [];
+      do args.push(written(context.consumeArgs(1)[0])); while (args.length < 3 && next(context) === '{' && (args.length < 2 || d !== '\\mathrm{d}'));
+      const of = args.length > 1 ? args.shift() : '', by = args.join(',').split(',');
+      const total = order || (by.length > 1 ? String(by.length) : ''), power = total && `^{${total}}`;
+      return `\\frac{${d}${power} ${of}}{${by.map(x => `${d} ${x}`).join('\\,')}${by.length > 1 ? '' : power}}`;
+    };
+    define('dv', derivative('\\mathrm{d}'));
+    define('pdv', derivative('\\partial'));
+    // Numbers with units: \SI{9.81}{\meter\per\second\squared}, \qty{25}{m/s}, \si{…} and \unit{…} for a unit alone.
+    const amount = context => {
+      option(context);
+      const value = number(written(context.consumeArgs(1)[0]));
+      if (next(context) !== '{') throw new Error('no unit');
+      const of = unit(written(context.consumeArgs(1)[0]));
+      return value + (/^\\mathrm\{°\}$/.test(of) ? of : '\\,' + of);
+    };
+    define('SI', amount);
+    define('qty', amount);
+    for (const command of ['si', 'unit']) define(command, context => { option(context); return unit(written(context.consumeArgs(1)[0])); });
+    define('num', context => { option(context); return number(written(context.consumeArgs(1)[0])); });
+    define('ang', context => {
+      option(context);
+      return written(context.consumeArgs(1)[0]).split(';').map((part, i) => (part.trim() ? `${part}${['°', '\'', '\'\''][i]}` : '')).join('');
+    });
+  }
+
+  // 6.02e23 -> 6.02 × 10²³
+  const number = s => s.trim().replace(/^(.*?)[eE]\{?([+-]?\d+)\}?$/, (all, digits, power) => `${digits ? digits + '\\times ' : ''}10^{${power.replace('+', '')}}`).replace(/\+-/g, '\\pm ');
+
+  const PREFIXES = { quecto: 'q', ronto: 'r', yocto: 'y', zepto: 'z', atto: 'a', femto: 'f', pico: 'p', nano: 'n', micro: 'µ', milli: 'm', centi: 'c', deci: 'd', deca: 'da',
+    hecto: 'h', kilo: 'k', mega: 'M', giga: 'G', tera: 'T', peta: 'P', exa: 'E', zetta: 'Z', yotta: 'Y' };
+  const UNITS = { metre: 'm', meter: 'm', gram: 'g', kilogram: 'kg', second: 's', ampere: 'A', kelvin: 'K', mole: 'mol', candela: 'cd', hertz: 'Hz', newton: 'N',
+    pascal: 'Pa', joule: 'J', watt: 'W', coulomb: 'C', volt: 'V', farad: 'F', ohm: '\\Omega ', siemens: 'S', weber: 'Wb', tesla: 'T', henry: 'H', lumen: 'lm', lux: 'lx',
+    becquerel: 'Bq', gray: 'Gy', sievert: 'Sv', katal: 'kat', radian: 'rad', steradian: 'sr', minute: 'min', hour: 'h', day: 'd', degree: '°', arcminute: '\'',
+    arcsecond: '\'\'', celsius: '°C', degreeCelsius: '°C', litre: 'L', liter: 'L', hectare: 'ha', tonne: 't', electronvolt: 'eV', dalton: 'Da', atomicmassunit: 'u',
+    angstrom: 'Å', bar: 'bar', atm: 'atm', mmHg: 'mmHg', calorie: 'cal', percent: '\\%', bit: 'bit', byte: 'B', decibel: 'dB', neper: 'Np', knot: 'kn',
+    km: 'km', cm: 'cm', mm: 'mm', um: 'µm', nm: 'nm', kg: 'kg', mg: 'mg', ms: 'ms', us: 'µs', ns: 'ns', mL: 'mL', ml: 'ml', kJ: 'kJ', kPa: 'kPa', MPa: 'MPa', kHz: 'kHz', MHz: 'MHz', GHz: 'GHz',
+    keV: 'keV', MeV: 'MeV', GeV: 'GeV', kW: 'kW', MW: 'MW', mV: 'mV', kV: 'kV', mA: 'mA', mol: 'mol' };
+  // \kilo\meter\per\hour -> km h⁻¹, and a unit written in letters (kg.m/s^2) as it stands.
+  function unit(source) {
+    const parts = [];
+    let prefix = '', power = '', per = false;
+    const add = symbol => { parts.push({ symbol: prefix + symbol, power: power || '1', per }); prefix = power = ''; per = false; };
+    for (const [piece, command, argument] of source.matchAll(/\\([a-zA-Z]+)\s*(?:\{([^{}]*)\})?|[^\\]+/g)) {
+      const last = parts[parts.length - 1];
+      if (!command) { if (piece.trim()) add(piece.trim().replace(/[.~]/g, '\\,').replace(/%/g, '\\%')); }
+      else if (command === 'per') per = true;
+      else if (command === 'square') power = '2';
+      else if (command === 'cubic') power = '3';
+      else if (/^(squared|cubed|tothe)$/.test(command) && last) last.power = { squared: '2', cubed: '3' }[command] || argument;
+      else if (PREFIXES[command]) prefix = PREFIXES[command];
+      else if (UNITS[command]) add(UNITS[command]);
+      else throw new Error('unknown unit \\' + command);
+    }
+    return `\\mathrm{${parts.map(p => p.symbol + (p.per ? `^{-${p.power}}` : p.power !== '1' ? `^{${p.power}}` : '')).join('\\,')}}`;
+  }
+
+  // Small repairs before Temml reads a formula: environments it lacks, and slips that LaTeX would not forgive.
+  function prepare(latex, display) {
+    let s = latex
+      // A formula may define a command of its own under a name from the list above.
+      .replace(/\\(?:new|provide)command(?=\*?\s*\{?\s*\\([a-zA-Z]+))/g, (all, command) => (added.has(command) ? '\\renewcommand' : all))
+      // Three columns, "a &=& b", where align has two.
+      .replace(/\\begin\{eqnarray(\*?)\}([\s\S]*?)\\end\{eqnarray\1\}/g, (all, star, rows) => `\\begin{align${star}}${rows.replace(/(\\[\s\S])|&((?:[^&\\]|\\[^\\])*?)&/g, (all, kept, sign) => kept || '&' + sign)}\\end{align${star}}`)
+      .replace(/\\(begin|end)\{flalign(\*?)\}/g, '\\$1{align$2}')
+      // "50%" and "learning_rate" in a text: a % would hide the rest of the formula, and a bare _ is an error.
+      .replace(/(\d(?:\\,|\\ |~)?)%(?!\s*\n)/g, '$1\\%')
+      .replace(/\\text(?:bf|it|rm|sf|tt)?\{[^{}$\\]*\}/g, text => text.replace(/[_&#]/g, '\\$&'))
+      // Without braces Temml writes the name of an operator as several elements, and what stands under it is lost.
+      .replace(/(\\underset\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*)\{(\\operatorname\*?\s*\{[^{}]*\})\s*\}/g, '$1{{$2}}')
+      // Temml would write a power on it as the third part of a pair.
+      .replace(/\\cancelto(?:\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}){2}(?=\s*[\^_])/g, '{$&}');
+    // Beside a formula in a line of text there is no margin for its number.
+    if (!display) s = s.replace(/\\tag\*?\s*\{([^{}]*)\}/g, '\\quad\\text{($1)}');
+    // Lines divided by \\ with no environment around them.
+    const lines = display && ownLines(s);
+    return lines ? `\\begin{${lines}}${s}\\end{${lines}}` : s;
+  }
+
+  // The environment for a formula with a \\ that no braces and no environment hold, or ''.
+  function ownLines(s) {
+    let depth = 0, aligned = false, divided = false;
+    for (const [mark] of s.matchAll(/\\(?:begin|end|left|right)(?![a-zA-Z])|\\\\|\\[^a-zA-Z]|[{}&]/g)) {
+      if (mark === '{' || mark === '\\begin' || mark === '\\left') depth++;
+      else if (mark === '}' || mark === '\\end' || mark === '\\right') depth--;
+      else if (depth === 0 && mark === '&') aligned = true;
+      else if (depth === 0 && mark === '\\\\') divided = true;
+    }
+    return !divided ? '' : aligned ? 'align*' : 'gather*';
   }
 
   // ---- MathML -> OMML ---------------------------------------------------------------------------------------
@@ -117,40 +248,127 @@
     '‾': '̅', '¯': '̅', '̄': '̄', '̅': '̅', '→': '⃗', '⃗': '⃗',
     '˙': '̇', '̇': '̇', '¨': '̈', '̈': '̈', 'ˇ': '̌', '̌': '̌',
     '´': '́', '́': '́', '`': '̀', '̀': '̀', '˘': '̆', '̆': '̆', '˚': '̊',
+    '←': '\u20d6', '↔': '\u20e1', '…': '\u20db',
   };
-  const INVISIBLE = /[⁡-⁤]/g;
+  // The invisible operators of MathML, and the mark that asks for a sign as text (Temml puts it after ⊕).
+  const INVISIBLE = /[\u2061-\u2064\ufe0e]/g;
+  // A letter with no width. Word draws a dotted box where a part of an equation is empty; this keeps it away.
+  const NOTHING = '\u200b';
+  const BRACKETS = { '(': 1, '[': 1, '{': 1, '⟨': 1, '⌊': 1, '⌈': 1, ')': -1, ']': -1, '}': -1, '⟩': -1, '⌋': -1, '⌉': -1 };
+  const BARS = new Set([...'|∣‖∥']);
+  // Arrows (and the long equals sign) that carry a text above or below and grow with it.
+  const ARROWS = new Set([...'→←↔⇒⇐⇔⇌⇋⇄⇆↦↪↩⇀⇁↼↽↠↞=']);
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const kids = n => [...n.children];
   const name = n => n.localName;
   const txt = n => (n.textContent || '').replace(INVISIBLE, '');
+  const css = n => n.getAttribute('style') || '';
+  const cls = n => n.getAttribute('class') || '';
+  const isScript = n => /^(msub|msup|msubsup)$/.test(name(n));
   const unwrap = n => { while (n && name(n) === 'mrow' && n.children.length === 1) n = n.children[0]; return n; };
 
+  // whole: the one element a display formula consists of, or null.
   class Converter {
+    constructor(whole) { this.whole = whole; }
+
     run(text, { sty, nor } = {}) {
       if (!text) return '';
       const pr = nor ? '<m:nor/>' : sty ? `<m:sty m:val="${sty}"/>` : '';
       return `<m:r>${pr ? `<m:rPr>${pr}</m:rPr>` : ''}<m:t xml:space="preserve">${esc(text)}</m:t></m:r>`;
     }
 
+    // A part that must not be empty: a base, a limit, a numerator.
+    part(xml) { return xml || this.run(NOTHING); }
+
     row(nodes) {
-      let out = '';
+      const out = [];
+      let atom = false; // whether the last entry of out can carry an index or a power written after it
       for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const pair = this.sizedPair(nodes, i);
+        if (pair) {
+          const inner = this.delim(txt(n).trim(), pair.close, nodes.slice(i + 1, pair.end));
+          out.push(isScript(nodes[pair.end]) ? this.script(nodes[pair.end], inner) : inner);
+          atom = true;
+          i = pair.end;
+          continue;
+        }
+        // An index or a power with nothing before it: \ce{H2O} and {}_{2} belong to what stands on their left,
+        // {}^{14}_{6}C to what follows.
+        if (isScript(n) && !this.conv(kids(n)[0])) {
+          const [sub, sup] = this.subSup(n);
+          if (!sub && !sup) continue;
+          const next = nodes[i + 1];
+          if (atom) out.push(this.attach(out.pop(), sub, sup));
+          else if (next && !/^(mo|mspace)$/.test(name(next)) && this.conv(next)) {
+            out.push(this.before(sub, sup, this.conv(next)));
+            i++;
+          } else out.push(this.attach('', sub, sup));
+          atom = true;
+          continue;
+        }
+        // The bar of "x³/3 \Big|_0^1" is as tall as what stands before it.
+        const bar = isScript(n) && this.sizedMark(n);
+        if (bar && atom && BRACKETS[bar] !== 1) {
+          out.push(this.script(n, this.fence('', bar, [out.pop()])));
+          continue;
+        }
         // TeX sets a function name apart from what stands before it ("v² sin x"). Temml writes that thin space
         // after a plain letter or number only, so it is added here after a power, a fraction or a closing bracket.
-        if (i > 0 && this.startsFunction(nodes[i], nodes[i + 1]) && this.endsInAtom(nodes[i - 1])) out += this.run('\u2009');
-        const op = this.naryParts(nodes[i]);
-        if (!op) { out += this.conv(nodes[i]); continue; }
-        let j = i + 1;
-        const body = [];
-        while (j < nodes.length && !this.isStop(nodes[j])) body.push(nodes[j++]);
-        out += this.nary(op, this.row(body));
-        i = j - 1;
+        if (i > 0 && this.startsFunction(n, nodes[i + 1]) && this.endsInAtom(nodes[i - 1])) out.push(this.run('\u2009'));
+        const op = this.naryParts(n);
+        if (!op) {
+          const xml = this.conv(n);
+          if (xml) { out.push(xml); atom = this.endsInAtom(n); }
+          continue;
+        }
+        const end = this.bodyEnd(nodes, i + 1);
+        out.push(this.nary(op, this.row(nodes.slice(i + 1, end))));
+        atom = false;
+        i = end - 1;
       }
-      return out;
+      return out.join('');
+    }
+
+    // Where the body of a sum or integral ends: at a relation, a plus or a minus, but not inside brackets and not at
+    // the body's own sign ("∫ −x dx").
+    bodyEnd(nodes, start) {
+      let depth = 0, begun = false;
+      for (let i = start; i < nodes.length; i++) {
+        const n = nodes[i];
+        const bracket = BRACKETS[name(n) === 'mo' ? txt(n).trim() : this.sizedMark(n)] || 0;
+        if (bracket < 0 && depth === 0) return i;
+        depth += bracket;
+        if (depth === 0 && this.isStop(n) && (begun || !/^[+−\-±∓]$/.test(txt(n).trim()))) return i;
+        if (name(n) !== 'mspace') begun = true;
+      }
+      return nodes.length;
     }
 
     isStop(n) { return name(n) === 'mo' && STOP.has(txt(n).trim()); }
+
+    // \big( … \Big) in all their sizes: the bracket or bar an element is, possibly with a power or an index on it.
+    sizedMark(n) {
+      const mark = unwrap(isScript(n) ? kids(n)[0] : n);
+      const mo = mark && name(mark) === 'mrow' && kids(mark).length === 2 && !txt(kids(mark)[1]) ? kids(mark)[0] : mark;
+      const t = mo && name(mo) === 'mo' && mo.hasAttribute('minsize') ? txt(mo).trim() : '';
+      return BRACKETS[t] || BARS.has(t) ? t : '';
+    }
+
+    // Where the sized bracket or bar that opens at i closes, or null. Word sizes a pair of brackets by itself.
+    sizedPair(nodes, i) {
+      const open = isScript(nodes[i]) ? '' : this.sizedMark(nodes[i]);
+      if (!open || BRACKETS[open] === -1) return null;
+      for (let j = i + 1, depth = 0; j < nodes.length; j++) {
+        const mark = this.sizedMark(nodes[j]);
+        const bracket = BRACKETS[name(nodes[j]) === 'mo' ? txt(nodes[j]).trim() : mark] || 0;
+        if (depth === 0 && mark && j > i + 1 && (BARS.has(open) ? mark === open : bracket < 0)) return { end: j, close: mark };
+        depth += bracket;
+        if (depth < 0) return null;
+      }
+      return null;
+    }
 
     // A function name as Temml writes it: a word (possibly with a power or a limit) followed by the invisible
     // "function application" operator, either as siblings or together at the start of their own group.
@@ -171,21 +389,27 @@
       const tag = name(n);
       if (tag === 'mspace' || tag === 'mtext') return false;
       if (tag === 'mo') return n.getAttribute('fence') === 'true' && n.getAttribute('form') === 'postfix';
-      if (tag === 'mrow' || tag === 'mstyle' || tag === 'mpadded') { const k = kids(n); return k.length > 0 && this.endsInAtom(k[k.length - 1]); }
+      if (tag === 'mrow' || tag === 'mstyle' || tag === 'mpadded') {
+        const k = kids(n).filter(c => name(c) !== 'mspace' || c.hasAttribute('width')); // Temml puts an empty space after the C of \ce{C}
+        return k.length > 0 && this.endsInAtom(k[k.length - 1]);
+      }
       return true;
     }
 
     naryParts(node) {
       const n = unwrap(node);
       if (!n) return null;
-      const isOp = x => x && name(x) === 'mo' && NARY.has(txt(x).trim());
+      const isOp = x => !!x && name(x) === 'mo' && NARY.has(txt(x).trim());
       if (isOp(n)) return { chr: txt(n).trim(), loc: 'subSup' };
       const tag = name(n);
       if (!/^(msub|msup|msubsup|munder|mover|munderover)$/.test(tag)) return null;
       const k = kids(n);
       const base = unwrap(k[0]);
+      const under = !isScript(n);
+      // \underset{i=1}{\overset{n}{\sum}}: one limit around the other.
+      const inner = under && base && /^(munder|mover)$/.test(name(base)) && name(base) !== tag ? this.naryParts(base) : null;
+      if (inner) return { ...inner, [tag === 'munder' ? 'sub' : 'sup']: k[1] };
       if (!isOp(base)) return null;
-      const under = tag.startsWith('mu');
       const p = { chr: txt(base).trim(), loc: under ? 'undOvr' : 'subSup' };
       if (tag === 'msub' || tag === 'munder') p.sub = k[1];
       else if (tag === 'msup' || tag === 'mover') p.sup = k[1];
@@ -196,66 +420,230 @@
     nary(p, body) {
       const pr = `<m:chr m:val="${esc(p.chr)}"/><m:limLoc m:val="${p.loc}"/>` +
         (p.sub ? '' : '<m:subHide m:val="1"/>') + (p.sup ? '' : '<m:supHide m:val="1"/>');
-      return `<m:nary><m:naryPr>${pr}</m:naryPr><m:sub>${p.sub ? this.conv(p.sub) : ''}</m:sub>` +
-        `<m:sup>${p.sup ? this.conv(p.sup) : ''}</m:sup><m:e>${body}</m:e></m:nary>`;
+      return `<m:nary><m:naryPr>${pr}</m:naryPr><m:sub>${p.sub ? this.part(this.conv(p.sub)) : ''}</m:sub>` +
+        `<m:sup>${p.sup ? this.part(this.conv(p.sup)) : ''}</m:sup><m:e>${this.part(body)}</m:e></m:nary>`;
     }
 
+    // \sideset{}{'}\sum: a sum with marks on its sides, and its limits under and over them all.
+    markedSum(n) {
+      const outer = unwrap(kids(n)[0]);
+      const marked = outer && name(outer) === 'mstyle' && kids(outer).length === 1 ? unwrap(kids(outer)[0]) : outer;
+      if (!marked || marked === n || !(isScript(marked) || name(marked) === 'mmultiscripts')) return '';
+      const sum = this.naryParts(kids(marked)[0]);
+      if (!sum) return '';
+      const sign = this.nary(sum, '');
+      const [sub, sup] = this.subSup(n);
+      const xml = name(marked) === 'mmultiscripts' ? this.multi(marked, sign) : this.script(marked, sign);
+      const low = sub ? `<m:limLow><m:e>${xml}</m:e><m:lim>${sub}</m:lim></m:limLow>` : xml;
+      return sup ? `<m:limUpp><m:e>${low}</m:e><m:lim>${sup}</m:lim></m:limUpp>` : low;
+    }
+
+    // ---- indices and powers -----------------------------------------------------------------------------------------
+    subSup(n) {
+      const k = kids(n);
+      return [name(n) === 'msup' ? '' : this.conv(k[1]), name(n) === 'msub' ? '' : this.conv(k[name(n) === 'msup' ? 1 : 2])];
+    }
+
+    attach(base, sub, sup) {
+      const e = `<m:e>${this.part(base)}</m:e>`;
+      if (sub && sup) return `<m:sSubSup>${e}<m:sub>${sub}</m:sub><m:sup>${sup}</m:sup></m:sSubSup>`;
+      return sub ? `<m:sSub>${e}<m:sub>${sub}</m:sub></m:sSub>` : `<m:sSup>${e}<m:sup>${this.part(sup)}</m:sup></m:sSup>`;
+    }
+
+    script(n, base) { return this.attach(base, ...this.subSup(n)); }
+
+    // An index and a power that stand before their base, as in an isotope.
+    before(sub, sup, base) {
+      return `<m:sPre><m:sub>${this.part(sub)}</m:sub><m:sup>${this.part(sup)}</m:sup><m:e>${this.part(base)}</m:e></m:sPre>`;
+    }
+
+    // \sideset and \prescript: a base with indices and powers on both sides.
+    multi(n, base = this.conv(kids(n)[0])) {
+      const k = kids(n);
+      const cut = k.findIndex(c => name(c) === 'mprescripts');
+      const [after, before] = cut < 0 ? [k.slice(1), []] : [k.slice(1, cut), k.slice(cut + 1)];
+      let xml = base;
+      for (let i = 0; i < after.length; i += 2) {
+        const [sub, sup] = [this.conv(after[i]), this.conv(after[i + 1])];
+        if (sub || sup) xml = this.attach(xml, sub, sup);
+      }
+      for (let i = 0; i < before.length; i += 2) {
+        const [sub, sup] = [this.conv(before[i]), this.conv(before[i + 1])];
+        if (sub || sup) xml = this.before(sub, sup, xml);
+      }
+      return xml;
+    }
+
+    // ---- brackets ---------------------------------------------------------------------------------------------------
     isFence(n) { return n && name(n) === 'mo' && n.getAttribute('fence') === 'true'; }
 
-    delim(open, close, inner) {
-      const content = inner.length === 1 && name(unwrap(inner[0])) === 'mtable'
-        ? this.table(unwrap(inner[0]), true) : this.row(inner);
-      return `<m:d><m:dPr><m:begChr m:val="${esc(open)}"/><m:endChr m:val="${esc(close)}"/></m:dPr><m:e>${content}</m:e></m:d>`;
+    fence(open, close, parts, separator = '|') {
+      return `<m:d><m:dPr><m:begChr m:val="${esc(open)}"/>${parts.length > 1 ? `<m:sepChr m:val="${esc(separator)}"/>` : ''}<m:endChr m:val="${esc(close)}"/></m:dPr>` +
+        `${parts.map(xml => `<m:e>${this.part(xml)}</m:e>`).join('')}</m:d>`;
     }
 
-    table(t, matrix) {
-      const rows = kids(t).filter(r => /^(mtr|mlabeledtr)$/.test(name(r))).map(r => kids(r).filter(c => name(c) === 'mtd'));
-      const cols = Math.max(1, ...rows.map(r => r.length));
-      const aligned = rows.some(r => r.some(c => /tml-(right|left)/.test(c.getAttribute('class') || '') || c.hasAttribute('columnalign')));
-      const allLeft = rows.every(r => r.every(c => /tml-left/.test(c.getAttribute('class') || '')));
-      if (!matrix && (aligned || cols === 1)) {
-        // Word lines up the rows of an equation array at a literal "&" in the text, as its own equation editor saves
-        // them; it ignores m:aln. It leaves no gap between pairs of columns (a &= b & c &= d), so an em space stands in
-        // for the one LaTeX puts where a right-aligned column follows a left-aligned one.
-        const cls = c => c.getAttribute('class') || '';
-        const lines = rows.map(r => `<m:e>${r.map((c, i) => {
-          if (i === 0) return this.row(kids(c));
-          const gap = /tml-right/.test(cls(c)) && /tml-left/.test(cls(r[i - 1])) ? ' ' : '';
-          return `<m:r><m:t xml:space="preserve">&amp;${gap}</m:t></m:r>${this.row(kids(c))}`;
-        }).join('')}</m:e>`);
-        return `<m:eqArr>${lines.join('')}</m:eqArr>`;
+    delim(open, close, inner) {
+      const only = inner.length === 1 ? unwrap(inner[0]) : null;
+      if (only && name(only) === 'mtable') return this.isLines(only) ? this.fence(open, close, [this.table(only)]) : this.matrix(only, open, close);
+      // \middle| grows with the brackets, as Word's separator does.
+      const isMiddle = n => name(n) === 'mo' && n.getAttribute('stretchy') === 'true' && n.getAttribute('form') === 'infix';
+      const middles = [...new Set(inner.filter(isMiddle).map(n => txt(n).trim()))];
+      if (middles.length !== 1) return this.fence(open, close, [this.row(inner)]);
+      const parts = [[]];
+      for (const n of inner) { if (isMiddle(n)) parts.push([]); else parts[parts.length - 1].push(n); }
+      return this.fence(open, close, parts.map(nodes => this.row(nodes)), middles[0]);
+    }
+
+    // ---- tables -----------------------------------------------------------------------------------------------------
+    rows(t) { return kids(t).filter(r => /^(mtr|mlabeledtr)$/.test(name(r))).map(r => kids(r).filter(c => name(c) === 'mtd')); }
+
+    // Lines of equations (aligned, gather, split, …), as opposed to a matrix or an array with columns of its own. An
+    // {rl} or {rcl} array without lines is the old way to write aligned equations.
+    isLines(t) {
+      if (/tml-jot/.test(cls(t)) || /width:\s*100%/.test(css(t))) return true;
+      const rows = this.rows(t);
+      if (rows.length === 1 && t.getAttribute('displaystyle') === 'true') return true; // equation*
+      if (rows.some(r => r.some(c => /border/.test(css(c))))) return false;
+      if (rows.every(r => r.length === 1)) return rows.every(r => !/tml-(left|right)/.test(cls(r[0])));
+      const columns = Array.from({ length: Math.max(...rows.map(r => r.length)) }, (_, i) => this.align(rows, i)[0]).join('');
+      return /^rc?l$/.test(columns);
+    }
+
+    align(rows, i) {
+      const c = rows.map(r => r[i]).find(Boolean);
+      return (/tml-(left|right)/.exec(c ? cls(c) : '') || [])[1] || 'center';
+    }
+
+    table(t) {
+      if (!this.isLines(t)) return this.matrix(t);
+      let rows = this.rows(t);
+      let numbers = rows.map(() => '');
+      // Equations that can be numbered stand between two empty columns, the second of which holds the \tag.
+      if (rows.every(r => r.length > 2 && /(^|;)width:/.test(css(r[0])))) {
+        numbers = rows.map(r => (r.length > 1 && txt(r[r.length - 1]).trim() ? this.conv(r[r.length - 1]) : ''));
+        rows = rows.map(r => r.slice(1, -1));
       }
-      const jc = allLeft ? 'left' : 'center';
-      const body = rows.map(r => {
-        const cells = r.map(c => `<m:e>${this.row(kids(c))}</m:e>`);
-        while (cells.length < cols) cells.push('<m:e></m:e>');
-        return `<m:mr>${cells.join('')}</m:mr>`;
-      }).join('');
-      return `<m:m><m:mPr><m:mcs><m:mc><m:mcPr><m:count m:val="${cols}"/><m:mcJc m:val="${jc}"/></m:mcPr></m:mc></m:mcs></m:mPr>${body}</m:m>`;
+      // Word sets what follows a "#" at the right margin, as its own equation editor does, but only where the array is
+      // the whole formula. Elsewhere the number goes behind a gap.
+      const margin = t === this.whole;
+      const number = xml => (xml ? this.run(margin ? '#' : '\u2003\u2003') + xml : '');
+      const isMultline = rows.length > 1 && rows.every(r => r.length === 1) && /tml-left/.test(cls(rows[0][0]));
+      // Word lines up the rows of an equation array at a literal "&" in the text, as its own equation editor saves
+      // them; it ignores m:aln. It leaves no gap between pairs of columns (a &= b & c &= d), so an em space stands in
+      // for the one LaTeX puts where a right-aligned column follows a left-aligned one.
+      const lines = rows.map((r, line) => (isMultline ? this.run('&' + (line ? '\u2003\u2003' : '')) + this.row(kids(r[0]))
+        : r.map((c, i) => {
+          if (i === 0) return this.row(kids(c));
+          const gap = /tml-right/.test(cls(c)) && /tml-left/.test(cls(r[i - 1])) && !/padding-left:\s*0em/.test(css(c)) ? '\u2003' : '';
+          return (rows.length > 1 ? this.run('&' + gap) : this.run(gap)) + this.row(kids(c));
+        }).join('')) + number(numbers[line]));
+      const numbered = numbers.some(Boolean) && margin;
+      if (lines.length === 1 && !numbered) return lines[0];
+      return `<m:eqArr>${numbered ? '<m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>' : ''}${lines.map(xml => `<m:e>${this.part(xml)}</m:e>`).join('')}</m:eqArr>`;
+    }
+
+    // A matrix, in its brackets if it has any. The vertical lines of an array ({cc|c}) become the separators of Word's
+    // brackets, so what stands between them is a matrix each.
+    matrix(t, open = '', close = '') {
+      const rows = this.rows(t);
+      const cols = Math.max(1, ...rows.map(r => r.length));
+      const lineAfter = i => rows.every(r => !r[i] || /border-right/.test(css(r[i])));
+      const blocks = [[]];
+      for (let i = 0; i < cols; i++) {
+        blocks[blocks.length - 1].push(i);
+        if (i < cols - 1 && lineAfter(i)) blocks.push([]);
+      }
+      const cells = rows.map(r => Array.from({ length: cols }, (_, i) => (r[i] ? this.row(kids(r[i])) : '')));
+      // Beside a fraction, the rows of the other blocks need its height, or they would not stand level.
+      const isTall = xml => /<m:(f|m|rad|nary|eqArr|limLow|limUpp)>/.test(xml);
+      const strut = blocks.length < 2 ? () => '' : r => {
+        const tall = cells[r].filter(isTall).join('');
+        return tall && `<m:phant><m:phantPr><m:show m:val="0"/><m:zeroWid m:val="1"/></m:phantPr><m:e>${tall}</m:e></m:phant>`;
+      };
+      const gap = this.run('\u2005');
+      const parts = blocks.map((columns, b) => (b ? gap : '') + `<m:m><m:mPr><m:plcHide m:val="1"/><m:mcs>` +
+        columns.map(i => `<m:mc><m:mcPr><m:count m:val="1"/><m:mcJc m:val="${this.align(rows, i)}"/></m:mcPr></m:mc>`).join('') + '</m:mcs></m:mPr>' +
+        cells.map((c, r) => `<m:mr>${columns.map((i, k) => `<m:e>${k ? '' : strut(r)}${c[i]}</m:e>`).join('')}</m:mr>`).join('') + '</m:m>' + (b < blocks.length - 1 ? gap : ''));
+      const first = open || (rows.length && rows.every(r => r[0] && /border-left/.test(css(r[0]))) ? '|' : '');
+      const last = close || (rows.length && lineAfter(cols - 1) ? '|' : '');
+      return first || last || parts.length > 1 ? this.fence(first, last, parts) : parts[0];
+    }
+
+    // ---- marks over and under -----------------------------------------------------------------------------------------
+    // The parts of a munder, mover or munderover: everything but the last ones is the base (Temml writes the name in
+    // \underset{x}{\operatorname{f}} as several elements).
+    split(n) {
+      const k = kids(n);
+      const scripts = name(n) === 'munderover' ? 2 : 1;
+      return [k.slice(0, k.length - scripts), ...k.slice(-scripts)];
+    }
+
+    // An arrow with a text above, below or on both sides.
+    arrow(n) {
+      const [base, first, second] = this.split(n);
+      const mo = base.length === 1 ? unwrap(base[0]) : null;
+      if (!mo || name(mo) !== 'mo' || mo.getAttribute('stretchy') !== 'true' || !ARROWS.has(txt(mo).trim())) return '';
+      // Temml hangs an empty space of the arrow's width on the text, which grows by itself in Word.
+      const label = x => {
+        if (!x || name(x) === 'mspace') return '';
+        const inner = /^(munder|mover)$/.test(name(x)) && name(kids(x)[1]) === 'mspace' ? kids(x)[0] : x;
+        const nodes = (name(inner) === 'mrow' ? kids(inner) : [inner]).filter(c => name(c) !== 'mspace');
+        return this.row(nodes);
+      };
+      const above = label(name(n) === 'mover' ? first : second), below = label(name(n) === 'mover' ? null : first);
+      const chr = txt(mo).trim();
+      if (!above && !below) return this.run(chr);
+      const pad = xml => this.run('\u2003') + xml + this.run('\u2003');
+      const grow = (xml, top) => `<m:groupChr><m:groupChrPr><m:chr m:val="${chr}"/><m:pos m:val="${top ? 'top' : 'bot'}"/><m:vertJc m:val="${top ? 'top' : 'bot'}"/></m:groupChrPr><m:e>${pad(xml)}</m:e></m:groupChr>`;
+      const drawn = !above ? grow(below, true) : below ? `<m:limLow><m:e>${grow(above)}</m:e><m:lim>${below}</m:lim></m:limLow>` : grow(above);
+      return `<m:box><m:boxPr><m:opEmu m:val="1"/></m:boxPr><m:e>${drawn}</m:e></m:box>`;
     }
 
     over(n) {
-      const [base, top] = kids(n);
+      const [base, top] = this.split(n);
+      const e = `<m:e>${this.part(this.row(base))}</m:e>`;
+      if (top && name(top) === 'mspace') return this.row(base);
       const t = top && name(top) === 'mo' ? txt(top).trim() : '';
-      if (t === '⏞' || t === '︷') return `<m:groupChr><m:groupChrPr><m:chr m:val="⏞"/><m:pos m:val="top"/><m:vertJc m:val="bot"/></m:groupChrPr><m:e>${this.conv(base)}</m:e></m:groupChr>`;
-      if ((t === '‾' || t === '¯') && top.getAttribute('stretchy') === 'true') return `<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>${this.conv(base)}</m:e></m:bar>`;
-      if (t && ACCENT[t]) return `<m:acc><m:accPr><m:chr m:val="${ACCENT[t]}"/></m:accPr><m:e>${this.conv(base)}</m:e></m:acc>`;
-      return `<m:limUpp><m:e>${this.conv(base)}</m:e><m:lim>${this.conv(top)}</m:lim></m:limUpp>`;
+      if ('⏞︷⏜⌢'.includes(t) && t) return `<m:groupChr><m:groupChrPr><m:chr m:val="${t === '⏜' || t === '⌢' ? '⏜' : '⏞'}"/><m:pos m:val="top"/><m:vertJc m:val="bot"/></m:groupChrPr>${e}</m:groupChr>`;
+      if ((t === '‾' || t === '¯') && top.getAttribute('stretchy') === 'true') return `<m:bar><m:barPr><m:pos m:val="top"/></m:barPr>${e}</m:bar>`;
+      if (t && ACCENT[t]) return `<m:acc><m:accPr><m:chr m:val="${ACCENT[t]}"/></m:accPr>${e}</m:acc>`;
+      return `<m:limUpp>${e}<m:lim>${this.part(this.conv(top))}</m:lim></m:limUpp>`;
     }
 
     under(n) {
-      const [base, bot] = kids(n);
+      const [base, bot] = this.split(n);
+      const e = `<m:e>${this.part(this.row(base))}</m:e>`;
+      if (bot && name(bot) === 'mspace') return this.row(base);
       const t = bot && name(bot) === 'mo' ? txt(bot).trim() : '';
-      if (t === '⏟' || t === '︸') return `<m:groupChr><m:groupChrPr><m:chr m:val="⏟"/><m:pos m:val="bot"/><m:vertJc m:val="top"/></m:groupChrPr><m:e>${this.conv(base)}</m:e></m:groupChr>`;
-      if ((t === '_' || t === '‾' || t === '¯') && bot.getAttribute('stretchy') === 'true') return `<m:bar><m:barPr><m:pos m:val="bot"/></m:barPr><m:e>${this.conv(base)}</m:e></m:bar>`;
-      return `<m:limLow><m:e>${this.conv(base)}</m:e><m:lim>${this.conv(bot)}</m:lim></m:limLow>`;
+      if (t === '⏟' || t === '︸') return `<m:groupChr><m:groupChrPr><m:chr m:val="⏟"/><m:pos m:val="bot"/><m:vertJc m:val="top"/></m:groupChrPr>${e}</m:groupChr>`;
+      if ((t === '_' || t === '‾' || t === '¯') && bot.getAttribute('stretchy') === 'true') return `<m:bar><m:barPr><m:pos m:val="bot"/></m:barPr>${e}</m:bar>`;
+      return `<m:limLow>${e}<m:lim>${this.part(this.conv(bot))}</m:lim></m:limLow>`;
+    }
+
+    // A frame (\boxed) with some of its sides left out, or with strokes through what is in it (\cancel).
+    box(xml, sides = 'Top Bot Left Right', strokes = '') {
+      const hide = ['Top', 'Bot', 'Left', 'Right'].filter(side => !sides.includes(side)).map(side => `<m:hide${side} m:val="1"/>`).join('');
+      const strike = ['H', 'V', 'BLTR', 'TLBR'].filter(way => strokes.includes(way)).map(way => `<m:strike${way} m:val="1"/>`).join('');
+      return `<m:borderBox>${hide || strike ? `<m:borderBoxPr>${hide}${strike}</m:borderBoxPr>` : ''}<m:e>${this.part(xml)}</m:e></m:borderBox>`;
+    }
+
+    enclosed(n) {
+      const how = n.getAttribute('notation') || '';
+      const inner = this.row(kids(n));
+      if (how === 'top') return `<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>${this.part(inner)}</m:e></m:bar>`;
+      if (how === 'bottom') return `<m:bar><m:barPr><m:pos m:val="bot"/></m:barPr><m:e>${this.part(inner)}</m:e></m:bar>`;
+      if (/strike/.test(how)) return this.box(inner, '', [/updiagonal/.test(how) && 'BLTR', /downdiagonal/.test(how) && 'TLBR', /horizontal/.test(how) && 'H'].filter(Boolean).join(' '));
+      if (how === 'longdiv') return this.box(inner, 'Top Left');
+      if (how === 'actuarial') return this.box(inner, 'Top Right');
+      if (how === 'phasorangle') return this.run('∠') + inner;
+      return this.box(inner);
     }
 
     space(n) {
-      const w = n.getAttribute('width') || '';
-      const em = /em$/.test(w) ? parseFloat(w) : /pt$/.test(w) ? parseFloat(w) / 10 : 0;
+      const [, size, unit] = /^(-?[\d.]+)(em|ex|pt|px|cm|mm|in)$/.exec(n.getAttribute('width') || '') || [];
+      const em = size * { em: 1, ex: 0.43, pt: 0.1, px: 0.0625, cm: 2.37, mm: 0.237, in: 6 }[unit];
       if (!(em > 0)) return '';
-      return this.run(em >= 0.9 ? ' ' : em >= 0.25 ? ' ' : ' ');
+      return this.run(em >= 0.9 ? '\u2003'.repeat(Math.min(12, Math.round(em))) : em >= 0.25 ? '\u2005' : '\u2009');
     }
 
     conv(n) {
@@ -264,10 +652,18 @@
       switch (name(n)) {
         case 'math': case 'mstyle': case 'mpadded': case 'mtd': return this.row(k);
         case 'semantics': return this.conv(k[0]);
-        case 'annotation': case 'annotation-xml': case 'mphantom': return '';
+        case 'annotation': case 'annotation-xml': return '';
+        case 'mphantom': {
+          // Room for something not shown. Temml also uses it without any width or height, as a prop.
+          const inner = /^0(\.1)?px$/.test(n.parentElement.getAttribute('width') || '') || n.parentElement.getAttribute('height') === '0px' ? '' : this.row(k);
+          return inner && `<m:phant><m:phantPr><m:show m:val="0"/></m:phantPr><m:e>${inner}</m:e></m:phant>`;
+        }
         case 'merror': throw new Error('math error');
         case 'mrow': {
           if (k.length >= 2 && this.isFence(k[0]) && this.isFence(k[k.length - 1])) return this.delim(txt(k[0]).trim(), txt(k[k.length - 1]).trim(), k.slice(1, -1));
+          if (/(^|;)border:/.test(css(n))) return this.box(this.row(k)); // \boxed
+          // \cancelto{0}{x}: x struck through, with the 0 as its power.
+          if (k.length === 2 && cls(k[0]) === 'menclose' && name(k[1]) === 'mover') return this.attach(this.box(this.conv(kids(k[0])[0]), '', 'BLTR'), '', this.conv(kids(k[1])[1]));
           return this.row(k);
         }
         case 'mi': {
@@ -276,49 +672,54 @@
           return this.run(t, plain ? { sty: 'p' } : {});
         }
         case 'mn': return this.run(txt(n));
-        case 'mo': return this.run(txt(n));
+        case 'mo': {
+          // A stroke of \not comes as a character of its own; joined with its sign it is one that Word knows.
+          const t = txt(n).normalize('NFC');
+          if (/^[a-z]{2,}$/i.test(t)) return this.run('\u2004') + this.run(t, { sty: 'p' }) + this.run('\u2004'); // \bmod
+          // \mid: the bar that Word sets apart from its neighbours.
+          return this.run(t === '|' && n.hasAttribute('lspace') && !n.hasAttribute('minsize') ? '∣' : t);
+        }
         case 'mtext': case 'ms': return this.run(txt(n), { nor: true });
         case 'mspace': return this.space(n);
         case 'mfrac': {
           const bar = /^0(\.0*)?([a-z]+)?$/.test(n.getAttribute('linethickness') || '') ? '<m:fPr><m:type m:val="noBar"/></m:fPr>' : '';
-          return `<m:f>${bar}<m:num>${this.conv(k[0])}</m:num><m:den>${this.conv(k[1])}</m:den></m:f>`;
+          return `<m:f>${bar}<m:num>${this.part(this.conv(k[0]))}</m:num><m:den>${this.part(this.conv(k[1]))}</m:den></m:f>`;
         }
-        case 'msqrt': return `<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg></m:deg><m:e>${this.row(k)}</m:e></m:rad>`;
-        case 'mroot': return `<m:rad><m:deg>${this.conv(k[1])}</m:deg><m:e>${this.conv(k[0])}</m:e></m:rad>`;
+        case 'msqrt': return `<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg></m:deg><m:e>${this.part(this.row(k))}</m:e></m:rad>`;
+        case 'mroot': return `<m:rad><m:deg>${this.conv(k[1])}</m:deg><m:e>${this.part(this.conv(k[0]))}</m:e></m:rad>`;
         case 'msub': case 'msup': case 'msubsup': case 'munder': case 'mover': case 'munderover': {
           const p = this.naryParts(n);
           if (p) return this.nary(p, '');
-          const tag = name(n);
-          if (tag === 'msub') return `<m:sSub><m:e>${this.conv(k[0])}</m:e><m:sub>${this.conv(k[1])}</m:sub></m:sSub>`;
-          if (tag === 'msup') return `<m:sSup><m:e>${this.conv(k[0])}</m:e><m:sup>${this.conv(k[1])}</m:sup></m:sSup>`;
-          if (tag === 'msubsup') return `<m:sSubSup><m:e>${this.conv(k[0])}</m:e><m:sub>${this.conv(k[1])}</m:sub><m:sup>${this.conv(k[2])}</m:sup></m:sSubSup>`;
-          if (tag === 'mover') return this.over(n);
-          if (tag === 'munder') return this.under(n);
-          return `<m:limUpp><m:e><m:limLow><m:e>${this.conv(k[0])}</m:e><m:lim>${this.conv(k[1])}</m:lim></m:limLow></m:e><m:lim>${this.conv(k[2])}</m:lim></m:limUpp>`;
+          if (isScript(n)) return this.markedSum(n) || this.script(n, this.conv(k[0]));
+          const arrow = this.arrow(n);
+          if (arrow) return arrow;
+          if (name(n) === 'mover') return this.over(n);
+          if (name(n) === 'munder') return this.under(n);
+          const [base, bot, top] = this.split(n);
+          return `<m:limUpp><m:e><m:limLow><m:e>${this.part(this.row(base))}</m:e><m:lim>${this.part(this.conv(bot))}</m:lim></m:limLow></m:e><m:lim>${this.part(this.conv(top))}</m:lim></m:limUpp>`;
         }
-        case 'menclose': {
-          const how = n.getAttribute('notation') || '';
-          if (/\btop\b/.test(how) && !/box/.test(how)) return `<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>${this.row(k)}</m:e></m:bar>`;
-          if (/\bbottom\b/.test(how) && !/box/.test(how)) return `<m:bar><m:barPr><m:pos m:val="bot"/></m:barPr><m:e>${this.row(k)}</m:e></m:bar>`;
-          if (/strike/.test(how)) {
-            const hide = ['hideTop', 'hideBot', 'hideLeft', 'hideRight'].map(h => `<m:${h} m:val="1"/>`).join('');
-            return `<m:borderBox><m:borderBoxPr>${hide}<m:strikeBLTR m:val="1"/></m:borderBoxPr><m:e>${this.row(k)}</m:e></m:borderBox>`;
-          }
-          return `<m:borderBox><m:e>${this.row(k)}</m:e></m:borderBox>`;
-        }
-        case 'mtable': return this.table(n, false);
+        case 'mmultiscripts': return this.multi(n);
+        case 'menclose': return this.enclosed(n);
+        case 'mtable': return this.table(n);
         default: return this.row(k);
       }
     }
   }
 
-  // MathML string -> OMML string (<m:oMath> for inline, <m:oMathPara> for display).
-  function mathmlToOmml(mathml, display) {
+  const parseMath = mathml => {
     const tpl = document.createElement('template');
     tpl.innerHTML = mathml;
     const math = tpl.content.querySelector('math');
     if (!math) throw new Error('no math element');
-    const inner = new Converter().conv(math);
+    return math;
+  };
+  // The one element a formula consists of (Temml adds the LaTeX source beside it), or null.
+  const wholeOf = math => { let n = math; while (n && /^(math|semantics|mrow)$/.test(name(n))) { const k = kids(n).filter(c => name(c) !== 'annotation'); n = k.length === 1 ? k[0] : null; } return n; };
+
+  // MathML string -> OMML string (<m:oMath> for inline, <m:oMathPara> for display).
+  function mathmlToOmml(mathml, display) {
+    const math = parseMath(mathml);
+    const inner = new Converter(display ? wholeOf(math) : null).conv(math);
     if (!inner) throw new Error('empty formula');
     const om = `<m:oMath>${inner}</m:oMath>`;
     return display ? `<m:oMathPara>${om}</m:oMathPara>` : om;
@@ -328,5 +729,20 @@
     return mathmlToOmml(latexToMathml(latex, display), display);
   }
 
-  DS.math = { protectMath, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, mathSpan };
+  // A display formula that is an array with horizontal lines, such as a truth table or a written addition. Word's
+  // equations have no such lines, so it goes into a Word table: rows of cells { omml, align, lines } with the sides
+  // that have a line. Null for any other formula.
+  function linedArray(latex) {
+    const t = wholeOf(parseMath(latexToMathml(latex, true)));
+    if (!t || name(t) !== 'mtable') return null;
+    const converter = new Converter(null), rows = converter.rows(t);
+    if (!rows.some(r => r.some(c => /border-(top|bottom)/.test(css(c))))) return null;
+    const cols = Math.max(...rows.map(r => r.length));
+    return rows.map(r => Array.from({ length: cols }, (_, i) => {
+      const xml = r[i] ? converter.row(kids(r[i])) : '';
+      return { omml: xml && `<m:oMath>${xml}</m:oMath>`, align: converter.align(rows, i), lines: r[i] ? [...css(r[i]).matchAll(/border-(top|bottom|left|right)/g)].map(m => m[1]) : [] };
+    }));
+  }
+
+  DS.math = { protectMath, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, linedArray, mathSpan };
 })();

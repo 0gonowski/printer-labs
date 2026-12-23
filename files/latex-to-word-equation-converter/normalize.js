@@ -26,6 +26,7 @@
       if (n.nodeType !== 1) continue;
       const tag = n.localName;
       if (tag === 'span' && n.hasAttribute('data-latex')) {
+        if (n.closest('code')) { out.append(doc.createTextNode(source(n))); continue; }
         const s = doc.createElement('span');
         s.setAttribute('data-latex', n.getAttribute('data-latex'));
         s.setAttribute('data-display', n.getAttribute('data-display') === 'block' ? 'block' : 'inline');
@@ -49,13 +50,20 @@
       if (name === 'code') {
         const lang = /(?:^|\s)language-([\w+#.-]+)/.exec(n.getAttribute('class') || '');
         if (lang) el.setAttribute('class', 'language-' + lang[1]);
-        if (src.localName === 'pre' || n.closest?.('pre')) { el.textContent = n.textContent; out.append(el); continue; }
+        if (src.localName === 'pre' || n.closest?.('pre')) { el.textContent = codeText(n); out.append(el); continue; }
       }
-      if (name === 'pre' && !n.querySelector('code')) { const c = doc.createElement('code'); c.textContent = n.textContent; el.append(c); out.append(el); continue; }
+      if (name === 'pre' && !n.querySelector('code')) { const c = doc.createElement('code'); c.textContent = codeText(n); el.append(c); out.append(el); continue; }
       el.append(cleanNode(n, doc));
       out.append(el);
     }
     return out;
+  }
+
+  // Code shows a formula as its LaTeX, in the marks it had or would have had.
+  const source = n => (n.getAttribute('data-display') === 'block' ? `$$${n.getAttribute('data-latex')}$$` : `$${n.getAttribute('data-latex')}$`);
+  function codeText(n) {
+    if (n.nodeType === 1 && n.hasAttribute('data-latex')) return source(n);
+    return n.firstChild ? [...n.childNodes].map(codeText).join('') : n.nodeType === 3 ? n.nodeValue : '';
   }
 
   // A task list item ("- [x] …") opens with its checkbox, on its own or at the start of its first paragraph.
@@ -81,12 +89,13 @@
     return img;
   }
 
-  // HTML string -> cleaned HTML string. Parsing happens in an inert template, so nothing in it runs or loads.
+  // HTML string -> cleaned HTML string. All of it happens in the inert document of a template, so nothing runs or loads.
   function sanitize(html) {
     const tpl = document.createElement('template');
     tpl.innerHTML = html;
-    const box = document.createElement('div');
-    box.append(cleanNode(tpl.content, document));
+    const doc = tpl.content.ownerDocument;
+    const box = doc.createElement('div');
+    box.append(cleanNode(tpl.content, doc));
     return box.innerHTML;
   }
 

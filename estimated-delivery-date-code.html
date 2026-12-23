@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9de81530cf">
+<link rel="stylesheet" href="style.css?v=0c5e4784f6">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -13,6 +13,11 @@
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>Free estimated delivery date code for Shopify (no app)</title>
 <meta name="description" content="Make a free code that shows the estimated delivery date and an order-by countdown on your Shopify product pages. It skips weekends and holidays.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/estimated-delivery-date-code.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/shopify-lieferdatum-code.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/shopify-date-de-livraison-code.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/shopify-fecha-de-entrega-codigo.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/estimated-delivery-date-code.html">
 <link rel="canonical" href="https://tabfinch.com/estimated-delivery-date-code.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
@@ -48,7 +53,7 @@
 <ol class="crumbs"><li><a href="shopify.html">Shopify apps</a></li><li aria-current="page">Delivery date code</li></ol>
 <h1>Free estimated delivery date code for Shopify product pages</h1>
 <p class="lead">Choose your cutoff, processing and delivery days, copy the code and paste it under your buy button. Shoppers see when an order placed now should arrive and, before your cutoff, how long they have left to order. You need no app and no account.</p>
-<p class="muted">Updated 19 December 2026. By Tabfinch, the maker of <a href="#app">Finch Estimated Delivery Date</a>, whose date rules the code follows. The page sends nothing you choose anywhere.</p>
+<p class="muted">Updated 19 December 2026. By Tabfinch, the maker of <a href="#app">Finch Estimated Delivery Date</a>, whose date rules the code follows. The page sends nothing you choose anywhere. <a href="shopify-lieferdatum-code.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="shopify-date-de-livraison-code.html" hreflang="fr" lang="fr">En français</a> · <a href="shopify-fecha-de-entrega-codigo.html" hreflang="es" lang="es">En español</a></p>
 </header>
 
 <p id="calc-js" class="calc-js">The form that fills in your settings needs JavaScript. Without it, change the settings at the top of the script yourself.</p>
@@ -249,10 +254,12 @@
     const last = new Date(to * DAY);
     const length = from === to ? 'long' : 'short';
     const text = new Intl.DateTimeFormat(shop.language, { weekday: length, day: 'numeric', month: length, timeZone: 'UTC' });
-    if (from === to) return text.format(first);
     // formatRange adds the years to a range across New Year, so that one is written as two dates.
-    if (first.getUTCFullYear() !== last.getUTCFullYear()) return text.format(first) + ' – ' + text.format(last);
-    return text.formatRange(first, last);
+    const shown = from === to ? text.format(first)
+      : first.getUTCFullYear() !== last.getUTCFullYear() ? text.format(first) + ' – ' + text.format(last)
+      : text.formatRange(first, last);
+    // French writes the first day of a month as "1er".
+    return shop.language.startsWith('fr') ? shown.replace(/\b1\b/g, '1er') : shown;
   }
 
   if (customElements.get('delivery-estimate')) return;
@@ -310,7 +317,7 @@
 <li>Paste the code into the block and drag the block below <strong>Buy buttons</strong>.</li>
 <li>Click <strong>Save</strong>, then open a product in your store and check the date.</li>
 </ol>
-<p>Shopify’s free themes Dawn and Horizon have this block, but not every theme does. Without it, paste the code into the theme’s product template with <strong>Edit code</strong>, below the form with the add-to-cart button. Duplicate the theme first, so that you can go back.</p>
+<p>Shopify’s free themes Dawn and Horizon have this block, but not every theme does. Without it, open <strong>Edit code</strong> and paste the code into the Liquid file of the product section, in many themes <code>sections/main-product.liquid</code>, below the form with the add-to-cart button. It does not work in <code>product.json</code>. Duplicate the theme first, so that you can go back.</p>
 
 <h2>What the code does</h2>
 <ul>
@@ -490,9 +497,9 @@
   }
 })();
 </script>
-<script src="files/estimated-delivery-date-code/edd-core.js?v=9de81530cf"></script>
-<script src="files/estimated-delivery-date-code/edd-holidays.js?v=9de81530cf"></script>
-<script src="files/estimated-delivery-date-code/shipping-form.js?v=9de81530cf"></script>
-<script src="files/estimated-delivery-date-code/generator.js?v=9de81530cf"></script>
+<script src="files/estimated-delivery-date-code/edd-core.js?v=0c5e4784f6"></script>
+<script src="files/estimated-delivery-date-code/edd-holidays.js?v=0c5e4784f6"></script>
+<script src="files/estimated-delivery-date-code/shipping-form.js?v=0c5e4784f6"></script>
+<script src="files/estimated-delivery-date-code/generator.js?v=0c5e4784f6"></script>
 </body>
 </html>

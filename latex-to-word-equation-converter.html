@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9de81530cf">
+<link rel="stylesheet" href="style.css?v=0c5e4784f6">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/latex-to-word-equation-converter.png">
 <meta name="twitter:image:alt" content="The LaTeX to Word converter showing a physics answer: the time in the air as an equation, the way Word gets it.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a limit?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account and no count of files or formulas. Your own computer does the work, so a very long text takes a moment longer."}},{"@type":"Question","name":"Why did my formulas fall apart into single letters?","acceptedAnswer":{"@type":"Answer","text":"A chat draws a formula out of many small pieces. When an answer marked with the mouse is pasted as plain text, for example into Notepad, the pieces land on separate lines, and nothing in that text says what the formula was. Copy the answer again and paste it here directly."}},{"@type":"Question","name":"Can I convert a whole .tex file?","acceptedAnswer":{"@type":"Answer","text":"You can paste its text, and headings, lists, simple tables and formulas come through. The page layout, the bibliography, cross references and pictures do not. For a paper that has to keep them, use Pandoc, a free program for your computer."}},{"@type":"Question","name":"How do I number the equations?","acceptedAnswer":{"@type":"Answer","text":"In Word, choose UnicodeMath on the Equation tab, click at the end of the equation, type #(1) and press Enter. Word 2016 and later then set the number at the right margin. The number of a \\tag{1} in your text is kept behind the equation."}},{"@type":"Question","name":"Do you see what I paste?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads the converter’s code from our site and then works in your browser. It sends no text, stores none, and does not load the pictures a text links to."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a limit?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account and no count of files or formulas. Your own computer does the work, so a very long text takes a moment longer."}},{"@type":"Question","name":"Why did my formulas fall apart into single letters?","acceptedAnswer":{"@type":"Answer","text":"A chat draws a formula out of many small pieces. When an answer marked with the mouse is pasted as plain text, for example into Notepad, the pieces land on separate lines, and nothing in that text says what the formula was. Copy the answer again and paste it here directly."}},{"@type":"Question","name":"Can I convert a whole .tex file?","acceptedAnswer":{"@type":"Answer","text":"You can paste its text, and headings, lists, simple tables and formulas come through. The page layout, the bibliography, cross references and pictures do not. For a paper that has to keep them, use Pandoc, a free program for your computer."}},{"@type":"Question","name":"How do I number the equations?","acceptedAnswer":{"@type":"Answer","text":"In Word, choose UnicodeMath on the Equation tab, click at the end of the equation, type #(1) and press Enter. Word 2016 and later then set the number at the right margin. If your text has a \\tag{1}, the number is already there."}},{"@type":"Question","name":"Do you see what I paste?","acceptedAnswer":{"@type":"Answer","text":"No. The page loads the converter’s code from our site and then works in your browser. It sends no text, stores none, and does not load the pictures a text links to."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"LaTeX to Word","item":"https://tabfinch.com/latex-to-word-equation-converter.html"}]},{"@type":"Article","headline":"LaTeX to Word equation converter","description":"Paste LaTeX, Markdown or a ChatGPT answer and download a Word file with real, editable equations, headings and tables. Free, no account, no upload.","image":["https://tabfinch.com/img/og/latex-to-word-equation-converter.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/latex-to-word-equation-converter.html"}]}</script>
 </head>
 <body data-section="extensions">
@@ -86,11 +86,11 @@
 
 <h2>What it reads</h2>
 <ul>
-<li><strong>Formulas</strong> between <code>$ $</code>, <code>$$ $$</code>, <code>\( \)</code> and <code>\[ \]</code>, blocks such as <code>\begin{align}</code>, and a formula alone on its line. Fractions, roots, sums, integrals, limits, matrices, cases, aligned steps, accents, Greek letters and the common symbols become Word equations.</li>
+<li><strong>Formulas</strong> between <code>$ $</code>, <code>$$ $$</code>, <code>\( \)</code> and <code>\[ \]</code>, blocks such as <code>\begin{align}</code>, and a formula alone on its line. Fractions, roots, sums, integrals, limits, matrices, cases, aligned steps, accents, Greek letters and the common symbols become Word equations. So do chemistry written with <code>\ce</code>, units written with <code>\SI</code> or <code>\qty</code>, the frame of <code>\boxed</code> and the strokes of <code>\cancel</code>.</li>
 <li><strong>Markdown</strong>: headings, bold and italic text, lists, tables, links and code blocks.</li>
 <li><strong>The text of a LaTeX document</strong>: <code>\section</code>, <code>\textbf</code>, lists, simple tables, <code>verbatim</code>, and the short forms you define with <code>\newcommand</code>.</li>
 </ul>
-<p>Some LaTeX it does not know, for example chemistry written with <code>\ce</code> and units written with <code>\SI</code>. Such a formula stays in the file as LaTeX text, and the page names it before you download. Microsoft lists <code>\ce</code> among the commands a current Word for Microsoft 365 reads: select that text in Word and choose <strong>Insert</strong>, <strong>Equation</strong>. Colours, the frame of <code>\boxed</code>, the strokes of <code>\cancel</code> and the lines inside an <code>array</code> are left out. A picture becomes its name in brackets.</p>
+<p>Some LaTeX it does not know, for example <code>\bbox</code> and <code>\enclose</code>. Such a formula stays in the file as LaTeX text, and the page names it before you download. Colours are left out. An <code>array</code> with horizontal lines, such as a truth table, becomes a Word table with an equation in each cell. Inside brackets or a longer formula it loses those lines and keeps the vertical ones. A picture becomes its name in brackets.</p>
 
 <h2>Answers from ChatGPT, Gemini, Claude and DeepSeek</h2>
 <p>Press the copy button under the answer and paste straight into the box above, not through Notepad on the way. A copied ChatGPT answer has two versions: a formatted one with every formula, and a plain one in which the formulas have lost their marks. This page reads the formatted one, and a plain text program takes the other. An answer you mark with the mouse and copy works here too.</p>
@@ -124,7 +124,7 @@
 </details>
 <details>
 <summary>How do I number the equations?</summary>
-<div class="answer"><p>In Word, choose <strong>UnicodeMath</strong> on the Equation tab, click at the end of the equation, type <code>#(1)</code> and press Enter. Word 2016 and later then <a href="https://learn.microsoft.com/en-us/archive/blogs/murrays/equation-numbering-in-office-2016">set the number at the right margin</a>. The number of a <code>\tag{1}</code> in your text is kept behind the equation.</p></div>
+<div class="answer"><p>In Word, choose <strong>UnicodeMath</strong> on the Equation tab, click at the end of the equation, type <code>#(1)</code> and press Enter. Word 2016 and later then <a href="https://learn.microsoft.com/en-us/archive/blogs/murrays/equation-numbering-in-office-2016">set the number at the right margin</a>. If your text has a <code>\tag{1}</code>, the number is already there.</p></div>
 </details>
 <details>
 <summary>Do you see what I paste?</summary>
@@ -134,7 +134,7 @@
 </section>
 
 <p>Related: <a href="chatgpt-equations-to-word.html">ChatGPT and Gemini equations in Word</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a> · <a href="export-claude-to-word.html">export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html">export DeepSeek to Word or PDF</a>.</p>
-<p class="meta">Updated 23 December 2026. By Tabfinch, the maker of DocShift. <a href="latex-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="latex-a-word.html" hreflang="es" lang="es">En español</a>. The page is built with <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> and <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (with <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> and <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). ChatGPT is a trademark of OpenAI, Gemini of Google, Claude of Anthropic, and Microsoft Word of Microsoft. Tabfinch is independent and not affiliated with or endorsed by any of them.</p>
+<p class="meta">Updated 23 December 2026. By Tabfinch, the maker of DocShift. <a href="latex-in-word-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="latex-a-word.html" hreflang="es" lang="es">En español</a>. The page is built with <a href="files/latex-to-word-equation-converter/marked-license.txt">marked</a>, <a href="files/latex-to-word-equation-converter/temml-license.txt">Temml</a> (with <a href="files/latex-to-word-equation-converter/mhchem-license.txt">mhchem</a>) and <a href="files/latex-to-word-equation-converter/docx-license.txt">docx</a> (with <a href="files/latex-to-word-equation-converter/fflate-license.txt">fflate</a> and <a href="files/latex-to-word-equation-converter/nanoid-license.txt">nanoid</a>). ChatGPT is a trademark of OpenAI, Gemini of Google, Claude of Anthropic, and Microsoft Word of Microsoft. Tabfinch is independent and not affiliated with or endorsed by any of them.</p>
 </article>
 </div>
 </main>
@@ -273,8 +273,8 @@
   "loose": { "one": "One line has LaTeX that stays as text: `{latex}`. If it is a formula, put `$` before and after it.", "other": "{n} lines have LaTeX that stays as text, for example `{latex}`. If it is a formula, put `$` before and after it." },
   "unknown": { "one": "1 formula stays as LaTeX text, because the converter does not know {commands}.", "other": "{n} formulas stay as LaTeX text, because the converter does not know {commands}." },
   "unreadable": { "one": "1 formula stays as LaTeX text, because it could not be read: `{latex}`. Look there for a missing `}` or `$`.", "other": "{n} formulas stay as LaTeX text, because they could not be read. The first is `{latex}`. Look there for a missing `}` or `$`." },
-  "chemistry": "For chemistry, ask the chat to write it without `\\ce`, like this: `$\\mathrm{2H_2 + O_2 \\rightarrow 2H_2O}$`.",
-  "frames": "Word gets the formulas without colours, the frame of `\\boxed`, the strokes of `\\cancel` and the lines inside an `array`.",
+  "colours": "Word gets the formulas without their colours.",
+  "lines": "An `array` in brackets or inside a longer formula loses its horizontal lines in Word. The vertical ones stay.",
   "undo": "Undo",
   "picture": "picture",
   "more": "The preview ends here. The Word file has the whole text.",
@@ -321,13 +321,14 @@ R &= v_0 \cos\theta \cdot t \\
 
 **Result:** at the same speed, the ball flies farthest at \( \theta = 45^\circ \), where \( R_{\max} = \frac{v_0^2}{g} \).
 </script>
-<script src="files/latex-to-word-equation-converter/marked.umd.js?v=9de81530cf" defer></script>
-<script src="files/latex-to-word-equation-converter/temml.js?v=9de81530cf" defer></script>
-<script src="files/latex-to-word-equation-converter/math.js?v=9de81530cf" defer></script>
-<script src="files/latex-to-word-equation-converter/normalize.js?v=9de81530cf" defer></script>
-<script src="files/latex-to-word-equation-converter/formats.js?v=9de81530cf" defer></script>
-<script src="files/latex-to-word-equation-converter/read-latex.js?v=9de81530cf" defer></script>
-<script src="files/latex-to-word-equation-converter/read-answer.js?v=9de81530cf" defer></script>
-<script src="files/latex-to-word-equation-converter/converter.js?v=9de81530cf" defer></script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=0c5e4784f6" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=0c5e4784f6" defer></script>
 </body>
 </html>

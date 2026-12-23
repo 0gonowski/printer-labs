@@ -1,7 +1,8 @@
 /*
  * The shipping fields that the delivery date calculator and the delivery date code generator share
  * (site/_partials/shipping-fields.html): they start at the defaults of Finch Estimated Delivery Date and are read as
- * the app reads its own settings page.
+ * the app reads its own settings page. A page in another language brings the few words these scripts write in a JSON
+ * block, <script type="application/json" id="calc-words">; without one they are in English.
  */
 (() => {
   'use strict';
@@ -9,8 +10,15 @@
   const E = window.TabfinchEdd;
   const H = window.TabfinchHolidays;
   const DAY_MS = 86400000;
-  // Dates in the visitor's English, else American English: the pages themselves are in English.
-  const locale = /^en-[a-z]{2}$/i.test(navigator.language) ? navigator.language : 'en';
+  const own = document.getElementById('calc-words');
+  const words = Object.assign({
+    noShipDay: 'Choose at least one day you ship orders.',
+    noDeliveryDay: 'Choose at least one day the carrier delivers.',
+    remove: 'Remove {date}'
+  }, own && JSON.parse(own.textContent));
+  // Dates in the page's language, as the visitor's own country writes them: British for a British visitor, else American.
+  const language = document.documentElement.lang;
+  const locale = new RegExp('^' + language + '-[a-z]{2}$', 'i').test(navigator.language) ? navigator.language : language;
   // The calendar the app picks for a new shop from its time zone (home.js, guessCalendar).
   const TZ_CALENDAR = {
     'Europe/Warsaw': 'PL', 'Europe/Berlin': 'DE', 'Europe/Prague': 'CZ', 'Europe/Paris': 'FR',
@@ -66,8 +74,8 @@
 
     // What keeps the fields from giving a date, or ''.
     function problem() {
-      if (!checkedDays('ship').length) return 'Choose at least one day you ship orders.';
-      return checkedDays('deliver').length ? '' : 'Choose at least one day the carrier delivers.';
+      if (!checkedDays('ship').length) return words.noShipDay;
+      return checkedDays('deliver').length ? '' : words.noDeliveryDay;
     }
 
     // Shows the number the engine counts with once a field is left: a number past the app's limit is brought back to
@@ -83,7 +91,7 @@
         const item = element('li');
         const remove = element('button', 'chip-remove');
         remove.type = 'button';
-        remove.setAttribute('aria-label', 'Remove ' + longDate(E.parseIso(iso)));
+        remove.setAttribute('aria-label', words.remove.replace('{date}', longDate(E.parseIso(iso))));
         remove.dataset.iso = iso;
         item.append(element('span', '', shortDate(E.parseIso(iso))), remove);
         return item;
@@ -143,5 +151,5 @@
     return { settings, problem, zone };
   }
 
-  window.ShippingForm = { start, locale, format, shortDate, longDate, hhmm, pad, element };
+  window.ShippingForm = { start, words, locale, format, shortDate, longDate, hhmm, pad, element };
 })();

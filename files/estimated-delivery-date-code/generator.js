@@ -1,7 +1,8 @@
 /*
- * The delivery date code generator (estimated-delivery-date-code.html). The page itself holds the whole code, working
- * with the starting settings; this script writes the visitor's settings into it, shows the result running in a frame
- * of its own and copies it. The fields are in shipping-form.js, and edd-core.js and edd-holidays.js beside this file
+ * The delivery date code generator: estimated-delivery-date-code.html and its versions in other languages, which bring
+ * their own words (shipping-form.js says how). The page itself holds the whole code, working with the starting
+ * settings; this script writes the visitor's settings into it, shows the result running in a frame of its own and
+ * copies it. The fields are in shipping-form.js, and edd-core.js and edd-holidays.js beside this file
  * are the Finch app's own sources, so the settings are read as the app reads them. Nothing typed is sent anywhere.
  */
 (() => {
@@ -11,8 +12,17 @@
   const form = $('calc');
   const template = $('code').textContent;
   const { start: startFields, locale } = window.ShippingForm;
+  const words = Object.assign({
+    cart: 'Add to cart',
+    now: 'Now: {time} in your shop. The countdown shows only before the cutoff on a day you ship.',
+    until: 'the end of {year}',
+    noHolidays: 'the last date in the list',
+    copied: 'Copied',
+    marked: 'Marked: press Ctrl+C or ⌘C'
+  }, window.ShippingForm.words);
   // Countdown, delivery line and the short units of time, as the app's product block words them (the theme
-  // extension's locales); tools/tests/delivery-date-code.e2e.mjs compares the two.
+  // extension's locales); tools/tests/delivery-date-code.e2e.mjs compares the two. A page can offer its own delivery
+  // lines in a "wording" field and bring its own countdown line among its words.
   const WORDING = {
     en: ['Order within {time}', 'Estimated delivery: {dates}', 'h', 'min'],
     cs: ['Objednejte během {time}', 'Předpokládané doručení: {dates}', 'h', 'min'],
@@ -32,8 +42,11 @@
   let waiting = 0;
   let copied = 0;
 
-  // The option for the visitor's own language, with American or British dates for English.
+  // The option for the visitor's own language, with American or British dates for English. A page in another language
+  // starts in that language, with the dates of the visitor's country where it offers them.
   function ownLanguage() {
+    const page = document.documentElement.lang;
+    if (page !== 'en') return [...$('language').options].some(option => option.value === navigator.language) ? navigator.language : page;
     const [language, region] = navigator.language.split('-');
     if (language === 'en') return !region || region === 'US' || region === 'CA' ? 'en-US' : 'en-GB';
     if (language === 'pt') return region === 'PT' ? 'pt-PT' : 'pt-BR';
@@ -60,7 +73,8 @@
 
   // The code with these settings: each "name: value" line of its settings gets the new value.
   function write(s, language, since) {
-    const [countdown, delivery, hours, minutes] = WORDING[language] || WORDING.en;
+    const [countdown, delivery, hours, minutes] = WORDING[language] || WORDING[language.split('-')[0]];
+    const wording = form.elements.wording;
     const values = {
       timeZone: quote(s.tz),
       cutoff: quote(s.cutoff),
@@ -71,8 +85,8 @@
       holidays: dateList(s.holidayDates.filter(date => date >= since)),
       closed: dateList(s.closed),
       language: quote(language),
-      countdown: quote(countdown),
-      delivery: quote(delivery),
+      countdown: quote(words.countdown || countdown),
+      delivery: quote(wording ? wording.value : delivery),
       units: list([hours, minutes].map(quote))
     };
     return Object.keys(values).reduce((code, name) =>
@@ -84,7 +98,7 @@
   function preview(code) {
     $('preview').srcdoc = '<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:20px 24px;background:#fff;color:#1a1a1a;'
       + 'font:16px/1.5 system-ui,sans-serif}.buy{padding:10px;border-radius:6px;background:#1a1a1a;color:#fff;text-align:center}</style>'
-      + '<div class="buy">Add to cart</div>' + code.replace(/data-variant="[^"]*"/, 'data-variant="1"').replace(/data-no-date="[^"]*"/, 'data-no-date=""')
+      + '<div class="buy">' + words.cart + '</div>' + code.replace(/data-variant="[^"]*"/, 'data-variant="1"').replace(/data-no-date="[^"]*"/, 'data-no-date=""')
       + '<script>new ResizeObserver(() => parent.postMessage(document.body.offsetHeight, "*")).observe(document.body);</script>';
   }
 
@@ -102,8 +116,8 @@
     $('code').textContent = code;
     preview(code);
     const time = new Intl.DateTimeFormat(locale, { timeZone: tz, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
-    $('preview-note').textContent = 'Now: ' + time + ' in your shop. The countdown shows only before the cutoff on a day you ship.';
-    $('until').textContent = s.holidayDates.length ? 'the end of ' + (now.getFullYear() + YEARS - 1) : 'the last date in the list';
+    $('preview-note').textContent = words.now.replace('{time}', time);
+    $('until').textContent = s.holidayDates.length ? words.until.replace('{year}', now.getFullYear() + YEARS - 1) : words.noHolidays;
   }
 
   function say(text) {
@@ -125,11 +139,11 @@
     render();
     try {
       await navigator.clipboard.writeText($('code').textContent);
-      say('Copied');
+      say(words.copied);
     } catch {
       // The browser keeps the clipboard closed to this page: the visitor copies the marked code by hand.
       getSelection().selectAllChildren($('code'));
-      say('Marked: press Ctrl+C or ⌘C');
+      say(words.marked);
     }
   });
   addEventListener('message', event => {

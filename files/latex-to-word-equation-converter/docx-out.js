@@ -32,6 +32,16 @@
     return component;
   }
 
+  // XML has no place for control characters (the colour codes of a terminal, say) or for half of an emoji, and Word
+  // refuses a file that has one. They are left out of every text; pictures and maps pass as they are.
+  const UNWRITABLE = /[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g;
+  function writable(v) {
+    if (typeof v === 'string') return v.replace(UNWRITABLE, '');
+    if (Array.isArray(v)) return v.map(writable);
+    if (v && Object.getPrototypeOf(v) === Object.prototype) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, writable(x)]));
+    return v;
+  }
+
   function listLevels(ordered, start = 1) {
     return Array.from({ length: 9 }, (_, l) => ({
       level: l,
@@ -73,15 +83,41 @@
     // as a display equation, so it is written as an equation paragraph aligned left instead.
     math(latex, display, alone) {
       try {
-        let omml = DS.math.latexToOmml(latex, display);
-        if (alone) omml = `<m:oMathPara><m:oMathParaPr><m:jc m:val="left"/></m:oMathParaPr>${omml}</m:oMathPara>`;
-        const comp = restoreSpaces(D.ImportedXmlComponent.fromXmlString(hideSpaces(omml)));
+        const comp = this.equation(DS.math.latexToOmml(latex, display), alone && 'left');
         this.equations++;
         return comp;
       } catch {
         this.fallbacks++;
         return new D.TextRun({ text: latex, font: MONO, size: 19 });
       }
+    }
+
+    equation(omml, align) {
+      const xml = align ? `<m:oMathPara><m:oMathParaPr><m:jc m:val="${align}"/></m:oMathParaPr>${omml}</m:oMathPara>` : omml;
+      return restoreSpaces(D.ImportedXmlComponent.fromXmlString(hideSpaces(xml)));
+    }
+
+    // An array with horizontal lines (a truth table, a written addition) as a table with an equation in each cell and
+    // the same lines, or null for any other formula.
+    linedArray(latex) {
+      let rows;
+      try { rows = DS.math.linedArray(latex); } catch { return null; }
+      if (!rows) return null;
+      this.equations++;
+      const none = { style: D.BorderStyle.NONE, size: 0, color: 'auto' }, line = { style: D.BorderStyle.SINGLE, size: 6, color: '000000' };
+      const sides = (keys, on) => Object.fromEntries(keys.map(side => [side, on.includes(side) ? line : none]));
+      return new D.Table({
+        alignment: D.AlignmentType.CENTER, layout: D.TableLayoutType.AUTOFIT, width: { size: 0, type: D.WidthType.AUTO },
+        borders: sides(['top', 'bottom', 'left', 'right', 'insideHorizontal', 'insideVertical'], []),
+        rows: rows.map(cells => new D.TableRow({
+          cantSplit: true,
+          children: cells.map(c => new D.TableCell({
+            borders: sides(['top', 'bottom', 'left', 'right'], c.lines),
+            margins: { top: 40, bottom: 40, left: 120, right: 120 },
+            children: [new D.Paragraph({ spacing: { after: 0 }, children: c.omml ? [this.equation(c.omml, c.align)] : [] })],
+          })),
+        })),
+      });
     }
 
     // ---- inline content -------------------------------------------------------------------------------------
@@ -130,6 +166,8 @@
       const paraProps = () => { const p = first ? props.first() : props.rest(); first = false; return p; };
       for (const line of lines) {
         if (!Array.isArray(line)) {
+          const table = this.linedArray(line.latex);
+          if (table) { this.addTable(table, out); continue; }
           out.push(new D.Paragraph({ ...paraProps(), alignment: D.AlignmentType.CENTER, children: [this.math(line.latex, true)] }));
           continue;
         }
@@ -261,7 +299,7 @@
       } else if (tag === 'blockquote') {
         this.blocks(n, { ...ctx, quote: (ctx.quote || 0) + 1, bullet: ctx.bullet }, out);
       } else if (tag === 'table') {
-        out.push(this.table(n));
+        this.addTable(this.table(n), out);
       } else if (tag === 'hr') {
         out.push(new D.Paragraph({ children: [], border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: 'BFBFBF', space: 1 } } }));
       } else {
@@ -298,6 +336,12 @@
         shading: { type: D.ShadingType.CLEAR, color: 'auto', fill: 'F3F4F6' },
         border: ['top', 'bottom', 'left', 'right'].reduce((b, k) => (b[k] = { style: D.BorderStyle.SINGLE, size: 4, color: 'E5E7EB', space: 4 }, b), {}),
       }));
+    }
+
+    // Word makes one table of two that touch, so a paragraph goes between them.
+    addTable(table, out) {
+      if (out[out.length - 1] instanceof D.Table) out.push(new D.Paragraph({ children: [], spacing: { after: 0 } }));
+      out.push(table);
     }
 
     table(t) {
@@ -394,8 +438,9 @@
   // conv: { title, dateText, names: { user, assistant }, messages: [{ role, html }], appendix: html or null }
   // opts: { includeTitle, labels, pageSize: 'a4'|'letter', style: null | { font, size, margins, header, footer },
   //         images: Map(src -> { data, type, width, height }) }
-  async function toDocx(conv, opts) {
-    const w = new Writer(opts);
+  async function toDocx(source, opts) {
+    const conv = writable(source);
+    const w = new Writer(writable(opts));
     const doc = w.build(conv);
     const blob = await D.Packer.toBlob(doc);
     return { blob, equations: w.equations, fallbacks: w.fallbacks, pictures: w.pictures };

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0c5e4784f6">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>「画像を JPG/PNG/WebP として保存」はマルウェア？代わりの保存方法</title>
+<meta name="description" content="Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（Save image as Type）が無効になった理由と削除方法。WebP 画像を JPG や PNG で保存する方法を、拡張機能なしの手順から紹介します。">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/guardar-imagen-como-jpg-png-webp.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/salvar-imagem-como-tipo.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/save-image-as-type-ja.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/luu-anh-webp-thanh-jpg-png.html">
+<style>
+/* The table of addresses fits the smallest phones, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } .prose td code { white-space: nowrap; } .prose td code:has(wbr) { white-space: normal; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/save-image-as-type-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/save-image-as-type-ja.html">
+<meta property="og:title" content="「画像を JPG/PNG/WebP として保存」はマルウェア？代わりの保存方法">
+<meta property="og:description" content="Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（Save image as Type）が無効になった理由と削除方法。WebP 画像を JPG や PNG で保存する方法を、拡張機能なしの手順から紹介します。">
+<meta property="og:image" content="https://tabfinch.com/img/og/save-image-as-type-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="画像を右クリックしたときの PicShift のサブメニュー：PNG、JPG、WebP、GIF、PDF、画像をPNGとしてコピー。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/save-image-as-type-ja.png">
+<meta name="twitter:image:alt" content="画像を右クリックしたときの PicShift のサブメニュー：PNG、JPG、WebP、GIF、PDF、画像をPNGとしてコピー。">
+<meta property="og:locale" content="ja_JP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"画像が WebP で保存されるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"サイトが WebP の画像を送っているからです。WebP や AVIF はファイルが小さく表示が速いので、多くのサイトで使われています。Chrome は届いた画像をそのままの形式で保存します。"}},{"@type":"Question","name":"WebP を JPG や PNG に変換すると画質は落ちますか？","acceptedAnswer":{"@type":"Answer","text":"PNG なら落ちません。JPG は画像をもう一度圧縮するので細部が少し失われますが、写真ではほとんど分かりません。ロゴ、スクリーンショット、背景が透過の画像には PNG を選んでください。JPG は透過に対応していません。Windows 10 のペイントも透過を保てず、保存時にその旨の警告が出ます。透過を残すには、画像の URL を書き換える（方法3）か、拡張機能を使います。"}},{"@type":"Question","name":"マルウェアの警告は誤検知ではありませんか？","acceptedAnswer":{"@type":"Answer","text":"この拡張機能については誤検知ではありません。XDA が複数のバージョンを比べたところ、1.7.2 はサーバーから受け取ったリストをもとに、見えないフレームでアフィリエイトリンクを開いていました。削除してください。"}},{"@type":"Question","name":"ページの画像をまとめて JPG で保存できますか？","acceptedAnswer":{"@type":"Answer","text":"PicShift なら、ページの何もないところを右クリックして ［このページの画像をすべて保存…］ を選びます。画像にチェックを付け、JPG を選んで ［選択した画像を保存］ をクリックします。無料では一度に5枚まで、Pro では枚数の制限がありません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"ガイド","item":"https://tabfinch.com/save-image-as-type-ja.html"}]},{"@type":"Article","headline":"「画像を JPG/PNG/WebP として保存」のマルウェア警告と、代わりの保存方法","description":"Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（Save image as Type）が無効になった理由と削除方法。WebP 画像を JPG や PNG で保存する方法を、拡張機能なしの手順から紹介します。","image":["https://tabfinch.com/img/og/save-image-as-type-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-image-as-type-ja.html","inLanguage":"ja"}]}</script>
+</head>
+<body data-product="picshift">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">サポート</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-image-as-type-ja.html" data-share-title="PicShift" data-share-text="PicShift（パソコンに入れる拡張機能）" href="mailto:?subject=PicShift%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-image-as-type-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html" aria-current="true"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">拡張機能</a></li><li><a href="picshift.html">PicShift</a></li><li aria-current="page">ガイド</li></ol>
+
+<h1>「画像を JPG/PNG/WebP として保存」のマルウェア警告と、代わりの保存方法</h1>
+<p class="lead">Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（英語名 Save image as Type）は、マルウェアとして無効にされました。誤検知ではありません。まず<a href="#remove">削除してください</a>（同じ名前の別の拡張機能もあるため、ID での見分け方も書きました）。WebP の画像を JPG や PNG で保存するだけなら、別の拡張機能は必要ありません。画像を右クリックして<strong>［画像をコピー］</strong>を選び、ペイントに貼り付ければ、JPEG や PNG で保存できます。頻繁に保存するなら、拡張機能を入れると手順が短くなります。</p>
+<p class="muted">2026年12月23日更新。執筆：Tabfinch（このページで紹介する拡張機能のひとつ、PicShift の開発元）。ほかの言語：<a href="guardar-imagen-como-jpg-png-webp.html" hreflang="es" lang="es">Español</a> · <a href="salvar-imagem-como-tipo.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="luu-anh-webp-thanh-jpg-png.html" hreflang="vi" lang="vi">Tiếng Việt</a></p>
+<nav class="toc" aria-label="目次">
+<p>目次</p>
+<ul>
+<li><a href="#without-extension">拡張機能なしで WebP を JPG・PNG で保存</a></li>
+<li><a href="#copy">1. コピーしてペイントに貼り付ける</a></li>
+<li><a href="#open">2. 保存した .webp を開く</a></li>
+<li><a href="#address">3. 画像の URL を書き換える</a></li>
+<li><a href="#devtools">4. DevTools を使う（効かない場合あり）</a></li>
+<li><a href="#does-not-work">うまくいかない方法</a></li>
+<li><a href="#picshift">右クリックで保存：PicShift</a></li>
+<li><a href="#malware">拡張機能に何が起きたか</a></li>
+<li><a href="#questions">よくある質問</a></li>
+</ul>
+</nav>
+
+<h2 id="without-extension">拡張機能なしで WebP 画像を JPG や PNG で保存する方法</h2>
+<p>以下の方法は、2026年12月23日に Windows 10 のペイントと Chromium 159（Chrome のベースになっているブラウザ）で試しました。Mac の手順は試していません。</p>
+
+<h3 id="copy">1. 画像をコピーして、ペイントかプレビューに貼り付ける</h3>
+<ol>
+<li>画像を右クリックし、<strong>［画像をコピー］</strong>を選びます。</li>
+<li>Windows ではペイントを開いて Ctrl+V を押し、続けて Ctrl+Shift+X を押して余った白いキャンバスを切り取ります。Mac ではプレビューを開き、<strong>［ファイル］→［クリップボードから新規作成］</strong>を選びます。</li>
+<li>ペイントでは<strong>［ファイル］→［名前を付けて保存］</strong>で PNG か JPEG を選びます。プレビューでは<strong>［ファイル］→［書き出す］</strong>です。</li>
+</ol>
+<p>コピーされるのは、ページ上の見た目の大きさではなく、読み込まれた画像ファイル本来の大きさの画像です。900&nbsp;×&nbsp;1200 の写真をかなり縮小して表示したページで試したところ、元のサイズのままコピーされました。ページがサムネイルしか読み込んでいなければ、コピーされるのもサムネイルです。切り取りをせずに保存すると、写真のまわりの白いキャンバスまで画像に入りました。アニメーション画像は1コマだけの静止画になります。</p>
+
+<h3 id="open">2. すでに保存した .webp ファイルを開く</h3>
+<p>ファイルを右クリックし、<strong>［プログラムから開く］→［ペイント］</strong>を選んでから、<strong>［ファイル］→［名前を付けて保存］</strong>に進みます。ペイントが一覧にないときは、先にペイントを起動して<strong>［ファイル］→［開く］</strong>から選びます。保存する前にファイルの種類を確認してください。試した環境では WebP も AVIF も開けましたが、保存画面で最初に選ばれていたのは HEIC でした。一覧から PNG か JPEG を選び直します。</p>
+<p>Windows でファイルを開けないときは、Microsoft が無料で配布している Windows 用の追加機能を Microsoft Store から入れます。WebP には <a href="https://apps.microsoft.com/detail/9pg2dk419drg">WebP Image Extension</a>、AVIF には <a href="https://apps.microsoft.com/detail/9mvzqvxjbq9v">AV1 ビデオ拡張機能</a>です（試したパソコンにはどちらも入っていました）。Mac ではプレビューで開いて書き出します。</p>
+
+<h3 id="address">3. 画像の URL を書き換える</h3>
+<p>画像の URL で形式を指定しているサイトは多くあります。画像を右クリックして<strong>［新しいタブで画像を開く］</strong>を選び、アドレスバーに次の文字列がないか探してください。書き換えて Enter を押し、<strong>［名前を付けて画像を保存…］</strong>で保存します。</p>
+<table>
+<thead><tr><th scope="col">URL の文字列</th><th scope="col">書き換え方</th><th scope="col">結果</th></tr></thead>
+<tbody>
+<tr><td><code>f_auto</code>（Cloudinary）</td><td><code>f_jpg</code> か <code>f_png</code> にする</td><td>JPG か PNG</td></tr>
+<tr><td><code>auto=format</code>（Unsplash など imgix を使うサイト）</td><td>削除する</td><td>元の形式（多くは JPG）</td></tr>
+<tr><td><code>cdn.shopify<wbr>.com</code></td><td>末尾に <code>&amp;format=<wbr>pjpg</code> を付ける（<code>?</code> がない URL なら <code>?format=<wbr>pjpg</code>）</td><td>JPG</td></tr>
+<tr><td>末尾の <code>-rw</code>（<code>googleuser<wbr>content.com</code>）</td><td><code>-rj</code> か <code>-rp</code> にする</td><td>JPG か PNG</td></tr>
+</tbody>
+</table>
+<p>Cloudinary、Unsplash、Shopify、Google の画像を1枚ずつ使って確認しました。画像が開かなくなったら、そのサイトでは URL を変更できません。方法1を使ってください。URL が <code>.jpg</code> で終わっていても、実際には WebP や AVIF が送られてくることがあります。</p>
+
+<h3 id="devtools">4. デベロッパーツールを使う（効かない場合もあります）</h3>
+<p>Chrome のデベロッパーツール（DevTools）では、ブラウザが WebP や AVIF に対応していないように見せることができます。</p>
+<ol>
+<li>画像のあるページで F12（Mac は Cmd+Option+I）を押し、続けて Ctrl+Shift+P（Mac は Cmd+Shift+P）を押します。</li>
+<li><code>webp</code> と入力して <strong>Disable WebP format</strong> を選びます。同じように <code>avif</code> と入力して <strong>Disable AVIF format</strong> を選びます。DevTools が日本語表示なら「WebP 形式を無効にする」「AVIF 形式を無効にする」です。</li>
+<li>DevTools を開いたままページを再読み込みし、画像を右クリックして保存します。</li>
+</ol>
+<p>うまくいくのは、ページに JPG や PNG の画像も用意されている場合です。サーバーがアクセスのたびに形式を決めるサイトでは、画面には JPG が表示されても、<strong>［名前を付けて画像を保存…］</strong>を選んだ時点でもう一度ファイルを取りに行くため、保存されるのは WebP です。そのときは方法1で画像をコピーしてください。DevTools を閉じて再読み込みすれば元に戻ります。</p>
+
+<h3 id="does-not-work">うまくいかない方法</h3>
+<ul>
+<li><strong>拡張子を .webp から .jpg に変える。</strong>中身は WebP のままです。そのまま開けるソフトもありますが、JPG しか受け付けないフォームでは弾かれることがあります。</li>
+<li><strong>保存画面で JPG を探す。</strong><strong>［名前を付けて画像を保存…］</strong>は、サイトから届いた形式のまま保存します。ファイルの種類には WEBP と「すべてのファイル」しかありません。</li>
+</ul>
+<p>オンラインの変換サイトも使えますが、画像はその会社のサーバーに送られます。個人的な写真には使わないでください。</p>
+
+<h2 id="picshift">右クリックで JPG や PNG として保存する拡張機能</h2>
+<p>PicShift は、私たちが作っている Chrome・Edge・Firefox 用の拡張機能です。右クリックメニューに保存形式を追加します。</p>
+<ol>
+<li>画像を右クリックします。</li>
+<li><strong>PicShift</strong> を開き、<strong>PNG</strong>、<strong>JPG</strong>、<strong>WebP</strong>、<strong>GIF</strong>、<strong>PDF</strong> のどれかを選びます。</li>
+<li>ファイルはダウンロードフォルダに保存されます。</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/save-image-as-type-ja/menu-phone-half.webp 365w, files/save-image-as-type-ja/menu-phone.webp 730w" sizes="92vw" width="365" height="321"><img class="ui ui-wide" src="files/save-image-as-type-ja/menu-half.webp" srcset="files/save-image-as-type-ja/menu-half.webp 930w, files/save-image-as-type-ja/menu.webp 1860w" sizes="(min-width: 1160px) 690px, 94vw" width="930" height="509" alt="花瓶の写真を右クリックしたメニュー。PicShift のサブメニューに PNG、JPG、WebP、GIF、PDF、「画像をPNGとしてコピー」、「このページの画像をすべて保存…」が並ぶ。" loading="lazy"></picture></figure>
+<p>WebP と AVIF の画像に対応し、ページで手に入る中でいちばん大きい画像を保存します。変換はパソコンの中で行い、画像をサーバーに送ることはありません。</p>
+<p>1枚ずつの保存は無料で、枚数制限もアカウント登録もありません。Pro は US$6.99 の買い切りで、5枚を超える一括保存、1つの ZIP ファイルへのまとめ、画像サイズの変更ができます。画像を圧縮する機能はなく、パソコンでのみ動作します。</p>
+<p><strong>必要な権限</strong>　インストール時に Chrome は「すべてのウェブサイト上にある自分の全データの読み取りと変更」と「ダウンロードの管理」を表示します。前者が必要なのは、画像がどのドメインに置かれているか分からないからです。後者はファイルの保存に使います。PicShift が画像を読み込むのは、PicShift のメニュー項目を選んだときと、パネルを開いたときだけです。そのほかの通信は、Pro の購入状況を確認するための決済サービスへの接続だけです。広告、利用状況の収集、アフィリエイトリンクはなく、コードは圧縮も難読化もしていないので、中身を誰でも確かめられます。</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift を Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift を Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift を Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift を Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift を Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>PicShift を Firefox に追加</span></a><p class="touch-note">拡張機能は、パソコンの Chrome、Edge、Brave、Firefox にインストールします。</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-image-as-type-ja.html" data-share-title="PicShift" data-share-text="PicShift（パソコンに入れる拡張機能）" href="mailto:?subject=PicShift%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-image-as-type-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div><span class="muted">1枚ずつの保存は無料、枚数制限なし</span></div>
+
+<h2 id="malware">「画像を JPG/PNG/WebP として保存」（Save image as Type）に何が起きたか</h2>
+<p>長いあいだ、ごく普通の拡張機能でした。2025年11月に Chrome ウェブストアでの所有者が変わり、その後の更新で、ショップのアフィリエイトリンクをこっそり開くコードが加わりました。利用者の買い物から紹介料を得るためのものです。海外メディア <a href="https://www.xda-developers.com/google-featuring-chrome-extension-months-malicious/" hreflang="en">XDA</a> がバージョン 1.7.2 を解析して見つけました。Google は2026年3月にこの拡張機能を無効にし、ストアから削除しています。当時の利用者は<a href="https://9to5google.com/2026/03/16/image-saving-chrome-extension-removed-as-malware/" hreflang="en">少なくとも100万人</a>でした。</p>
+<p>XDA と 9to5Google のどちらの記事にも、パスワードが盗まれたという記述はありません。ほかのデータが集められていたかどうかは、記事によって食い違います。9to5Google は集められていたと書き、XDA の解析が挙げているのは隠れて開かれるリンクだけです。私たちはこの拡張機能を解析していません。<a href="save-image-as-type-removed.html" hreflang="en">日付と出典を含む詳しい経緯は英語のページにあります</a>。</p>
+
+<h3 id="remove">インストールしていた人がすること</h3>
+<ol>
+<li>アドレスバーに <code>chrome://extensions</code> と入力して Enter を押します。Edge では <code>edge://extensions</code> です。</li>
+<li>「画像を JPG/PNG/WebP として保存」または「Save image as Type」を探します。Chrome では無効になっていて、「この拡張機能にはマルウェアが含まれています」または「不正なソフトウェアが含まれています」と表示されます。</li>
+<li>警告が出ていないときは<strong>［詳細］</strong>を開き、アドレスバーの URL の末尾を確認します。Chrome ウェブストアから削除された拡張機能の ID は <code>gabfmnliflodkdaf<wbr>enbcpjdlppllnemd</code> です。同じ名前の別の拡張機能もあります。Edge のストアから入れた版も削除してください。Microsoft が2025年2月にマルウェアとしてストアから削除しています。</li>
+<li><strong>［削除］</strong>をクリックして確定します。Chrome のほかのプロフィールも確認してください。</li>
+</ol>
+<p>XDA によると、ほとんどの人はこれで十分です。Chrome で再び有効にすることはできません。</p>
+
+<h3 id="alternatives">代わりになる拡張機能</h3>
+<ul>
+<li><a href="https://chromewebstore.google.com/detail/nkokmeaibnajheohncaamjggkanfbphi">Save Image As PNG</a>：Chrome 用。保存できるのは PNG だけです。9to5Google が代わりに挙げている拡張機能で、最終更新は2024年6月です。</li>
+<li>Save image as Type v2：<a href="https://chromewebstore.google.com/detail/pmmiflmbmncomecklllfjplelelcdflf">Chrome</a> 用と <a href="https://addons.mozilla.org/firefox/addon/save-image-as-type-v2/">Firefox</a> 用。元のプロジェクトをコピーし、別の開発者が独自に開発を続けているもので、<a href="https://github.com/S4adam/Save-Image-as-Type-2024" hreflang="en">コードは GitHub</a> にあります。PNG、JPG、WebP、GIF、BMP で保存できます。</li>
+<li><a href="#picshift">PicShift</a>：私たちの拡張機能。Chrome、Edge、Firefox 用です。</li>
+</ul>
+<p>上の2つの拡張機能のコードは確認していません。名前だけで選ばないようにしてください。2026年12月23日の時点で、Chrome ウェブストアには別の公開元による「画像を JPG/PNG/WebP として保存」がありました。公開元はどこか、どうやって収益を得ているか、更新のときに新しい権限を求めてこないかを確かめましょう。Firefox にも同じ名前のアドオンがありますが、開発者は別の人です。XDA と 9to5Google の記事には出てこず、私たちも中身は確認していません。</p>
+
+<section>
+<h2 id="questions">よくある質問</h2>
+<div class="faq" data-faq>
+<details>
+<summary>画像が WebP で保存されるのはなぜですか？</summary>
+<div class="answer"><p>サイトが WebP の画像を送っているからです。WebP や AVIF はファイルが小さく表示が速いので、多くのサイトで使われています。Chrome は届いた画像をそのままの形式で保存します。</p></div>
+</details>
+<details>
+<summary>WebP を JPG や PNG に変換すると画質は落ちますか？</summary>
+<div class="answer"><p>PNG なら落ちません。JPG は画像をもう一度圧縮するので細部が少し失われますが、写真ではほとんど分かりません。ロゴ、スクリーンショット、背景が透過の画像には PNG を選んでください。JPG は透過に対応していません。Windows 10 のペイントも透過を保てず、保存時にその旨の警告が出ます。透過を残すには、画像の URL を書き換える（方法3）か、拡張機能を使います。</p></div>
+</details>
+<details>
+<summary>マルウェアの警告は誤検知ではありませんか？</summary>
+<div class="answer"><p>この拡張機能については誤検知ではありません。XDA が複数のバージョンを比べたところ、1.7.2 はサーバーから受け取ったリストをもとに、見えないフレームでアフィリエイトリンクを開いていました。削除してください。</p></div>
+</details>
+<details>
+<summary>ページの画像をまとめて JPG で保存できますか？</summary>
+<div class="answer"><p>PicShift なら、ページの何もないところを右クリックして<strong>［このページの画像をすべて保存…］</strong>を選びます。画像にチェックを付け、JPG を選んで<strong>［選択した画像を保存］</strong>をクリックします。無料では一度に5枚まで、Pro では枚数の制限がありません。</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">関連ガイド（英語）：<a href="save-image-as-type-removed.html" hreflang="en" lang="en">“Save image as Type” malware: what happened, what to do now</a> · <a href="webp-to-png-chrome.html" hreflang="en" lang="en">How to save WebP and AVIF images as PNG or JPG in Chrome</a></p>
+<p class="meta">PicShift は独立したソフトウェアです。「Save image as Type」「Save image as Type v2」「Save Image As PNG」はほかの開発者の拡張機能で、説明のために名前を挙げています。間違いや古くなった情報があれば、<a href="mailto:support@tabfinch.com">お知らせください</a>。修正します。</p>
+
+</article>
+<aside class="guide-card" data-product="picshift" aria-label="PicShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/picshift.png" alt="" width="32" height="32">PicShift</p>
+    <p>画像を右クリックして、PNG・JPG・WebP で保存。変換はパソコンの中で行います。</p>
+    <p class="touch-note">拡張機能は、パソコンの Chrome、Edge、Brave、Firefox にインストールします。</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-image-as-type-ja.html" data-share-title="PicShift" data-share-text="PicShift（パソコンに入れる拡張機能）" href="mailto:?subject=PicShift%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-image-as-type-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div>
+    <p>無料：1枚ずつの保存は枚数制限なし。 <a class="arrow-link" href="picshift.html" hreflang="en">PicShift について（英語）</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

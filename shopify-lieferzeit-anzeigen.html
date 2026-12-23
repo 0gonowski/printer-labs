@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0c5e4784f6">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Shopify: Lieferzeit auf der Produktseite anzeigen (4 Wege)</title>
+<meta name="description" content="Lieferzeit in Shopify anzeigen und anpassen: als Textblock, als Metafeld je Produkt, als berechnetes Lieferdatum mit kostenlosem Code oder mit einer App.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/shopify-estimated-delivery-date.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/shopify-lieferzeit-anzeigen.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/shopify-delai-de-livraison.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/shopify-tiempo-de-entrega.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/shopify-estimated-delivery-date.html">
+<link rel="canonical" href="https://tabfinch.com/shopify-lieferzeit-anzeigen.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/shopify-lieferzeit-anzeigen.html">
+<meta property="og:title" content="Shopify: Lieferzeit auf der Produktseite anzeigen (4 Wege)">
+<meta property="og:description" content="Lieferzeit in Shopify anzeigen und anpassen: als Textblock, als Metafeld je Produkt, als berechnetes Lieferdatum mit kostenlosem Code oder mit einer App.">
+<meta property="og:image" content="https://tabfinch.com/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
+<meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta property="og:locale" content="de_DE">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie kann ich die Lieferzeit in Shopify einstellen oder anpassen?","acceptedAnswer":{"@type":"Answer","text":"Für den Checkout unter Einstellungen, Versand und Zustellung: Dort schaltest du die automatischen Lieferdaten ein. Wenn du aus Deutschland versendest, kannst du stattdessen die Bearbeitungszeit und bei den Versandtarifen die Transportzeit selbst festlegen. Die Produktseite übernimmt diese Werte nicht. Dort änderst du den Textblock, das Metafeld, die Einstellungen oben im Code oder die Einstellungen deiner App."}},{"@type":"Question","name":"Zeigt Shopify die Lieferzeit automatisch auf der Produktseite an?","acceptedAnswer":{"@type":"Answer","text":"In Shops aus Deutschland, Österreich und der Schweiz nicht. Shopifys eigene Schätzung erscheint auf Produktseiten nur mit Shop Promise, einem Programm für Shops in den USA."}},{"@type":"Question","name":"Kann jede Variante eine eigene Lieferzeit haben?","acceptedAnswer":{"@type":"Answer","text":"Ja, mit einem Metafeld für Varianten statt für Produkte. Im Code von Weg 2 ersetzt du product.metafields.custom.lieferzeit.value dann durch variante.metafields.custom.lieferzeit.value. Prüfe in deinem Theme, ob sich der Text beim Wechsel der Variante mitändert. In Finch gibst du ganzen Produkten oder einzelnen SKUs mit einer Regel zusätzliche Bearbeitungstage."}},{"@type":"Question","name":"Was mache ich mit ausverkauften Produkten?","acceptedAnswer":{"@type":"Answer","text":"Zeig keine Lieferzeit an, solange du sie nicht einhalten kannst. Unser Code mit Datum und Finch blenden sie bei Varianten aus, die man nicht kaufen kann, auch wenn der Kunde die Variante wechselt. Der Code aus Weg 2 prüft das nur beim Laden der Seite. Ein einfacher Textblock kann das nicht."}},{"@type":"Question","name":"Wie zeige ich für Österreich und die Schweiz eine andere Lieferzeit?","acceptedAnswer":{"@type":"Answer","text":"Dafür brauchst du eine App, die das Land deiner Kunden kennt. In Finch legst du eine Lieferzone für AT und eine für CH an, jede mit eigener Lieferzeit. Beide sind im kostenlosen Tarif möglich. Das Land ergibt sich aus dem Shopify-Markt, in dem der Kunde einkauft."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify-Apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Anleitung","item":"https://tabfinch.com/shopify-lieferzeit-anzeigen.html"}]},{"@type":"Article","headline":"Shopify: Lieferzeit auf der Produktseite anzeigen","description":"Lieferzeit in Shopify anzeigen und anpassen: als Textblock, als Metafeld je Produkt, als berechnetes Lieferdatum mit kostenlosem Code oder mit einer App.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/shopify-lieferzeit-anzeigen.html","inLanguage":"de"}]}</script>
+</head>
+<body data-section="shopify">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="shopify.html">Shopify-Apps</a></li><li aria-current="page">Anleitung</li></ol>
+
+<h1>Shopify: Lieferzeit auf der Produktseite anzeigen</h1>
+<p class="lead">In einem Shop in Deutschland, Österreich oder der Schweiz zeigt Shopify ohne App Lieferdaten erst im Checkout, und auch dort nur, wenn du sie einschaltest. Auf die Produktseite bringst du die Lieferzeit selbst. Haben alle Produkte dieselbe Lieferzeit, reicht ein Textblock. Unterscheidet sie sich je Produkt, nimmst du ein Metafeld. Für ein echtes Datum wie „Mo., 28. – Do., 31. Dez.“ brauchst du etwas Code oder eine App.</p>
+<p class="muted">Aktualisiert am 23. Dezember 2026. Von Tabfinch, dem Entwickler von Finch Estimated Delivery Date (Weg 4). <a href="shopify-estimated-delivery-date.html" hreflang="en" lang="en">In English</a> · <a href="shopify-delai-de-livraison.html" hreflang="fr" lang="fr">En français</a> · <a href="shopify-tiempo-de-entrega.html" hreflang="es" lang="es">En español</a></p>
+
+<h2>Welcher Weg passt zu deinem Shop?</h2>
+<table>
+<thead><tr><th>Weg</th><th>Anzeige</th><th>Passt, wenn</th><th>Kosten</th></tr></thead>
+<tbody>
+<tr><td><a href="#text">1. Textblock</a></td><td>„Lieferzeit: 2–4 Tage“</td><td>alle Produkte gleich schnell ankommen</td><td>Kostenlos</td></tr>
+<tr><td><a href="#metafeld">2. Metafeld</a></td><td>„Lieferzeit: 2–3 Wochen“, je Produkt</td><td>manche Produkte länger brauchen</td><td>Kostenlos</td></tr>
+<tr><td><a href="#lieferdatum-code">3. Code</a></td><td>Datum und Countdown</td><td>eine Lieferzeit für alle Länder reicht</td><td>Kostenlos</td></tr>
+<tr><td><a href="#app">4. App</a></td><td>Datum und Countdown</td><td>du Zonen, Produktregeln oder mehrere Sprachen brauchst</td><td>Finch: kostenlos oder Pro für 6,99&nbsp;$ im Monat</td></tr>
+</tbody>
+</table>
+
+<h2 id="text">1. Feste Lieferzeit als Textblock</h2>
+<ol>
+<li>Öffne im Shopify-Adminbereich <strong>Onlineshop</strong> und klicke bei deinem Theme auf <strong>Anpassen</strong>. Im englischen Adminbereich heißt der Button inzwischen „Edit theme“, bei dir kann er also auch anders heißen.</li>
+<li>Wähle oben im Vorlagenmenü die Standardvorlage für Produkte.</li>
+<li>Klicke im Abschnitt <strong>Produktinformationen</strong> auf <strong>Block hinzufügen</strong> und wähle <strong>Text</strong>.</li>
+<li>Schreib deine Lieferzeit hinein, zum Beispiel „Lieferzeit: 2–4 Tage“, und zieh den Block unter die Kaufen-Buttons. In Dawn heißen sie <strong>Buy Buttons</strong>, in Horizon <strong>Kaufen-Schaltflächen</strong>. In Horizon fügst du den Block innerhalb von <strong>Details</strong> hinzu.</li>
+<li>Klicke auf <strong>Speichern</strong>.</li>
+</ol>
+<p>Der Text steht jetzt auf jeder Produktseite mit dieser Vorlage, auch bei ausverkauften Produkten. Für eine Gruppe mit eigener Lieferzeit kannst du eine zweite Produktvorlage anlegen. Ab drei oder vier Gruppen ist ein Metafeld übersichtlicher.</p>
+
+<h2 id="metafeld">2. Lieferzeit je Produkt mit einem Metafeld</h2>
+<p>Ein Metafeld ist ein eigenes Feld, das du bei jedem Produkt ausfüllst. Die Produktseite liest es aus.</p>
+<ol>
+<li>Öffne <strong>Einstellungen</strong>, <strong>Metafelder und Metaobjekte</strong>, dann <strong>Produkte</strong>, und klicke auf <strong>Definition hinzufügen</strong>.</li>
+<li>Nenne das Feld <strong>Lieferzeit</strong> und wähle als Typ einen einzeiligen Text. Unter dem Namen steht der Schlüssel. Er sollte <code>custom.lieferzeit</code> lauten. Speichere.</li>
+<li>Öffne ein Produkt, such weiter unten die Metafelder und trag die Lieferzeit ein, zum Beispiel <code>2–3 Wochen</code>.</li>
+<li>Füge im Theme-Editor wie bei Weg 1 einen Block hinzu, diesmal <strong>Benutzerdefiniertes Liquid</strong>. Im Theme Horizon heißt er auch auf Deutsch <strong>Custom Liquid</strong>. Füge diesen Code ein:</li>
+</ol>
+<pre tabindex="0" aria-label="Liquid-Code für das Metafeld Lieferzeit">{% assign variante = product.selected_or_first_available_variant %}
+{% assign lieferzeit = product.metafields.custom.lieferzeit.value | default: '2–4 Tage' %}
+{% if variante.available and variante.requires_shipping %}
+  &lt;p&gt;Lieferzeit: {{ lieferzeit }}&lt;/p&gt;
+{% endif %}</pre>
+<p>Produkte ohne eigenen Eintrag bekommen den Wert hinter <code>default</code>, hier „2–4 Tage“. Ausverkaufte Produkte, Downloads und Gutscheine bekommen keine Lieferzeit.</p>
+
+<h2 id="lieferdatum-code">3. Lieferdatum berechnen mit kostenlosem Code</h2>
+<p>„2–4 Tage“ beantwortet nicht, ob das Paket vor dem Wochenende da ist. Dafür muss etwas rechnen:</p>
+<ol>
+<li><strong>Bestellschluss.</strong> Eine Bestellung davor zählt noch für heute, eine spätere erst ab dem nächsten Versandtag.</li>
+<li><strong>Bearbeitungszeit.</strong> Die Versandtage, die du zum Packen brauchst.</li>
+<li><strong>Versanddauer.</strong> Die Tage, die das Paket unterwegs ist. Es zählen nur Zustelltage.</li>
+<li><strong>Feiertage und geschlossene Tage.</strong> Feiertage zählen nicht mit. Geschlossene Tage halten nur den Versand an, nicht die Zustellung.</li>
+</ol>
+<p>Ein Beispiel mit Bestellschluss um 14:00 Uhr, bis zu einem Tag Bearbeitung und 2–4 Tagen Versanddauer. Versendet und zugestellt wird montags bis freitags, außer an bundesweiten Feiertagen:</p>
+<table>
+<thead><tr><th>Bestellung</th><th>Versand</th><th>Lieferung</th></tr></thead>
+<tbody>
+<tr><td>Mittwoch, 23. Dezember 2026, 10:00 Uhr</td><td>23. oder 24. Dezember</td><td>Mo., 28. – Do., 31. Dez.</td></tr>
+<tr><td>Mittwoch, 23. Dezember 2026, 15:00 Uhr</td><td>24. oder 28. Dezember</td><td>Di., 29. Dez. – Mo., 4. Jan.</td></tr>
+</tbody>
+</table>
+<p>Fünf Stunden später bestellt, und das späteste Datum rückt vom 31. Dezember auf den 4. Januar. Deshalb hilft neben dem Datum ein Countdown bis zum Bestellschluss.</p>
+<p>Den Code dafür kannst du dir hier erstellen: <a href="shopify-lieferdatum-code.html">kostenloser Code für das Lieferdatum in Shopify</a>. Du trägst deine Zeiten ein, kopierst das Ergebnis und fügst es wie bei Weg 2 in einen eigenen Liquid-Block ein. Der Code zeigt das Datum in einer Sprache und rechnet für alle Länder mit derselben Lieferzeit.</p>
+
+<h2 id="app">4. Lieferdatum mit einer App</h2>
+<p>Eine App lohnt sich, wenn du mehrere Länder oder Sprachen bedienst oder dich nicht um Code kümmern willst. Prüfe vor der Installation:</p>
+<ul>
+<li>Begrenzt der kostenlose Tarif Aufrufe, Produkte oder Bestellungen?</li>
+<li>Kennt die App Bestellschluss, Feiertage und eigene geschlossene Tage?</li>
+<li>Zeigt sie das Datum in den Sprachen deiner Kunden, und kannst du den Text selbst ändern?</li>
+<li>Was passiert bei ausverkauften Varianten und Vorbestellungen?</li>
+<li>Auf welche Daten deines Shops greift sie zu?</li>
+</ul>
+<p>Unsere App heißt Finch Estimated Delivery Date. So richtest du sie ein:</p>
+<ol>
+<li>Installiere Finch aus dem Shopify App Store. Voreingestellt sind Bestellschluss um 14:00 Uhr, Versand von Montag bis Freitag und 2–4 Tage Versanddauer.</li>
+<li>Klicke auf <strong>Zur Produktseite hinzufügen</strong>. Der Theme-Editor öffnet sich mit dem Block „Lieferdatum“. Zieh ihn unter die Kaufen-Buttons und klicke auf <strong>Speichern</strong>.</li>
+<li>Stell in der App Bestellschluss, Bearbeitungszeit, Versandtage, Versanddauer (dort „Lieferzeit“), Zustelltage, Feiertage und geschlossene Tage ein und klicke auf <strong>Speichern</strong>.</li>
+</ol>
+<figure><img class="ui ui-wide" src="files/shopify-lieferzeit-anzeigen/finch.webp" width="856" height="618" loading="lazy" alt="Die Kaufen-Buttons eines Shops, darunter „Bestellen Sie innerhalb von 2 Std. 15 Min.“, „Voraussichtliche Lieferung: Do., 17. – Di., 22. Dez.“ und eine Zeitleiste mit Bestellt, Versandt und Zugestellt"><figcaption>So sieht der Block von Finch im Stil „Zeitleiste“ aus. Den Text kannst du im Theme-Editor ändern.</figcaption></figure>
+<p>Der Adminbereich der App ist auf Deutsch, und im Shop zeigt der Block Texte und Daten in 12 Sprachen, darunter Deutsch, Englisch, Französisch, Italienisch und Polnisch. Bei den Feiertagen kennt Finch 11 Länder, darunter Deutschland, aber nicht Österreich und die Schweiz. Feiertage einzelner Bundesländer fehlen ebenfalls. Solche Tage kannst du als geschlossene Tage eintragen, sie halten dann aber nur den Versand an.</p>
+<p>Der kostenlose Tarif hat kein Limit für Aufrufe oder Bestellungen und enthält insgesamt bis zu drei Lieferzonen oder Produktregeln sowie das Datum im Warenkorb. Pro kostet 6,99&nbsp;$ im Monat oder 59&nbsp;$ im Jahr, abgerechnet über Shopify, mit 14 Tagen kostenloser Testphase. Es bringt beliebig viele Zonen und Regeln, Zonen nach Postleitzahl, Extratage bei Vorbestellungen und das Datum auf Produktkarten, im Checkout und in der Bestellung.</p>
+<div class="cta"><a class="btn btn-primary" href="https://apps.shopify.com/finch-estimated-delivery-date?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=shopify-lieferzeit-anzeigen&amp;locale=de">Finch im Shopify App Store<span class="btn-sweep" aria-hidden="true">Finch im Shopify App Store</span></a><span class="muted">Kostenloser Tarif ohne Aufruflimit</span></div>
+
+<h2 id="checkout">Was Shopify selbst anzeigt</h2>
+<p>Shopify kann Lieferdaten berechnen, zeigt sie im Onlineshop aber fast nur im Checkout und in der Bestellbestätigung:</p>
+<ul>
+<li><strong>Automatische Lieferdaten</strong> stehen im Checkout und in der Bestellbestätigung, sobald du sie einschaltest. Es gibt sie ab dem Tarif Basic, auch in Deutschland, Österreich und der Schweiz, wenn du innerhalb Europas versendest. Für ausverkaufte Artikel, Vorbestellungen über eine App, Abos und digitale Produkte gibt es keine.</li>
+<li><strong>Manuelle Lieferdaten</strong> rechnen deine Bearbeitungszeit und die Transportzeit aus den Versandtarifen zusammen und stehen ebenfalls im Checkout. Im deutschsprachigen Raum gibt es sie nur bei Versand aus Deutschland, nicht aus Österreich oder der Schweiz. Der Bestellschluss ist dabei fest auf 12 Uhr gesetzt.</li>
+<li><strong>Auf Produktseiten im Onlineshop</strong> erscheint eine Schätzung nur mit Shop Promise, und das bietet Shopify nur Shops in den USA an.</li>
+</ul>
+<p>Automatische und manuelle Lieferdaten stellst du unter <strong>Einstellungen</strong>, <strong>Versand und Zustellung</strong> ein. Die Regeln stehen in Shopifys Hilfe zu <a href="https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/automated-delivery-dates" hreflang="en">automatischen</a> und <a href="https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/manual-delivery-dates" hreflang="en">manuellen Lieferdaten</a> und zu <a href="https://help.shopify.com/en/manual/fulfillment/setup/shop-promise" hreflang="en">Shop Promise</a> (auf Englisch, gelesen am 23. Dezember 2026).</p>
+
+<h2 id="pflicht">Musst du die Lieferzeit angeben?</h2>
+<p>Wer in Deutschland online an Verbraucher verkauft, muss ihnen vor der Bestellung unter anderem den Termin nennen, „bis zu dem sich der Unternehmer verpflichtet, die Waren zu liefern“. Das steht in <a href="https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html">Artikel 246a §&nbsp;1 Absatz&nbsp;1 Nummer&nbsp;10 EGBGB</a>, der Zeitpunkt „vor Abgabe von dessen Vertragserklärung“ in <a href="https://www.gesetze-im-internet.de/bgbeg/art_246a__4.html">§&nbsp;4</a>. Für Österreich erklärt die <a href="https://www.wko.at/noe/e-commerce/e-commerce-recht-faq2-lieferzeit">Wirtschaftskammer</a> die entsprechende Pflicht.</p>
+<p>Auch die Formulierung zählt. Das Oberlandesgericht Bremen hielt 2012 die Angabe „Voraussichtliche Versanddauer: 1-3 Werktage“ für unwirksam, weil Kunden daran nicht verlässlich erkennen, wann die Frist endet. Gegen „Lieferfrist ca. 3 Tage“ hatte es keine Bedenken (<a href="https://www.oberlandesgericht.bremen.de/sixcms/media.php/13/2-U-12-049%20anonym.pdf">Urteil vom 5. Oktober 2012, 2 U 49/12</a>, PDF). In unserem Code kannst du zwischen „Lieferung“ und „Voraussichtliche Lieferung“ wählen. Über eine Anzeige wie „Lieferung: Mo., 28. – Do., 31. Dez.“ hat das Gericht nicht entschieden. In Finch ist „Voraussichtliche Lieferung“ voreingestellt. Auf der Produktseite kannst du das für die Hauptsprache deines Shops im Theme-Editor ändern, im Block „Lieferdatum“ unter <strong>Eigene Formulierung</strong>. Im Warenkorb und in der Bestellung bleibt der Text, wie er ist.</p>
+<p>Das ist keine Rechtsberatung. Welche Angabe für deinen Shop passt, klärst du am besten mit deiner IHK oder einem Anwalt.</p>
+
+<section>
+<h2>Fragen</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Wie kann ich die Lieferzeit in Shopify einstellen oder anpassen?</summary>
+<div class="answer"><p>Für den Checkout unter Einstellungen, Versand und Zustellung: Dort schaltest du die automatischen Lieferdaten ein. Wenn du aus Deutschland versendest, kannst du stattdessen die Bearbeitungszeit und bei den Versandtarifen die Transportzeit selbst festlegen. Die Produktseite übernimmt diese Werte nicht. Dort änderst du den Textblock, das Metafeld, die Einstellungen oben im Code oder die Einstellungen deiner App.</p></div>
+</details>
+<details>
+<summary>Zeigt Shopify die Lieferzeit automatisch auf der Produktseite an?</summary>
+<div class="answer"><p>In Shops aus Deutschland, Österreich und der Schweiz nicht. Shopifys eigene Schätzung erscheint auf Produktseiten nur mit Shop Promise, einem Programm für Shops in den USA.</p></div>
+</details>
+<details>
+<summary>Kann jede Variante eine eigene Lieferzeit haben?</summary>
+<div class="answer"><p>Ja, mit einem Metafeld für Varianten statt für Produkte. Im Code von Weg 2 ersetzt du <code>product.metafields.custom.lieferzeit.value</code> dann durch <code>variante.metafields.custom.lieferzeit.value</code>. Prüfe in deinem Theme, ob sich der Text beim Wechsel der Variante mitändert. In Finch gibst du ganzen Produkten oder einzelnen SKUs mit einer Regel zusätzliche Bearbeitungstage.</p></div>
+</details>
+<details>
+<summary>Was mache ich mit ausverkauften Produkten?</summary>
+<div class="answer"><p>Zeig keine Lieferzeit an, solange du sie nicht einhalten kannst. Unser Code mit Datum und Finch blenden sie bei Varianten aus, die man nicht kaufen kann, auch wenn der Kunde die Variante wechselt. Der Code aus Weg 2 prüft das nur beim Laden der Seite. Ein einfacher Textblock kann das nicht.</p></div>
+</details>
+<details>
+<summary>Wie zeige ich für Österreich und die Schweiz eine andere Lieferzeit?</summary>
+<div class="answer"><p>Dafür brauchst du eine App, die das Land deiner Kunden kennt. In Finch legst du eine Lieferzone für AT und eine für CH an, jede mit eigener Lieferzeit. Beide sind im kostenlosen Tarif möglich. Das Land ergibt sich aus dem Shopify-Markt, in dem der Kunde einkauft.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Die Namen der Menüs und Blöcke stammen aus Shopifys deutschen Hilfeseiten und den deutschen Texten der Themes Dawn und Horizon, Stand 23. Dezember 2026. Den Code aus Weg 3 und Finch testen wir im Browser. Die Klickwege im Adminbereich und den kurzen Code aus Weg 2 haben wir für diese Anleitung nicht in einem deutschen Shop ausprobiert. Shopify ist eine Marke von Shopify Inc. Tabfinch ist unabhängig und steht in keiner Verbindung zu Shopify.</p>
+</article>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

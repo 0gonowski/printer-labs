@@ -161,8 +161,7 @@
   }
 
   // ---- the clipboard ------------------------------------------------------------------------------------------------
-  // Characters a file format or a line-by-line reading trips over: old line ends, and the mark a PDF viewer puts where
-  // a word was divided, which makes a .docx unreadable for Word.
+  // Characters a line-by-line reading trips over: old line ends, and the mark a PDF viewer puts where a word was divided.
   const clean = text => text.replace(/\r\n?|[\u2028\u2029]/g, '\n').replace(/[\ufffe\uffff]/g, '');
   const formulasIn = markdown => DS.math.protectMath(markdown).math.length;
   const isMarkdown = text => /^#{1,6} |^```|\*\*\S|^\s*\|.*\|.*\|/m.test(text) || formulasIn(text) > 0;
@@ -181,29 +180,13 @@
     for (const n of maths) {
       const source = n.getAttribute('data-math') || n.querySelector('annotation[encoding="application/x-tex"]')?.textContent || n.getAttribute('alttext') || latex(n);
       const span = document.createElement('span');
-      // In a table row Markdown ends a cell at a bar, also one inside a formula.
-      span.dataset.latex = n.closest('td, th') ? source.replace(/\\\|/g, '\\Vert ').replace(/\|/g, '\\vert ') : source;
+      span.dataset.latex = source;
       const display = n.getAttribute('display') === 'block' || n.classList.contains('math-block') || n.closest('.katex-display');
       span.dataset.display = display ? 'block' : 'inline';
       n.replaceWith(span);
     }
     // A code block's own bar (language, copy button) is not part of the code.
     root.querySelectorAll('pre').forEach(pre => { const code = pre.querySelector('code'); if (code) pre.replaceChildren(code); });
-    // "**Bold **text" is not bold in Markdown, so a space at the edge of bold or italic text moves outside it.
-    const BOLD = 'strong, b';
-    root.querySelectorAll(`${BOLD}, em, i`).forEach(n => {
-      const same = n.matches(BOLD) ? BOLD : 'em, i';
-      if (n.parentElement?.closest(same) || (!n.textContent.trim() && !n.querySelector('[data-latex]'))) { n.replaceWith(...n.childNodes); return; }
-      // A selection cuts one bold text into several that touch, and Markdown would show the stars between them.
-      while (n.nextSibling?.nodeType === 1 && n.nextSibling.matches(same)) { n.append(...n.nextSibling.childNodes); n.nextSibling.remove(); }
-      let edge = n;
-      while (edge.firstChild) edge = edge.firstChild;
-      if (edge.nodeType === 3 && /^\s/.test(edge.data)) { edge.data = edge.data.trimStart(); n.before(' '); }
-      edge = n;
-      while (edge.lastChild) edge = edge.lastChild;
-      if (edge.nodeType === 3 && /\s$/.test(edge.data)) { edge.data = edge.data.trimEnd(); n.after(' '); }
-    });
-    root.querySelectorAll('td p + p, th p + p').forEach(n => n.before(' '));
     // The engine writes a bracket of the text as \[, which would read as the start of a formula, so brackets travel as
     // two characters of their own.
     for (const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); walk.nextNode();) {
@@ -229,20 +212,6 @@
   const isFormula = s => (COMMAND.test(s) || (/[\^_]/.test(s) && /[=<>≤≥≈+]/.test(s))) && !/\*\*|__|^\s*\||\|.*\|.*\|/.test(s) && !hasWords(s) && known(s);
   // The same for what stood between \( \) or \[ \]: there x = 3 is a formula too.
   const wasMarked = s => /[\\^_=+<>≤≥≈]|^[A-Za-z]$/.test(s) && !hasWords(s) && known(s);
-
-  // Relations struck through with \not, which the engine sets as two signs.
-  const NEGATED = { in: '∈', ni: '∋', subset: '⊂', supset: '⊃', subseteq: '⊆', supseteq: '⊇', equiv: '≡', sim: '∼', approx: '≈', cong: '≅', leq: '≤', le: '≤', geq: '≥', ge: '≥',
-    mid: '∣', parallel: '∥', exists: '∃', '=': '=', '<': '<', '>': '>' };
-  // Numbered environments come out of the engine with their lines shifted in Word; the starred ones are as the preview
-  // shows them. The number of a \tag has no place of its own in the engine's equations, so it goes behind the line.
-  function mend(latex) {
-    let s = latex.replace(/\\not\s*(?:\\([a-z]+)(?![a-zA-Z])|([=<>]))/g, (all, name, sign) => (NEGATED[name || sign] ? `${`${NEGATED[name || sign]}\u0338`.normalize('NFC')} ` : all))
-      .replace(/\\tag\*?\{([^{}]*)\}/g, '\\qquad ($1)');
-    if (!/\\begin\{(?:equation|align|alignat|gather|multline|eqnarray|flalign)\*?\}/.test(s)) return s;
-    s = s.replace(/\\begin\{eqnarray\*?\}([\s\S]*?)\\end\{eqnarray\*?\}/g, (all, rows) => `\\begin{align*}${rows.replace(/&([^&]*?)&/g, '&$1')}\\end{align*}`)
-      .replace(/\\(begin|end)\{(equation|align|alignat|gather|multline|flalign)\}/g, (all, edge, name) => `\\${edge}{${name === 'flalign' ? 'align' : name}*}`);
-    return s.replace(/\\label\{[^{}]*\}/g, '');
-  }
 
   // Indented lines are code in Markdown. Here they are more often an indented e-mail or a LaTeX source, so they are
   // code only when no formula stands in them.
@@ -287,14 +256,9 @@
     }).join('');
 
     const page = parse(window.marked.parse(out, { gfm: true, breaks: false, async: false }), picture);
-    // A formula that ended up in code goes back to its source.
-    page.content.querySelectorAll('code').forEach(c => {
-      if (c.textContent.includes(OPEN)) c.textContent = c.textContent.replace(new RegExp(`${OPEN}(\\d+)${CLOSE}`, 'g'), (all, n) => (math[n].display ? `$$${math[n].latex}$$` : `$${math[n].latex}$`));
-    });
     page.content.querySelectorAll('p').forEach(p => {
       for (const n of p.childNodes) if (n.nodeType === 3) n.data = n.data.replace(n.previousSibling ? /(\n)[ \t]+/g : /(^|\n)[ \t]+/g, '$1');
     });
-    for (const m of math) m.latex = mend(m.latex);
     const html = DS.normalize.sanitize(DS.math.restoreMath(page.innerHTML, math));
     // Counted in the finished text, so the number shown is the number Word gets.
     const formulas = [...parse(html, picture).content.querySelectorAll('span[data-latex]')].map(n => ({ latex: n.dataset.latex, display: n.dataset.display === 'block' }));

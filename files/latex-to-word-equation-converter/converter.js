@@ -22,6 +22,7 @@
     return word.replace(/\{(\w+)\}/g, (all, name) => values[name]);
   };
   const element = (tag, text, className) => { const e = document.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; return e; };
+  document.head.append(element('style', DS.formats.MATH_CSS));
   // A screen reader reads these lines out whenever they are written, so they are written only when they change.
   const tell = text => { if (status.textContent !== text) status.textContent = text; };
   const pause = () => new Promise(resolve => setTimeout(resolve));
@@ -65,8 +66,10 @@
     if (notes.innerHTML !== next) notes.innerHTML = next;
   }
 
-  // What the preview shows and Word does not get: frames, strokes, colours and the lines inside an array.
-  const UNDRAWN = /\\(?:boxed|fbox|[bx]?cancel|(?:text|f)?color(?:box)?|hline)\b|\{array\}\s*\{[^}]*\|/;
+  // What the preview shows and Word does not get: colours, and the horizontal lines of an array unless the array is the
+  // whole formula, which goes into a table.
+  const isColoured = ({ latex }) => /\\(?:text|f)?color(?:box)?\b/.test(latex);
+  const losesLines = ({ latex, display }) => /\\(?:hline|hdashline|(?:top|mid|bottom)rule)\b/.test(latex) && !(display && DS.math.linedArray(latex));
   function counted({ formulas, kept }) {
     const ready = formulas.length - kept.length;
     if (!formulas.length) return say('none');
@@ -136,9 +139,10 @@
     if (next.kept.length) {
       const commands = [...new Set(next.kept.map(formula => check(formula).problem).filter(Boolean))];
       list.push([commands.length ? say('unknown', { n: next.kept.length, commands: commands.map(c => `\`${c}\``).join(', ') }) : say('unreadable', { n: next.kept.length, latex: next.kept[0].latex.slice(0, 80) })]);
-      if (commands.includes('\\ce')) list.push([say('chemistry')]);
     }
-    if (next.formulas.some(formula => UNDRAWN.test(formula.latex) && check(formula).mathml)) list.push([say('frames')]);
+    const drawn = next.formulas.filter(formula => check(formula).mathml);
+    if (drawn.some(isColoured)) list.push([say('colours')]);
+    if (drawn.some(losesLines)) list.push([say('lines')]);
     showNotes(list);
     await draw(next.html, run);
   }
