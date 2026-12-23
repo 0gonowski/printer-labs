@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=dc63222adf">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Geminiの会話を保存する方法：PDF・Word・全履歴</title>
+<meta name="description" content="Geminiの会話をPDFに印刷する、GoogleドキュメントやWordに保存する、全履歴をダウンロードする方法を説明します。印刷とWordの数式は、実際に試した結果も載せています。会話が保存されないときに確認することもまとめました。">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/gemini-chat-exportieren.html">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/pasar-gemini-a-word.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/exporter-conversation-gemini.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/esportare-chat-gemini.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/save-gemini-chat-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/save-gemini-chat-ko.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-gemini-sang-word.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<style>
+/* Short code such as $$x$$ stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+/* The comparison fits a phone's width, down to 320 px, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 374px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 9px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/save-gemini-chat-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/save-gemini-chat-ja.html">
+<meta property="og:title" content="Geminiの会話を保存する方法：PDF・Word・全履歴">
+<meta property="og:description" content="Geminiの会話をPDFに印刷する、GoogleドキュメントやWordに保存する、全履歴をダウンロードする方法を説明します。印刷とWordの数式は、実際に試した結果も載せています。会話が保存されないときに確認することもまとめました。">
+<meta property="og:image" content="https://tabfinch.com/img/og/save-gemini-chat-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DocShiftでWordに書き出したGeminiの回答。ローンの毎月の返済額の式が、編集できるWordの数式になっている。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/save-gemini-chat-ja.png">
+<meta name="twitter:image:alt" content="DocShiftでWordに書き出したGeminiの回答。ローンの毎月の返済額の式が、編集できるWordの数式になっている。">
+<meta property="og:locale" content="ja_JP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Geminiの会話はいつまで保存されますか？","acceptedAnswer":{"@type":"Answer","text":"個人のアカウントで履歴をオンにしている場合、初期設定では18か月です。設定で3か月か36か月に変えたり、自動削除をオフにしたりできます。ずっと残しておきたい会話は、PDFかWordファイルで手元に保存してください。"}},{"@type":"Question","name":"会話全体を一度にGoogleドキュメントへエクスポートできますか？","acceptedAnswer":{"@type":"Answer","text":"Googleのヘルプに、そのためのボタンの説明はありません。「Google ドキュメントにエクスポート」では、回答を1つずつしか書き出せません。会話全体を残すには、印刷してPDFにするか、DocShiftのような拡張機能でWordファイルにします。"}},{"@type":"Question","name":"Geminiに会話を保存させない方法はありますか？","acceptedAnswer":{"@type":"Answer","text":"1回だけなら、個人アカウントでログインして一時チャットを使うと、履歴にも最近のチャットにも表示されません。履歴そのものを止めるには、gemini.google.com で「Gemini の履歴」を開き、上のほうの「オン」から「オフにする」を選びます。Googleのヘルプによると、オフにしても会話は約2か月アカウントに残りますが、履歴には表示されません。"}},{"@type":"Question","name":"DocShiftは会話をサーバーに送りますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。開いているGeminiのページを読み取り、ブラウザーの中でファイルを作って、パソコンに保存します。会員登録は不要で、利用状況の収集もしていません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"ガイド","item":"https://tabfinch.com/save-gemini-chat-ja.html"}]},{"@type":"Article","headline":"Geminiの会話をPDFやWordに保存する方法","description":"Geminiの会話をPDFに印刷する、GoogleドキュメントやWordに保存する、全履歴をダウンロードする方法を説明します。印刷とWordの数式は、実際に試した結果も載せています。会話が保存されないときに確認することもまとめました。","image":["https://tabfinch.com/img/og/save-gemini-chat-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-gemini-chat-ja.html","inLanguage":"ja"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">サポート</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-gemini-chat-ja.html" data-share-title="DocShift" data-share-text="DocShift（パソコンに入れる拡張機能）" href="mailto:?subject=DocShift%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-gemini-chat-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">拡張機能</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">ガイド</li></ol>
+
+<h1>Geminiの会話をPDFやWordに保存する方法</h1>
+<p class="lead">Geminiにログインして「履歴」をオンにしていれば、会話はGoogleアカウントに自動で保存されます。ファイルとして手元に残すなら、会話全体はブラウザーの印刷でPDFに、回答1つだけならGoogleドキュメントに書き出してWordやPDFにします。どちらも無料で、インストールするものはありません。過去の会話をすべて受け取るには、Googleデータ エクスポートを使います。長い会話を1つのWordファイルにまとめたい場合は、私たちが作っているDocShiftのような拡張機能もあります。</p>
+<p class="muted">2026年12月23日更新。このページのテストは、同じ日にGoogleにログインせずに行いました。執筆：Tabfinch（方法6で紹介するDocShiftの開発元）。ほかの言語：<a href="gemini-chat-exportieren.html" hreflang="de" lang="de">Deutsch</a> ·
+<a href="export-gemini-to-word-pdf.html" hreflang="en" lang="en">English</a> ·
+<a href="pasar-gemini-a-word.html" hreflang="es" lang="es">Español</a> ·
+<a href="exporter-conversation-gemini.html" hreflang="fr" lang="fr">Français</a> ·
+<a href="esportare-chat-gemini.html" hreflang="it" lang="it">Italiano</a> ·
+<a href="save-gemini-chat-ko.html" hreflang="ko" lang="ko">한국어</a> ·
+<a href="chuyen-gemini-sang-word.html" hreflang="vi" lang="vi">Tiếng Việt</a></p>
+<nav class="toc" aria-label="目次">
+<p>目次</p>
+<ul>
+<li><a href="#choose">どの方法を選ぶか</a></li>
+<li><a href="#print">1. 印刷してPDFに保存</a></li>
+<li><a href="#docs">2. Googleドキュメントに書き出す</a></li>
+<li><a href="#copy">3. Wordにコピー</a></li>
+<li><a href="#file">4. Geminiにファイルを作ってもらう</a></li>
+<li><a href="#history">5. 全履歴をダウンロード</a></li>
+<li><a href="#docshift">6. DocShiftで丸ごと保存</a></li>
+<li><a href="#phone">スマホのアプリで保存</a></li>
+<li><a href="#not-saved">会話が保存されないとき</a></li>
+<li><a href="#questions">よくある質問</a></li>
+</ul>
+</nav>
+
+<h2 id="choose">どの方法を選ぶか</h2>
+<table>
+<thead><tr><th scope="col">方法</th><th scope="col">残るもの</th><th scope="col">注意点</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. 印刷</th><td>会話全体のPDF</td><td>長い質問やコードの行が切れることがある</td></tr>
+<tr><th scope="row">2. Googleドキュメント</th><td>回答1つ。WordやPDFにもできる</td><td>数式がコードになることがある</td></tr>
+<tr><th scope="row">3. コピー</th><td>回答1つを貼り付けたWord文書</td><td>テストでは数式42個のうち1個が消えた</td></tr>
+<tr><th scope="row">4. Geminiに頼む</th><td>新しく書かれたファイル</td><td>元の会話と文章が変わる</td></tr>
+<tr><th scope="row">5. データ エクスポート</th><td>全履歴のバックアップ</td><td>会話ごとの文書ではない</td></tr>
+<tr><th scope="row">6. DocShift</th><td>会話全体のWordかPDF</td><td>無料は週5回まで。パソコン専用</td></tr>
+</tbody>
+</table>
+<p>方法1から5は、追加料金なしで使えます。</p>
+
+<h2 id="print">1. Geminiの会話を印刷してPDFに保存する</h2>
+<ol>
+<li>パソコンで gemini.google.com の会話を開き、最初のメッセージまでスクロールします。長い会話は最後の部分から表示され、上まで戻ると前のメッセージが読み込まれます。新しく出てくるものがなくなるまで続けてください。</li>
+<li>自分が送った長いメッセージを、隅にある小さな矢印で1つずつ開きます。閉じたままだと最初の数行しか表示されず、残りは印刷されません。</li>
+<li><strong>Ctrl+P</strong>（Macは<strong>Cmd+P</strong>）を押し、送信先で<strong>PDF に保存</strong>を選びます。ChromeでもFirefoxでも同じ名前です。</li>
+<li>プレビューで、最初と最後のメッセージを会話と見比べます。幅の広い表の右側が切れるときは、Chromeでは<strong>詳細設定</strong>を開き、<strong>倍率</strong>を<strong>カスタム</strong>にして<strong>70</strong>と入力します。最後の回答の終わりが欠けているときは、その回答だけ別にコピーします。</li>
+</ol>
+<p>Chromeのもとになっているブラウザー Chromium で、自分たちの会話2件と公開されている会話3件をA4に印刷しました。数式はくっきり出ましたが、次の問題がありました。</p>
+<ul>
+<li>およそ4行を超える質問は、途中で切れました。これは自分たちの会話でも、公開されている会話の1件でも起こり、後者では質問11件のうち5件が切れました。矢印で開くと全文が印刷されましたが、そのときは最後の回答の末尾の数行が消えました。</li>
+<li>コードの長い行は、右端で切れました。倍率を70%にしても同じでした。コードは、コードブロックのコピーボタンを使って別に保存してください。</li>
+<li>表とコードが、ページの境目で2つに分かれました。</li>
+</ul>
+<h3>PDFが途中で切れる、空白のページが出るとき</h3>
+<p>公開されている会話2件をFirefoxで印刷したときは、1ページ目が空白になりました。長い質問は途中で切れ、ページの境目で上下に割れた行もありました。保存する前に、ページの境目を確認してください。</p>
+<p>公開リンク（<strong>共有 → 会話を共有</strong>）のページではなく、会話そのもののページを印刷してください。公開リンクのページを印刷すると、ほとんどのページでGoogleのフッターが下のほうの行に重なり、隠れた行は次のページにも出てきませんでした。</p>
+<p>Geminiの画面には現在2つのバージョンがあります。私たちが試したのは古いほうなので、お使いの画面とは見た目が違うかもしれません。</p>
+
+<h2 id="docs">2. Googleドキュメント経由でWordやPDFにする</h2>
+<ol>
+<li>回答の下にある<strong>共有とエクスポート</strong>をクリックし、<strong>Google ドキュメントにエクスポート</strong>を選びます。回答が新しいドキュメントとしてGoogleドライブに保存されます。</li>
+<li>そのドキュメントを開き、<strong>ファイル → ダウンロード</strong>を選びます。</li>
+<li><strong>Microsoft Word (.docx)</strong>かPDFを選びます。</li>
+</ol>
+<p>書き出せるのは、一度に回答1つです。回答ごとに別のドキュメントになるので、まとめるときは手作業でつなぎ合わせます。表だけが必要なら、表の右下にある<strong>Google スプレッドシートにエクスポート</strong>を使います。画像を含む表は、この方法では書き出せません。</p>
+<p><strong>Googleドキュメントにエクスポートできないとき</strong>は、Geminiにログインしているかを確かめてください。ログインしていないと使えません。会社や学校のアカウントでは、使える項目が管理者の設定によって変わります。</p>
+<p>人に渡す前に、数式を確認してください。<a href="https://www.controlaltachieve.com/2026/01/export-math.html" hreflang="en">教師向けの2026年1月の解説</a>（英語）では、コピーしてもエクスポートしても、数式はコードのままGoogleドキュメントに入っています。同じようになったら、方法3を使ってください。</p>
+<p>手順は、テストをした日に<a href="https://support.google.com/gemini/answer/14184041?hl=ja&amp;co=GENIE.Platform%3DDesktop">Googleのヘルプ</a>で確認しました。ログインが必要な機能なので、エクスポートそのものは試していません。</p>
+
+<h2 id="copy">3. 回答をWordにコピーする（数式・表）</h2>
+<ol>
+<li>回答の下にある<strong>コピー</strong>のアイコンをクリックします。</li>
+<li>Wordで<strong>Ctrl+V</strong>（Macは<strong>Cmd+V</strong>）を押します。書式が消えたときは、<strong>貼り付けのオプション</strong>で<strong>元の書式を保持</strong>を選びます。</li>
+<li>数式を1つクリックします。枠で囲まれ、<strong>数式</strong>タブが表示されれば、Wordで編集できる数式です。</li>
+</ol>
+<p>Geminiに3つの質問をして、コピーボタンでコピーされる内容を保存し、Microsoft 365のWordで開きました。3つの表はすべてWordの表に、42個の数式のうち41個はWordの数式になりました。残りの1個は行列で、文書から丸ごと消えていました。コピーしたあとは、会話と見比べてください。なお、保存した内容をファイルとして開いたので、貼り付けの操作そのものは試していません。</p>
+<p>古いWordでは、数式が <code>$$f = \frac{1}{T}$$</code> のようなコードで表示されることがあります。その場合や数式が抜けている場合は、無料の<a href="markdown-to-word-ja.html">MarkdownをWordに変換するツール</a>に回答を貼り付けて、Wordファイルをダウンロードしてください。私たちが作ったもので、ブラウザーの中で動き、インストールは要りません。このツールでは、テストに使った42個の数式が、行列も含めてすべてWordの数式になりました。</p>
+<p>回答をMarkdownで残したいときは、メモ帳に貼り付けて .md ファイルとして保存します。見出し、表、コードはMarkdownで、数式はLaTeXで入ります。</p>
+
+<h2 id="file">4. GeminiにWordやPDFのファイルを作ってもらう</h2>
+<p>Geminiは2026年4月から、<a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini/" hreflang="en">チャットの中でファイルを作れる</a>ようになりました。Googleは、Word、PDF、Googleドキュメント、テキスト、Markdownなどの形式を挙げています。たとえば「直前の3つの回答を、文章を変えずに1つのWordファイル（.docx）にまとめて。数式はWordの数式にして」と頼み、できたファイルをダウンロードするか、Googleドライブに保存します。</p>
+<p>この方法は、会話の記録を残すより、会話をもとにレポートを作るときに向いています。Geminiが文章を書き直すので、ファイルを会話と見比べてください。私たちがログインせずにWordファイルを頼んだときは、ファイルではなく、コピーするための文章が返ってきました。ログインした状態では試していません。</p>
+
+<h2 id="history">5. Geminiの全履歴をダウンロードする</h2>
+<p>Googleデータ エクスポート（Google Takeout）を使うと、履歴に残っているGeminiの会話を一度に受け取れます。一時チャットは入っていません。間違えやすいのは、選ぶ項目です。「Gemini」に入っているのはGemのデータだけで、会話は「マイ アクティビティ」のほうにあります。</p>
+<ol>
+<li>Geminiで使っているGoogleアカウントで<a href="https://takeout.google.com/">takeout.google.com</a>を開き、<strong>選択をすべて解除</strong>をクリックします。</li>
+<li><strong>マイ アクティビティ</strong>にチェックを入れ、<strong>すべてのアクティビティ データが含まれます</strong>をクリックします。</li>
+<li>開いた画面でも<strong>選択をすべて解除</strong>をクリックしてから、<strong>Gemini アプリ</strong>にチェックを入れ、<strong>OK</strong>をクリックします。</li>
+<li><strong>次のステップ</strong>をクリックします。<strong>ダウンロード リンクをメールで送信</strong>、<strong>1 回のエクスポート</strong>、<strong>.zip</strong>を選び、<strong>エクスポートを作成</strong>をクリックします。</li>
+</ol>
+<p>多くの場合、リンクはその日のうちにメールで届きますが、数日かかることもあります。リンクの期限は7日間です。<a href="https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/15439/Google-Export-Gemini-Chat-History" hreflang="en">ミシガン大学の説明</a>（英語）によると、会話は1つのHTMLファイルにまとまっていて、ブラウザーで開けます。会話ごとの文書というより、あとで検索するためのバックアップです。手順は<a href="https://support.google.com/gemini/answer/16920332?hl=ja">Googleのヘルプ</a>によるもので、私たちはこのエクスポートを試していません。</p>
+
+<h2 id="docshift">6. DocShiftで会話を丸ごとWordやPDFに保存する</h2>
+<p>DocShiftは、私たちが作っている拡張機能です。パソコンの Chrome、Edge、Brave、Firefox で、Geminiのページに<strong>エクスポート</strong>ボタンを追加します。ChatGPT、Claude、DeepSeekでも使えます。</p>
+<ol>
+<li>会話を開き、ページの隅にある<strong>エクスポート</strong>をクリックします。インストールする前からGeminiを開いていた場合は、先にページを再読み込みしてください。DocShiftは会話を上までスクロールして前のメッセージを読み込ませ、見つけたメッセージを一覧にします。</li>
+<li>一覧の先頭を見ます。会話の最初のメッセージで始まっていなければ、エクスポートの画面を閉じ、自分で会話の先頭までスクロールしてから、もう一度<strong>エクスポート</strong>をクリックします。通信が遅いときや、会話がとても長いときに起こることがあります。</li>
+<li><strong>すべて</strong>か<strong>回答のみ</strong>を選びます。不要なメッセージのチェックを外すこともできます。</li>
+<li>形式で<strong>Word文書 (.docx)</strong>か<strong>PDF (印刷ビュー)</strong>を選び、<strong>エクスポート</strong>をクリックします。Wordファイルはダウンロードフォルダーに保存されます。PDFの場合は印刷用のページが新しいタブに開くので、<strong>PDF に保存</strong>を選びます。</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/save-gemini-chat-ja/window-phone-half.webp 368w, files/save-gemini-chat-ja/window-phone.webp 736w" sizes="92vw" width="368" height="242"><img class="ui ui-wide" src="files/save-gemini-chat-ja/window-half.webp" srcset="files/save-gemini-chat-ja/window-half.webp 726w, files/save-gemini-chat-ja/window.webp 1452w" sizes="(max-width: 1000px) 92vw, 608px" width="726" height="566" alt="DocShiftの「チャットをエクスポート」の画面。ローンの返済額についてのGeminiの会話で、4つのメッセージがすべて選ばれ、形式はWord文書、ページサイズはA4。" loading="lazy" decoding="async"></picture><figcaption>エクスポートの画面（無料版）。</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/save-gemini-chat-ja/word-phone-half.webp 368w, files/save-gemini-chat-ja/word-phone.webp 736w" sizes="92vw" width="368" height="212"><img class="ui ui-wide" src="files/save-gemini-chat-ja/word-half.webp" srcset="files/save-gemini-chat-ja/word-half.webp 728w, files/save-gemini-chat-ja/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="696" alt="DocShiftで作ったWord文書。毎月の返済額の式がWordの数式で書かれ、その下に次の質問と、返済期間が2年から5年までの返済額と利息の表がある。" loading="lazy" decoding="async"></picture><figcaption>できあがったWord文書。会話は架空の例です。</figcaption></figure>
+<p>ファイルには、会話が次のように入ります。</p>
+<ul>
+<li>数式はWordで編集できます。実際のGeminiの会話2件を書き出したところ、35個の数式がすべてWordの数式になりました。</li>
+<li>自分の質問は、Geminiの画面で折りたたまれている部分も含めて、全文が入ります。</li>
+<li>表はWordの表になります。コードは字下げを保ち、長い行は次の行に折り返します。</li>
+<li>会話の中の画像も入ります。回答の出典（参照元のWebページ）と、会話の横に開くCanvasの文書は入りません。</li>
+</ul>
+<p>ファイルはブラウザーの中で作られ、どこにもアップロードされません。新しいGeminiの画面では、最新版のDocShiftが必要です。メッセージが見つからないと表示されたら、ブラウザーの拡張機能のページで更新してください。</p>
+<p>WordとPDFへの保存は、合わせて週5回まで無料です。回数は毎週月曜日にリセットされます。Markdown、Webページ、テキストへの保存に回数の制限はありません。Pro版は月額US$3.99、または買い切りでUS$19.99です。回数の制限がなくなり、フォント、余白、ヘッダー、フッターも変えられます。</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>DocShift を Firefox に追加</span></a><p class="touch-note">拡張機能は、パソコンの Chrome、Edge、Brave、Firefox にインストールします。</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-gemini-chat-ja.html" data-share-title="DocShift" data-share-text="DocShift（パソコンに入れる拡張機能）" href="mailto:?subject=DocShift%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-gemini-chat-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div><span class="muted">WordとPDFは週5回まで無料。会員登録は不要</span></div>
+
+<h2 id="phone">スマホのGeminiアプリで会話を保存する</h2>
+<p>アプリでは、回答を1つずつしか書き出せません。<a href="https://support.google.com/gemini/answer/14184041?hl=ja&amp;co=GENIE.Platform%3DAndroid">Googleのヘルプ</a>によると、回答の下にある<strong>その他</strong>のアイコンをタップして<strong>Google ドキュメントにエクスポート</strong>を選びます。スマホのブラウザーでは、<strong>共有とエクスポート</strong>をタップしてから、同じ項目を選びます。</p>
+<p>会話全体を保存するときは、パソコンのブラウザーで gemini.google.com を開き、同じアカウントでログインします。履歴に残っていれば、スマホで始めた会話も開いて、方法1や6で保存できます。スマホでの手順は試していません。DocShiftはパソコン専用です。</p>
+
+<h2 id="not-saved">Geminiの会話が保存されない、見つからないとき</h2>
+<p>Googleのヘルプの<a href="https://support.google.com/gemini/answer/13278892?hl=ja">履歴のページ</a>と<a href="https://support.google.com/gemini/answer/13275745?hl=ja&amp;co=GENIE.Platform%3DDesktop">使い方のページ</a>（どちらも2026年12月23日に確認）の内容から、確かめたい点をまとめました。</p>
+<ul>
+<li><strong>ログインしていない。</strong>履歴を保存するには、Googleアカウントでログインする必要があります。ログインせずに使ったときは、ページを閉じる前に会話を印刷するかコピーしてください。</li>
+<li><strong>「履歴」がオフになっている。</strong>パソコンでは、gemini.google.com の<strong>履歴</strong>を開くと、上のほうに設定があります。オフにしていた間の会話は、履歴に表示されません。</li>
+<li><strong>一時チャットだった。</strong>一時チャットは、終了すると開けなくなります。最近のチャットにも表示されません。</li>
+<li><strong>自動で削除された。</strong>履歴は、初期設定では18か月を過ぎると自動で削除されます。期間は3か月か36か月に変えられ、自動削除を止めることもできます。</li>
+<li><strong>会社や学校のアカウントを使っている。</strong>履歴の設定は管理者が決めるので、自分では変えられないことがあります。</li>
+</ul>
+
+<section>
+<h2 id="questions">よくある質問</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Geminiの会話はいつまで保存されますか？</summary>
+<div class="answer"><p>個人のアカウントで履歴をオンにしている場合、初期設定では18か月です。設定で3か月か36か月に変えたり、自動削除をオフにしたりできます。ずっと残しておきたい会話は、PDFかWordファイルで手元に保存してください。</p></div>
+</details>
+<details>
+<summary>会話全体を一度にGoogleドキュメントへエクスポートできますか？</summary>
+<div class="answer"><p>Googleのヘルプに、そのためのボタンの説明はありません。「Google ドキュメントにエクスポート」では、回答を1つずつしか書き出せません。会話全体を残すには、印刷してPDFにするか、DocShiftのような拡張機能でWordファイルにします。</p></div>
+</details>
+<details>
+<summary>Geminiに会話を保存させない方法はありますか？</summary>
+<div class="answer"><p>1回だけなら、個人アカウントでログインして一時チャットを使うと、履歴にも最近のチャットにも表示されません。履歴そのものを止めるには、gemini.google.com で「Gemini の履歴」を開き、上のほうの「オン」から「オフにする」を選びます。Googleのヘルプによると、オフにしても会話は約2か月アカウントに残りますが、履歴には表示されません。</p></div>
+</details>
+<details>
+<summary>DocShiftは会話をサーバーに送りますか？</summary>
+<div class="answer"><p>いいえ。開いているGeminiのページを読み取り、ブラウザーの中でファイルを作って、パソコンに保存します。会員登録は不要で、利用状況の収集もしていません。</p></div>
+</details>
+</div>
+</section>
+
+<p>関連：<a href="save-chatgpt-chat-ja.html">ChatGPTの会話をPDFやWordに保存する方法</a> · <a href="markdown-to-word-ja.html">MarkdownをWordに変換</a>。英語のガイド：<a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html" hreflang="en" lang="en">Export a DeepSeek chat to Word or PDF</a></p>
+
+<p class="meta">DocShiftは独立したソフトウェアで、GoogleやMicrosoftとは関係ありません。</p>
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>ChatGPT、Gemini、Claude、DeepSeekの会話を、数式も編集できるWordファイルに保存します。</p>
+    <p class="touch-note">拡張機能は、パソコンの Chrome、Edge、Brave、Firefox にインストールします。</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome に追加</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge に追加</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox に追加</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-gemini-chat-ja.html" data-share-title="DocShift" data-share-text="DocShift（パソコンに入れる拡張機能）" href="mailto:?subject=DocShift%EF%BC%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%EF%BC%89&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-gemini-chat-ja.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>自分にリンクを送る</span></a></div>
+    <p>無料：WordとPDFは週5回まで、Markdownは無制限。 <a class="arrow-link" href="docshift.html" hreflang="en">DocShift について（英語）</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

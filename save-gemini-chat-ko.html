@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=dc63222adf">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>제미나이(Gemini) 대화 저장 방법: PDF·워드·전체 기록</title>
+<meta name="description" content="제미나이 대화 내용을 PDF로 저장하고, 답변을 Google 문서나 워드로 옮기고, 전체 대화 기록을 내보내는 방법을 정리했어요. 인쇄와 워드 수식은 직접 테스트했어요. 대화가 저장되지 않을 때 확인할 것도 있어요.">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/gemini-chat-exportieren.html">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/pasar-gemini-a-word.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/exporter-conversation-gemini.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/esportare-chat-gemini.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/save-gemini-chat-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/save-gemini-chat-ko.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-gemini-sang-word.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<style>
+/* Short code such as $$x$$ stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+/* The comparison fits a phone's width, down to 320 px, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 374px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 9px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/save-gemini-chat-ko.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/save-gemini-chat-ko.html">
+<meta property="og:title" content="제미나이(Gemini) 대화 저장 방법: PDF·워드·전체 기록">
+<meta property="og:description" content="제미나이 대화 내용을 PDF로 저장하고, 답변을 Google 문서나 워드로 옮기고, 전체 대화 기록을 내보내는 방법을 정리했어요. 인쇄와 워드 수식은 직접 테스트했어요. 대화가 저장되지 않을 때 확인할 것도 있어요.">
+<meta property="og:image" content="https://tabfinch.com/img/og/save-gemini-chat-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DocShift로 워드에 내보낸 Gemini 답변. 대출의 월 상환액 공식이 편집할 수 있는 워드 수식으로 들어 있다.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/save-gemini-chat-ko.png">
+<meta name="twitter:image:alt" content="DocShift로 워드에 내보낸 Gemini 답변. 대출의 월 상환액 공식이 편집할 수 있는 워드 수식으로 들어 있다.">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"제미나이 대화 전체를 한 번에 Google 문서로 내보낼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Google 도움말에는 그런 버튼에 대한 설명이 없어요. 'Docs로 내보내기'로는 답변을 하나씩만 내보낼 수 있어요. 대화 전체를 저장하려면 인쇄해서 PDF로 만들거나 DocShift 같은 확장 프로그램으로 워드 파일을 만드세요."}},{"@type":"Question","name":"제미나이 대화를 한글(HWP) 파일로 저장할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Google이 발표한 파일 형식 목록에 HWP는 없고, DocShift도 HWP 파일은 만들지 않아요. 워드 파일로 저장한 다음 한글에서 불러오고, 다른 이름으로 저장하기 에서 파일 형식을 한/글 문서(*.hwp) 로 고르세요. 수식이 한글에서도 편집되는지는 테스트하지 않았어요."}},{"@type":"Question","name":"제미나이 대화 기록은 언제까지 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"개인 계정에서 기록을 켜 두었다면 기본값은 18개월이에요. 3개월이나 36개월로 바꾸거나 자동 삭제를 끌 수 있어요. 오래 보관할 대화는 PDF나 워드 파일로 저장해 두세요."}},{"@type":"Question","name":"DocShift가 대화를 서버로 보내나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 열려 있는 제미나이 페이지를 읽고, 브라우저 안에서 파일을 만들어 컴퓨터에 저장해요. 가입할 필요가 없고 사용 기록도 수집하지 않아요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"확장 프로그램","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"가이드","item":"https://tabfinch.com/save-gemini-chat-ko.html"}]},{"@type":"Article","headline":"제미나이(Gemini) 대화를 PDF나 워드로 저장하는 방법","description":"제미나이 대화 내용을 PDF로 저장하고, 답변을 Google 문서나 워드로 옮기고, 전체 대화 기록을 내보내는 방법을 정리했어요. 인쇄와 워드 수식은 직접 테스트했어요. 대화가 저장되지 않을 때 확인할 것도 있어요.","image":["https://tabfinch.com/img/og/save-gemini-chat-ko.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-gemini-chat-ko.html","inLanguage":"ko"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">고객 지원</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-gemini-chat-ko.html" data-share-title="DocShift" data-share-text="DocShift, 컴퓨터에 설치할 확장 프로그램" href="mailto:?subject=DocShift%2C%20%EC%BB%B4%ED%93%A8%ED%84%B0%EC%97%90%20%EC%84%A4%EC%B9%98%ED%95%A0%20%ED%99%95%EC%9E%A5%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-gemini-chat-ko.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">확장 프로그램</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">가이드</li></ol>
+
+<h1>제미나이(Gemini) 대화를 PDF나 워드로 저장하는 방법</h1>
+<p class="lead">제미나이 대화 전체를 파일로 남기려면 첫 메시지까지 스크롤한 다음 브라우저에서 인쇄해 PDF로 저장하세요. 답변 하나만 필요하면 Google 문서로 내보낸 뒤 워드나 PDF로 다운로드하면 돼요. 둘 다 무료이고 설치할 것도 없어요. 지난 대화 기록을 모두 받으려면 Google 테이크아웃을 쓰세요. 긴 대화를 워드 파일 하나로 저장하고 싶다면 저희가 만든 DocShift 같은 확장 프로그램도 있어요.</p>
+<p class="muted">2026년 12월 23일 업데이트. 이 페이지의 테스트는 같은 날 Google에 로그인하지 않고 진행했어요. DocShift(방법 6)를 만드는 Tabfinch 작성. 다른 언어:
+<a href="gemini-chat-exportieren.html" hreflang="de" lang="de">Deutsch</a> ·
+<a href="export-gemini-to-word-pdf.html" hreflang="en" lang="en">English</a> ·
+<a href="pasar-gemini-a-word.html" hreflang="es" lang="es">Español</a> ·
+<a href="exporter-conversation-gemini.html" hreflang="fr" lang="fr">Français</a> ·
+<a href="esportare-chat-gemini.html" hreflang="it" lang="it">Italiano</a> ·
+<a href="save-gemini-chat-ja.html" hreflang="ja" lang="ja">日本語</a> ·
+<a href="chuyen-gemini-sang-word.html" hreflang="vi" lang="vi">Tiếng Việt</a></p>
+<nav class="toc" aria-label="목차">
+<p>목차</p>
+<ul>
+<li><a href="#choose">어떤 방법이 맞을까요?</a></li>
+<li><a href="#print">1. 인쇄해서 PDF로 저장</a></li>
+<li><a href="#docs">2. Google 문서로 내보내기</a></li>
+<li><a href="#copy">3. 워드로 복사 (수식, 표)</a></li>
+<li><a href="#file">4. 워드 파일을 만들어 달라고 하기</a></li>
+<li><a href="#history">5. 전체 대화 기록 내보내기</a></li>
+<li><a href="#docshift">6. DocShift로 대화 전체 저장</a></li>
+<li><a href="#phone">휴대폰에서 저장</a></li>
+<li><a href="#not-saved">대화가 저장되지 않을 때</a></li>
+<li><a href="#questions">자주 묻는 질문</a></li>
+</ul>
+</nav>
+
+<h2 id="choose">어떤 방법이 맞을까요?</h2>
+<table>
+<thead><tr><th scope="col">방법</th><th scope="col">결과</th><th scope="col">단점</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. 인쇄</th><td>대화 전체 PDF</td><td>긴 질문이나 코드 줄이 잘릴 수 있음</td></tr>
+<tr><th scope="row">2. Google 문서</th><td>답변 하나. 워드나 PDF로도 저장</td><td>수식이 코드로 들어갈 수 있음</td></tr>
+<tr><th scope="row">3. 복사</th><td>답변 하나를 붙여 넣은 워드 문서</td><td>테스트에서 수식 42개 중 1개가 빠짐</td></tr>
+<tr><th scope="row">4. 파일 요청</th><td>제미나이가 새로 쓴 파일</td><td>원래 대화와 문장이 달라짐</td></tr>
+<tr><th scope="row">5. 테이크아웃</th><td>전체 대화 백업</td><td>대화별 문서가 아님</td></tr>
+<tr><th scope="row">6. DocShift</th><td>대화 전체를 담은 워드나 PDF</td><td>무료는 주 5회. 컴퓨터에서만</td></tr>
+</tbody>
+</table>
+<p>방법 1부터 5까지는 추가 비용이 없어요.</p>
+
+<h2 id="print">1. 제미나이 대화를 인쇄해서 PDF로 저장하기</h2>
+<ol>
+<li>컴퓨터에서 gemini.google.com의 대화를 열고 첫 메시지까지 스크롤하세요. 긴 대화는 마지막 부분부터 보이고, 맨 위로 올라가야 이전 메시지를 불러와요. 새로 나오는 메시지가 없을 때까지 반복하세요.</li>
+<li>내가 보낸 긴 메시지는 모서리의 작은 화살표를 눌러 모두 펼치세요. 접혀 있으면 처음 몇 줄만 보이고 나머지는 인쇄되지 않아요.</li>
+<li><strong>Ctrl+P</strong>(Mac은 <strong>Cmd+P</strong>)를 누르고 대상에서 <strong>PDF로 저장</strong>을 고르세요. Chrome과 Firefox에서 이름이 같아요.</li>
+<li>미리보기에서 첫 메시지와 마지막 메시지를 대화와 비교하세요. 넓은 표의 오른쪽이 잘리면 Chrome에서 <strong>설정 더보기</strong>를 열고 <strong>배율</strong>을 <strong>맞춤설정</strong>으로 바꾼 뒤 <strong>70</strong>을 입력하세요. 마지막 답변의 끝부분이 빠졌다면 그 답변만 따로 복사하세요.</li>
+</ol>
+<p>Chrome의 기반인 Chromium 브라우저로 저희 대화 2개와 공개된 대화 3개를 A4에 인쇄해 봤어요. 수식은 선명했지만 이런 문제가 있었어요.</p>
+<ul>
+<li>네 줄 정도를 넘는 질문은 중간에서 잘렸어요. 저희 대화도 그랬고, 공개된 대화 하나에서는 질문 11개 중 5개가 잘렸어요. 화살표로 펼치니 전체가 인쇄됐지만, 이번에는 마지막 답변의 끝 몇 줄이 사라졌어요.</li>
+<li>긴 코드 줄은 오른쪽에서 잘렸고, 배율을 70%로 낮춰도 마찬가지였어요. 코드는 코드 블록의 복사 버튼으로 따로 저장하세요.</li>
+<li>표와 코드가 중간에서 끊겨 두 페이지에 걸쳐 인쇄됐어요.</li>
+</ul>
+<h3>PDF가 잘리거나 빈&nbsp;페이지가 나올 때</h3>
+<p>공개된 대화 2개를 Firefox에서 인쇄했을 때는 첫 페이지가 비어 있었어요. 긴 질문은 잘렸고, 페이지 경계에서 위아래로 갈라진 줄도 있었어요. 저장하기 전에 페이지가 나뉘는 곳을 확인하세요.</p>
+<p>공개 링크(<strong>공유 → 대화 공유</strong>) 페이지 말고 제미나이에서 연 원래 대화를 인쇄하세요. 공개 링크 페이지를 인쇄했더니 대부분의 페이지에서 Google 바닥글이 아래쪽 줄을 가렸고, 가려진 줄은 다음 페이지에도 나오지 않았어요.</p>
+<p>제미나이 화면은 지금 두 가지 버전이 있어요. 저희는 이전 버전에서 테스트했기 때문에 지금 보는 화면과 다를 수 있어요.</p>
+
+<h2 id="docs">2. 답변을 Google&nbsp;문서로 내보내 워드나 PDF로 저장하기</h2>
+<ol>
+<li>답변 아래의 <strong>공유 및 내보내기</strong>를 누르고 <strong>Docs로 내보내기</strong>를 고르세요. 답변이 Google Drive에 새 문서로 저장돼요.</li>
+<li>그 문서를 열고 <strong>파일 → 다운로드</strong>를 고르세요.</li>
+<li><strong>Microsoft Word (.docx)</strong>나 PDF를 고르세요.</li>
+</ol>
+<p>한 번에 답변 하나만 내보낼 수 있어요. 답변마다 문서가 따로 생기니, 여러 답변을 한 문서에 모으려면 직접 합쳐야 해요. 표만 필요하면 표 오른쪽 아래의 <strong>Sheets로 내보내기</strong>를 누르세요. 이미지가 들어 있는 표는 이 방법으로 내보낼 수 없어요.</p>
+<p>로그인해야 쓸 수 있는 기능이에요. 직장이나 학교 계정에서는 관리자 설정에 따라 메뉴가 다를 수 있어요.</p>
+<p>다른 사람에게 보내기 전에 수식을 확인하세요. <a href="https://www.controlaltachieve.com/2026/01/export-math.html" hreflang="en">2026년 1월에 나온 교사용 안내 글</a>(영어)을 보면, 복사하든 내보내든 수식이 코드 그대로 Google 문서에 들어가요. 같은 일이 생기면 방법 3을 쓰세요.</p>
+<p>위 단계는 테스트한 날 <a href="https://support.google.com/gemini/answer/14184041?hl=ko&amp;co=GENIE.Platform%3DDesktop">Google 도움말</a>에서 확인했어요. 로그인이 필요한 기능이라 내보내기 자체는 테스트하지 않았어요.</p>
+
+<h2 id="copy">3. 제미나이 답변을 워드로 복사하기 (수식, 표)</h2>
+<ol>
+<li>답변 아래의 <strong>복사</strong> 아이콘을 누르세요.</li>
+<li>워드에서 <strong>Ctrl+V</strong>(Mac은 <strong>Cmd+V</strong>)로 붙여 넣으세요. 서식이 사라졌다면 붙여넣기 옵션에서 <strong>원본 서식 유지</strong>를 고르세요.</li>
+<li>수식을 하나 눌러 보세요. 테두리와 함께 <strong>수식</strong> 탭이 나타나면 워드에서 편집할 수 있는 수식이에요.</li>
+</ol>
+<p>제미나이에게 질문을 세 개 하고, 복사 버튼이 복사하는 내용을 저장해 Microsoft 365 워드에서 열어 봤어요. 표 3개는 모두 워드 표가 됐고, 수식은 42개 중 41개가 워드 수식이 됐어요. 나머지 하나는 행렬이었는데 문서에서 아예 사라졌어요. 그러니 붙여 넣은 뒤에는 대화와 비교해 보세요. 저장한 내용을 파일로 연 것이라 붙여넣기 자체는 테스트하지 않았어요.</p>
+<p>예전 워드에서는 수식이 <code>$$f = \frac{1}{T}$$</code> 같은 코드로 보일 수 있어요. 그럴 때나 수식이 빠졌을 때는 저희가 만든 무료 <a href="markdown-to-word-ko.html">마크다운 워드 변환기</a>에 답변을 붙여 넣고 워드 파일을 다운로드하세요. 브라우저에서 바로 쓸 수 있고 설치할 필요가 없어요. 이 변환기에서는 테스트에 쓴 수식 42개가 행렬까지 모두 워드 수식으로 나왔어요.</p>
+<p>답변을 마크다운으로 보관하려면 메모장에 붙여 넣고 .md 파일로 저장하세요. 제목, 표, 코드는 마크다운으로, 수식은 LaTeX로 들어가요.</p>
+
+<h2 id="file">4. 제미나이에게 워드나 PDF 파일을 만들어 달라고 하기</h2>
+<p>제미나이는 2026년 4월부터 <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini/" hreflang="en">대화 안에서 파일을 만들 수 있어요</a>. Google이 밝힌 형식에는 워드, PDF, Google 문서, 텍스트, 마크다운 등이 있어요. 예를 들어 "바로 앞의 답변 세 개를 문장은 그대로 두고 워드 파일(.docx) 하나에 담아 줘. 수식은 워드 수식으로 넣어 줘"라고 부탁한 다음, 파일을 다운로드하거나 Drive에 저장하세요.</p>
+<p>대화를 그대로 보관할 때보다는 대화를 바탕으로 보고서를 만들 때 알맞은 방법이에요. 제미나이가 글을 새로 쓰기 때문에 파일을 대화와 비교해야 해요. 저희가 로그인하지 않고 워드 파일을 부탁했을 때는 파일 대신 복사할 글을 받았어요. 로그인한 상태에서는 테스트하지 않았어요.</p>
+
+<h2 id="history">5. 제미나이 전체 대화 기록 내보내기</h2>
+<p>Google 테이크아웃을 쓰면 Gemini 기록에 남아 있는 대화를 한꺼번에 받을 수 있어요. 임시 채팅은 들어 있지 않아요. 항목을 잘못 고르기 쉬우니 주의하세요. 'Gemini'에는 Gems 데이터만 있고, 대화는 '내 활동'에 있어요.</p>
+<ol>
+<li>제미나이에서 쓰는 Google 계정으로 <a href="https://takeout.google.com/">takeout.google.com</a>을 열고 <strong>모두 선택 해제</strong>를 누르세요.</li>
+<li><strong>내 활동</strong>을 체크하고 <strong>모든 활동 데이터 포함됨</strong>을 누르세요.</li>
+<li>열린 창에서도 <strong>모두 선택 해제</strong>를 누른 다음 <strong>Gemini 앱</strong>만 체크하고 <strong>확인</strong>을 누르세요.</li>
+<li><strong>다음 단계</strong>를 누르세요. <strong>이메일을 통해 다운로드 링크 전송</strong>, <strong>한 번만 내보내기</strong>, <strong>.zip</strong>을 고르고 <strong>내보내기 생성</strong>을 누르세요.</li>
+</ol>
+<p>대부분 그날 안에 이메일로 링크가 오지만 며칠이 걸릴 수도 있어요. 링크는 7일 동안 쓸 수 있어요. <a href="https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/15439/Google-Export-Gemini-Chat-History" hreflang="en">미시간 대학교의 안내</a>(영어)에 따르면 대화는 HTML 파일 하나에 모여 있고 브라우저에서 열 수 있어요. 대화별 문서라기보다 나중에 찾아보기 위한 백업이에요. 위 단계는 <a href="https://support.google.com/gemini/answer/16920332?hl=ko">Google 도움말</a>을 따른 것이고, 이 내보내기는 직접 테스트하지 않았어요.</p>
+
+<h2 id="docshift">6. DocShift로 대화 전체를 워드나 PDF로 저장하기</h2>
+<p>DocShift는 저희가 만든 확장 프로그램이에요. 컴퓨터의 Chrome, Edge, Brave, Firefox에서 제미나이 화면에 <strong>내보내기</strong> 버튼을 추가해요. 챗GPT, Claude, DeepSeek에서도 쓸 수 있어요.</p>
+<ol>
+<li>대화를 열고 페이지 구석의 <strong>내보내기</strong>를 누르세요. 설치하기 전부터 제미나이가 열려 있었다면 먼저 페이지를 새로고침하세요. DocShift가 대화를 위로 스크롤해 이전 메시지를 불러온 다음, 찾은 메시지를 목록으로 보여 줘요.</li>
+<li>목록의 맨 위를 확인하세요. 대화의 첫 메시지로 시작하지 않으면 창을 닫고, 직접 대화의 처음까지 스크롤한 뒤 <strong>내보내기</strong>를 다시 누르세요. 인터넷이 느리거나 대화가 아주 길 때 이런 일이 생길 수 있어요.</li>
+<li><strong>전체</strong>나 <strong>답변만</strong>을 고르세요. 필요 없는 메시지는 체크를 해제하면 돼요.</li>
+<li>형식에서 <strong>Word 문서 (.docx)</strong>나 <strong>PDF (인쇄 보기)</strong>를 고르고 <strong>내보내기</strong>를 누르세요. 워드 파일은 다운로드 폴더에 저장돼요. PDF를 고르면 새 탭에 인쇄용 페이지가 열리니 <strong>PDF로 저장</strong>을 고르세요.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/save-gemini-chat-ko/window-phone-half.webp 368w, files/save-gemini-chat-ko/window-phone.webp 736w" sizes="92vw" width="368" height="242"><img class="ui ui-wide" src="files/save-gemini-chat-ko/window-half.webp" srcset="files/save-gemini-chat-ko/window-half.webp 726w, files/save-gemini-chat-ko/window.webp 1452w" sizes="(max-width: 1000px) 92vw, 608px" width="726" height="566" alt="DocShift의 대화 내보내기 창. 대출 상환액에 대한 제미나이 대화의 메시지 4개가 모두 선택되어 있고, 형식은 Word 문서, 페이지 크기는 A4예요." loading="lazy" decoding="async"></picture><figcaption>무료 버전의 내보내기 창.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/save-gemini-chat-ko/word-phone-half.webp 368w, files/save-gemini-chat-ko/word-phone.webp 736w" sizes="92vw" width="368" height="238"><img class="ui ui-wide" src="files/save-gemini-chat-ko/word-half.webp" srcset="files/save-gemini-chat-ko/word-half.webp 728w, files/save-gemini-chat-ko/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="798" alt="DocShift로 만든 워드 문서. 월 상환액 공식이 워드 수식으로 들어 있고, 그 아래에 다음 질문과 2년부터 5년까지의 상환액과 이자 표가 있어요." loading="lazy" decoding="async"></picture><figcaption>내보낸 워드 문서. 대화는 예시로 만든 것이에요.</figcaption></figure>
+<p>파일에는 대화가 이렇게 담겨요.</p>
+<ul>
+<li>수식은 워드에서 편집할 수 있어요. 실제 제미나이 대화 2개를 내보냈더니 수식 35개가 모두 워드 수식이 됐어요.</li>
+<li>내 질문은 제미나이 화면에서 접혀 있는 부분까지 전부 들어가요.</li>
+<li>표는 워드 표가 되고, 코드는 들여쓰기가 유지되며 긴 줄은 다음 줄로 이어져요.</li>
+<li>대화에 있는 이미지도 들어가요. 답변에 달린 출처(웹페이지)와 대화 옆에 열리는 Canvas 문서는 들어가지 않아요.</li>
+</ul>
+<p>파일은 브라우저 안에서 만들어지고 어디에도 업로드되지 않아요. 새 버전의 제미나이 화면에서는 최신 버전의 DocShift가 필요해요. 메시지를 찾지 못하면 브라우저의 확장 프로그램 페이지에서 DocShift를 업데이트하세요.</p>
+<p>워드와 PDF는 합쳐서 일주일에 5회까지 무료로 저장할 수 있고, 횟수는 매주 월요일에 초기화돼요. 마크다운, 웹페이지, 텍스트로 저장할 때는 횟수 제한이 없어요. Pro는 월 $3.99 또는 1회 결제 $19.99예요. 횟수 제한이 없어지고 글꼴, 여백, 머리글, 바닥글도 바꿀 수 있어요.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 DocShift 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 DocShift 추가</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 DocShift 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 DocShift 추가</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 DocShift 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 DocShift 추가</span></a><p class="touch-note">확장 프로그램은 컴퓨터의 Chrome, Edge, Brave, Firefox에 설치할 수 있어요.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-gemini-chat-ko.html" data-share-title="DocShift" data-share-text="DocShift, 컴퓨터에 설치할 확장 프로그램" href="mailto:?subject=DocShift%2C%20%EC%BB%B4%ED%93%A8%ED%84%B0%EC%97%90%20%EC%84%A4%EC%B9%98%ED%95%A0%20%ED%99%95%EC%9E%A5%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-gemini-chat-ko.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기</span></a></div><span class="muted">워드와 PDF는 주 5회까지 무료. 가입 필요 없음</span></div>
+
+<h2 id="phone">휴대폰 제미나이 앱에서 대화 저장하기</h2>
+<p>앱에서는 답변을 하나씩만 내보낼 수 있어요. <a href="https://support.google.com/gemini/answer/14184041?hl=ko&amp;co=GENIE.Platform%3DAndroid">Google 도움말</a>에 따르면 답변 아래의 <strong>더보기</strong>를 누르고 <strong>Docs로 내보내기</strong>를 고르면 돼요. 휴대폰 브라우저에서는 <strong>공유 및 내보내기</strong>를 누른 다음 같은 메뉴를 고르세요.</p>
+<p>대화 전체를 저장하려면 컴퓨터 브라우저에서 gemini.google.com을 열고 같은 계정으로 로그인하세요. 기록에 남아 있다면 휴대폰에서 시작한 대화도 열어서 방법 1이나 6으로 저장할 수 있어요. 휴대폰에서는 직접 테스트하지 않았어요. DocShift는 컴퓨터에서만 쓸 수 있어요.</p>
+
+<h2 id="not-saved">제미나이 대화가 저장되지 않거나 사라졌을 때</h2>
+<p>Google 도움말의 <a href="https://support.google.com/gemini/answer/13278892?hl=ko">기록 관리</a>와 <a href="https://support.google.com/gemini/answer/13275745?hl=ko&amp;co=GENIE.Platform%3DDesktop">앱 사용</a> 페이지(2026년 12월 23일 확인)를 바탕으로 확인할 점을 정리했어요.</p>
+<ul>
+<li><strong>로그인하지 않았어요.</strong> 기록을 저장하려면 Google 계정으로 로그인해야 해요. 로그인하지 않고 썼다면 페이지를 닫기 전에 대화를 인쇄하거나 복사하세요.</li>
+<li><strong>기록이 꺼져 있어요.</strong> 컴퓨터에서는 gemini.google.com의 <strong>기록</strong>을 열면 위쪽에 설정이 있어요. 꺼 둔 동안의 대화는 기록에 나오지 않아요.</li>
+<li><strong>임시 채팅이었어요.</strong> 임시 채팅은 끝내면 다시 열 수 없고 최근 채팅에도 나오지 않아요.</li>
+<li><strong>자동으로 삭제됐어요.</strong> 기본 설정에서는 18개월이 지난 기록이 자동으로 삭제돼요. 기간을 3개월이나 36개월로 바꾸거나 자동 삭제를 끌 수 있어요.</li>
+<li><strong>직장이나 학교 계정이에요.</strong> 관리자가 기록 설정을 정하기 때문에 직접 바꾸지 못할 수 있어요.</li>
+</ul>
+
+<section>
+<h2 id="questions">자주 묻는 질문</h2>
+<div class="faq" data-faq>
+<details>
+<summary>제미나이 대화 전체를 한 번에 Google 문서로 내보낼 수 있나요?</summary>
+<div class="answer"><p>Google 도움말에는 그런 버튼에 대한 설명이 없어요. 'Docs로 내보내기'로는 답변을 하나씩만 내보낼 수 있어요. 대화 전체를 저장하려면 인쇄해서 PDF로 만들거나 DocShift 같은 확장 프로그램으로 워드 파일을 만드세요.</p></div>
+</details>
+<details>
+<summary>제미나이 대화를 한글(HWP) 파일로 저장할 수 있나요?</summary>
+<div class="answer"><p>Google이 발표한 파일 형식 목록에 HWP는 없고, DocShift도 HWP 파일은 만들지 않아요. 워드 파일로 저장한 다음 한글에서 <a href="https://help.hancom.com/hoffice/multi/ko_kr/hwp/file/open/open(other).htm">불러오고</a>, <strong>다른 이름으로 저장하기</strong>에서 파일 형식을 <a href="https://help.hancom.com/hoffice/multi/ko_kr/hwp/file/save_as/save_as.htm">한/글 문서(*.hwp)</a>로 고르세요. 수식이 한글에서도 편집되는지는 테스트하지 않았어요.</p></div>
+</details>
+<details>
+<summary>제미나이 대화 기록은 언제까지 저장되나요?</summary>
+<div class="answer"><p>개인 계정에서 기록을 켜 두었다면 기본값은 18개월이에요. 3개월이나 36개월로 바꾸거나 자동 삭제를 끌 수 있어요. 오래 보관할 대화는 PDF나 워드 파일로 저장해 두세요.</p></div>
+</details>
+<details>
+<summary>DocShift가 대화를 서버로 보내나요?</summary>
+<div class="answer"><p>아니요. 열려 있는 제미나이 페이지를 읽고, 브라우저 안에서 파일을 만들어 컴퓨터에 저장해요. 가입할 필요가 없고 사용 기록도 수집하지 않아요.</p></div>
+</details>
+</div>
+</section>
+
+<p>관련 글: <a href="save-chatgpt-chat-ko.html">챗GPT 대화를 PDF·워드로 저장하는 방법</a> · <a href="markdown-to-word-ko.html">마크다운 워드 변환기</a>. 영어 가이드: <a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html" hreflang="en" lang="en">Export a DeepSeek chat to Word or PDF</a></p>
+
+<p class="meta">DocShift는 독립 소프트웨어이며 Google, Microsoft, 한글과컴퓨터와 관계가 없어요.</p>
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>챗GPT, Gemini, Claude, DeepSeek 대화를 수식을 편집할 수 있는 워드 파일로 저장해요.</p>
+    <p class="touch-note">확장 프로그램은 컴퓨터의 Chrome, Edge, Brave, Firefox에 설치할 수 있어요.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Chrome에 추가</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Edge에 추가</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-gemini-chat-ko"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Firefox에 추가</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/save-gemini-chat-ko.html" data-share-title="DocShift" data-share-text="DocShift, 컴퓨터에 설치할 확장 프로그램" href="mailto:?subject=DocShift%2C%20%EC%BB%B4%ED%93%A8%ED%84%B0%EC%97%90%20%EC%84%A4%EC%B9%98%ED%95%A0%20%ED%99%95%EC%9E%A5%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8&amp;body=https%3A%2F%2Ftabfinch.com%2Fsave-gemini-chat-ko.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>나에게 링크 보내기</span></a></div>
+    <p>무료: 워드나 PDF 주 5회, Markdown은 제한 없음. <a class="arrow-link" href="docshift.html" hreflang="en">DocShift 소개(영어)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

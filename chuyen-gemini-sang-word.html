@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=dc63222adf">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Cách chuyển công thức toán từ Gemini sang Word không bị lỗi</title>
+<meta name="description" content="Copy câu trả lời của Gemini sang Word mà công thức toán vẫn sửa được. Cách xử lý khi công thức thành mã LaTeX hoặc bị mất, bảng tràn lề hay sai font.">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/gemini-chat-exportieren.html">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/pasar-gemini-a-word.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/exporter-conversation-gemini.html">
+<link rel="alternate" hreflang="it" href="https://tabfinch.com/esportare-chat-gemini.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/save-gemini-chat-ja.html">
+<link rel="alternate" hreflang="ko" href="https://tabfinch.com/save-gemini-chat-ko.html">
+<link rel="alternate" hreflang="vi" href="https://tabfinch.com/chuyen-gemini-sang-word.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/export-gemini-to-word-pdf.html">
+<style>
+/* Short code such as $$x$$ stays in one piece at the end of a line. */
+.prose :not(pre) > code { white-space: nowrap; }
+/* The comparison fits a phone's width, down to 320 px, so that its last column is not hidden past the edge. */
+@media (max-width: 620px) { .prose table { display: table; font-size: 14px; } .prose th, .prose td { padding: 10px 6px; } }
+@media (max-width: 374px) { .prose table { font-size: 13px; } .prose th, .prose td { padding: 9px 4px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/chuyen-gemini-sang-word.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/chuyen-gemini-sang-word.html">
+<meta property="og:title" content="Cách chuyển công thức toán từ Gemini sang Word không bị lỗi">
+<meta property="og:description" content="Copy câu trả lời của Gemini sang Word mà công thức toán vẫn sửa được. Cách xử lý khi công thức thành mã LaTeX hoặc bị mất, bảng tràn lề hay sai font.">
+<meta property="og:image" content="https://tabfinch.com/img/og/chuyen-gemini-sang-word.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Câu trả lời của Gemini được DocShift xuất sang Word: công thức nghiệm của phương trình bậc hai là công thức Word sửa được.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/chuyen-gemini-sang-word.png">
+<meta name="twitter:image:alt" content="Câu trả lời của Gemini được DocShift xuất sang Word: công thức nghiệm của phương trình bậc hai là công thức Word sửa được.">
+<meta property="og:locale" content="vi_VN">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vì sao copy công thức từ Gemini sang Word bị lỗi?","acceptedAnswer":{"@type":"Answer","text":"Gemini viết công thức bằng LaTeX, còn Word có định dạng công thức riêng. Nếu bạn dán dưới dạng văn bản, hoặc Word của bạn chưa nhận được công thức copy từ trang web, Word chỉ hiện mã. Hãy copy lại bằng nút Sao chép và chọn Giữ Định dạng Nguồn. Nếu vẫn lỗi, dùng công cụ ở mục 2."}},{"@type":"Question","name":"Chuyển công thức từ Gemini sang MathType được không?","acceptedAnswer":{"@type":"Answer","text":"Được, nếu máy bạn đã cài MathType 7. Dán mã LaTeX không kèm dấu $ vào Word, gõ $ ở hai đầu, bôi đen rồi nhấn Alt+\\ (Toggle TeX). Các bước lấy từ tài liệu của MathType 7, chúng tôi chưa thử."}},{"@type":"Question","name":"Gemini có xuất được cả đoạn chat sang Word không?","acceptedAnswer":{"@type":"Answer","text":"Trang trợ giúp của Google không nói đến nút nào như vậy: Xuất sang Tài liệu chỉ lấy một câu trả lời mỗi lần. Để có cả đoạn chat, bạn in thành PDF hoặc dùng tiện ích như DocShift để lưu thành file Word."}},{"@type":"Question","name":"DocShift có gửi đoạn chat của tôi đi đâu không?","acceptedAnswer":{"@type":"Answer","text":"Không. DocShift đọc trang Gemini bạn đang mở, tạo file ngay trong trình duyệt và lưu vào máy. Tiện ích không cần tài khoản và không thu thập dữ liệu sử dụng."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiện ích","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Hướng dẫn","item":"https://tabfinch.com/chuyen-gemini-sang-word.html"}]},{"@type":"Article","headline":"Cách chuyển công thức toán từ Gemini sang Word","description":"Copy câu trả lời của Gemini sang Word mà công thức toán vẫn sửa được. Cách xử lý khi công thức thành mã LaTeX hoặc bị mất, bảng tràn lề hay sai font.","image":["https://tabfinch.com/img/og/chuyen-gemini-sang-word.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/chuyen-gemini-sang-word.html","inLanguage":"vi"}]}</script>
+</head>
+<body data-product="docshift">
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Hỗ trợ</a>
+      <div class="header-cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/chuyen-gemini-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fchuyen-gemini-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div></div>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" lang="en" aria-label="Extensions"><div class="container"><a href="docshift.html" aria-current="true"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Tiện ích</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Hướng dẫn</li></ol>
+
+<h1>Cách chuyển công thức toán từ Gemini sang Word</h1>
+<p class="lead">Bấm nút <strong>Sao chép</strong> dưới câu trả lời của Gemini rồi dán vào Word. Với Word bản mới, công thức toán có thể trở thành công thức Word sửa được ngay khi dán, còn bảng vẫn là bảng. Nếu Word hiện mã LaTeX hoặc thiếu công thức, hãy dán câu trả lời vào công cụ miễn phí của chúng tôi rồi tải file Word về. Để lấy cả đoạn chat trong một file, bạn có thể dùng tiện ích DocShift.</p>
+<p class="muted">Cập nhật ngày 23 tháng 12 năm 2026. Các thử nghiệm trong bài được làm cùng ngày, không đăng nhập Google. Bài của Tabfinch, nhà phát triển DocShift, tiện ích được giới thiệu ở mục 7. Ngôn ngữ khác:
+<a href="gemini-chat-exportieren.html" hreflang="de" lang="de">Deutsch</a> ·
+<a href="export-gemini-to-word-pdf.html" hreflang="en" lang="en">English</a> ·
+<a href="pasar-gemini-a-word.html" hreflang="es" lang="es">Español</a> ·
+<a href="exporter-conversation-gemini.html" hreflang="fr" lang="fr">Français</a> ·
+<a href="esportare-chat-gemini.html" hreflang="it" lang="it">Italiano</a> ·
+<a href="save-gemini-chat-ja.html" hreflang="ja" lang="ja">日本語</a> ·
+<a href="save-gemini-chat-ko.html" hreflang="ko" lang="ko">한국어</a></p>
+<nav class="toc" aria-label="Nội dung">
+<p>Nội dung</p>
+<ul>
+<li><a href="#sao-chep">1. Copy câu trả lời sang Word</a></li>
+<li><a href="#ma-latex">2. Công thức thành mã hoặc bị mất</a></li>
+<li><a href="#bang">3. Copy bảng</a></li>
+<li><a href="#font">4. Sửa lỗi font</a></li>
+<li><a href="#tai-lieu">5. Xuất qua Google Tài liệu</a></li>
+<li><a href="#file-word">6. Nhờ Gemini tạo file Word</a></li>
+<li><a href="#docshift">7. Xuất cả đoạn chat</a></li>
+<li><a href="#so-sanh">Nên chọn cách nào</a></li>
+<li><a href="#luu">Lưu thành PDF, tải lịch sử</a></li>
+<li><a href="#dien-thoai">Trên điện thoại</a></li>
+<li><a href="#cau-hoi">Câu hỏi thường gặp</a></li>
+</ul>
+</nav>
+
+<h2 id="sao-chep">1. Copy câu trả lời của Gemini sang Word, giữ công thức</h2>
+<ol>
+<li>Dưới câu trả lời, bấm biểu tượng <strong>Sao chép</strong>.</li>
+<li>Trong Word, nhấn <strong>Ctrl+V</strong> (<strong>Cmd+V</strong> trên máy Mac). Nếu mất định dạng, mở tùy chọn dán rồi chọn <strong>Giữ Định dạng Nguồn</strong> (Keep Source Formatting).</li>
+<li>Bấm vào một công thức. Nếu có khung bao quanh và Word hiện tab <strong>Phương trình</strong> (Equation), đó là công thức Word, sửa được.</li>
+</ol>
+<p>Đừng dán bằng <strong>Ctrl+Shift+V</strong> hay chọn <strong>Chỉ Giữ Văn bản</strong> (Keep Text Only). Khi đó Word chỉ nhận chữ, và công thức chỉ còn là mã LaTeX.</p>
+<p>Chúng tôi hỏi Gemini ba câu, lưu lại nội dung mà nút Sao chép lấy ra rồi mở bằng Word cho Microsoft 365. Cả ba bảng đều là bảng Word, và 41 trên 42 công thức là công thức Word. Công thức còn lại là một ma trận và nó biến mất hoàn toàn, nên bạn hãy so lại file Word với đoạn chat. Chúng tôi mở nội dung đã lưu như một file, chưa thử thao tác dán trực tiếp.</p>
+
+<h2 id="ma-latex">2. Công thức Gemini thành mã LaTeX hoặc bị mất trong Word</h2>
+<p>Word cũ có thể hiện mã như <code>$$f = \frac{1}{T}$$</code> thay cho công thức. Khi đó, hoặc khi thiếu công thức, hãy chuyển cả câu trả lời một lần:</p>
+<ol>
+<li>Bấm <strong>Sao chép</strong> dưới câu trả lời của Gemini.</li>
+<li>Mở <a href="markdown-to-word-converter.html" hreflang="en">công cụ chuyển Markdown sang Word</a> của chúng tôi và dán vào ô nhập. Công cụ miễn phí, giao diện tiếng Anh, chạy ngay trong trình duyệt và không cần cài đặt.</li>
+<li>Bấm <strong>Download Word file</strong> để tải file Word về máy.</li>
+</ol>
+<p>Cả 42 công thức trong thử nghiệm của chúng tôi, kể cả ma trận, đều thành công thức Word khi làm theo cách này.</p>
+<p>Nếu chỉ có một, hai công thức, bạn có thể dán mã thẳng vào Word: nhấn <strong>Alt+=</strong>, chọn <strong>LaTeX</strong> trên tab <strong>Phương trình</strong>, dán mã không kèm dấu <code>$</code> rồi chọn <strong>Chuyển đổi → Chuyên nghiệp</strong> (Convert → Professional). Cách này cần Word cho Microsoft 365. Các bước chi tiết có trong <a href="copy-tu-chatgpt-sang-word.html#cong-thuc">hướng dẫn copy từ ChatGPT sang Word</a>.</p>
+
+<h2 id="bang">3. Copy bảng từ Gemini sang Word</h2>
+<p>Copy cả câu trả lời như ở mục 1, dán vào Word rồi xóa phần không cần. Nếu bảng tràn ra ngoài lề, bấm vào bảng và chọn <strong>Bố trí Bảng → Tự Khớp → Tự Khớp Cửa sổ</strong> (Table Layout → AutoFit → AutoFit Window).</p>
+<p>Để đưa bảng vào Google Trang tính, hãy đăng nhập Gemini rồi bấm <strong>Xuất sang Trang tính</strong> ở góc dưới bên phải của bảng. Theo Google, bảng có hình ảnh thì không xuất được theo cách này.</p>
+
+<h2 id="font">4. Copy từ Gemini sang Word không bị lỗi font</h2>
+<p>Bôi đen phần vừa dán (nhấn <strong>Ctrl+A</strong> nếu file chỉ có phần này), rồi chọn font và cỡ chữ của bài, ví dụ Times New Roman 13. Chúng tôi đổi font như vậy trong ba file ở mục 1: cả 41 công thức vẫn là công thức Word. Tiêu đề cũng chuyển sang cùng cỡ chữ, nên hãy định dạng lại nếu cần.</p>
+
+<h2 id="tai-lieu">5. Xuất câu trả lời sang Google Tài&nbsp;liệu rồi tải file Word</h2>
+<ol>
+<li>Dưới câu trả lời, bấm <strong>Chia sẻ và xuất</strong> rồi chọn <strong>Xuất sang Tài liệu</strong>. Gemini lưu câu trả lời thành một tài liệu mới trong Google Drive.</li>
+<li>Mở tài liệu đó và chọn <strong>Tệp → Tải xuống</strong>.</li>
+<li>Chọn <strong>Microsoft Word (.docx)</strong> hoặc PDF.</li>
+</ol>
+<p>Cách này hợp với câu trả lời chỉ có chữ và bảng. Với công thức thì phải kiểm tra lại: <a href="https://www.controlaltachieve.com/2026/01/export-math.html" hreflang="en">một bài hướng dẫn cho giáo viên hồi tháng 1 năm 2026</a> (tiếng Anh) cho thấy công thức vào Google Tài liệu vẫn là mã, cả khi copy lẫn khi xuất. Gặp trường hợp đó, hãy làm theo mục 1 hoặc mục 2.</p>
+<p>Bạn phải đăng nhập, và mỗi lần chỉ xuất được một câu trả lời. Với tài khoản của trường hoặc cơ quan, các lựa chọn còn tùy vào quản trị viên. Các bước trên lấy từ <a href="https://support.google.com/gemini/answer/14184041?hl=vi&amp;co=GENIE.Platform%3DDesktop">trang trợ giúp của Google</a>, xem vào ngày thử nghiệm. Chúng tôi chưa tự thử tính năng này.</p>
+
+<h2 id="file-word">6. Nhờ Gemini tạo file Word</h2>
+<p>Từ tháng 4 năm 2026, Gemini <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini/" hreflang="en">tạo được file ngay trong đoạn chat</a>. Google nêu các định dạng như Word, PDF, Google Tài liệu, văn bản thuần và Markdown. Bạn có thể viết: “Đưa ba câu trả lời gần nhất vào một file Word (.docx), giữ nguyên từng chữ, công thức để ở dạng công thức Word.” Sau đó tải file về máy hoặc lưu vào Drive.</p>
+<p>Gemini viết lại nội dung, nên hãy so file với đoạn chat, nhất là số liệu và đáp án. Khi chúng tôi yêu cầu file Word mà không đăng nhập, Gemini chỉ đưa ra văn bản để copy. Chúng tôi chưa thử khi đã đăng nhập.</p>
+
+<h2 id="docshift">7. Xuất cả đoạn chat Gemini sang Word bằng DocShift</h2>
+<p>Các cách ở mục 1, 2 và 5 chỉ lấy từng câu trả lời, còn ở mục 6 Gemini viết lại nội dung. DocShift, tiện ích do chúng tôi làm, đưa cả đoạn chat vào một file Word hoặc PDF. Tiện ích thêm nút <strong>Xuất</strong> vào trang Gemini, trong Chrome, Edge, Brave và Firefox trên máy tính, và cũng chạy trên ChatGPT, Claude và DeepSeek.</p>
+<ol>
+<li>Mở đoạn chat rồi bấm <strong>Xuất</strong> ở góc trang. Nếu Gemini đã mở từ trước khi cài tiện ích, hãy tải lại trang. DocShift cuộn đoạn chat lên đầu để Gemini tải các tin nhắn cũ, rồi liệt kê những tin nhắn tìm thấy.</li>
+<li>Kiểm tra đầu danh sách. Nếu danh sách không bắt đầu bằng tin nhắn đầu tiên của bạn, hãy đóng cửa sổ xuất, tự cuộn lên đầu đoạn chat rồi bấm <strong>Xuất</strong> lần nữa. Việc này có thể xảy ra khi mạng chậm hoặc đoạn chat rất dài.</li>
+<li>Chọn <strong>Tất cả</strong> hoặc <strong>Chỉ câu trả lời</strong>, hoặc bỏ chọn những tin nhắn không cần.</li>
+<li>Chọn <strong>Tài liệu Word (.docx)</strong> hoặc <strong>PDF (bản xem trước khi in)</strong> rồi bấm <strong>Xuất</strong>. File Word nằm trong thư mục Tải xuống. Với PDF, bản in mở trong thẻ mới, bạn chọn <strong>Lưu dưới dạng PDF</strong>.</li>
+</ol>
+<figure><picture><source media="(max-width: 600px)" srcset="files/chuyen-gemini-sang-word/cua-so-dien-thoai-half.webp 368w, files/chuyen-gemini-sang-word/cua-so-dien-thoai.webp 736w" sizes="92vw" width="368" height="240"><img class="ui ui-wide" src="files/chuyen-gemini-sang-word/cua-so-half.webp" srcset="files/chuyen-gemini-sang-word/cua-so-half.webp 726w, files/chuyen-gemini-sang-word/cua-so.webp 1452w" sizes="(max-width: 1000px) 92vw, 608px" width="726" height="562" alt="Cửa sổ Xuất cuộc trò chuyện của DocShift trên một đoạn chat Gemini về phương trình bậc hai: bốn tin nhắn được chọn, định dạng Tài liệu Word (.docx), khổ giấy A4 và nút Xuất." loading="lazy" decoding="async"></picture><figcaption>Cửa sổ xuất ở bản miễn phí.</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="files/chuyen-gemini-sang-word/word-dien-thoai-half.webp 368w, files/chuyen-gemini-sang-word/word-dien-thoai.webp 736w" sizes="92vw" width="368" height="218"><img class="ui ui-wide" src="files/chuyen-gemini-sang-word/word-half.webp" srcset="files/chuyen-gemini-sang-word/word-half.webp 728w, files/chuyen-gemini-sang-word/word.webp 1456w" sizes="(max-width: 1000px) 92vw, 608px" width="728" height="738" alt="File Word do DocShift tạo: biệt thức và công thức nghiệm của phương trình bậc hai ở dạng công thức Word, bên dưới là bảng bốn bài tập với biệt thức và nghiệm." loading="lazy" decoding="async"></picture><figcaption>File Word đã xuất. Đoạn chat là ví dụ minh họa.</figcaption></figure>
+<p>Trong file:</p>
+<ul>
+<li>Công thức là công thức Word, sửa được. Chúng tôi xuất hai đoạn chat Gemini thật, và cả 35 công thức đều thành công thức Word.</li>
+<li>Câu hỏi của bạn được xuất đầy đủ, kể cả phần bị thu gọn trên trang Gemini.</li>
+<li>Bảng là bảng Word, code giữ nguyên thụt đầu dòng, dòng code dài tự xuống dòng.</li>
+<li>Hình ảnh trong đoạn chat cũng có trong file. Các trang web mà câu trả lời trích dẫn và tài liệu mở bên cạnh đoạn chat (Canvas) thì không.</li>
+</ul>
+<p>File được tạo ngay trong trình duyệt, không tải lên máy chủ nào. Giao diện Gemini mới cần bản DocShift mới nhất: nếu tiện ích không tìm thấy tin nhắn, hãy cập nhật ở trang tiện ích của trình duyệt.</p>
+<p>Mỗi tuần bạn có 5 lượt xuất Word hoặc PDF miễn phí, tính lại vào thứ Hai. Xuất Markdown, trang web và văn bản thuần thì không giới hạn. Bản Pro có giá 3,99 USD mỗi tháng hoặc 19,99 USD mua một lần, bỏ giới hạn số lượt và cho chọn font, lề, đầu trang, chân trang.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm DocShift vào Firefox</span></a><p class="touch-note">Tiện ích được cài trên máy tính, trong Chrome, Edge, Brave hoặc Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/chuyen-gemini-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fchuyen-gemini-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div><span class="muted">Miễn phí 5 lượt xuất Word hoặc PDF mỗi tuần, không cần tài khoản</span></div>
+
+<h2 id="so-sanh">Nên chọn cách nào</h2>
+<table>
+<thead><tr><th scope="col">Cách</th><th scope="col">Kết quả</th><th scope="col">Công thức</th><th scope="col">Giá</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Copy</th><td>Một câu trả lời</td><td>41 trên 42 thành công thức Word</td><td>Miễn phí</td></tr>
+<tr><th scope="row">2. Công cụ online</th><td>File Word từ một câu trả lời</td><td>42 trên 42</td><td>Miễn phí</td></tr>
+<tr><th scope="row">5. Google Tài liệu</th><td>Một câu trả lời</td><td>Có thể thành mã</td><td>Miễn phí</td></tr>
+<tr><th scope="row">6. Nhờ Gemini</th><td>File viết lại</td><td>Chưa thử</td><td>Miễn phí</td></tr>
+<tr><th scope="row">7. DocShift</th><td>Cả đoạn chat, Word hoặc PDF</td><td>Công thức Word</td><td>Miễn phí 5 lượt mỗi tuần</td></tr>
+</tbody>
+</table>
+
+<h2 id="luu">Lưu đoạn chat Gemini thành PDF hoặc tải toàn bộ lịch sử</h2>
+<ol>
+<li>Trên máy tính, cuộn lên tin nhắn đầu tiên và tiếp tục cho đến khi không còn tin nhắn cũ nào hiện ra.</li>
+<li>Bấm mũi tên nhỏ ở góc để mở hết các câu hỏi dài của bạn. Phần đang ẩn sẽ không được in.</li>
+<li>Nhấn <strong>Ctrl+P</strong> và chọn <strong>Lưu dưới dạng PDF</strong> (trong Firefox là <strong>Lưu thành PDF</strong>).</li>
+<li>So tin nhắn đầu và cuối trong bản xem trước với đoạn chat. Nếu bảng rộng bị cắt bên phải, trong Chrome hãy mở <strong>Chế độ cài đặt khác</strong>, đặt <strong>Tỷ lệ</strong> là <strong>Tùy chỉnh</strong> và gõ <strong>70</strong>.</li>
+</ol>
+<p>Chúng tôi in năm đoạn chat trên khổ A4 bằng Chromium, trình duyệt nền tảng của Chrome. Công thức in ra sắc nét. Câu hỏi dài hơn khoảng bốn dòng bị cắt nếu chưa mở, còn dòng code dài bị cắt bên phải, kể cả ở mức 70%. Ở lần in đã mở hết các câu hỏi dài, vài dòng cuối của câu trả lời cuối cùng bị mất, nên nếu thiếu, hãy copy riêng câu trả lời đó. Khi in hai đoạn chat công khai bằng Firefox, trang đầu bị trống và một số dòng bị cắt giữa hai trang. Google hiện có hai giao diện Gemini. Chúng tôi thử trên giao diện cũ, nên màn hình của bạn có thể khác.</p>
+<p>Để tải mọi đoạn chat trong lịch sử, dùng Google Takeout theo <a href="https://support.google.com/gemini/answer/16920332?hl=vi">hướng dẫn của Google</a>. Bấm <strong>Bỏ chọn tất cả</strong>, đánh dấu <strong>Hoạt động của tôi</strong>, bấm <strong>Bao gồm tất cả dữ liệu hoạt động</strong>, lại bấm <strong>Bỏ chọn tất cả</strong> rồi chỉ đánh dấu <strong>Các ứng dụng Gemini</strong>. Ô “Gemini” chỉ có dữ liệu về các Gem của bạn. Theo <a href="https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/15439/Google-Export-Gemini-Chat-History" hreflang="en">Đại học Michigan</a>, bạn nhận được một file HTML chứa các đoạn chat, không phải file Word. Chúng tôi chưa thử cách này.</p>
+
+<h2 id="dien-thoai">Chuyển Gemini sang Word trên điện thoại</h2>
+<p>Theo <a href="https://support.google.com/gemini/answer/14184041?hl=vi&amp;co=GENIE.Platform%3DAndroid">trang trợ giúp của Google</a>, trong ứng dụng Gemini bạn nhấn <strong>Tuỳ chọn khác</strong> dưới câu trả lời rồi chọn <strong>Xuất sang Tài liệu</strong>. Trong trình duyệt trên điện thoại, nhấn <strong>Chia sẻ và xuất</strong> rồi chọn cùng mục đó. Chúng tôi chưa thử trên điện thoại.</p>
+<p>Nếu bài có nhiều công thức, nên làm trên máy tính: đăng nhập gemini.google.com bằng cùng tài khoản rồi mở lại đoạn chat. DocShift chỉ chạy trên máy tính.</p>
+
+<section>
+<h2 id="cau-hoi">Câu hỏi thường gặp</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Vì sao copy công thức từ Gemini sang Word bị lỗi?</summary>
+<div class="answer"><p>Gemini viết công thức bằng LaTeX, còn Word có định dạng công thức riêng. Nếu bạn dán dưới dạng văn bản, hoặc Word của bạn chưa nhận được công thức copy từ trang web, Word chỉ hiện mã. Hãy copy lại bằng nút Sao chép và chọn Giữ Định dạng Nguồn. Nếu vẫn lỗi, dùng công cụ ở mục 2.</p></div>
+</details>
+<details>
+<summary>Chuyển công thức từ Gemini sang MathType được không?</summary>
+<div class="answer"><p>Được, nếu máy bạn đã cài MathType 7. Dán mã LaTeX không kèm dấu <code>$</code> vào Word, gõ <code>$</code> ở hai đầu, bôi đen rồi nhấn <strong>Alt+\</strong> (Toggle TeX). Các bước lấy từ <a href="https://docs.wiris.com/en_US/using-mathtype-other-applications-and-websites/mathtype-7-with-microsoft-office-2016-or-later" hreflang="en">tài liệu của MathType 7</a>, chúng tôi chưa thử.</p></div>
+</details>
+<details>
+<summary>Gemini có xuất được cả đoạn chat sang Word không?</summary>
+<div class="answer"><p>Trang trợ giúp của Google không nói đến nút nào như vậy: Xuất sang Tài liệu chỉ lấy một câu trả lời mỗi lần. Để có cả đoạn chat, bạn in thành PDF hoặc dùng tiện ích như DocShift để lưu thành file Word.</p></div>
+</details>
+<details>
+<summary>DocShift có gửi đoạn chat của tôi đi đâu không?</summary>
+<div class="answer"><p>Không. DocShift đọc trang Gemini bạn đang mở, tạo file ngay trong trình duyệt và lưu vào máy. Tiện ích không cần tài khoản và không thu thập dữ liệu sử dụng.</p></div>
+</details>
+</div>
+</section>
+
+<p>Hướng dẫn khác: <a href="copy-tu-chatgpt-sang-word.html">copy từ ChatGPT sang Word</a>. Bằng tiếng Anh: <a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html" hreflang="en" lang="en">Export a DeepSeek chat to Word or PDF</a>.</p>
+
+<p class="meta">DocShift là phần mềm độc lập, không liên kết với Google, Microsoft hay Wiris (nhà phát triển MathType).</p>
+</article>
+<aside class="guide-card" data-product="docshift" aria-label="DocShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="img/docshift.png" alt="" width="32" height="32">DocShift</p>
+    <p>Xuất đoạn chat ChatGPT, Gemini, Claude và DeepSeek sang Word, công thức vẫn sửa được.</p>
+    <p class="touch-note">Tiện ích được cài trên máy tính, trong Chrome, Edge, Brave hoặc Firefox.</p>
+    <div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/docshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=chuyen-gemini-sang-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Thêm vào Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/chuyen-gemini-sang-word.html" data-share-title="DocShift" data-share-text="DocShift, tiện ích để cài trên máy tính" href="mailto:?subject=DocShift%2C%20ti%E1%BB%87n%20%C3%ADch%20%C4%91%E1%BB%83%20c%C3%A0i%20tr%C3%AAn%20m%C3%A1y%20t%C3%ADnh&amp;body=https%3A%2F%2Ftabfinch.com%2Fchuyen-gemini-sang-word.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Gửi liên kết cho chính mình</span></a></div>
+    <p>Miễn phí: 5 lượt xuất Word hoặc PDF mỗi tuần, Markdown không giới hạn. <a class="arrow-link" href="docshift.html" hreflang="en">Tìm hiểu DocShift (tiếng Anh)</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
