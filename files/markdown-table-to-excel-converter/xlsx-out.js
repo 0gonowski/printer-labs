@@ -86,6 +86,8 @@
     const values = cells.map(c => c && parse(c)).filter(Boolean).filter(isBare);
     if (values.some(isCode)) return 'code';
     if (cells.some(c => c && /^v?\d+(?:\.\d+){2,}$/.test(c.text) && !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(c.text) && !parse(c))) return 'version';
+    // Where one cell says 1,2,3, the 1,2 of another is a list too and not a little more than one.
+    if (cells.some(c => c && /^\d{1,3}(?:,\d{1,3}){2,}$/.test(c.text) && !parse(c))) return 'code';
     const decimals = values.filter(v => v.frac && v.sign === 'point');
     const moment = MOMENT.exec(heading);
     if (moment && decimals.length && decimals.every(v => v.int < 32 && (moment[1] ? v.frac < 32 : /^[0-5]\d$/.test(v.frac)))) return 'code';

@@ -25,11 +25,12 @@
     return rows;
   }
 
-  // Dollars that are money or price levels, not the marks of a formula: "5$, 10$", "$/month", "Price ($) and cost ($)",
-  // or two items of a list ("- Nobu – $$" and the next).
+  // Dollars that are money or price levels, not the marks of a formula: "5$, 10$", "US$5 and 5$", "$/month",
+  // "Price ($) and cost ($)", or two items of a list ("- Nobu – $$" and the next).
   function isMoney(md, from, to) {
     const text = md.slice(from, to), line = md.slice(md.lastIndexOf('\n', from - 1) + 1, from), indent = /^[ \t>]*/.exec(line)[0].length;
-    return (/\d$/.test(line) && !/[\\^_{]/.test(text)) || /^\$+[/,;:)]/.test(text) || /\([^()[\]]*$/.test(text)
+    const after = /^\$\d/.test(text) ? /(?:\d|(?<![\p{L}\d])[A-Z]{1,3})$/u : /\d$/;
+    return (after.test(line) && !/[\\^_{]/.test(text)) || /^\$+[/,;:)]/.test(text) || /\([^()[\]]*$/.test(text)
       || (!!line.trim() && [...text.matchAll(/\n([ \t>]*)(?:[-*+]|\d+[.)])[ \t]/g)].some(([, space]) => space.length <= indent));
   }
 
@@ -127,16 +128,88 @@
     return -1;
   }
 
+  // ---- HTML inside Markdown --------------------------------------------------------------------------------
+  // The chats show "a List<Item>" and "put a <style> tag before </head>" as they were written. A browser would take the
+  // words in brackets for elements: drop them, and with <style>, <select> or <title> everything after them as well. So a
+  // tag stays a tag only where it does the work of one: two around a text, <br>, a picture, a block that starts a line.
+  // The "<" of every other one gives way to a private-use sign, which restoreMath turns into "&lt;".
+  const LT = '\ue1ef';
+  const names = list => new Set(list.split(' '));
+  const INLINE = names('a abbr acronym b bdi bdo big cite code data del dfn em font i ins kbd label mark nobr output q rb rp rt ruby s samp small span strike strong sub sup time tt u var');
+  const BLOCKS = names('address article aside blockquote body caption center colgroup dd details dialog dir div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup html '
+    + 'legend li main menu nav ol p picture pre search section summary table tbody td tfoot th thead tr ul');
+  const OPEN_ENDED = names('caption col colgroup dd dt li p source tbody td tfoot th thead tr'); // may lack </li> and the like
+  // What sanitize throws away with everything inside: only as a block of its own, never in the middle of a sentence.
+  const ACTIVE = names('audio button canvas embed head iframe link math meta noscript object script select style svg template textarea video'), SINGLE = names('embed link meta');
+  // Code, escaped signs, comments and addresses are passed over; of the rest every "<" that could open a tag.
+  const PIECES = new RegExp([
+    '^[ \\t>]*(?:(?:[-*+]|\\d+[.)])[ \\t]+)*(`{3,}|~{3,})[^\\n]*\\n[^]*?^[ \\t>]*\\1[`~]*[ \\t]*$', '(?<!`)(`+)(?!`)(?:(?!\\n[ \\t>]*\\n)[^])*?(?<!`)\\2(?!`)', '\\\\.', '(?<comment><!-{2}[^]*?-->)',
+    '<(?:[a-z][a-z\\d+.-]{1,31}:|[^\\s<>@"\']+@)[^\\s<>]*>', '<(?<=\\](?:\\(|:)\\s{0,20}<)[^<>\\n]*>',
+    '<(?<closes>/?)(?<name>[a-z][\\w:.-]*)(?<attributes>(?:\\s+[a-z_:@][\\w:.@-]*(?:\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s"\'=<>`]+))?)*)\\s*/?>', '(?<sign><)(?=[a-z/!?])',
+  ].join('|'), 'gim');
+
+  function showTags(md) {
+    const tags = [], waiting = new Map(), shown = new Set(), unclosed = new Set();
+    let led = -1; // where the last tag that starts a line or a cell ends: the next one right after it does so too
+    PIECES.lastIndex = 0;
+    for (let m; (m = PIECES.exec(md));) {
+      const at = m.index, end = at + m[0].length, { comment, closes, name: written, attributes, sign } = m.groups;
+      if (sign) shown.add(at);
+      if (!comment && !written) continue;
+      const leads = /(?:^|[\n|])[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?$/.test(md.slice(Math.max(0, at - 200), at)) || (led >= 0 && !md.slice(led, at).trim());
+      if (leads) led = end;
+      if (comment) continue;
+      const name = written.toLowerCase(), rest = md.slice(end, end + 200), alone = leads && !!attributes && /^[ \t]*(?:\n|$)/.test(rest);
+      if (ACTIVE.has(name)) {
+        // "<style> goes into the head" is a sentence, and so is "<style></style> holds rules".
+        let last = null;
+        if (leads && !closes && SINGLE.has(name)) last = attributes && { index: end, 0: '' };
+        else if (leads && !closes && !unclosed.has(name) && !/^(?:[ \t]+\S|[,.;:)])/.test(rest)) {
+          const close = new RegExp(`</${name}\\s*>`, 'gi');
+          close.lastIndex = end;
+          last = close.exec(md);
+          if (!last) unclosed.add(name); else if (name !== 'svg' && !/^[ \t]*(?:[<|\n]|$)/.test(md.slice(close.lastIndex, close.lastIndex + 200))) last = null;
+        }
+        if (last) led = PIECES.lastIndex = last.index + last[0].length; else shown.add(at);
+      } else if (INLINE.has(name) || BLOCKS.has(name) || OPEN_ENDED.has(name)) {
+        const tag = { name, at, end, closes: !!closes, attributes, leads, alone };
+        tags.push(tag);
+        if (!waiting.has(name)) waiting.set(name, []);
+        if (!closes) waiting.get(name).push(tag);
+        else {
+          const first = waiting.get(name).pop();
+          if (first && (BLOCKS.has(name) ? !first.leads || !isMention(md, first.end, at, end) : isAround(md, first, at))) { first.last = tag; tag.first = first; }
+        }
+      } else if (name === 'br') { if (/\|[ \t]*$/.test(md.slice(Math.max(0, at - 20), at)) && /^[ \t]*\|/.test(rest)) shown.add(at); } // a table about tags
+      else if (!(name === 'wbr' || (name === 'img' && /\ssrc\s*=/i.test(attributes)) || (name === 'hr' && leads && /^[ \t]*(?:\n|$)/.test(rest))
+        || (name === 'input' && (alone || /type\s*=\s*["']?checkbox/i.test(attributes))))) shown.add(at);
+    }
+    let within = 0; // where the blocks taken for HTML so far end
+    for (const tag of tags) {
+      const { name, first, last, leads, alone } = tag;
+      tag.works = tag.closes ? !!first?.works : last ? !BLOCKS.has(name) || leads || tag.at < within : alone || (OPEN_ENDED.has(name) && tag.at < within);
+      if (!tag.works) shown.add(tag.at);
+      else if (last && BLOCKS.has(name)) within = Math.max(within, last.end);
+    }
+    return shown.size ? md.replace(/</g, (sign, at) => (shown.has(at) ? LT : sign)) : md;
+  }
+  // "<p> and </p> hold a paragraph": a sentence about the two tags, not a paragraph.
+  const isMention = (md, from, to, end) => to - from < 500 && /^ [^\n]* $/.test(md.slice(from, to)) && /^[ \t]*[^\s<|]/.test(md.slice(end, end + 200));
+  // Two inline tags hold a text of one paragraph: not "<b> and </b>", and <a>, <font> or <span> do nothing without more.
+  const isAround = (md, first, to) => to - first.end < 5000 && !/^\s[^]*\s$|\n[ \t>]*\n/.test(md.slice(first.end, to))
+    && (!!first.attributes || (to > first.end && !/^(?:a|font|span)$/.test(first.name)));
+
   const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const mathSpan = (latex, display) => `<span data-latex="${escAttr(latex)}" data-display="${display ? 'block' : 'inline'}"></span>`;
 
   // In code, and in an address (where the marks arrive percent-encoded) or a title, a formula goes back to the way it
-  // was written.
+  // was written. The tags that showTags has set aside become text.
   function restoreMath(html, math) {
     const marks = new RegExp(`(?:${PH_OPEN}|${encodeURI(PH_OPEN)})(\\d+)(?:${PH_CLOSE}|${encodeURI(PH_CLOSE)})`, 'g');
     const put = (text, write) => text.replace(marks, (_, k) => (math[+k] ? write(math[+k]) : ''));
     const written = m => escAttr(m.source ?? (m.display ? `$$${m.latex}$$` : `$${m.latex}$`));
-    return html.split(/(<code\b[^>]*>[\s\S]*?<\/code>|<[^>]*>)/).map((piece, i) => put(piece, i % 2 ? written : m => mathSpan(m.latex, m.display))).join('');
+    return html.split(/(<code\b[^>]*>[\s\S]*?<\/code>|<[^>]*>)/).map((piece, i) => put(piece, i % 2 ? written : m => mathSpan(m.latex, m.display))).join('')
+      .replaceAll(LT, '&lt;').replaceAll(encodeURI(LT), '%3C');
   }
 
   // Marks that would run values together: 10*20*30, a*b*c and 2**10 have no italics or bold in them (ba*na*na has), and
@@ -157,7 +230,7 @@
   function markdownToHtml(md) {
     if (!ready) { self.marked.use(VALUES); ready = true; }
     const { text, math } = protectMath(md);
-    const html = self.marked.parse(text, { gfm: true, breaks: false, async: false });
+    const html = self.marked.parse(showTags(text), { gfm: true, breaks: false, async: false });
     return restoreMath(html, math);
   }
 
@@ -830,5 +903,5 @@
     return lines && (lines.length > 1 || lines[0]?.number) ? lines.map(({ xml, number }) => ({ omml: `<m:oMath>${xml}</m:oMath>`, number })) : null;
   }
 
-  DS.math = { protectMath, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, linedArray, equationLines, mathSpan };
+  DS.math = { protectMath, showTags, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, linedArray, equationLines, mathSpan };
 })();

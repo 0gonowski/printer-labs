@@ -326,7 +326,7 @@
       return s.replace(new RegExp(`${SPAN[0]}(\\d+)${SPAN[1]}`, 'g'), (all, n) => code[n]);
     }).join('');
 
-    const page = parse(window.marked.parse(out, { gfm: true, breaks: !!how.breaks, async: false }), picture, how.image);
+    const page = parse(window.marked.parse(DS.math.showTags(out), { gfm: true, breaks: !!how.breaks, async: false }), picture, how.image);
     notes?.finish(page.content);
     page.content.querySelectorAll('p').forEach(p => {
       for (const n of p.childNodes) if (n.nodeType === 3) n.data = n.data.replace(n.previousSibling ? /(\n)[ \t]+/g : /(^|\n)[ \t]+/g, '$1');
