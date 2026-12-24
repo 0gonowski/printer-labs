@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3c21d2828b">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Confluence app “might stop working” after January 2027</title>
+<meta name="description" content="What the message in your Confluence or Jira app means, what to do first, and how to save approvals and read confirmations before you update or replace it.">
+<style>
+/* The guides about document control in Confluence: the purple of Tabfinch Document Control, and the boxes with a table
+   or a text to copy, shown as they arrive in Confluence. */
+[data-product="document-control"] { --accent: #7e22ce; --accent-deep: #3b0764; --accent-text: #7e22ce; --on-accent: #fff; --tint: #f3e8ff; }
+@media (prefers-color-scheme: dark) { [data-product="document-control"] { --accent-text: #d8b4fe; --tint: #231236; } }
+.paste { margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.paste-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.prose .paste-head h3 { margin: 0 auto 0 0; font-size: 1rem; }
+.paste-head [role="status"] { color: var(--muted); font-size: 14px; }
+.paste-head .mini { flex: none; }
+.sheet { padding: 14px 18px 18px; font-size: 15px; line-height: 1.55; }
+.sheet > :first-child { margin-top: 0; }
+.sheet > :last-child { margin-bottom: 0; }
+.prose .sheet table { margin: 10px 0 18px; border-radius: 8px; font-size: 14.5px; }
+.prose .sheet table:last-child { margin-bottom: 0; }
+.prose .sheet :is(th, td) { padding: 8px 11px; }
+.prose .sheet h4 { margin: 18px 0 4px; font-size: 1rem; }
+.sheet p { margin: 6px 0; }
+.sheet [data-task-local-id] { position: relative; padding: 5px 0 5px 28px; }
+.sheet [data-task-local-id]::before { content: ""; position: absolute; left: 0; top: 8px; width: 15px; height: 15px; border: 1.5px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
+.prose table .nowrap { white-space: nowrap; }
+.prose td.num, .prose th.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .prose table:has(td.num) :is(th, td) { padding: 10px 8px; font-size: 14px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/confluence-app-might-stop-working.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/confluence-app-might-stop-working.html">
+<meta property="og:title" content="Confluence app “might stop working” after January 2027">
+<meta property="og:description" content="What the message in your Confluence or Jira app means, what to do first, and how to save approvals and read confirmations before you update or replace it.">
+<meta property="og:image" content="https://tabfinch.com/img/og/confluence-app-might-stop-working.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A checklist of the records to save before an app is updated: the list of documents, approvals and read confirmations are ticked, the history of changes and the PDFs are still to do.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/confluence-app-might-stop-working.png">
+<meta name="twitter:image:alt" content="A checklist of the records to save before an app is updated: the list of documents, approvals and read confirmations are ticked, the history of changes and the PDFs are still to do.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the app stop on 31 January 2027?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Atlassian says that installed apps stay installed. From that day it no longer supports the platform they run on, so they can lose functions or stop later, without notice."}},{"@type":"Question","name":"The app’s last release in the Marketplace is from 2025. Is it abandoned?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Since March 2026 the Marketplace takes no new versions of Connect apps, and such an app runs on its maker’s server, where it can be changed without a release. One of the apps we looked at shows October 2025 in the Marketplace, while its maker’s change log has an entry from 17 December 2026. Look there before you decide."}},{"@type":"Question","name":"Do people in Jira see the same message?","acceptedAnswer":{"@type":"Answer","text":"Yes. Jira apps on Connect show it too, and the steps on this page are the same. Data Center apps do not use Connect."}},{"@type":"Question","name":"Our own developers wrote the app. What now?","acceptedAnswer":{"@type":"Answer","text":"Then nobody but you can move it. Atlassian explains what the date means for private apps."}},{"@type":"Question","name":"What happens to the records if we uninstall the app?","acceptedAnswer":{"@type":"Answer","text":"That depends on where they are. An app on Connect usually keeps them on its maker’s server, so the maker decides how long. What Confluence itself holds stays: the pages with all their versions, comments and attachments. Uninstall only when the export is complete and somebody has checked it."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tabfinch","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"Document control in Confluence","item":"https://tabfinch.com/confluence-document-control.html"},{"@type":"ListItem","position":3,"name":"App might stop working","item":"https://tabfinch.com/confluence-app-might-stop-working.html"}]},{"@type":"Article","headline":"Your Confluence app says it might stop working after January 2027","description":"What the message in your Confluence or Jira app means, what to do first, and how to save approvals and read confirmations before you update or replace it.","image":["https://tabfinch.com/img/og/confluence-app-might-stop-working.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/confluence-app-might-stop-working.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="document-control">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Tabfinch</a></li><li><a href="confluence-document-control.html">Document control in Confluence</a></li><li aria-current="page">App might stop working</li></ol>
+
+<h1>Your Confluence app says it might stop working after January 2027</h1>
+<p class="lead">The message comes from Atlassian and appears in apps built on Connect, an older platform whose support ends on 31 January 2027. No app is switched off that day. If the app holds approvals, signatures or read confirmations, save those records first. Then update the app, or ask its maker for a date.</p>
+<p class="muted">Updated 24 December 2026. By Tabfinch. We make a document control app ourselves, and most readers of this page will not need a new one.</p>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#message">What the message means</a></li>
+<li><a href="#check">Check the app</a></li>
+<li><a href="#records">Save the records first</a></li>
+<li><a href="#update">Update and compare</a></li>
+<li><a href="#maker">What to ask the maker</a></li>
+<li><a href="#replace">If the app is not moving</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="message">What the message means</h2>
+<p>Atlassian has been adding it to apps since December 2026, and everyone who uses the app can see it. The wording depends on what the maker has told Atlassian, so read it closely:</p>
+<table>
+<thead><tr><th scope="col">It says the app…</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><td>“might change or stop working”</td><td>the maker has not said anything yet, or your site runs an old version of the app</td><td>update it, then look again</td></tr>
+<tr><td>“might stop working because it runs on a platform we’ll no longer support”</td><td>the maker has not decided</td><td>read the plans linked in the message, and ask for a date</td></tr>
+<tr><td>“will no longer be supported or updated”</td><td>the maker will not move the app</td><td><a href="#replace">plan a replacement</a></td></tr>
+</tbody>
+</table>
+<p>If a maker has promised to move the app in time, Atlassian shows no message in the app, only a note for administrators. The full list of messages is in <a href="https://developer.atlassian.com/platform/adopting-forge-from-connect/what-users-see-in-product/">Atlassian’s documentation for makers</a>.</p>
+<p>After 31 January, Atlassian will repair only critical security holes in Connect, and it may remove parts of it at short notice. An app that stays there can run on for months and then fail in places: a box on some pages stays empty, or a setting is no longer saved.</p>
+
+<h2 id="check">Check the app</h2>
+<p>An organization or site admin sees the state of every app in one list:</p>
+<ol>
+<li>Go to <a href="https://admin.atlassian.com/">admin.atlassian.com</a>, open <strong>Apps → Sites</strong>, choose the site and select <strong>Connected apps</strong>.</li>
+<li>Look for the tag <strong>LEGACY</strong>. Apps without it are not affected.</li>
+<li>Select <strong>View app details</strong> beside a tagged app. A <strong>yellow</strong> banner means that a newer version is waiting, or that the maker has not promised to move the app. A <strong>blue</strong> one means that the maker is moving it, and links to the plan.</li>
+</ol>
+<p>The steps and the banners are described in <a href="https://support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/">Atlassian’s guide for administrators</a>.</p>
+<p>In our field the news is mostly good. On 24 December 2026 we looked at the Marketplace pages of 18 Confluence apps for approvals, document control and read confirmations. Seventeen listed the permissions of an app on Forge, the platform that replaces Connect. The maker of the last one writes in its change log that it is preparing the move. Some of the seventeen may still carry older parts; the tag in your own list shows that. And a new version helps only once it is installed: Appfire, for example, released its three Comala apps on Forge between June and November 2026 and <a href="https://appfire.atlassian.net/wiki/spaces/CDMC/pages/3412264373/Transition+from+Connect+to+Forge">asks customers on the old ones to upgrade</a>.</p>
+
+<h2 id="records">Save the records first</h2>
+<p>Do this before the update, and in any case before you remove the app. An auditor may ask in two years who approved a procedure in 2025, and then only what you saved counts.</p>
+<table>
+<thead><tr><th scope="col">Save</th><th scope="col">With</th></tr></thead>
+<tbody>
+<tr><td>List of controlled documents</td><td>number, revision, status, owner, next review</td></tr>
+<tr><td>Approvals</td><td>document, revision, page version, who, when, comment</td></tr>
+<tr><td>Read confirmations</td><td>document, revision, person, date; and who is still missing</td></tr>
+<tr><td>History of changes</td><td>changed approvers, moved deadlines, cancelled approvals</td></tr>
+<tr><td>Settings</td><td>steps, approvers, templates; take screenshots if there is no export</td></tr>
+<tr><td>Each document in effect, as a PDF</td><td><strong>More actions (•••) → Export → Export to PDF</strong></td></tr>
+</tbody>
+</table>
+<p>Most apps export the first four as CSV from a report or from their settings. Then check three things:</p>
+<ul>
+<li><strong>Open one PDF.</strong> What an app draws on the page does not always get into the file. If the approvals are missing, keep the CSV beside it.</li>
+<li><strong>Look at the comments.</strong> If your app writes approvals as comments, export the space as CSV too. <a href="https://support.atlassian.com/confluence-cloud/docs/export-content-to-word-pdf-html-and-xml/">Confluence leaves comments out of its PDF and HTML files</a>.</li>
+<li><strong>Look for locked pages.</strong> Some apps lock an approved page with Confluence’s own restrictions, and these can stay behind when the app goes. A space admin finds them under <strong>Space settings → Content → Restricted</strong>.</li>
+</ul>
+<p>Keep the files in Confluence itself, for example on a page “Records until 2027”, with editing limited to the quality manager. The page history then shows when they were added.</p>
+
+<h3>Which pages depend on the app</h3>
+<p>Two addresses show it without any tool. Open them in the browser in which you are signed in to Confluence, with the name of your site and the number from a page’s address. They only read.</p>
+<div class="paste">
+<div class="paste-head"><h3>1. The code of a page that shows the app</h3><span role="status"></span><button type="button" class="mini" data-copy="box-storage" data-done="Copied" data-selected="Selected. Press Ctrl+C" hidden>Copy</button></div>
+<div class="sheet" id="box-storage"><p><code>https://YOUR-SITE.atlassian.net/wiki/plugins/viewstorage/viewpagestorage.action?pageId=PAGE-NUMBER</code></p></div>
+</div>
+<p>Search it for <code>structured-macro ac:name=</code>. The word in quotation marks behind it is the name of a box (macro) on the page. Take the one that belongs to the app, and ask for all pages with it:</p>
+<div class="paste">
+<div class="paste-head"><h3>2. Every page with the same box</h3><span role="status"></span><button type="button" class="mini" data-copy="box-cql" data-done="Copied" data-selected="Selected. Press Ctrl+C" hidden>Copy</button></div>
+<div class="sheet" id="box-cql"><p><code>https://YOUR-SITE.atlassian.net/wiki/rest/api/search?cql=macro="NAME"&amp;limit=100</code></p></div>
+</div>
+<p>The number after <code>totalSize</code> says how many pages there are. Four pages can be changed by hand. Four hundred need a plan. If the app puts no box on the page, for example only a status under the title, use its own list instead.</p>
+
+<h2 id="update">Update and compare</h2>
+<ol>
+<li><strong>Read what the maker says about the new version</strong>, above all whether old approvals and confirmations come along.</li>
+<li><strong>Update under Connected apps</strong> (<strong>View app details → Update</strong>). The new version may ask for other permissions, which an admin has to approve. Do it when nobody is waiting for an approval.</li>
+<li><strong>Compare five documents with your list:</strong> number, revision, approvers with dates, confirmations, next review. Take one that was approved long ago and one that was changed since its approval.</li>
+<li><strong>Start one approval and one read confirmation</strong> on a test page, and see whether the notifications arrive.</li>
+<li><strong>Write down the date of the change</strong> and who checked it. An auditor who sees two kinds of records will ask when one ended and the other began.</li>
+</ol>
+
+<h2 id="maker">What to ask the maker</h2>
+<p>If the message or the banner names no date, write to the maker. The address is on the Support tab of the app’s page in the Atlassian Marketplace.</p>
+<div class="paste">
+<div class="paste-head"><h3>Message to the maker</h3><span role="status"></span><button type="button" class="mini" data-copy="box-letter" data-done="Copied" data-selected="Selected. Press Ctrl+C" hidden>Copy</button></div>
+<div class="sheet" id="box-letter">
+<p>Hello, we use [app] on [site].atlassian.net, version [number]. It shows Atlassian’s notice about the end of Connect support on 31 January 2027. Please tell us:</p>
+<p>1. Is there a version on Forge? If not, when will it be released?</p>
+<p>2. Will our approvals, signatures, read confirmations and history be in it, with names, dates and page versions?</p>
+<p>3. How can we export all of them now?</p>
+<p>4. Where are our records stored today, and where will they be after the change? How long do you keep them if we remove the app?</p>
+<p>5. Will the price or the permissions change?</p>
+</div>
+</div>
+<p>If no answer comes within two weeks, plan as if the app were not moving.</p>
+
+<h2 id="replace">If the app is not moving</h2>
+<p>First see whether you still need an app. With Confluence alone you can <a href="confluence-page-approval.html">approve pages</a>, <a href="confluence-read-confirmation.html">collect read confirmations</a>, <a href="confluence-periodic-review.html">remind people of reviews</a> and keep <a href="confluence-document-control.html">a register of all documents</a>. For up to about 30 documents this works well. Premium also has approvals built in.</p>
+<p>If you choose another app, check before you buy:</p>
+<ul>
+<li><strong>It runs on Forge.</strong> The badge “Runs on Atlassian” proves it, and also says that the data stays with Atlassian. An app without the badge can be on Forge too, so ask.</li>
+<li><strong>It can start at your revision numbers.</strong> Otherwise SOP-014 Rev 6 becomes Rev 1.</li>
+<li><strong>You can export approvals and confirmations yourself.</strong> Then the next change is easier than this one.</li>
+<li><strong>The price for all users of the site.</strong> Marketplace apps are billed by the number of Confluence users, not by the number of approvers.</li>
+</ul>
+<p>Both apps can be installed side by side. Begin with one space: note in each document’s record that approvals up to a certain date are in the old app, approve the revision in effect once in the new one, and remove the old app when its records are saved.</p>
+<p>Our own app, Tabfinch Document Control for Confluence, was built on Forge from the start. It is in Atlassian’s review and cannot be installed yet.</p>
+
+
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Will the app stop on 31 January 2027?</summary>
+<div class="answer"><p>Not by itself. Atlassian says that installed apps stay installed. From that day it no longer supports the platform they run on, so they can lose functions or stop later, without notice.</p></div>
+</details>
+<details>
+<summary>The app’s last release in the Marketplace is from 2025. Is it abandoned?</summary>
+<div class="answer"><p>Not necessarily. Since March 2026 the Marketplace takes no new versions of Connect apps, and such an app runs on its maker’s server, where it can be changed without a release. One of the apps we looked at shows October 2025 in the Marketplace, while its maker’s change log has an entry from 17 December 2026. Look there before you decide.</p></div>
+</details>
+<details>
+<summary>Do people in Jira see the same message?</summary>
+<div class="answer"><p>Yes. Jira apps on Connect show it too, and the steps on this page are the same. Data Center apps do not use Connect.</p></div>
+</details>
+<details>
+<summary>Our own developers wrote the app. What now?</summary>
+<div class="answer"><p>Then nobody but you can move it. Atlassian explains <a href="https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-end-of-support-private-apps/">what the date means for private apps</a>.</p></div>
+</details>
+<details>
+<summary>What happens to the records if we uninstall the app?</summary>
+<div class="answer"><p>That depends on where they are. An app on Connect usually keeps them on its maker’s server, so the maker decides how long. What Confluence itself holds stays: the pages with all their versions, comments and attachments. Uninstall only when the export is complete and somebody has checked it.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Checked against Atlassian’s documentation on 24 December 2026; the two addresses were tried on a Confluence Cloud site that day. Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Tabfinch is independent of Atlassian and of the makers named here.</p>
+</article>
+<aside class="guide-card" aria-label="Tabfinch Document Control">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/confluence-document-control/icon.svg" alt="" width="32" height="32">Tabfinch Document Control</p>
+    <p>Our app for Confluence Cloud: document numbers, approval by the people you name, read confirmations and one register of all controlled pages.</p>
+    <p class="status">In Atlassian’s review</p>
+    <p>You cannot install it yet. The guides here need no app.</p>
+    
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<script>
+// "Copy" puts a box of the guide on the clipboard as formatted text, so that Confluence makes real tables, headings and
+// action items of it. Classes and styles of this page stay behind, and the small headings of a box become the main
+// headings of the Confluence page. Where the browser refuses, the box is selected for Ctrl+C.
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const box = document.getElementById(button.dataset.copy);
+  const said = button.parentElement.querySelector('[role="status"]');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const copy = box.cloneNode(true);
+    for (const element of copy.querySelectorAll('*')) {
+      for (const { name } of [...element.attributes]) if (!name.startsWith('data-')) element.removeAttribute(name);
+    }
+    const blob = (type, text) => new Blob([text], { type });
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': blob('text/html', copy.innerHTML.trim().replace(/(<\/?)h4>/g, '$1h2>')),
+        'text/plain': blob('text/plain', box.innerText.trim()),
+      })]);
+      said.textContent = button.dataset.done;
+    } catch {
+      getSelection().selectAllChildren(box);
+      said.textContent = button.dataset.selected;
+    }
+  });
+}
+</script>
+</body>
+</html>
