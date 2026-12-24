@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3c21d2828b">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Shopify is removing your delivery date app: what to do</title>
+<meta name="description" content="Shopify uninstalls apps without an IP allowlist on 15 January 2027. How to see if your delivery date app is one, what to save first, and how to replace it.">
+<link rel="canonical" href="https://tabfinch.com/shopify-delivery-date-app-removed.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/shopify-delivery-date-app-removed.html">
+<meta property="og:title" content="Shopify is removing your delivery date app: what to do">
+<meta property="og:description" content="Shopify uninstalls apps without an IP allowlist on 15 January 2027. How to see if your delivery date app is one, what to save first, and how to replace it.">
+<meta property="og:image" content="https://tabfinch.com/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
+<meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My app is gone from the App Store but still works. Will it be removed?","acceptedAnswer":{"@type":"Answer","text":"Not always. An app can be off the App Store and stay in the stores that have it. It is uninstalled on 15 January 2027 only if it still has no IP allowlist, so read Enforced IP restrictions on its page in Settings › Apps."}},{"@type":"Question","name":"I pay for the app. Is it still removed?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it still has no IP allowlist on 15 January 2027. The rule is about how the app is built, and Shopify uninstalls it from all stores, whatever plan they are on."}},{"@type":"Question","name":"Can I install the app again later?","acceptedAnswer":{"@type":"Answer","text":"Don’t count on it. Shopify says that apps removed on 15 January 2027 leave the App Store permanently. If the developer publishes a new app, you would set it up from the start, so keep your notes."}},{"@type":"Question","name":"Which delivery date apps are affected?","acceptedAnswer":{"@type":"Answer","text":"We have found no public list from Shopify, and a developer can still fix an app before the deadline. Your own admin is the place to check: it shows the current state of each app you have."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/shopify-delivery-date-app-removed.html"}]},{"@type":"Article","headline":"Shopify is removing your delivery date app: what to do","description":"Shopify uninstalls apps without an IP allowlist on 15 January 2027. How to see if your delivery date app is one, what to save first, and how to replace it.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/shopify-delivery-date-app-removed.html"}]}</script>
+</head>
+<body data-section="shopify">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout">
+<article class="prose">
+<ol class="crumbs"><li><a href="shopify.html">Shopify apps</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Shopify is removing your delivery date app: what to do</h1>
+<p class="lead">On 15 January 2027 Shopify uninstalls every public app that still lacks a security setting called an IP allowlist. It has been telling the stores that use one since 15 December. If yours shows the delivery date on your product pages, the date goes with it. Ask the developer first, because the app stays if they fix it in time. Meanwhile, copy your settings and have a replacement ready.</p>
+<p class="muted">Updated 24 December 2026. By Tabfinch, the maker of Finch Estimated Delivery Date, so we gain when a store looks for a new app. Two of the three replacements below are free and need no app: Shopify’s own dates and our theme code. Shopify’s pages were read on 24 December 2026.</p>
+
+<h2>Check whether your app is affected</h2>
+<ol>
+<li>In your Shopify admin, go to <strong>Settings › Apps</strong>. An app that lacks a required setting has a badge there, such as <strong>1 security issue</strong>. Click your delivery date app.</li>
+<li>Find the <strong>Security</strong> section and read the line <strong>Enforced IP restrictions</strong>. <strong>Configured</strong> means the setting is in place. <strong>Missing</strong> means the app needs it and doesn’t have it. If the line isn’t there, Shopify says the check doesn’t apply to the app.</li>
+<li>Read <strong>Expiring access tokens</strong> and <strong>Declared allowed sources</strong> too. They have deadlines of their own.</li>
+</ol>
+<p>Staff need the permission <strong>Manage and install apps and channels</strong> to see this section. Shopify describes the checks, and the other words you may find there, in its help page on <a href="https://help.shopify.com/en/manual/apps/managing-apps">managing apps</a>.</p>
+
+<h2>What happens on which day</h2>
+<p>There are three requirements, and only the first one removes an app from your store.</p>
+<table>
+<thead><tr><th>Missing in the app</th><th>What Shopify does</th><th>In your store</th></tr></thead>
+<tbody>
+<tr><td>IP allowlist</td><td>Uninstalls it from all stores on 15 January 2027 and removes it from the App Store for good</td><td>The app stops and its blocks disappear</td></tr>
+<tr><td>Allowed sources</td><td>Has shown a warning in the admin since 8 December and takes it off the App Store on 1 January 2027</td><td>Keeps working, but can’t be installed again</td></tr>
+<tr><td>Expiring access tokens</td><td>Takes it off the App Store on 1 January, warns stores from 15 January and refuses its requests from 1 April 2027</td><td>Works until April, then parts of it can fail</td></tr>
+</tbody>
+</table>
+<p>The dates come from Shopify’s notices to developers on <a href="https://shopify.dev/changelog/public-apps-without-an-ip-allowlist-will-be-uninstalled">IP allowlists</a>, <a href="https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store">network access</a> and <a href="https://shopify.dev/changelog/migrate-to-expiring-offline-access-tokens-before-january-2027">access tokens</a>. The table is about public apps, the ones from the App Store. An app you made yourself in your store’s admin is not affected. If an agency built one for you, ask them: such apps have deadlines of their own.</p>
+
+<h2>Before the app goes</h2>
+<h3>1. Ask the developer</h3>
+<p>A developer who turns the setting on by 14 January, 11:59 PM Eastern Time, keeps the app in your store, and Shopify takes the notice away. The banner in the app’s <strong>Security</strong> section may have a <strong>Contact developer</strong> button. If it doesn’t, use the support address in the app itself: its App Store page is already gone. Send something like this:</p>
+<p>“Shopify says your app will be removed from my store on January 15 because it does not enforce an IP allowlist. Will you turn it on by January 14? If not, will you refund the unused part of my plan, and did the app add any code to my theme?”</p>
+
+<h3>2. Copy your settings</h3>
+<p>Shopify warns that you may not get an app’s data back after it is uninstalled. While the app still opens, write down or screenshot:</p>
+<ul>
+<li>the cutoff time and the time zone it uses;</li>
+<li>processing days, and the days you ship;</li>
+<li>delivery days, for each country or region that has its own;</li>
+<li>holidays and closed days;</li>
+<li>products with other times, and how the app picks them: tag, collection, vendor or SKU;</li>
+<li>your own wording, in each language;</li>
+<li>every place that shows the date. Open a product page, the cart and the checkout on your phone and take a picture of each.</li>
+</ul>
+
+<h3>3. Find out what stays in your theme</h3>
+<p>If you added the date as an app block in the theme editor, it leaves with the app: Shopify removes the blocks of an uninstalled app from your theme. Code that an older app, or someone for you, pasted into the theme stays there. To find it once the app is gone, open a product page in Chrome on a computer, press Ctrl+U (on a Mac, Option+Command+U) and search the code for the app’s name. Duplicate your theme before you delete any code from it.</p>
+
+<h3>4. Check how you pay for it</h3>
+<p>Shopify’s help says that uninstalling a paid app stops its future charges on your Shopify bill, though you may still pay for the current cycle, and that you should ask the developer for a refund before you uninstall. If the app charges your card outside Shopify, cancel that yourself: removing the app does not.</p>
+
+<h2>Three ways to keep a delivery date</h2>
+<h3>Shopify’s own delivery dates</h3>
+<p>Turn them on in <strong>Settings › Shipping and delivery</strong>. They cost nothing extra and show at checkout. On product pages they appear only if your store meets the requirements for Shop Promise and the product qualifies. The <a href="https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/manual-delivery-dates">manual dates</a> add your fulfillment time to the transit time of your shipping rates, with a fixed cutoff at 12 noon. Choose this if a date at checkout is enough.</p>
+<h3>Code in your theme</h3>
+<p>Our <a href="estimated-delivery-date-code.html">free delivery date code</a> shows the date and an order-by countdown on product pages. You enter your settings, copy the result and paste it into a Custom Liquid block. It belongs to your theme, so no app can take it away. The price is that you update it yourself, and it shows the same delivery times to every country.</p>
+<h3>Another app</h3>
+<p>An app suits you if your dates differ by country or product, or if you want to change them without touching the theme. Before you install one, look for a recent update or reply from its developer in the App Store. After you install it, read its <strong>Security</strong> section as described above.</p>
+<p><a href="shopify-estimated-delivery-date.html">How to show an estimated delivery date on Shopify product pages</a> compares the three in detail.</p>
+
+<h2>Your old settings in Finch</h2>
+<p>Finch cannot read another app’s settings, so you enter them once. This is where each one goes:</p>
+<table>
+<thead><tr><th>In your old app</th><th>In Finch</th><th>Plan</th></tr></thead>
+<tbody>
+<tr><td>Cutoff time, countdown</td><td>Order cutoff time in half-hour steps, one for all shipping days, in your shop’s time zone</td><td>Free</td></tr>
+<tr><td>Processing or preparation time</td><td>Processing time, from and to</td><td>Free</td></tr>
+<tr><td>Working days</td><td>Days you ship orders and Days the carrier delivers, set separately</td><td>Free</td></tr>
+<tr><td>Shipping or transit time</td><td>Delivery time, from and to</td><td>Free</td></tr>
+<tr><td>Holidays, days off</td><td>Public holidays: one calendar for the shop, from 11 countries. Days your shop is closed: any date</td><td>Free</td></tr>
+<tr><td>Times by country</td><td>Delivery zones</td><td>Free: 3 zones and product rules together</td></tr>
+<tr><td>Times by product</td><td>Product rules, which add processing days by tag, collection, vendor or SKU</td><td>Free: 3 zones and product rules together</td></tr>
+<tr><td>Your own wording</td><td>Delivery line and Time-left line in the theme editor, with {dates} and {time} where the values go. They replace the text in your store’s main language only</td><td>Free</td></tr>
+<tr><td>Date in the cart</td><td>Delivery date in cart, an app embed</td><td>Free</td></tr>
+<tr><td>Times by postal code</td><td>Postal codes in a zone</td><td>Pro</td></tr>
+<tr><td>Date on collection pages, at checkout and in orders</td><td>Dates on product cards, Add the delivery date to orders</td><td>Pro</td></tr>
+</tbody>
+</table>
+<p>Free has no limit on views or orders. Pro is $6.99 a month or $59 a year, with a 14-day free trial, and has no limit on zones and rules.</p>
+<p>Finch does not let shoppers pick a delivery day, book local delivery or pickup slots, or track parcels. If your old app did one of these, look for an app made for that.</p>
+
+<h3>Switch without a gap</h3>
+<ol>
+<li>Install Finch Estimated Delivery Date while the old app still works. Its page opens with common defaults, so replace them with your own settings and save.</li>
+<li>Compare the preview with what a product without special times shows now. The dates should match. The preview leaves out zones and product rules.</li>
+<li>Click <strong>Add to product page</strong>. The theme editor opens with the Finch block in place. Hide the old app’s block there, or switch it off under app embeds, then click <strong>Save</strong>, so that shoppers never see two dates. If some products use another product template, add the block there too. Themes without app blocks can’t take it: use the free code instead.</li>
+<li>If you want the date in the cart too, click <strong>Turn on in the theme</strong> in the app’s <strong>Cart</strong> section, check that <strong>Delivery date in cart</strong> is on, switch the old app’s cart date off and save the theme.</li>
+<li>Open the cart and a few product pages on your phone, one for each product rule, and compare them with the pictures you took. For zones, look at the store in each market.</li>
+<li>Uninstall the old app yourself once you no longer need it. You don’t have to wait for 15 January.</li>
+</ol>
+<p>Finch has the security settings in place that Shopify asks for. On your store’s pages it loads nothing from outside servers, it reads and saves its settings with access tokens that expire, and its IP allowlist blocks every request made with the app’s own tokens. It has no access to your orders or customers.</p>
+<div class="cta"><a class="btn btn-primary" href="https://apps.shopify.com/finch-estimated-delivery-date?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=shopify-delivery-date-app-removed">Get it on the Shopify App Store<span class="btn-sweep" aria-hidden="true">Get it on the Shopify App Store</span></a><span class="muted">Free plan, no limit on views or orders</span></div>
+
+<section>
+<h2>Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>My app is gone from the App Store but still works. Will it be removed?</summary>
+<div class="answer"><p>Not always. An app can be off the App Store and stay in the stores that have it. It is uninstalled on 15 January 2027 only if it still has no IP allowlist, so read <strong>Enforced IP restrictions</strong> on its page in <strong>Settings › Apps</strong>.</p></div>
+</details>
+<details>
+<summary>I pay for the app. Is it still removed?</summary>
+<div class="answer"><p>Yes, if it still has no IP allowlist on 15 January 2027. The rule is about how the app is built, and Shopify uninstalls it from all stores, whatever plan they are on.</p></div>
+</details>
+<details>
+<summary>Can I install the app again later?</summary>
+<div class="answer"><p>Don’t count on it. Shopify says that apps removed on 15 January 2027 leave the App Store permanently. If the developer publishes a new app, you would set it up from the start, so keep your notes.</p></div>
+</details>
+<details>
+<summary>Which delivery date apps are affected?</summary>
+<div class="answer"><p>We have found no public list from Shopify, and a developer can still fix an app before the deadline. Your own admin is the place to check: it shows the current state of each app you have.</p></div>
+</details>
+</div>
+</section>
+
+<p>More: <a href="order-cutoff-time.html">order cutoff time, holiday cutoffs and delivery zones</a> · <a href="estimated-delivery-date-calculator.html">delivery date calculator</a> · <a href="shopify.html">our Shopify apps</a>.</p>
+
+<p class="meta">Shopify is a trademark of Shopify Inc. Tabfinch is independent and not affiliated with or endorsed by Shopify.</p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
