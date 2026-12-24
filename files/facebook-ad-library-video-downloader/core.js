@@ -58,8 +58,9 @@
       linkUrl: str(s.link_url) || str(first.link_url),
       count: Number(raw.collation_count) || 1,
       versions: VERSIONED_FORMATS.has(format) ? Math.max(1, cards.length) : 1,
-      // Meta's own "Low impression count" label: the ad has had fewer than 100 impressions.
-      lowImpressions: !!(raw.impressions_with_index && raw.impressions_with_index.impressions_text === '<100'),
+      // Meta's own "Low impression count" label: fewer than 1,000 impressions, the two lowest steps of its scale
+      // ("<100" is 0, "100 - 999" is 1). An ad without a published number has -1.
+      lowImpressions: [0, 1].includes(raw.impressions_with_index && raw.impressions_with_index.impressions_index),
       // Meta marks the ads it publishes reach for: is_transparency_by_location_eligible for any region, the older
       // is_aaa_eligible for the EU alone (read when the first is missing). An ad with neither counts as eligible.
       reachEligible: (raw.is_transparency_by_location_eligible ?? raw.is_aaa_eligible) !== false,
