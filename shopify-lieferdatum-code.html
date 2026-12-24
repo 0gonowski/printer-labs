@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=c7f6358e07">
-<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
-<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<link rel="icon" href="favicon-96.png?v=c7f6358e07" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=c7f6358e07" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=c7f6358e07" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=c7f6358e07">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>Shopify Lieferdatum anzeigen: kostenloser Code ohne App</title>
@@ -32,7 +32,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/preview.png">
 <meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
 <meta property="og:locale" content="de_DE">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie ändere ich den Text, zum Beispiel von Sie auf du?","acceptedAnswer":{"@type":"Answer","text":"Der Text steht in den Zeilen countdown und delivery oben im Script. Schreib zum Beispiel countdown: 'Bestelle innerhalb von {time}', mit dem Komma am Ende. Lass {time} und {dates} stehen, dort setzt der Code die Werte ein."}},{"@type":"Question","name":"Wie ändere ich Farbe und Größe?","acceptedAnswer":{"@type":"Answer","text":"In den Zeilen zwischen <style> und </style>. Für eine kleinere grüne Schrift ergänzt du color: #15803d; font-size: 14px; in der Zeile, die mit delivery-estimate { beginnt, direkt vor der schließenden Klammer."}},{"@type":"Question","name":"Wie lange reichen die Feiertage?","acceptedAnswer":{"@type":"Answer","text":"Der Code enthält die gewählten Feiertage bis zum letzten Datum in der Liste. Danach überspringt er nur noch die Tage, an denen du nicht versendest oder der Paketdienst nicht zustellt. Erstelle den Code vorher neu oder ergänze die Liste holidays."}},{"@type":"Question","name":"Geht das auch mit verschiedenen Lieferzeiten je Produkt oder Land?","acceptedAnswer":{"@type":"Answer","text":"Nein, der Code kennt eine Bearbeitungszeit und eine Versanddauer. Für ein Produkt mit längerer Bearbeitungszeit kannst du eine zweite Produktvorlage mit eigenem Code anlegen. Für verschiedene Länder brauchst du eine App."}},{"@type":"Question","name":"Darf ich den Code in Kundenshops verwenden?","acceptedAnswer":{"@type":"Answer","text":"Ja, in jedem Shop und auch verändert. Den Kommentar in der ersten Zeile kannst du löschen. Wir geben keine Garantie, prüfe also die angezeigten Daten, bevor du dich darauf verlässt."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie ändere ich den Text, zum Beispiel von Sie auf du?","acceptedAnswer":{"@type":"Answer","text":"Der Text steht in den Zeilen countdown und delivery oben im Script. Schreib zum Beispiel countdown: 'Bestelle innerhalb von {time}', mit dem Komma am Ende. Lass {time} und {dates} stehen, dort setzt der Code die Werte ein."}},{"@type":"Question","name":"Wie ändere ich Farbe und Größe?","acceptedAnswer":{"@type":"Answer","text":"In den Zeilen zwischen <style> und </style>. Für eine kleinere grüne Schrift ergänzt du color: #15803d; font-size: 14px; in der Zeile, die mit delivery-estimate { beginnt, direkt vor der schließenden Klammer."}},{"@type":"Question","name":"Wie lange reichen die Feiertage?","acceptedAnswer":{"@type":"Answer","text":"Der Code enthält die gewählten Feiertage bis zum letzten Datum in der Liste. Danach überspringt er nur noch die Tage, an denen du nicht versendest oder der Paketdienst nicht zustellt. Erstelle den Code vorher neu oder ergänze die Liste holidays."}},{"@type":"Question","name":"Geht das auch mit verschiedenen Lieferzeiten je Produkt oder Land?","acceptedAnswer":{"@type":"Answer","text":"Nein, der Code kennt eine Bearbeitungszeit und eine Versanddauer. Für ein Produkt mit längerer Bearbeitungszeit kannst du eine zweite Produktvorlage mit eigenem Code anlegen. Für verschiedene Länder brauchst du eine App."}},{"@type":"Question","name":"Darf ich den Code in Kundenshops verwenden?","acceptedAnswer":{"@type":"Answer","text":"Ja, in jedem Shop und auch verändert. Den Kommentar in der ersten Zeile kannst du löschen. Wir geben keine Garantie, prüfe also die angezeigten Daten, bevor du dich darauf verlässt. Denselben Code gibt es auch auf GitHub, für elf Länder je eine fertige Datei mit den gesetzlichen Feiertagen (Beschreibung auf Englisch)."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify-Apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Lieferzeit anzeigen","item":"https://tabfinch.com/shopify-lieferzeit-anzeigen.html"},{"@type":"ListItem","position":3,"name":"Code","item":"https://tabfinch.com/shopify-lieferdatum-code.html"}]},{"@type":"Article","headline":"Kostenloser Code: Lieferdatum auf der Shopify-Produktseite","description":"Liquid-Code für deine Shopify-Produktseite: Er zeigt Lieferdatum und Bestell-Countdown und überspringt Wochenenden und Feiertage. Kostenlos, ohne App und Konto.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/shopify-lieferdatum-code.html","inLanguage":"de"}]}</script>
 </head>
 <body data-section="shopify">
@@ -367,7 +367,7 @@
 </details>
 <details>
 <summary>Darf ich den Code in Kundenshops verwenden?</summary>
-<div class="answer"><p>Ja, in jedem Shop und auch verändert. Den Kommentar in der ersten Zeile kannst du löschen. Wir geben keine Garantie, prüfe also die angezeigten Daten, bevor du dich darauf verlässt.</p></div>
+<div class="answer"><p>Ja, in jedem Shop und auch verändert. Den Kommentar in der ersten Zeile kannst du löschen. Wir geben keine Garantie, prüfe also die angezeigten Daten, bevor du dich darauf verlässt.</p><p>Denselben <a href="https://github.com/tabfinch/shopify-estimated-delivery-date">Code gibt es auch auf GitHub</a>, für elf Länder je eine fertige Datei mit den gesetzlichen Feiertagen (Beschreibung auf Englisch).</p></div>
 </details>
 </div>
 </section>
@@ -513,9 +513,9 @@
   "marked": "Markiert: Drücke Strg+C oder ⌘C"
 }
 </script>
-<script src="files/estimated-delivery-date-code/edd-core.js?v=c7f6358e07"></script>
-<script src="files/estimated-delivery-date-code/edd-holidays.js?v=c7f6358e07"></script>
-<script src="files/estimated-delivery-date-code/shipping-form.js?v=c7f6358e07"></script>
-<script src="files/estimated-delivery-date-code/generator.js?v=c7f6358e07"></script>
+<script src="files/estimated-delivery-date-code/edd-core.js?v=ab7e1f0f75"></script>
+<script src="files/estimated-delivery-date-code/edd-holidays.js?v=ab7e1f0f75"></script>
+<script src="files/estimated-delivery-date-code/shipping-form.js?v=ab7e1f0f75"></script>
+<script src="files/estimated-delivery-date-code/generator.js?v=ab7e1f0f75"></script>
 </body>
 </html>

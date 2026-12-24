@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=c7f6358e07">
-<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
-<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<link rel="icon" href="favicon-96.png?v=c7f6358e07" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=c7f6358e07" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=c7f6358e07" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=c7f6358e07">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
-<title>“Save image as Type” malware: what happened, what to do now</title>
-<meta name="description" content="Chrome says the “Save image as Type” extension contains malware. What it did, how to remove it in Chrome, Edge and Firefox, and how to save PNG or JPG now.">
+<title>“Save image as Type” removed: cleanup and alternatives</title>
+<meta name="description" content="Chrome removed “Save image as Type” as malware. What it did, what to check after removing it, and nine replacements compared by permissions and updates.">
 <link rel="canonical" href="https://tabfinch.com/save-image-as-type-removed.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/save-image-as-type-removed.html">
-<meta property="og:title" content="“Save image as Type” malware: what happened, what to do now">
-<meta property="og:description" content="Chrome says the “Save image as Type” extension contains malware. What it did, how to remove it in Chrome, Edge and Firefox, and how to save PNG or JPG now.">
+<meta property="og:title" content="“Save image as Type” removed: cleanup and alternatives">
+<meta property="og:description" content="Chrome removed “Save image as Type” as malware. What it did, what to check after removing it, and nine replacements compared by permissions and updates.">
 <meta property="og:image" content="https://tabfinch.com/img/og/save-image-as-type-removed.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,8 +26,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/save-image-as-type-removed.png">
 <meta name="twitter:image:alt" content="Chrome's right-click menu on an image, with one PicShift entry that opens a submenu of formats.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the malware warning about Save image as Type a false positive?","acceptedAnswer":{"@type":"Answer","text":"No. XDA compared several versions and found that version 1.7.2 opened affiliate links in hidden frames, from a list on a remote server. Remove the extension."}},{"@type":"Question","name":"Do I have to change my passwords?","acceptedAnswer":{"@type":"Answer","text":"None of the reports linked on this page says that passwords were taken. XDA’s advice for most people is to uninstall the extension and move on."}},{"@type":"Question","name":"How can I tell whether it was active in my browser?","acceptedAnswer":{"@type":"Answer","text":"XDA found a trace it leaves. On a website you visit often, press F12, open the Console and run new Date(+localStorage.getItem(\"ldcsv\")). Chrome may ask you to type “allow pasting” first. A date after the middle of November 2025 is most likely the last time it opened a hidden link there. A date in 1969 or 1970 means no trace on that site. One from 2024 or most of 2025 proves nothing, because older, harmless versions left the same mark. The trace does no harm by itself."}},{"@type":"Question","name":"Can I turn Save image as Type back on?","acceptedAnswer":{"@type":"Answer","text":"Not in Chrome: XDA’s author tried to turn it on again and Chrome would not let him. The store page is gone too."}},{"@type":"Question","name":"Is Save image as Type still on GitHub?","acceptedAnswer":{"@type":"Answer","text":"The project’s repository was deleted in November 2025. What GitHub shows under this name today are copies, ports and new projects by other people, such as Save image as Type v2 and the Firefox add-on by D7OM."}},{"@type":"Question","name":"Is the Firefox add-on with the same name affected?","acceptedAnswer":{"@type":"Answer","text":"The reports we found cover Chrome and Edge only. The Firefox add-on is by another developer. We have not examined it."}},{"@type":"Question","name":"How do I save an image as PNG in Chrome now?","acceptedAnswer":{"@type":"Answer","text":"Without an extension: right-click the picture, choose Copy image, paste it into Paint or Preview and save it as PNG. In Paint, press Ctrl+Shift+X right after pasting to cut off the empty canvas. For many pictures, an extension such as Save Image As PNG or our PicShift does it from the right-click menu."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/save-image-as-type-removed.html"}]},{"@type":"Article","headline":"“Save image as Type” contains malware? What happened to the Chrome extension, and what to do now","description":"Chrome says the “Save image as Type” extension contains malware. What it did, how to remove it in Chrome, Edge and Firefox, and how to save PNG or JPG now.","image":["https://tabfinch.com/img/og/save-image-as-type-removed.png"],"datePublished":"2026-11-27","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-image-as-type-removed.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the malware warning about Save image as Type a false positive?","acceptedAnswer":{"@type":"Answer","text":"No. XDA compared several versions and found that version 1.7.2 opened affiliate links in hidden frames, from a list on a remote server. Remove the extension."}},{"@type":"Question","name":"Do I have to change my passwords?","acceptedAnswer":{"@type":"Answer","text":"None of the reports linked on this page says that passwords were taken. XDA’s advice for most people is to uninstall the extension and move on."}},{"@type":"Question","name":"What is the best alternative to Save image as Type?","acceptedAnswer":{"@type":"Answer","text":"For PNG only, Save Image As PNG by Rob W has the most users, but no update since June 2024. For PNG, JPG and WebP, compare the others by what they ask for and who publishes them. Ours, PicShift, saves single pictures free in all three."}},{"@type":"Question","name":"Can I turn Save image as Type back on?","acceptedAnswer":{"@type":"Answer","text":"Not in Chrome: XDA’s author tried to turn it on again and Chrome would not let him. The store page is gone too."}},{"@type":"Question","name":"Is Save image as Type still on GitHub?","acceptedAnswer":{"@type":"Answer","text":"The project’s repository was deleted in November 2025. What GitHub shows under this name now are copies, ports and new projects by other people, such as Save image as Type v2 and the Firefox add-on by D7OM."}},{"@type":"Question","name":"Is the Firefox add-on with the same name affected?","acceptedAnswer":{"@type":"Answer","text":"The reports we found cover Chrome and Edge only. The Firefox add-on is by another developer. We have not examined it."}},{"@type":"Question","name":"How do I save an image as PNG in Chrome now?","acceptedAnswer":{"@type":"Answer","text":"Without an extension: right-click the picture, choose Copy image, paste it into Paint or Preview and save it as PNG. In Paint, press Ctrl+Shift+X right after pasting to cut off the empty canvas. For many pictures, an extension such as Save Image As PNG or our PicShift does it from the right-click menu."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/save-image-as-type-removed.html"}]},{"@type":"Article","headline":"“Save image as Type” was removed as malware: what to do now","description":"Chrome removed “Save image as Type” as malware. What it did, what to check after removing it, and nine replacements compared by permissions and updates.","image":["https://tabfinch.com/img/og/save-image-as-type-removed.png"],"datePublished":"2026-11-27","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-image-as-type-removed.html"}]}</script>
 </head>
 <body data-product="picshift">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,18 +46,18 @@
 <article class="prose">
 <ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="picshift.html">PicShift</a></li><li aria-current="page">Guide</li></ol>
 
-<h1>“Save image as Type” contains malware? What happened to the Chrome extension, and what to do now</h1>
-<p class="lead">If Chrome says “This extension contains malware” about Save image as Type, it is not a false alarm. After the extension changed owners in November 2025, an update added code that secretly opened shops’ affiliate links in your browser. XDA found it in version 1.7.2. Google switched the extension off in March 2026. Remove it. You can still save images as PNG or JPG, with or without another extension.</p>
-<p class="muted">Updated 23 December 2026. By Tabfinch, the maker of <a href="picshift.html">PicShift</a>, one of the alternatives at the end. What the code did comes from <a href="https://www.xda-developers.com/google-featuring-chrome-extension-months-malicious/">XDA’s analysis</a> of 16 March 2026; we have not taken the extension apart ourselves.</p>
+<h1>“Save image as Type” was removed as malware: what to do now</h1>
+<p class="lead">The warning “This extension contains malware” is not a false alarm. After the extension changed owners in November 2025, an update secretly opened shops’ affiliate links in people’s browsers, and Google switched it off in March 2026. Remove it. None of the reports says that it took passwords. Other extensions save images as PNG or JPG from the same right-click menu, and Windows and macOS can do it with no extension at all.</p>
+<p class="muted">Updated 24 December 2026. By Tabfinch, the maker of <a href="picshift.html">PicShift</a>, one of the replacements compared below. What the code did comes from <a href="https://www.xda-developers.com/google-featuring-chrome-extension-months-malicious/">XDA’s analysis</a> of 16 March 2026; we have not taken the extension apart ourselves.</p>
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
 <ul>
 <li><a href="#check-browser">Remove it from Chrome, Edge or Firefox</a></li>
+<li><a href="#afterwards">What to check afterwards</a></li>
+<li><a href="#options">Replacements compared</a></li>
+<li><a href="#without-extension">PNG or JPG without an extension</a></li>
 <li><a href="#reported">What happened, with dates</a></li>
 <li><a href="#what-it-did">What the malware did</a></li>
-<li><a href="#without-extension">PNG or JPG without an extension</a></li>
-<li><a href="#trustworthy">Choosing another extension</a></li>
-<li><a href="#options">Alternatives</a></li>
 <li><a href="#questions">Questions</a></li>
 </ul>
 </nav>
@@ -70,12 +70,66 @@
 <li>If you see no warning, check that it is the same one. Click <strong>Details</strong>: the address then ends with the extension’s ID. The removed one is <code>gabfmnliflodkdaf<wbr>enbcpjdlppllnemd</code>. Other extensions use the same name.</li>
 <li>Click <strong>Remove</strong> and confirm. Look in your other Chrome profiles too.</li>
 </ol>
-<p>There is little reason to delete your cookies as well. Affiliate cookies typically expire within a few days, as the researcher Wladimir Palant <a href="https://palant.info/2024/10/30/the-karma-connection-in-chrome-web-store/">told a reader</a> about similar extensions, and Chrome switched this one off in March.</p>
 <p>Brave, Opera and Vivaldi install extensions from the Chrome Web Store too, so check their extensions page in the same way.</p>
 <h3>Microsoft Edge</h3>
 <p>Open <code>edge://extensions</code> and remove it there. Edge can hold either of two versions. The one from Microsoft’s own store was removed in February 2025 as malware, yet XDA took its last version, 1.2.4, apart and found it clean. If you added the extension to Edge from the Chrome Web Store, you had the same one as Chrome users: compare the ID above.</p>
 <h3>Firefox</h3>
-<p>The reports are about Chrome and Edge. Firefox has an add-on with the same name by another developer, D7OM, who calls it a port of the original. It was still on Firefox Add-ons on 23 December 2026, last updated in October. None of the reports linked here mentions it, and we have not examined it. To remove an add-on, open <code>about:addons</code>, click the three dots beside it and choose <strong>Remove</strong>.</p>
+<p>The reports are about Chrome and Edge. Firefox has an add-on with the same name by another developer, D7OM, who calls it a port of the original. It was still on Firefox Add-ons on 24 December 2026, with about 23,000 users; its last version is from 28 October. None of the reports linked here mentions it, and we have not examined it. To remove an add-on, open <code>about:addons</code>, click the three dots beside it and choose <strong>Remove</strong>.</p>
+
+<h2 id="afterwards">What to check after removing it</h2>
+<ul>
+<li><strong>Your computer.</strong> It was an extension, not a program: its code and its stored data go when you remove it. All it leaves is a harmless mark on some websites, described below.</li>
+<li><strong>Passwords.</strong> None of the reports linked here says that passwords were taken. XDA’s advice for most people is to uninstall the extension and move on.</li>
+<li><strong>Cookies.</strong> Some sites tell you to delete them. There is little left to delete: affiliate cookies typically expire within a few days, as the researcher Wladimir Palant <a href="https://palant.info/2024/10/30/the-karma-connection-in-chrome-web-store/">told a reader</a> about similar extensions. If you delete them anyway, expect to be signed out of websites.</li>
+<li><strong>Whether it was active in your browser.</strong> It left a mark on the websites where it opened a hidden link. On a site you visit often, press F12, open the Console and run <code>new Date(+localStorage.getItem("ldcsv"))</code>. Chrome may ask you to type “allow pasting” first. A date after the middle of November 2025 is most likely the last time it did so there. A date in 1969 or 1970 means no mark on that site. One from 2024 or most of 2025 proves nothing, because older, harmless versions left the same mark.</li>
+<li><strong>The mark.</strong> To delete it from a site, run <code>localStorage.removeItem("ldcsv")</code> there.</li>
+<li><strong>Your other extensions.</strong> While you are on the extensions page, remove those you no longer use. This one was harmless for years, too.</li>
+</ul>
+
+<h2 id="options">Replacements for Save image as Type, compared</h2>
+<p>The Chrome Web Store shows several extensions with this name today, at least five of them called exactly “Save image as Type”, each from a different publisher. None of them is the one that was removed, and the name tells you nothing. This is what the store said about nine of them on 24 December 2026. All save from the right-click menu.</p>
+<table>
+<thead><tr><th scope="col">Extension</th><th scope="col">Users, rating</th><th scope="col">Last update</th><th scope="col">Access to all sites</th><th scope="col">Script on every page</th><th scope="col">Data it says it collects</th></tr></thead>
+<tbody>
+<tr><td><a href="https://chromewebstore.google.com/detail/nkokmeaibnajheohncaamjggkanfbphi">Save Image As PNG</a><br>by Rob W, PNG only</td><td>400,000<br>4.0</td><td>Jun 2024</td><td>Yes</td><td>No</td><td>None</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/agddafeppiiohhalnjfhcfjemjjcgmcb">Save image as Type</a><br>by searche</td><td>200,000<br>4.9</td><td>Dec 2026</td><td>Yes</td><td>Yes</td><td>None</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/cplihnkpoocgdmdaghiinodbdcdepeoi">Save Image As Type</a><br>by saveimageastype.app</td><td>80,000<br>4.0</td><td>Dec 2026</td><td>Only the page in use</td><td>No</td><td>Personal information, location, user activity</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/aninmieokgdbdcgoiglchhhhbpnpolja">Save Image As Type</a><br>by saveimageastype</td><td>70,000<br>4.7</td><td>Sep 2026</td><td>Yes</td><td>Yes</td><td>Website content</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/kapklhhpcnelfhlendhjfhddcddfabap">Image Formatter: Save Image As Type</a><br>by Save Image As PNG JPG Formats</td><td>30,000<br>3.9</td><td>Feb 2025</td><td>Yes</td><td>No</td><td>None</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/gbaamegjnjenmoleoebnoldggoeiohlg">Save image as Type</a><br>by Chrome Extension Toolbox</td><td>10,000<br>3.9</td><td>Mar 2026</td><td>Yes</td><td>No</td><td>None</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/cdbiiebbmakabndhlnmafglhljenfood">Save Image As Type - WebP to JPG, PNG, PDF</a><br>by imageastype.com</td><td>10,000<br>4.2</td><td>Dec 2026</td><td>Yes</td><td>Yes</td><td>User activity</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/pmmiflmbmncomecklllfjplelelcdflf">Save image as Type v2</a><br>by S4Acode, <a href="https://github.com/S4adam/Save-Image-as-Type-2024">code on GitHub</a></td><td>4,000<br>4.4</td><td>Nov 2026</td><td>Yes</td><td>Yes</td><td>None</td></tr>
+<tr><td><a href="picshift.html">PicShift</a><br>by Tabfinch: <strong>this one is ours</strong></td><td>Fewer than 10<br>too new to rate</td><td>Dec 2026</td><td>Yes</td><td>No, only on the payment page of its Pro version</td><td>None</td></tr>
+</tbody>
+</table>
+<p class="muted">Users, ratings, dates and data collection are what each store page states. Access and scripts come from the manifest that the store publishes with each extension. We have not examined the code of the others.</p>
+<h3>How to read the table</h3>
+<ul>
+<li><strong>Access to all sites</strong> is normal here. The picture you right-click often sits on another domain than the page. The removed extension had it too, and so has ours.</li>
+<li><strong>A script on every page</strong> can have an honest purpose. But the malware ran through just such a script, so if you want less to trust, take one that has none.</li>
+<li><strong>Data collection</strong> is the publisher’s own statement. The details are under “Privacy” on the store page.</li>
+<li><strong>A recent update</strong> shows that somebody still looks after it. It does not show who. Look for a website, a privacy policy and a way the publisher earns money: a free tool with a million users is worth a lot to a buyer.</li>
+</ul>
+<p>None of this tells you who will own an extension next year. That goes for ours too. If Chrome says that an extension wants new permissions, find out why before you agree.</p>
+<div class="card">
+<h3>PicShift (ours)</h3>
+<p>For Chrome, Edge and Firefox. Right-click a picture, open the PicShift menu and choose JPG, PNG, WebP, GIF or a one-page PDF. It opens WebP and AVIF, and takes the largest copy the page offers.</p>
+<p><strong>What it asks for.</strong> Chrome will say it can “Read and change all your data on all websites”, because the picture may be hosted anywhere, and “Manage your downloads”, because it saves the file. It fetches a picture only after you choose a menu item or open its panel. Pictures are converted on your computer and are not uploaded. Its only other request goes to our payment service, to check whether you have Pro. No ads, analytics or affiliate links, and the code is not minified, so you can check this.</p>
+<p><strong>What it costs.</strong> Single pictures are free, with no limit and no account. We earn from Pro, $6.99 once, for saving more than 5 pictures at a time, ZIP files and resizing.</p>
+<p><strong>What it does not do.</strong> It runs on computers, not on phones, and it does not compress pictures. An animation keeps moving only as a GIF or in the format it already has.</p>
+<p><strong>Who makes it.</strong> We do, Tabfinch, a small publisher; the Edge store still shows our former name, Printer Labs. PicShift is from 2026 and has few users so far.</p>
+<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/picshift.html" data-share-title="PicShift" href="mailto:?subject=PicShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fpicshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div></div>
+</div>
+<picture><source media="(max-width: 600px)" srcset="img/picshift-detail-phone.webp" width="318" height="306"><img class="ui ui-wide" src="img/picshift-1.webp" srcset="img/picshift-1-half.webp 560w, img/picshift-1.webp 1120w" width="1120" height="520" alt="The right-click menu on a product photo, with PicShift’s submenu of formats" sizes="(min-width: 1160px) 690px, 94vw" loading="lazy"></picture>
+
+<h2 id="without-extension">How to save an image as PNG or JPG without an extension</h2>
+<ul>
+<li><strong>Windows:</strong> right-click the picture and choose <strong>Copy image</strong>. Open Paint, press Ctrl+V and right away Ctrl+Shift+X, which cuts off the empty white canvas around the picture. Then choose File, <strong>Save as</strong>, and PNG or JPEG.</li>
+<li><strong>Mac:</strong> right-click and choose <strong>Copy Image</strong>. In Preview choose File, <strong>New from Clipboard</strong>, then File, <strong>Export</strong>, and PNG or JPEG.</li>
+<li><strong>In the browser, with no upload:</strong> our <a href="avif-to-jpg-converter.html">free converter</a> turns WebP and AVIF files into JPG or PNG on your own computer, many at once. Most other online converters send the picture to their server, so keep personal pictures out of them.</li>
+<li><strong>You already have a .webp or .avif file:</strong> open it in Paint or Preview and save it from there. Paint suggests HEIC first, so pick PNG or JPEG yourself. It also loses a transparent background. <a href="webp-to-png-chrome.html">What to do if Windows cannot open it</a>.</li>
+</ul>
+<p>This works in every browser and is enough for a picture now and then. An animated image becomes a still one. Changing the end of the file name from .webp to .png does not convert anything: the file stays a WebP.</p>
 
 <h2 id="reported">What happened, with dates</h2>
 <table>
@@ -87,7 +141,7 @@
 <tr><td>November 2025</td><td>The project’s GitHub repository is deleted. Between 13 and 29 November the owner in the Chrome Web Store changes.</td></tr>
 <tr><td>12 December 2025</td><td>The hidden code starts to run in the browser of XDA’s author. The version he examined is 1.7.2.</td></tr>
 <tr><td>16 March 2026</td><td>A user <a href="https://support.google.com/chrome/thread/417557178">writes in Google’s help forum</a> that Chrome has switched it off as malware. Its store page is gone. It had <a href="https://9to5google.com/2026/03/16/image-saving-chrome-extension-removed-as-malware/">at least a million users</a>.</td></tr>
-<tr><td>23 December 2026</td><td>The store page still says “This item is not available”.</td></tr>
+<tr><td>24 December 2026</td><td>The store page still says “This item is not available”.</td></tr>
 </tbody>
 </table>
 <p>So the extension people had trusted for years was fine for most of that time. It turned harmful after it changed hands.</p>
@@ -96,49 +150,6 @@
 <p>It waited until you had saved at least 10 images. Then, on some pages with many pictures, it fetched a list of links from its own server and opened them in an invisible frame for 8.5 seconds each. They were affiliate links: if you later bought something in one of those shops, the commission went to whoever ran the extension. This is called cookie stuffing. XDA’s author found 578 such links in his own browser.</p>
 <p><strong>Did it steal passwords?</strong> XDA’s analysis reports nothing of the kind, and neither do the other reports linked here. They disagree on whether it collected other data. <a href="https://www.pcwelt.de/article/3091794/in-einem-beliebten-chrome-erweiterung-wurde-schadcode-entdeckt.html">PC-WELT</a> writes that it sent the addresses you visited to a server, and 9to5Google that it scraped data from users. XDA’s analysis, which both of them cite, describes only the hidden links. (PC-WELT also puts the change of owner in August 2024, not November 2025.) Google has <a href="https://www.windowscentral.com/software-apps/google-promoted-a-malicious-chrome-extension-after-microsoft-banned-it">said little beyond the warning itself</a>.</p>
 <p><strong>Who was behind it?</strong> XDA links the code to a network of extensions that <a href="https://palant.info/2024/10/30/the-karma-connection-in-chrome-web-store/">Palant described in October 2024</a>. His article does not list Save image as Type. Read both for the evidence.</p>
-
-<h2 id="without-extension">How to save an image as PNG or JPG without an extension</h2>
-<ul>
-<li><strong>Windows:</strong> right-click the picture and choose <strong>Copy image</strong>. Open Paint, press Ctrl+V and right away Ctrl+Shift+X, which cuts off the empty white canvas around the picture. Then choose File, <strong>Save as</strong>, and PNG or JPEG.</li>
-<li><strong>Mac:</strong> right-click and choose <strong>Copy Image</strong>. In Preview choose File, <strong>New from Clipboard</strong>, then File, <strong>Export</strong>, and PNG or JPEG.</li>
-<li><strong>You already have a .webp or .avif file:</strong> open it in Paint or Preview and save it from there. Paint suggests HEIC first, so pick PNG or JPEG yourself. It also loses a transparent background. <a href="webp-to-png-chrome.html">What to do if Windows cannot open it</a>.</li>
-</ul>
-<p>This works in every browser and is enough for a picture now and then. An animated image becomes a still one. Changing the end of the file name from .webp to .png does not convert anything: the file stays a WebP.</p>
-
-<h2 id="trustworthy">How to choose another extension</h2>
-<p>Do not go by the name. On 23 December 2026 a search in the Chrome Web Store showed five extensions called “Save image as Type”, each from a different publisher.</p>
-<p>The permissions alone do not tell a good one from a bad one either. The picture you right-click often sits on another domain than the page, so most of these extensions ask for access to all sites. So did the removed one. What you can check:</p>
-<ul>
-<li><strong>Who publishes it,</strong> with a website, a privacy policy and a way to reach them.</li>
-<li><strong>How it earns money.</strong> A free tool with a million users is worth a lot to a buyer.</li>
-<li><strong>Whether its code can be read.</strong> Minified or scrambled code hides changes.</li>
-<li><strong>What an update asks for.</strong> If Chrome says that an extension wants new permissions, find out why before you agree.</li>
-</ul>
-<p>None of this tells you who will own an extension next year. That goes for ours too, so remove what you no longer use.</p>
-
-<h2 id="options">Alternatives to Save image as Type</h2>
-<div class="card">
-<h3>Save Image As PNG</h3>
-<p>For Chrome, by Rob W. <a href="https://chromewebstore.google.com/detail/nkokmeaibnajheohncaamjggkanfbphi">Its store page</a>. It does one thing: saves as PNG, no JPG. On 23 December 2026 the store showed 400,000 users, a rating of 4.0 and a last update in June 2024. 9to5Google named it as an alternative in its report. We have not examined its code.</p>
-</div>
-<div class="card">
-<h3>Save image as Type v2</h3>
-<p>For <a href="https://chromewebstore.google.com/detail/pmmiflmbmncomecklllfjplelelcdflf">Chrome</a> and <a href="https://addons.mozilla.org/firefox/addon/save-image-as-type-v2/">Firefox</a>, by S4Adam. A copy of the original project, developed separately since August 2024; the <a href="https://github.com/S4adam/Save-Image-as-Type-2024">code is on GitHub</a>. It saves PNG, JPG, WebP, GIF and BMP. On 23 December 2026 the Chrome store showed 4,000 users and a rating of 4.4. We have not examined it either.</p>
-</div>
-<div class="card">
-<h3>Online converters</h3>
-<p>They work in any browser, but the picture goes to someone else’s server. Keep personal or confidential pictures out of them.</p>
-</div>
-<div class="card">
-<h3>PicShift (ours)</h3>
-<p>For Chrome, Edge and Firefox. Right-click a picture, open the PicShift menu and choose JPG, PNG, WebP, GIF or a one-page PDF. It opens WebP and AVIF, and takes the largest copy the page offers.</p>
-<p><strong>What it asks for.</strong> Chrome will say it can “Read and change all your data on all websites”, because the picture may be hosted anywhere, and “Manage your downloads”, because it saves the file. It fetches a picture only after you choose a menu item or open its panel. Pictures are converted on your computer and are not uploaded. Its only other request goes to our payment service, to check whether you have Pro. No ads, analytics or affiliate links, and the code is not minified, so you can check this.</p>
-<p><strong>What it costs.</strong> Single pictures are free, with no limit and no account. We earn from Pro, $6.99 once, for saving more than 5 pictures at a time, ZIP files and resizing.</p>
-<p><strong>What it does not do.</strong> It runs on computers, not on phones, and it does not compress pictures. An animation keeps moving only as a GIF or in the format it already has.</p>
-<p><strong>Who makes it.</strong> We do, Tabfinch, a small publisher; the Edge store still shows our former name, Printer Labs. PicShift is from 2026 and has few users so far.</p>
-<div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=save-image-as-type-removed"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add PicShift to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/picshift.html" data-share-title="PicShift" href="mailto:?subject=PicShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fpicshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div></div>
-</div>
-<picture><source media="(max-width: 600px)" srcset="img/picshift-detail-phone.webp" width="318" height="306"><img class="ui ui-wide" src="img/picshift-1.webp" srcset="img/picshift-1-half.webp 560w, img/picshift-1.webp 1120w" width="1120" height="520" alt="The right-click menu on a product photo, with PicShift’s submenu of formats" sizes="(min-width: 1160px) 690px, 94vw" loading="lazy"></picture>
 
 <section>
 <h2 id="questions">Questions</h2>
@@ -152,8 +163,8 @@
 <div class="answer"><p>None of the reports linked on this page says that passwords were taken. XDA’s advice for most people is to uninstall the extension and move on.</p></div>
 </details>
 <details>
-<summary>How can I tell whether it was active in my browser?</summary>
-<div class="answer"><p>XDA found a trace it leaves. On a website you visit often, press F12, open the Console and run <code>new Date(+localStorage.getItem("ldcsv"))</code>. Chrome may ask you to type “allow pasting” first. A date after the middle of November 2025 is most likely the last time it opened a hidden link there. A date in 1969 or 1970 means no trace on that site. One from 2024 or most of 2025 proves nothing, because older, harmless versions left the same mark. The trace does no harm by itself.</p></div>
+<summary>What is the best alternative to Save image as Type?</summary>
+<div class="answer"><p>For PNG only, Save Image As PNG by Rob W has the most users, but no update since June 2024. For PNG, JPG and WebP, <a href="#options">compare the others</a> by what they ask for and who publishes them. Ours, PicShift, saves single pictures free in all three.</p></div>
 </details>
 <details>
 <summary>Can I turn Save image as Type back on?</summary>
@@ -161,7 +172,7 @@
 </details>
 <details>
 <summary>Is Save image as Type still on GitHub?</summary>
-<div class="answer"><p>The project’s repository was deleted in November 2025. What GitHub shows under this name today are copies, ports and new projects by other people, such as Save image as Type v2 and the Firefox add-on by D7OM.</p></div>
+<div class="answer"><p>The project’s repository was deleted in November 2025. What GitHub shows under this name now are copies, ports and new projects by other people, such as Save image as Type v2 and the Firefox add-on by D7OM.</p></div>
 </details>
 <details>
 <summary>Is the Firefox add-on with the same name affected?</summary>
@@ -176,7 +187,7 @@
 
 <p>Related: <a href="webp-to-png-chrome.html">How to save WebP and AVIF images as PNG or JPG in Chrome</a> · <a href="save-avif-as-jpg.html">How to save AVIF as JPG or PNG, one file or a whole folder</a> · <a href="avif-to-jpg-converter.html">AVIF to JPG converter, for WebP files too</a>.</p>
 
-<p class="meta">Independent software. “Save image as Type”, “Save image as Type v2” and “Save Image As PNG” are extensions by other developers, named here only to describe them. Something wrong or out of date? <a href="mailto:support@tabfinch.com">Tell us</a> and we will correct it.</p>
+<p class="meta">Independent software. “Save image as Type”, “Save image as Type v2” and “Save Image As PNG” are extensions by other developers, named here only to describe them, like the others in the table. Something wrong or out of date? <a href="mailto:support@tabfinch.com">Tell us</a> and we will correct it.</p>
 </article>
 <aside class="guide-card" data-product="picshift" aria-label="PicShift">
   <div class="guide-card-body">

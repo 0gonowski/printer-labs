@@ -96,7 +96,13 @@
 
     // Older answers: metadata.citations with character ranges ("【4†source】"). Numbered in reading order, then
     // replaced from the end so the earlier ranges stay valid; a range overlapping the one after it is skipped.
-    const ranged = (Array.isArray(meta?.citations) ? meta.citations : [])
+    // A string counts an emoji as two. Where the ranges count it as one, they are moved on by the emoji before them.
+    const starts = []; // where each character of the text begins, needed only when some take two places
+    if (/[\ud800-\udbff]/.test(s)) { let at = 0; for (const ch of s) { starts.push(at); at += ch.length; } starts.push(at); }
+    const markAt = (from, to) => /^\s*[\ue200-\ue2ff【]/.test(s.slice(from, to));
+    const place = c => (starts.length && c && starts[c.end_ix] !== undefined && starts[c.start_ix] !== undefined && !markAt(c.start_ix, c.end_ix)
+      && markAt(starts[c.start_ix], starts[c.end_ix]) ? { ...c, start_ix: starts[c.start_ix], end_ix: starts[c.end_ix] } : c);
+    const ranged = (Array.isArray(meta?.citations) ? meta.citations : []).map(place)
       .filter(c => Number.isInteger(c?.start_ix) && Number.isInteger(c?.end_ix) && c.end_ix > c.start_ix && c.end_ix <= s.length)
       .sort((a, b) => a.start_ix - b.start_ix)
       .filter((c, i, all) => !all[i + 1] || c.end_ix <= all[i + 1].start_ix);
