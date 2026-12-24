@@ -3,7 +3,7 @@
  * site's Markdown table to Excel converter (site/markdown-table-to-excel-converter.html and its other languages).
  *
  * A table is { title, header: [cell] or null, rows: [[cell]], align: ['', 'left', 'center', 'right'] }, and a cell is
- * { text, link, bold, code }. read() decides which cells are numbers and gives those a value and a number format; every
+ * { text, link, bold, code, mixed }. read() decides which cells are numbers and gives those a value and a number format; every
  * other cell reaches Excel as text, letter for letter: 00418, 2-4, 1:3 and =A1 are no numbers, no dates and no formulas.
  *
  * A cell becomes a number only when it can be read in one way. 1,234 is one thousand in some countries and little more
@@ -15,11 +15,14 @@
   const DS = self.DocShift = self.DocShift || {};
 
   // ---- numbers -------------------------------------------------------------------------------------------------------
-  const MONEY = '(?:(?:US|CA|AU|NZ|HK|NT|MX|A|C|R|S)?\\$|[\\p{Sc}]|zł|Kč|kr\\.?|Ft|Fr\\.|lei|лв\\.?|AED|AUD|BRL|CAD|CHF|CNY|CZK|DKK|EUR|GBP|HKD|HUF|IDR|ILS|INR|JPY|KRW|MXN|NOK|NZD|PLN|RON|SEK|SGD|TRY|UAH|USD|ZAR)';
+  const MONEY = '(?:(?:US|CA|AU|NZ|HK|NT|MX|A|C|R|S)?\\$|[\\p{Sc}]|zł|Kč|kr\\.?|Ft|Fr\\.|lei|лв\\.?|TL|Rp\\.?|Rs\\.?|đ|円|元|원|AED|AUD|BRL|CAD|CHF|CNY|CZK|DKK|EUR|GBP|HKD|HUF|IDR|ILS|INR|JPY|KRW|MXN|NOK|NZD|PLN|RON|SEK|SGD|TRY|UAH|USD|ZAR)';
   const SPACE = '[ \\u00a0\\u2009\\u202f]?';
-  const NUMBER = new RegExp(`^([+−-]?)(?:(${MONEY})(${SPACE}))?([+−-]?)(\\d(?:[\\d.,'’ \\u00a0\\u2009\\u202f]*\\d)?)(?:(${SPACE})(%|${MONEY}))?$`, 'u');
+  const NUMBER = new RegExp(`^([+−–-]?)(?:(${MONEY})(${SPACE}))?([+−–-]?)(\\d(?:[\\d.,'’ \\u00a0\\u2009\\u202f]*\\d)?)(?:(${SPACE})(%|${MONEY}))?$`, 'u');
   // Money written so has a comma between the thousands wherever it is used: $1,234 is no dollar and 23.4 cents.
-  const COMMA_MONEY = /^(?:(?:US|CA|AU|NZ|HK|NT|A|C|S)?\$|[£₹¥₩])$/;
+  const COMMA_MONEY = /^(?:(?:US|CA|AU|NZ|HK|NT|A|C|S)?\$|[£₹¥￥₩円元원])$/;
+
+  // Marks in Arabic and Hebrew texts that show nothing and only turn the direction of the writing.
+  const DIRECTION = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
 
   // How the digits were written: { int, frac, grouped, sign }. sign says what stands before the decimals: 'point',
   // 'comma', '' when nothing shows it, or 'either' when 1,234 or 1.234 could be both.
@@ -42,17 +45,18 @@
 
   // What a cell says, or null when it is no number at all.
   function parse(cell) {
-    if (!cell || cell.code) return null;
+    if (!cell || cell.code || cell.mixed) return null;
+    const written = cell.text.replace(DIRECTION, '');
     // Accountants write -480,000 as (480,000).
-    const inside = /^\(\s*([^()+−-]+?)\s*\)$/.exec(cell.text)?.[1];
-    const m = NUMBER.exec(inside ?? cell.text);
+    const inside = /^\(\s*([^()+−–-]+?)\s*\)$/.exec(written)?.[1];
+    const m = NUMBER.exec(inside ?? written);
     if (!m || (m[1] && m[4]) || (m[2] && m[7])) return null;
     const [, first, before = '', gap = '', second, body, space = '', after = ''] = m;
     const found = digits(body);
     if (!found) return null;
-    const brackets = inside !== undefined, minus = brackets || /[−-]/.test(first + second), plus = (first + second) === '+';
+    const brackets = inside !== undefined, minus = brackets || /[−–-]/.test(first + second), plus = (first + second) === '+';
     const value = { ...found, minus, plus, brackets, before: before && before + gap, after: after === '%' ? '' : after && space + after, percent: after === '%' && `${space}%` };
-    if (value.sign === 'either' && value.group === ',' && COMMA_MONEY.test(before)) return settle(value, 'point');
+    if (value.sign === 'either' && value.group === ',' && COMMA_MONEY.test(before || after)) return settle(value, 'point');
     if (value.before || value.after || value.percent) value.phone = false;
     // +48123456789 is a phone number.
     else if (plus && (value.phone || (value.int || '').length > 7)) return null;
@@ -75,13 +79,16 @@
 
   // A column of codes or versions stays text as a whole, so that it can be sorted and searched: the bare numbers of
   // 00418, 10023 or of 3.9, 3.10. 8.0 and 9.0 look like versions too; 8.0 next to 7.5, or under "Weight (kg)", is a
-  // measurement.
+  // measurement. Under "Date" 24.12 is a day, and under "Time" 14.30 a time of day.
   const VERSION = /version|versión|versão|release|wersja|バージョン|版本|버전/i, UNIT = /[([]\s*[\p{L}%°\p{Sc}]|[%\p{Sc}]/u;
+  const MOMENT = /^(?:(date|datum|fecha|data|dato|päivä|tarih|tanggal|ngày|дата|日付|日期|날짜|التاريخ|תאריך|तारीख)|time|uhrzeit|zeit|hora|ora|heure|godzina|czas|tijd|tid|aika|saat|jam|waktu|giờ|время|час|時間|時刻|时间|시간|الوقت|שעה|समय)$/i;
   function columnKind(cells, heading = '') {
     const values = cells.map(c => c && parse(c)).filter(Boolean).filter(isBare);
     if (values.some(isCode)) return 'code';
     if (cells.some(c => c && /^v?\d+(?:\.\d+){2,}$/.test(c.text) && !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(c.text) && !parse(c))) return 'version';
     const decimals = values.filter(v => v.frac && v.sign === 'point');
+    const moment = MOMENT.exec(heading);
+    if (moment && decimals.length && decimals.every(v => v.int < 32 && (moment[1] ? v.frac < 32 : /^[0-5]\d$/.test(v.frac)))) return 'code';
     if (VERSION.test(heading) && decimals.length) return 'version';
     if (!decimals.length || UNIT.test(heading) || values.some(v => v.minus || v.plus || v.int === '0')) return '';
     const shortest = Math.min(...decimals.map(v => v.frac.length));
@@ -138,15 +145,17 @@
     for (const list of found) {
       const own = list.map(([, v]) => v), values = signs(own).size ? own : all;
       const strong = only(signs(values.filter(amount))), sign = notation === 'auto' ? strong || only(signs(values)) : notation;
+      // 1,234 is read like the other numbers of its column, or else of the table. To be little more than one it needs a
+      // neighbour with three decimals: beside a careless 3.5% in a German text, 1.200 € are still 1200.
+      const near = {};
+      for (const [, v, c] of list) if (v.sign && v.sign !== 'either') { near[c] ||= { signs: new Set(), fine: false }; near[c].signs.add(v.sign); near[c].fine ||= v.frac.length > 2; }
       for (const [cell, given, c] of list) {
         if (given.sign && given.sign !== 'either' && given.sign !== sign && (notation !== 'auto' || (strong && !amount(given) && !given.sure))) { result.unlike.push(cell.text); continue; }
-        // A bare 14.30 elsewhere is too little to read 1.200 as little more than one.
-        const small = given.sign === 'either' && (given.group === ',') !== (sign === 'point');
-        const shown = !small || notation !== 'auto' || strong || only(signs(list.filter(other => other[2] === c).map(([, v]) => v))) === sign;
-        if (given.sign === 'either' && (!sign || !shown)) { result.either.push(cell.text); continue; }
-        const v = settle(given, sign);
+        const way = notation === 'auto' && near[c] ? only(near[c].signs) : sign, small = (given.group === ',') !== (way === 'point');
+        if (given.sign === 'either' && (!way || (small && notation === 'auto' && !near[c]?.fine))) { result.either.push(cell.text); continue; }
+        const v = settle(given, way);
         if (isCode(v)) continue;
-        if (given.sign === 'either' && notation === 'auto') result.settled ||= { text: cell.text, sign };
+        if (given.sign === 'either' && notation === 'auto') result.settled ||= { text: cell.text, sign: way };
         cell.value = number(v);
         cell.format = format(v);
         result.numbers++;
@@ -166,6 +175,7 @@
   // behind its text, because Excel has room for one link in a cell.
   function cellOf(root, collapse) {
     const links = new Set();
+    let mixed = false; // more than one value: 249 struck out before 199, or digits of two elements side by side
     const text = node => {
       if (node.nodeType === 3) return collapse ? node.data.replace(/[ \t\r\n]+/g, ' ') : node.data;
       if (node.nodeType !== 1 && node.nodeType !== 11) return '';
@@ -173,7 +183,8 @@
       if (node.localName === 'img') return node.getAttribute('alt') || (node.getAttribute('src') || '').split(/[?#]/)[0].split('/').pop();
       if (node.localName === 'input') return node.type === 'checkbox' ? (node.hasAttribute('checked') ? '☑' : '☐') : '';
       if (node.dataset?.latex) return node.dataset.latex;
-      const inner = [...node.childNodes].map(text).join('');
+      const inner = [...node.childNodes].map(text).reduce((before, part) => { mixed ||= /\d$/.test(before) && /^\d/.test(part); return before + part; }, '');
+      if (/^(?:del|s|strike)$/.test(node.localName)) mixed = true;
       if (node.localName === 'sup') return moved(inner, RAISED, '^');
       if (node.localName === 'sub') return moved(inner, LOWERED, '_');
       if (node.localName === 'li') return `\n• ${inner.trim()}\n`;
@@ -188,7 +199,7 @@
     }
     result = result.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{2,}/g, '\n').replace(/^[\s\u00a0]+|[\s\u00a0]+$/g, '').replace(/[\u200b\u2060\ufeff]/g, '');
     const covers = selector => { const whole = [...root.querySelectorAll(selector)].map(n => n.textContent).join('').trim(); return !!whole && whole === root.textContent.trim(); };
-    return { text: result, link: links.size === 1 ? [...links][0].getAttribute('href') : '', bold: covers('b, strong'), code: covers('code') };
+    return { text: result, link: links.size === 1 ? [...links][0].getAttribute('href') : '', bold: covers('b, strong'), code: covers('code'), mixed };
   }
 
   const plain = text => ({ text: text.trim(), link: '', bold: false, code: false });
@@ -350,10 +361,11 @@
     return theirs > (text.match(/\p{L}/gu) || []).length / 2;
   }
 
-  // Only addresses that lead somewhere from a workbook, in the form Excel takes.
+  // Only addresses that lead somewhere from a workbook, in the form Excel takes. One server name with a sign such as " or
+  // * in it (https://*.example.com, or what follows an address in JSON) and Excel refuses to open the whole workbook.
   function address(link) {
     if (!/^(?:https?:\/\/|mailto:)/i.test(link || '')) return '';
-    try { const { href } = new URL(link); return href.length < 2000 ? href : ''; } catch { return ''; }
+    try { const { href, host } = new URL(link); return href.length < 2000 && /^[\w.:[\]-]*$/.test(host) ? href : ''; } catch { return ''; }
   }
 
   function sheet(table, { style }, first) {

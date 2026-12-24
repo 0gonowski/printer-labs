@@ -81,7 +81,7 @@
   // a citation lists the pages it cites (items[].url and title), the end-of-answer list its sources[]. Each cited
   // page gets a number in the answer, shown as a linked [n] where it was cited, and the answer ends with the list.
   // An entity keeps its name and an inline link its label; carousels and other widgets are left out.
-  const mdUrl = u => u.replace(/[()\s<>]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+  const mdUrl = u => u.replace(/[()\s<>|]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
   const entityName = json => { try { const a = JSON.parse(json); return typeof a[1] === 'string' ? a[1] : ''; } catch { return ''; } };
 
   function cite(text, meta, turn) {

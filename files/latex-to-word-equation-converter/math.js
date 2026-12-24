@@ -10,11 +10,38 @@
   // underscores, asterisks or backslashes inside them. Code fences and inline code are copied untouched.
   const PH_OPEN = '', PH_CLOSE = '';
 
+  // The rows of the tables, by where they start: where each ends, and whether it has more bars than its table columns.
+  const BAR = /(?<!\\)\|/, DASHES = /^[\s>]*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
+  function tableRows(md) {
+    const rows = new Map(), lines = md.split('\n');
+    const cells = line => line.replace(/^[\s>]*\|?/, '').replace(/(?<!\\)\|?\s*$/, '').split(new RegExp(BAR, 'g')).length;
+    let columns = 0, at = 0;
+    lines.forEach((line, k) => {
+      const next = lines[k + 1] || '';
+      if (BAR.test(next) && DASHES.test(next)) columns = cells(next); else if (!BAR.test(line)) columns = 0;
+      if (columns) rows.set(at, { end: at + line.length, spare: cells(line) > columns });
+      at += line.length + 1;
+    });
+    return rows;
+  }
+
+  // Dollars that are money or price levels, not the marks of a formula: "5$, 10$", "$/month", "Price ($) and cost ($)",
+  // or two items of a list ("- Nobu – $$" and the next).
+  function isMoney(md, from, to) {
+    const text = md.slice(from, to), line = md.slice(md.lastIndexOf('\n', from - 1) + 1, from), indent = /^[ \t>]*/.exec(line)[0].length;
+    return (/\d$/.test(line) && !/[\\^_{]/.test(text)) || /^\$+[/,;:)]/.test(text) || /\([^()[\]]*$/.test(text)
+      || (!!line.trim() && [...text.matchAll(/\n([ \t>]*)(?:[-*+]|\d+[.)])[ \t]/g)].some(([, space]) => space.length <= indent));
+  }
+
   function protectMath(md) {
-    const math = [];
+    const math = [], rows = tableRows(md);
+    let row = null; // the row of a table that i is in
     let out = '';
     let i = 0;
     const n = md.length;
+    // Whether what starts at i may reach as far as j. In a table everything ends with its cell; only where a row has too
+    // many cells is the bar one of |x| or P(A|B).
+    const fits = j => !row || (j < row.end && (row.spare || !BAR.test(md.slice(i, j))));
     const keep = (latex, display, source) => {
       // In a quote, every line of a formula starts with the mark of the quote.
       const quote = latex.includes('\n') && /^(?:[ \t]*>)+/.exec(md.slice(md.lastIndexOf('\n', i - 1) + 1, i));
@@ -24,6 +51,7 @@
     };
     while (i < n) {
       const lineStart = i === 0 || md[i - 1] === '\n';
+      if (lineStart) row = rows.get(i);
       if (lineStart) {
         const fence = /^ {0,3}(`{3,}|~{3,})[^\n]*/.exec(md.slice(i, i + 400));
         if (fence) {
@@ -42,7 +70,11 @@
         const re = new RegExp('(?<!`)' + ticks + '(?!`)', 'g');
         re.lastIndex = k;
         const m = re.exec(md);
-        if (m) { out += md.slice(i, m.index + ticks.length); i = m.index + ticks.length; }
+        if (m && fits(m.index)) {
+          const code = md.slice(i, m.index + ticks.length);
+          out += row ? code.replace(new RegExp(BAR, 'g'), '\\|') : code;
+          i += code.length;
+        }
         else { out += ticks; i = k; }
         continue;
       }
@@ -51,14 +83,16 @@
         if (nx === '(' || nx === '[') {
           const closer = nx === '(' ? '\\)' : '\\]';
           const j = md.indexOf(closer, i + 2);
-          if (j > i + 2) { out += keep(md.slice(i + 2, j), nx === '[', md.slice(i, j + 2)); i = j + 2; continue; }
+          if (j > i + 2 && (!row || j < row.end)) { out += keep(md.slice(i + 2, j), nx === '[', md.slice(i, j + 2)); i = j + 2; continue; }
         }
         out += md.slice(i, i + 2); i += 2; continue; // any other escape stays for the Markdown parser
       }
       if (c === '$') {
-        if (md[i + 1] === '$') {
+        const dollars = /^\$*/.exec(md.slice(i, i + 20))[0];
+        if (dollars.length > 1) {
           const j = md.indexOf('$$', i + 2);
-          if (j > i + 2) {
+          // Three dollars and more are a price level.
+          if (dollars.length === 2 && j > i + 2 && md[j + 2] !== '$' && fits(j) && !isMoney(md, i, j)) {
             // "$$…$$" on a line of its own (or spanning lines) is a display formula; inside a sentence the chat
             // sites draw it inline, so it stays inline here too.
             const lineEnd = md.indexOf('\n', j + 2);
@@ -67,10 +101,10 @@
             const display = md.slice(i + 2, j).includes('\n') || (/^[ \t>]*(?:[-*+]|\d+[.)])?[ \t]*$/.test(before) && !after.trim());
             out += keep(md.slice(i + 2, j), display, md.slice(i, j + 2)); i = j + 2; continue;
           }
-          out += '$$'; i += 2; continue;
+          out += dollars; i += dollars.length; continue;
         }
         const j = findInlineDollar(md, i);
-        if (j > 0) { out += keep(md.slice(i + 1, j), false, md.slice(i, j + 1)); i = j + 1; continue; }
+        if (j > 0 && fits(j) && !isMoney(md, i, j)) { out += keep(md.slice(i + 1, j), false, md.slice(i, j + 1)); i = j + 1; continue; }
       }
       out += c; i++;
     }
@@ -86,7 +120,7 @@
       if (ch === '\n' && md[j + 1] === '\n') return -1;
       if (ch === '\\') { j++; continue; }
       if (ch === '$') {
-        if (/\s/.test(md[j - 1]) || /\d/.test(md[j + 1] || '')) return -1;
+        if (/\s/.test(md[j - 1]) || (/\d/.test(md[j + 1] || '') && !/\\[a-zA-Z]/.test(md.slice(i, j)))) return -1; // 5$\times$10
         return j > i + 1 ? j : -1;
       }
     }
@@ -105,8 +139,23 @@
     return html.split(/(<code\b[^>]*>[\s\S]*?<\/code>|<[^>]*>)/).map((piece, i) => put(piece, i % 2 ? written : m => mathSpan(m.latex, m.display))).join('');
   }
 
+  // Marks that would run values together: 10*20*30, a*b*c and 2**10 have no italics or bold in them (ba*na*na has), and
+  // 10~20, 30~40 nothing struck out.
+  const isProduct = (src, before) => /[\w)]$/.test(before) && /^\*[\w(]/.test(src) && (/[\d)]$/.test(before) || /^\*[\d(]/.test(src)
+    || (/(?<!\p{L})\p{L}$/u.test(before) && /^\*\p{L}(?!\p{L}|\*\p{L}{2})/u.test(src)));
+  const isPower = (src, before) => /(?:[\d)]|(?<!\p{L})\p{L})$/u.test(before) && /^\*\*[\d(]/.test(src);
+  const VALUES = { tokenizer: {
+    emStrong(src, masked) {
+      const before = masked.slice(0, -src.length), signs = isProduct(src, before) ? '*' : isPower(src, before) ? '**' : '';
+      return signs ? { type: 'text', raw: signs, text: signs } : false;
+    },
+    del: src => (src.startsWith('~~') ? false : undefined),
+  } };
+  let ready = false;
+
   // Markdown (as written by the assistant) -> semantic HTML with math spans.
   function markdownToHtml(md) {
+    if (!ready) { self.marked.use(VALUES); ready = true; }
     const { text, math } = protectMath(md);
     const html = self.marked.parse(text, { gfm: true, breaks: false, async: false });
     return restoreMath(html, math);
