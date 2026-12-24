@@ -14,6 +14,19 @@
 <title>Something not working? — Tabfinch</title>
 <meta name="description" content="Quick fixes for DocShift, AdPluck, PicShift and BubbleBoost, and a one-click way to report a problem.">
 <meta name="robots" content="noindex">
+<style>
+.ask { margin: 28px 0 8px; padding: 22px 24px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.ask h2 { margin: 0 0 12px; }
+.ask fieldset { margin: 0 0 16px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px 20px; }
+.ask fieldset[hidden] { display: none; }
+.ask fieldset label { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
+.ask input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.ask textarea { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 16px; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; resize: vertical; }
+.ask textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.ask-trap { position: absolute; left: -9999px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#ask-status:empty { display: none; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +47,24 @@
 <h1 id="title">Something not working?</h1>
 <p class="lead" id="lead">Most problems have a quick fix. If yours is not below, report it in one click and we will look at it.</p>
 
+<form id="ask" class="ask" hidden>
+<h2 id="ask-title">What made you remove it?</h2>
+<fieldset id="ask-reasons">
+<legend class="sr-only">Reason</legend>
+<label><input type="radio" name="reason" value="broken"> It did not work</label>
+<label><input type="radio" name="reason" value="missing"> It lacks something I need</label>
+<label><input type="radio" name="reason" value="once"> I only needed it once</label>
+<label><input type="radio" name="reason" value="limit"> The free plan was too small</label>
+<label><input type="radio" name="reason" value="price"> Pro costs too much</label>
+<label><input type="radio" name="reason" value="other-tool"> I use another tool</label>
+<label><input type="radio" name="reason" value="other"> Something else</label>
+</fieldset>
+<label for="ask-text" id="ask-label">What should it have done? (optional)</label>
+<textarea id="ask-text" rows="3" maxlength="1000"></textarea>
+<p class="ask-trap" aria-hidden="true"><label>Website <input id="ask-website" tabindex="-1" autocomplete="off"></label></p>
+<div class="cta"><button class="btn btn-primary" id="ask-send" type="submit">Send</button><span class="muted">Anonymous: only your answer is sent. We cannot reply here, so for help use the e-mail below.</span></div>
+<p id="ask-status" role="status"></p>
+</form>
 
 <h2>Quick fixes</h2>
 <div class="fixes" data-for="docshift">
@@ -86,7 +117,7 @@
 <p>The button opens a new e-mail to support@tabfinch.com in your e-mail app, with the product name already in the subject. Nothing is sent until you press Send.</p>
 <div class="cta"><a class="btn btn-primary" id="report" href="mailto:support@tabfinch.com">Report a problem<span class="btn-sweep" aria-hidden="true">Report a problem</span></a><span class="muted" id="reinstall"></span></div>
 
-<p class="muted">This page sends nothing by itself. Its address only says which extension you came from, so the right tips are shown.</p>
+<p class="muted">This page sends nothing by itself: only what you write above, when you press Send. Its address only says which extension you came from, so the right tips are shown.</p>
 
 </article>
 </main>
@@ -260,6 +291,44 @@
       a.textContent = `Changed your mind? Reinstall ${p.name}`;
       document.getElementById('reinstall').append(a);
     }
+    ask(p.name);
+  }
+
+  // The one question: after removing an extension (?from=uninstall), or from the free plan of one (?from=question).
+  // Only the product, the place, the reason and the sentence are sent (answers/worker.js).
+  function ask(name) {
+    const place = removed ? 'uninstall' : q.get('from') === 'question' ? 'question' : '';
+    if (!place) return;
+    const $ = (part) => document.getElementById('ask' + part);
+    const form = $('');
+    const status = $('-status');
+    form.hidden = false;
+    if (place === 'question') {
+      document.getElementById('title').textContent = `One question about ${name}`;
+      document.getElementById('lead').textContent = 'We read every answer, and the next version starts from them.';
+      $('-title').textContent = 'What is missing for Pro to be worth it to you?';
+      $('-reasons').hidden = true;
+      $('-label').textContent = 'One sentence is enough';
+    } else {
+      $('-title').textContent = `What made you remove ${name}?`;
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const reason = form.querySelector('[name="reason"]:checked')?.value || '';
+      const text = $('-text').value.trim();
+      if (!reason && !text) { status.textContent = place === 'question' ? 'Write a few words first.' : 'Pick a reason or write a few words first.'; return; }
+      $('-send').disabled = true;
+      status.textContent = 'Sending…';
+      const sent = await fetch('https://answers.tabfinch.com/answer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product: id, place, reason, text, website: $('-website').value }),
+      }).then((r) => r.ok, () => false);
+      $('-send').disabled = false;
+      if (!sent) { status.textContent = 'It could not be sent. Your text is still here: try again, or use the e-mail below.'; return; }
+      form.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Thank you. We read every answer.' }));
+      form.firstChild.setAttribute('role', 'status');
+    });
   }
 })();
 </script>
