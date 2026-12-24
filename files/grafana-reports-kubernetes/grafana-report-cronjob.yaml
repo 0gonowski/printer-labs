@@ -1,0 +1,35 @@
+# Prints a Grafana dashboard on the first day of each month and e-mails it, with nothing but curl.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: grafana-report
+spec:
+  schedule: "0 7 1 * *"
+  timeZone: Europe/London
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0          # a retry would mail the clients who already have theirs once more
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: report
+              image: curlimages/curl:8.17.0
+              command: [/report/all-clients.sh]
+              env:
+                - {name: GRAFANA, value: "http://grafana"}
+                - {name: DASHBOARD, value: client-service}
+                - {name: ZONE, value: Europe/London}
+                - {name: SMTP, value: "smtp://smtp.example.com:587"}
+                - {name: SENDER, value: reports@example.com}
+              volumeMounts:
+                - {name: report, mountPath: /report}
+          volumes:
+            - name: report
+              projected:
+                defaultMode: 0555
+                sources:
+                  - configMap: {name: grafana-report}
+                  - secret: {name: grafana-report}

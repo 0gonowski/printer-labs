@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Grafana PDF reports in Kubernetes: free CronJob, Helm</title>
+<meta name="description" content="Email Grafana dashboards as PDF from Kubernetes: the image renderer with one Helm setting, a free CronJob in curl, and ReportShift as a Deployment. Tested.">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+/* Names of settings are long: on a narrow phone they break instead of widening the page. */
+.prose li code, .prose td code { overflow-wrap: anywhere; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/grafana-reports-kubernetes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/grafana-reports-kubernetes.html">
+<meta property="og:title" content="Grafana PDF reports in Kubernetes: free CronJob, Helm">
+<meta property="og:description" content="Email Grafana dashboards as PDF from Kubernetes: the image renderer with one Helm setting, a free CronJob in curl, and ReportShift as a Deployment. Tested.">
+<meta property="og:image" content="https://tabfinch.com/img/og/grafana-reports-kubernetes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-reports-kubernetes.png">
+<meta name="twitter:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work with kube-prometheus-stack?","acceptedAnswer":{"@type":"Answer","text":"Yes. Its Grafana comes from the same chart, so the renderer’s values go under grafana:. The Service has another name, usually kube-prometheus-stack-grafana: use it in GRAFANA or GRAFANA_URL."}},{"@type":"Question","name":"Why does the CronJob not repeat a failed run?","acceptedAnswer":{"@type":"Answer","text":"A second run would start the list again, and clients who already have their report would get it twice. Look into the log, then send the missing one with a job of its own or by hand."}},{"@type":"Question","name":"Can the reports go to a bucket instead of email?","acceptedAnswer":{"@type":"Answer","text":"With the script, yes: replace its last line with the upload command of your storage, and use an image that has it. ReportShift sends email only."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reports-kubernetes.html"}]},{"@type":"Article","headline":"Grafana PDF reports in Kubernetes","description":"Email Grafana dashboards as PDF from Kubernetes: the image renderer with one Helm setting, a free CronJob in curl, and ReportShift as a Deployment. Tested.","image":["https://tabfinch.com/img/og/grafana-reports-kubernetes.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reports-kubernetes.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Grafana PDF reports in Kubernetes</h1>
+<p class="lead">Grafana from the Helm chart is the open-source edition, so it has no scheduled reports. In a cluster you can add them in two ways: with the image renderer and a CronJob, which is free and needs only curl, or with a container that has a window for reports. Both sets of files are below, as we ran them.</p>
+<p class="muted">Updated 24 December 2026. We ran both that day on Kubernetes 1.37 (k3s) with the grafana-community Helm chart 15.5.4, which installs Grafana 13.4.1. By Tabfinch, which makes ReportShift (the second way).</p>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#renderer">1. Switch on the image renderer in the Helm chart</a></li>
+<li><a href="#secret">2. Put the scripts and the passwords into the cluster</a></li>
+<li><a href="#cronjob">3. A CronJob that emails the reports</a></li>
+<li><a href="#reportshift">ReportShift as a Deployment</a></li>
+<li><a href="#compare">Which one</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="renderer">1. Switch on the image renderer in the Helm chart</h2>
+<p>The chart for Grafana moved: the one at <code>grafana.github.io/helm-charts</code> is no longer maintained, and the community continues it in <a href="https://github.com/grafana-community/helm-charts">grafana-community/helm-charts</a>. One value starts the renderer and connects Grafana to it, with the shared token:</p>
+<pre>helm repo add grafana-community https://grafana-community.github.io/helm-charts
+helm upgrade --install grafana grafana-community/grafana --namespace monitoring --create-namespace \
+  --set imageRenderer.enabled=true \
+  --set imageRenderer.image.tag=v5.12.15 \
+  --set-string imageRenderer.env.BROWSER_MIN_WIDTH=1123</pre>
+<p>If Grafana is already installed, put these three values into your own values file. Or run the command with your release’s name and namespace, <code>--reuse-values</code> to keep your settings, and <code>--version</code> with the chart version that <code>helm list</code> shows, such as <code>14.9.0</code> for <code>grafana-14.9.0</code>; without that it also updates Grafana. Without a tag the chart uses the renderer’s <code>latest</code> image. The width makes a dashboard fill an A4 page in landscape. We ran it both ways: a new installation with chart 15.5.4, and an existing one on chart 14.9.0, which kept its settings and its Grafana version.</p>
+<p>Grafana <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">asks for</a> 4 CPU cores and 16 GiB of memory for the renderer. The chart sets no requests or limits for it, so set your own.</p>
+<p>With <strong>kube-prometheus-stack</strong> the same values go under <code>grafana:</code>, because it includes this chart.</p>
+
+<h2 id="secret">2. Put the scripts and the passwords into the cluster</h2>
+<p>Download <a href="files/grafana-email-dashboard-pdf-schedule/grafana-report.sh" download>grafana-report.sh</a>, <a href="files/grafana-email-dashboard-pdf-schedule/send-file.sh" download>send-file.sh</a>, <a href="files/grafana-reports-per-client/all-clients.sh" download>all-clients.sh</a> and <a href="files/grafana-reports-per-client/clients.csv" download>clients.csv</a>. What each does is explained in <a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard as a PDF on a schedule</a>. In <code>clients.csv</code>, write one client and one address per line. Then:</p>
+<pre>echo 'Authorization: Bearer glsa_your_token' &gt; grafana-auth
+echo 'machine smtp.example.com login reports@example.com password your-password' &gt; smtp-login
+
+kubectl -n monitoring create configmap grafana-report \
+  --from-file=grafana-report.sh --from-file=send-file.sh --from-file=all-clients.sh --from-file=clients.csv
+kubectl -n monitoring create secret generic grafana-report --from-file=grafana-auth --from-file=smtp-login
+rm grafana-auth smtp-login</pre>
+<p>The token belongs to a Grafana service account with the role Viewer. To keep it and the password out of the shell’s history, write the first two files in an editor.</p>
+
+<h2 id="cronjob">3. A CronJob that emails the reports</h2>
+<p>Set your dashboard, time zone and mail server in <a href="files/grafana-reports-kubernetes/grafana-report-cronjob.yaml" download>grafana-report-cronjob.yaml</a>:</p>
+<pre># Prints a Grafana dashboard on the first day of each month and e-mails it, with nothing but curl.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: grafana-report
+spec:
+  schedule: "0 7 1 * *"
+  timeZone: Europe/London
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0          # a retry would mail the clients who already have theirs once more
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: report
+              image: curlimages/curl:8.17.0
+              command: [/report/all-clients.sh]
+              env:
+                - {name: GRAFANA, value: "http://grafana"}
+                - {name: DASHBOARD, value: client-service}
+                - {name: ZONE, value: Europe/London}
+                - {name: SMTP, value: "smtp://smtp.example.com:587"}
+                - {name: SENDER, value: reports@example.com}
+              volumeMounts:
+                - {name: report, mountPath: /report}
+          volumes:
+            - name: report
+              projected:
+                defaultMode: 0555
+                sources:
+                  - configMap: {name: grafana-report}
+                  - secret: {name: grafana-report}</pre>
+<p>The test run sends real emails to everyone in <code>clients.csv</code>, so put your own address in every line first. Then apply the file, run it once by hand and read what it says:</p>
+<pre>kubectl -n monitoring apply -f grafana-report-cronjob.yaml
+kubectl -n monitoring create job --from=cronjob/grafana-report test
+kubectl -n monitoring wait --for=condition=complete job/test --timeout=180s
+kubectl -n monitoring logs job/test</pre>
+<p>If the job fails, <code>wait</code> gives up only after the three minutes; the log says why. An empty log means that every report went out. In our two runs, three clients had their PDFs after 20 and 36 seconds. A report that cannot be sent makes the job fail with the client’s name in the log, so an alert on failed jobs covers it. The PDF itself has the limits of the browser’s print: <a href="grafana-email-dashboard-pdf-schedule.html#limits">what is cut and where</a>.</p>
+
+<h2 id="reportshift">ReportShift as a Deployment</h2>
+<p><a href="reportshift.html">ReportShift</a>, which we make, replaces the scripts and the renderer with one pod: reports are set up in a window, each client can have a PDF with a cover, tables come in full, and a report that fails is tried again. One file holds the volume, the Deployment and the Service, set up for a namespace where Grafana’s Service is called <code>grafana</code>:</p>
+<pre>kubectl -n monitoring apply -f https://tabfinch.com/files/grafana-reports-kubernetes/reportshift.yaml
+kubectl -n monitoring port-forward service/reportshift 8686</pre>
+<p>Open <code>http://localhost:8686</code>, choose a password and paste the Viewer token. <a href="files/grafana-reports-kubernetes/reportshift.yaml">Read the file</a> before you apply it. What we checked in it:</p>
+<ul>
+<li>It runs as user 10001 with a read-only file system, without capabilities and without a token for the Kubernetes API.</li>
+<li>One replica and the strategy <code>Recreate</code>, because the schedule runs inside the container and two copies would send every report twice.</li>
+<li><code>enableServiceLinks: false</code>. Without it, a Service of yours named <code>smtp</code> would set <code>SMTP_PORT</code> in the pod to something like <code>tcp://10.0.0.7:25</code>.</li>
+<li>Passwords can come from a Secret named <code>reportshift</code>; the first lines of the file show how.</li>
+<li>Memory: the pod peaked at about 500 MB while it printed our 13-panel dashboard. The limit is 2 GB for larger ones.</li>
+</ul>
+<p>One scheduled PDF report is free, with “Made with ReportShift” in the footer. Pro, with any number of reports, one PDF per client and Excel or CSV files, is $49 a month or $490 a year for one installation. The Pro key is checked once a day with <code>api.polar.sh</code>, so an egress policy has to allow that address, or a proxy set in <code>HTTPS_PROXY</code>.</p>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift<span class="btn-sweep" aria-hidden="true">See ReportShift</span></a><span class="muted">or <a href="files/reportshift/sample-report.pdf">a sample report (PDF)</a></span></div>
+
+<h2 id="compare">Which one</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">CronJob</th><th scope="col">ReportShift</th></tr></thead>
+<tbody>
+<tr><th scope="row">Runs</th><td>Image renderer all the time, the job for seconds</td><td>One pod all the time</td></tr>
+<tr><th scope="row">Changing recipients</th><td>New ConfigMap</td><td>In the window</td></tr>
+<tr><th scope="row">Everything in Git</th><td>Yes, except the Secret</td><td>The Deployment; the reports are in the volume</td></tr>
+<tr><th scope="row">Page layout</th><td>As the browser prints it</td><td>Cover, contents, no panel cut, tables in full</td></tr>
+<tr><th scope="row">Cost</th><td>Free</td><td>Free for 1 report, Pro $49 a month</td></tr>
+</tbody>
+</table>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Does it work with kube-prometheus-stack?</summary>
+<div class="answer"><p>Yes. Its Grafana comes from the same chart, so the renderer’s values go under <code>grafana:</code>. The Service has another name, usually <code>kube-prometheus-stack-grafana</code>: use it in <code>GRAFANA</code> or <code>GRAFANA_URL</code>.</p></div>
+</details>
+<details>
+<summary>Why does the CronJob not repeat a failed run?</summary>
+<div class="answer"><p>A second run would start the list again, and clients who already have their report would get it twice. Look into the log, then send the missing one with a job of its own or by hand.</p></div>
+</details>
+<details>
+<summary>Can the reports go to a bucket instead of email?</summary>
+<div class="answer"><p>With the script, yes: replace its last line with the upload command of your storage, and use an image that has it. ReportShift sends email only.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs, Kubernetes and Helm of the Linux Foundation. Tabfinch is independent and not affiliated with or endorsed by them.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>Emails Grafana OSS dashboards as PDF reports on a schedule, one for each client, through your own mail server.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html" aria-current="page">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

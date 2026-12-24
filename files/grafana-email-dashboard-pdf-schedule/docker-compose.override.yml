@@ -1,0 +1,11 @@
+services:
+  grafana:
+    environment:
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: a-long-random-string
+  renderer:
+    image: grafana/grafana-image-renderer:v5.12.15
+    environment:
+      AUTH_TOKEN: a-long-random-string
+      BROWSER_MIN_WIDTH: "1123"

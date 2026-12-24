@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Grafana Enterprise reporting: cost and alternatives</title>
+<meta name="description" content="Which Grafana editions email scheduled PDF reports, what Grafana, AWS, Azure and Skedler publish about price, and what works with free Grafana OSS.">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+/* Names of settings are long: on a narrow phone they break instead of widening the page. */
+.prose li code, .prose td code { overflow-wrap: anywhere; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/grafana-enterprise-reporting-cost.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/grafana-enterprise-reporting-cost.html">
+<meta property="og:title" content="Grafana Enterprise reporting: cost and alternatives">
+<meta property="og:description" content="Which Grafana editions email scheduled PDF reports, what Grafana, AWS, Azure and Skedler publish about price, and what works with free Grafana OSS.">
+<meta property="og:image" content="https://tabfinch.com/img/og/grafana-enterprise-reporting-cost.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-enterprise-reporting-cost.png">
+<meta name="twitter:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Grafana Enterprise cost?","acceptedAnswer":{"@type":"Answer","text":"The price is custom. Grafana’s pricing page names a minimum commitment of $25,000 a year for the Enterprise plan, in Cloud or self-hosted (read on 24 December 2026). For your number of users you need a quote."}},{"@type":"Question","name":"Is reporting included in the free Grafana?","acceptedAnswer":{"@type":"Answer","text":"No. Scheduled reports and “Export as PDF” are part of Grafana Enterprise and Grafana Cloud. With the image renderer the open-source edition can make a PNG or a PDF of a dashboard, but it schedules and emails nothing. A script can."}},{"@type":"Question","name":"Can I run Enterprise without a licence to get reports?","acceptedAnswer":{"@type":"Answer","text":"No. The Enterprise build runs without a licence, but then it offers the functions of the open-source edition."}},{"@type":"Question","name":"What is the cheapest way to send reports from Grafana?","acceptedAnswer":{"@type":"Answer","text":"The script, which costs only time. If you want one report without scripting, ReportShift’s free plan sends it. For many reports or clients, compare its Pro price, $49 a month, with Grafana Cloud Pro and with the time a script takes you."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-enterprise-reporting-cost.html"}]},{"@type":"Article","headline":"Grafana reporting: what it does, what it costs and the alternatives","description":"Which Grafana editions email scheduled PDF reports, what Grafana, AWS, Azure and Skedler publish about price, and what works with free Grafana OSS.","image":["https://tabfinch.com/img/og/grafana-enterprise-reporting-cost.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-enterprise-reporting-cost.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Grafana reporting: what it does, what it costs and the alternatives</h1>
+<p class="lead">Grafana can email dashboards as PDF reports on a schedule, but only in Grafana Enterprise and Grafana Cloud. This page collects what the makers themselves publish about features and prices, also for Amazon Managed Grafana, Azure Managed Grafana and Skedler, and what you can do with the free edition instead.</p>
+<p class="muted">Updated 24 December 2026; every price and feature was read that day on the page linked beside it. By Tabfinch, which makes ReportShift, one of the alternatives below.</p>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#short">The short answer</a></li>
+<li><a href="#table">Side by side</a></li>
+<li><a href="#does">What Grafana’s own reporting does</a></li>
+<li><a href="#enterprise">Grafana Enterprise and Grafana Cloud pricing</a></li>
+<li><a href="#aws">Amazon Managed Grafana</a></li>
+<li><a href="#azure">Azure Managed Grafana</a></li>
+<li><a href="#skedler">Skedler</a></li>
+<li><a href="#oss">Reports with free Grafana OSS</a></li>
+<li><a href="#decide">How to decide</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="short">The short answer</h2>
+<ul>
+<li><strong>Grafana Enterprise</strong>, in Cloud or self-hosted, has a custom price with a minimum commitment of $25,000 a year. You ask Grafana’s sales team.</li>
+<li><strong>Grafana Cloud Pro</strong> starts at $19 a month plus usage, with 3 active users included. Grafana has named reporting as part of Pro, although its pricing page does not mention it (<a href="#enterprise">details</a>). Your dashboards then live in Cloud.</li>
+<li><strong>Grafana OSS</strong> stays free and has no reports. You can add them with a script (free), a plugin (free) or a separate tool.</li>
+</ul>
+
+<h2 id="table">Side by side</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Published price</th><th scope="col">Scheduled PDF by email</th><th scope="col">Works with your OSS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Grafana Enterprise, self-hosted</th><td>Custom, from $25,000 a year</td><td>Yes</td><td>Replaces it, the dashboards stay</td></tr>
+<tr><th scope="row">Grafana Cloud Pro</th><td>From $19 a month plus usage</td><td>Yes, according to Grafana’s blog</td><td>You move the dashboards</td></tr>
+<tr><th scope="row">Amazon Managed Grafana</th><td>$9 per editor and $5 per viewer a month</td><td>Not on the pages we read</td><td>You move the dashboards</td></tr>
+<tr><th scope="row">Azure Managed Grafana</th><td>About $50 a month plus $6 per active user (East US)</td><td>Yes, in the Standard plan</td><td>You move the dashboards</td></tr>
+<tr><th scope="row">Skedler</th><td>None, by quote; 15-day free trial</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row"><a href="grafana-email-dashboard-pdf-schedule.html">Script with the image renderer</a></th><td>Free</td><td>Yes, with cron</td><td>Yes</td></tr>
+<tr><th scope="row"><a href="reportshift.html">ReportShift</a> (ours)</th><td>Free for 1 report; $49 a month or $490 a year for any number</td><td>Yes</td><td>Yes, 11.3 or newer</td></tr>
+</tbody>
+</table>
+
+<h2 id="does">What Grafana’s own reporting does</h2>
+<p>From <a href="https://grafana.com/docs/grafana/latest/visualizations/dashboards/create-reports/">Grafana’s documentation</a>:</p>
+<ul>
+<li>It sends a dashboard, or several in one report, by email: once, hourly, daily, weekly, monthly or at intervals of your own.</li>
+<li>The PDF comes in portrait or landscape, as a grid or one panel after another. A picture of the dashboard can stand in the email, and the data of table panels can be attached as CSV.</li>
+<li>The full data of tables inside the PDF is in public preview.</li>
+<li>Each report can set the dashboard’s variables and its own time range.</li>
+<li>Self-managed Enterprise needs a mail server and the image renderer service for it. Attachments are limited to 10 MB unless an administrator raises that.</li>
+</ul>
+<p>For one report per client you create one report for each client, by hand or from a script through the <a href="https://grafana.com/docs/grafana/latest/developers/http_api/reporting/">reporting API</a>. The documentation describes no way to split a report by a variable.</p>
+
+<h2 id="enterprise">Grafana Enterprise and Grafana Cloud pricing</h2>
+<p>On <a href="https://grafana.com/pricing/">Grafana’s pricing page</a> we found:</p>
+<ul>
+<li>Cloud Pro: a platform fee of $19 a month with 3 active users, then from $8 per active user, or from $55 per user with Enterprise plugins; metrics, logs and other data are charged by volume.</li>
+<li>Enterprise: a custom price with a minimum commitment of $25,000 a year. For Grafana itself, without the paid storage for metrics and logs, the page offers this plan in Cloud or self-hosted.</li>
+</ul>
+<p>The pricing page does not mention reports. Grafana’s blog counted them among the features of Cloud Pro in <a href="https://grafana.com/blog/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/">2021</a> and <a href="https://grafana.com/blog/2022/06/29/grafana-reporting-how-we-improved-the-ux-in-grafana/">2022</a>, and in February 2024 a Grafana Labs employee wrote in <a href="https://community.grafana.com/t/export-dashboard-as-pdf-or-excel-format/114327">its forum</a> that every Cloud plan has them. The documentation marks reporting “Grafana Cloud” without naming a plan. Look for it in a free account before you move.</p>
+<p><strong>When it is the better choice:</strong> you want what else Enterprise brings, such as support, single sign-on with team sync or Enterprise data sources, or a small Cloud Pro account can hold all your dashboards. In the second case it costs less than ReportShift Pro. Data sources inside your network are then reached through an agent that you run (<a href="https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/">private data source connect</a>).</p>
+
+<h2 id="aws">Amazon Managed Grafana</h2>
+<p><a href="https://aws.amazon.com/grafana/pricing/">AWS charges</a> $9 per active editor and $5 per active viewer a month, and $45 more per active user for Enterprise plugins. We found nothing about scheduled reports or PDF export there or in the contents of the <a href="https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html">user guide</a>. A tool that opens dashboards from outside needs a service account token, which AWS bills like a user ($5 with the Viewer role); we have not tested ReportShift with Amazon Managed Grafana, so try the free plan before you count on it.</p>
+
+<h2 id="azure">Azure Managed Grafana</h2>
+<p><a href="https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-use-reporting-and-image-rendering">Microsoft documents</a> reporting and image rendering in the Standard plan, with your own SMTP server. A report must be rendered within 200 seconds, and Microsoft advises no more than 20 panels in a dashboard used for one, so a larger dashboard has to be split. The <a href="https://azure.microsoft.com/en-us/pricing/details/managed-grafana/">price page</a> lists $0.0342 an hour for a Standard Unit in East US; the smallest workspace takes two, about $50 a month, plus $6 per active user.</p>
+
+<h2 id="skedler">Skedler</h2>
+<p><a href="https://www.skedler.com/">Skedler</a> is a commercial reporting tool for Grafana, Kibana and others that you install yourself, with a 15-day free trial. Its page for prices leads to a request for a quote. If you compare, ask for the price per Grafana instance and per year, how many reports it includes, and whether it supports your Grafana version.</p>
+
+<h2 id="oss">Reports with free Grafana OSS</h2>
+<ul>
+<li><strong>A script.</strong> The image renderer returns a PDF of a dashboard, and curl with cron emails it. Free, but you set it up and look after it. <a href="grafana-email-dashboard-pdf-schedule.html">The complete script</a>.</li>
+<li><strong>The Dashboard Reporter plugin.</strong> Free and open source; makes the PDF when asked, and does not send it. <a href="grafana-oss-pdf-reports.html">How it compares</a>.</li>
+<li><strong>ReportShift</strong>, which we make: a container next to Grafana with a window for reports, one PDF per client, tables in full, retries and an email to your alert address when a report could not be sent. One scheduled PDF report is free without a time limit. Pro is $49 a month or $490 a year for one installation, whatever the number of users, clients or reports, and you can cancel any time.</li>
+</ul>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift<span class="btn-sweep" aria-hidden="true">See ReportShift</span></a><span class="muted">or <a href="files/reportshift/sample-report.pdf">a sample report (PDF)</a></span></div>
+
+<h2 id="decide">How to decide</h2>
+<table>
+<thead><tr><th scope="col">Your case</th><th scope="col">Take</th></tr></thead>
+<tbody>
+<tr><td>One internal report, somebody who likes scripts</td><td>The script</td></tr>
+<tr><td>One report that must go out every month, no scripts</td><td>ReportShift, free plan</td></tr>
+<tr><td>Reports to several clients, Grafana stays in your network</td><td>ReportShift Pro, or the script with a list of clients</td></tr>
+<tr><td>You need Enterprise anyway, for support, sign-on or its data sources</td><td>Grafana Enterprise</td></tr>
+<tr><td>Few dashboards and no wish to run Grafana yourself</td><td>Grafana Cloud, once you have seen reporting in your plan</td></tr>
+<tr><td>You are on Azure Managed Grafana, Standard plan</td><td>Its built-in reporting</td></tr>
+</tbody>
+</table>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>How much does Grafana Enterprise cost?</summary>
+<div class="answer"><p>The price is custom. Grafana’s pricing page names a minimum commitment of $25,000 a year for the Enterprise plan, in Cloud or self-hosted (read on 24 December 2026). For your number of users you need a quote.</p></div>
+</details>
+<details>
+<summary>Is reporting included in the free Grafana?</summary>
+<div class="answer"><p>No. Scheduled reports and “Export as PDF” are part of Grafana Enterprise and Grafana Cloud. With the image renderer the open-source edition can make a PNG or a PDF of a dashboard, but it schedules and emails nothing. <a href="grafana-email-dashboard-pdf-schedule.html">A script can</a>.</p></div>
+</details>
+<details>
+<summary>Can I run Enterprise without a licence to get reports?</summary>
+<div class="answer"><p>No. The Enterprise build runs without a licence, but then it offers the functions of the open-source edition.</p></div>
+</details>
+<details>
+<summary>What is the cheapest way to send reports from Grafana?</summary>
+<div class="answer"><p>The script, which costs only time. If you want one report without scripting, ReportShift’s free plan sends it. For many reports or clients, compare its Pro price, $49 a month, with Grafana Cloud Pro and with the time a script takes you.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs; the other names belong to their owners. Tabfinch is independent and not affiliated with or endorsed by any of them. Prices and features change: check the linked pages before you buy.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>Emails Grafana OSS dashboards as PDF reports on a schedule, one for each client, through your own mail server.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html" aria-current="page">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

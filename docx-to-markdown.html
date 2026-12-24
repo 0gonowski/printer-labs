@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c7f6358e07">
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -190,11 +190,27 @@
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
         <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -209,7 +225,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>
@@ -320,15 +336,15 @@
   "spans": "A table here has merged cells. Markdown has none, so the text stands in the first cell and the others are empty."
 }
 </script>
-<script src="files/latex-to-word-equation-converter/temml.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/mhchem.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/math.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/formats.js?v=c7f6358e07" defer></script>
-<script src="files/word-equation-to-latex/symbols.js?v=c7f6358e07" defer></script>
-<script src="files/word-equation-to-latex/read-linear.js?v=c7f6358e07" defer></script>
-<script src="files/word-equation-to-latex/read-equation.js?v=c7f6358e07" defer></script>
-<script src="files/word-equation-to-latex/read-docx.js?v=c7f6358e07" defer></script>
-<script src="files/word-equation-to-latex/write-markdown.js?v=c7f6358e07" defer></script>
-<script src="files/word-equation-to-latex/convert-word.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=1b7d47ee00" defer></script>
+<script src="files/word-equation-to-latex/symbols.js?v=1b7d47ee00" defer></script>
+<script src="files/word-equation-to-latex/read-linear.js?v=1b7d47ee00" defer></script>
+<script src="files/word-equation-to-latex/read-equation.js?v=1b7d47ee00" defer></script>
+<script src="files/word-equation-to-latex/read-docx.js?v=1b7d47ee00" defer></script>
+<script src="files/word-equation-to-latex/write-markdown.js?v=1b7d47ee00" defer></script>
+<script src="files/word-equation-to-latex/convert-word.js?v=1b7d47ee00" defer></script>
 </body>
 </html>

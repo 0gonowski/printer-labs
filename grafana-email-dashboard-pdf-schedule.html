@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Email a Grafana dashboard as PDF on a schedule, for free</title>
+<meta name="description" content="Grafana OSS has no scheduled reports, but its image renderer returns a PDF. A free curl and cron script that emails it, tested on Grafana 11, 12 and 13.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/grafana-email-dashboard-pdf-schedule.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/grafana-dashboard-pdf-per-e-mail.html">
+<link rel="alternate" hreflang="es" href="https://tabfinch.com/grafana-dashboard-pdf-por-correo.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/grafana-tableau-de-bord-pdf-email.html">
+<link rel="alternate" hreflang="ja" href="https://tabfinch.com/grafana-dashboard-pdf-ja.html">
+<link rel="alternate" hreflang="pl" href="https://tabfinch.com/grafana-raport-pdf-e-mail.html">
+<link rel="alternate" hreflang="pt-BR" href="https://tabfinch.com/enviar-dashboard-grafana-pdf-email.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/grafana-email-dashboard-pdf-schedule.html">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+/* Names of settings are long: on a narrow phone they break instead of widening the page. */
+.prose li code, .prose td code { overflow-wrap: anywhere; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/grafana-email-dashboard-pdf-schedule.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/grafana-email-dashboard-pdf-schedule.html">
+<meta property="og:title" content="Email a Grafana dashboard as PDF on a schedule, for free">
+<meta property="og:description" content="Grafana OSS has no scheduled reports, but its image renderer returns a PDF. A free curl and cron script that emails it, tested on Grafana 11, 12 and 13.">
+<meta property="og:image" content="https://tabfinch.com/img/og/grafana-email-dashboard-pdf-schedule.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-email-dashboard-pdf-schedule.png">
+<meta name="twitter:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Grafana OSS email a dashboard every day or month?","acceptedAnswer":{"@type":"Answer","text":"Not on its own: scheduled reports are part of Grafana Enterprise and Grafana Cloud. With the image renderer and the script on this page, cron can do it, and so can a separate tool such as ReportShift."}},{"@type":"Question","name":"Can I use Grafana alerts to send a dashboard?","acceptedAnswer":{"@type":"Answer","text":"Only roughly. An alert’s email can carry a picture of the panel the alert belongs to, once the image renderer is set up and screenshots are switched on ( capture = true under [unified_alerting.screenshots] ). It does not carry the whole dashboard, and it is sent when an alert fires, repeats or resolves, not on the 1st of the month."}},{"@type":"Question","name":"Can the email contain a picture instead of a PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ask for the dashboard without encoding=pdf and with width=1280&height=-1&scale=2, and Grafana returns one PNG of the whole dashboard. send-file.sh attaches it like any other file."}},{"@type":"Question","name":"Does it work with Grafana in Kubernetes?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Helm chart starts the image renderer with one setting, and the script runs as a CronJob. The files are in Grafana reports in Kubernetes."}},{"@type":"Question","name":"Is the token safe on the server?","acceptedAnswer":{"@type":"Answer","text":"Whoever reads the file can see every dashboard a Viewer can and, in OSS, send any query to the organization’s data sources, but change nothing in Grafana. Keep the file readable for one user only, as above. The script passes it to curl in a file, so it does not appear in the list of processes."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-email-dashboard-pdf-schedule.html"}]},{"@type":"Article","headline":"Email a Grafana dashboard as a PDF on a schedule","description":"Grafana OSS has no scheduled reports, but its image renderer returns a PDF. A free curl and cron script that emails it, tested on Grafana 11, 12 and 13.","image":["https://tabfinch.com/img/og/grafana-email-dashboard-pdf-schedule.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-email-dashboard-pdf-schedule.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Email a Grafana dashboard as a PDF on a schedule</h1>
+<p class="lead">Scheduled reports belong to Grafana Enterprise and Grafana Cloud; the open-source edition has none. But Grafana’s image renderer can return a whole dashboard as a PDF, and with <code>curl</code> and <code>cron</code> that becomes a daily, weekly or monthly email. This page has the complete free script, what goes wrong with it on each version, and when a finished tool is worth its price.</p>
+<p class="muted">Updated 24 December 2026. We ran everything here that day on Grafana OSS 11.6.16, 12.4.17 and 13.4.0 with image renderer 5.12.15. By Tabfinch, which makes ReportShift (at the end).
+<a href="grafana-dashboard-pdf-per-e-mail.html" hreflang="de" lang="de">Auf Deutsch</a> ·
+<a href="grafana-dashboard-pdf-por-correo.html" hreflang="es" lang="es">En español</a> ·
+<a href="grafana-tableau-de-bord-pdf-email.html" hreflang="fr" lang="fr">En français</a> ·
+<a href="grafana-dashboard-pdf-ja.html" hreflang="ja" lang="ja">日本語</a> ·
+<a href="grafana-raport-pdf-e-mail.html" hreflang="pl" lang="pl">Po polsku</a> ·
+<a href="enviar-dashboard-grafana-pdf-email.html" hreflang="pt-BR" lang="pt-BR">Em português</a></p>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#need">What you need</a></li>
+<li><a href="#renderer">1. Add the image renderer to Grafana</a></li>
+<li><a href="#token">2. Make a token that can only read</a></li>
+<li><a href="#script">3. The script that makes the PDF and mails it</a></li>
+<li><a href="#cron">4. Send it daily, weekly or monthly with cron</a></li>
+<li><a href="#clients">One email per client</a></li>
+<li><a href="#limits">What the PDF looks like, and what breaks where</a></li>
+<li><a href="#tool">When the script is no longer enough</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="need">What you need</h2>
+<ul>
+<li><strong>The Grafana image renderer</strong>, a second container next to Grafana. It works with the open-source edition. Grafana asks for 16 GiB of memory and 4 CPU cores for it; our 13-panel dashboard also printed with one or two cores.</li>
+<li><strong>A Grafana token</strong> that may only look at dashboards.</li>
+<li><strong>A mail server</strong> that accepts a login, such as the one your alerts already use.</li>
+<li>Any Linux machine with <code>curl</code> and <code>cron</code> that reaches both. No plugin, no Python, no Node.js.</li>
+</ul>
+
+<h2 id="renderer">1. Add the image renderer to Grafana</h2>
+<p>With Docker Compose, save this as <a href="files/grafana-email-dashboard-pdf-schedule/docker-compose.override.yml" download><code>docker-compose.override.yml</code></a> beside the file that starts your Grafana. Put your own random string in both places and, if your service is not called <code>grafana</code>, its name there and in the callback address. Then run <code>docker compose up -d</code>:</p>
+<pre>services:
+  grafana:
+    environment:
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: a-long-random-string
+  renderer:
+    image: grafana/grafana-image-renderer:v5.12.15
+    environment:
+      AUTH_TOKEN: a-long-random-string
+      BROWSER_MIN_WIDTH: "1123"</pre>
+<p>Without Docker Compose, set the same three values in the <code>[rendering]</code> section of <code>grafana.ini</code>: <code>server_url</code>, <code>callback_url</code> and <code>renderer_token</code>. <code>callback_url</code> is Grafana’s address as the renderer sees it.</p>
+<p><code>BROWSER_MIN_WIDTH</code> is for the paper: at the renderer’s default of 1000 pixels, about an eighth of an A4 page in landscape stayed empty on the right. Grafana’s <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">image rendering documentation</a> covers the rest of the service’s settings.</p>
+
+<h2 id="token">2. Make a token that can only read</h2>
+<p>In Grafana, open <strong>Administration → Users and access → Service accounts</strong>, add a service account with the role <strong>Viewer</strong>, and add a token to it. Then, as the user whose crontab will send the reports, make a folder with two small files that only that user can read:</p>
+<pre>mkdir -p ~/grafana-report &amp;&amp; cd ~/grafana-report
+umask 077
+echo 'Authorization: Bearer glsa_your_token' &gt; grafana-auth
+echo 'machine smtp.example.com login reports@example.com password your-password' &gt; smtp-login</pre>
+<p>The name after <code>machine</code> must be the mail server you set in the script below. Typed like this, the token and the password stay in the shell’s history: write the two files in an editor if that matters.</p>
+<p>Now see whether Grafana returns a PDF. <code>client-service</code> stands for the part after <code>/d/</code> in your dashboard’s address:</p>
+<pre>curl -fsS -H @grafana-auth -o test.pdf \
+  "http://localhost:3000/render/d/client-service?encoding=pdf&amp;pdf.format=A4&amp;pdf.landscape=true&amp;pdf.printBackground=true&amp;kiosk=1&amp;theme=light"
+head -c 4 test.pdf</pre>
+<p>The last line must print <code>%PDF</code>. If it prints <code>&lt;a h</code>, Grafana did not accept the token. If it prints <code>PNG</code>, the image renderer is not connected; Grafana 13 answers with error 500 instead.</p>
+<p>The part that matters is <code>encoding=pdf</code>. Grafana’s documentation says that the renderer can make PDFs and that some of its features belong to Enterprise and Cloud, but we did not find this address in it. Treat it as something a future version may change. On 11.6, 12.4 and 13.4 it works.</p>
+
+<h2 id="script">3. The script that makes the PDF and mails it</h2>
+<p>Save both files in the same folder and make them executable with <code>chmod +x *.sh</code>. The first asks Grafana for the PDF:</p>
+<p><a href="files/grafana-email-dashboard-pdf-schedule/grafana-report.sh" download>grafana-report.sh</a></p>
+<pre>#!/bin/sh
+# Prints a Grafana dashboard to PDF through Grafana's image renderer and e-mails it. Needs only curl.
+#   ./grafana-report.sh recipient@example.com                    the dashboard as it is saved
+#   ./grafana-report.sh recipient@example.com "Oakline Dental"   with its variable "client" set to that value
+set -eu
+
+GRAFANA=${GRAFANA:-http://localhost:3000}
+DASHBOARD=${DASHBOARD:-client-service}        # the part after /d/ in the dashboard's address
+PERIOD=${PERIOD:-now-1M/M}                    # last month; now-1w/w is last week, now-1d/d is yesterday
+ZONE=${ZONE:-Europe/London}                   # where the first day of the month begins
+
+# grafana-auth, beside this script, holds one line: Authorization: Bearer glsa_...
+here=$(dirname "$0")
+auth=@$here/grafana-auth
+to=$1
+client=${2:-}
+folder=$(mktemp -d)
+trap 'rm -r "$folder"' EXIT
+pdf=$folder/$DASHBOARD-$(date +%F).pdf
+
+# Ask for the dashboard first: the renderer turns "Dashboard not found" into a PDF like any other page.
+curl -fsS -H "$auth" -o "$folder/dashboard.json" "$GRAFANA/api/dashboards/uid/$DASHBOARD"
+
+curl -fsS -G -H "$auth" -o "$pdf" --max-time 180 "$GRAFANA/render/d/$DASHBOARD" \
+  --data-urlencode "from=$PERIOD" --data-urlencode "to=$PERIOD" --data-urlencode "timezone=$ZONE" \
+  ${client:+--data-urlencode} ${client:+"var-client=$client"} \
+  -d encoding=pdf -d pdf.format=A4 -d pdf.landscape=true -d pdf.printBackground=true \
+  -d kiosk=1 -d hideLogo=1 -d theme=light -d refresh=1d -d timeout=150
+
+if [ "$(head -c 4 "$pdf")" != %PDF ]; then
+  echo "Grafana sent no PDF for $DASHBOARD $client" &gt;&amp;2
+  exit 1
+fi
+"$here/send-file.sh" "$to" "Grafana report${client:+: $client}" "$pdf"</pre>
+<p>The second sends any file through your mail server, with encryption and a login:</p>
+<p><a href="files/grafana-email-dashboard-pdf-schedule/send-file.sh" download>send-file.sh</a></p>
+<pre>#!/bin/sh
+# E-mails files with curl, through your own mail server.
+#   ./send-file.sh recipient@example.com "Subject" report.pdf [more files]
+set -eu
+
+SMTP=${SMTP:-smtp://smtp.example.com:587}
+SENDER=${SENDER:-reports@example.com}
+
+# smtp-login, beside this script, holds one line: machine smtp.example.com login reports@example.com password ...
+login=$(dirname "$0")/smtp-login
+to=$1
+subject=$2
+shift 2
+
+for file do                                   # each file name becomes an attachment
+  set -- "$@" -F "file=@$file;encoder=base64"
+  shift
+done
+curl -fsS --ssl-reqd --netrc-file "$login" "$SMTP" --mail-from "$SENDER" --mail-rcpt "$to" \
+  -H "From: $SENDER" -H "To: $to" -H "Date: $(date -R)" \
+  -H "Subject: =?UTF-8?B?$(printf %s "$subject" | base64 | tr -d '\n')?=" \
+  -F "=The report is attached.;type=text/plain" "$@"</pre>
+<p>Put your addresses in the lines at the top of both, then send yourself the first report:</p>
+<pre>./grafana-report.sh you@example.com</pre>
+<p>In our tests the PDF of a dashboard with 13 panels took 3 to 13 seconds, and up to 24 when the computer was busy with other work.</p>
+
+<h2 id="cron">4. Send it daily, weekly or monthly with cron</h2>
+<p>Open the schedule with <code>crontab -e</code> and add a line. <code>PERIOD</code> is the time range of the report, in Grafana’s own notation:</p>
+<table>
+<thead><tr><th scope="col">Report</th><th scope="col">Line in crontab</th></tr></thead>
+<tbody>
+<tr><th scope="row">Every day at 7:00, for yesterday</th><td><code>0 7 * * * PERIOD=now-1d/d ~/grafana-report/grafana-report.sh it@example.com</code></td></tr>
+<tr><th scope="row">Every Monday, for last week</th><td><code>0 7 * * 1 PERIOD=now-1w/w ~/grafana-report/grafana-report.sh it@example.com</code></td></tr>
+<tr><th scope="row">On the 1st, for last month</th><td><code>0 7 1 * * PERIOD=now-1M/M ~/grafana-report/grafana-report.sh it@example.com</code></td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Weeks start on different days.</strong> The same weekly report began on Monday in Grafana 11.6 and on Sunday in 12.4 and 13.4. Set <strong>Week start</strong> in the dashboard’s settings, and it is the same everywhere.</li>
+<li><strong>The time zone</strong> of the days is <code>ZONE</code> in the script; without it a month can begin an hour early. The time cron starts at is the server’s own.</li>
+<li><strong>Failures.</strong> The script ends with an error if Grafana refuses the token, if the dashboard does not exist or if the mail server says no. Cron mails that text to the address in <code>MAILTO=you@example.com</code> at the top of the crontab, if the machine can send mail itself.</li>
+</ul>
+
+<h2 id="clients">One email per client</h2>
+<p>If the dashboard has a variable such as <code>client</code>, give its value as the second argument, and the PDF shows only that client:</p>
+<pre>./grafana-report.sh office@oakline.example "Oakline Dental"</pre>
+<p>For a whole list of clients, and what to check so that nobody receives another client’s numbers, see <a href="grafana-reports-per-client.html">one Grafana report per client</a>.</p>
+
+<h2 id="limits">What the PDF looks like, and what breaks where</h2>
+<p>The renderer prints the page as the browser shows it. These are the two pages the script made of our sample dashboard in Grafana 13.4:</p>
+<figure><img class="ui ui-wide" src="files/grafana-email-dashboard-pdf-schedule/script-pdf-half.webp" srcset="files/grafana-email-dashboard-pdf-schedule/script-pdf-half.webp 940w, files/grafana-email-dashboard-pdf-schedule/script-pdf.webp 1880w" sizes="(max-width: 1000px) 92vw, 700px" width="940" height="326" alt="Two pages of the script’s PDF: numbers, a graph and a table on the first; on the second three graphs, the closed row Capacity and a table that ends after seven tickets, its last column cut off." loading="lazy"></figure>
+<p>That is fine for graphs and numbers, and less so for long tables:</p>
+<table>
+<thead><tr><th scope="col">What happens</th><th scope="col">Where</th><th scope="col">What helps</th></tr></thead>
+<tbody>
+<tr><td>Page breaks cut through panels</td><td>11, 12, 13</td><td>Arrange the panels so that a row ends where the page does</td></tr>
+<tr><td>Tables show only the rows and columns that fit the panel</td><td>11, 12, 13</td><td>Make the panel taller, or <a href="grafana-table-export-csv-excel.html">attach the table as CSV or Excel</a></td></tr>
+<tr><td>Collapsed rows stay closed</td><td>11, 12, 13</td><td>Save the dashboard with the rows open</td></tr>
+<tr><td>Only the open tab of a dashboard with tabs is printed</td><td>13</td><td>One dashboard per tab</td></tr>
+<tr><td>HTTP 500 after 35 to 70 seconds for a dashboard that refreshes itself every 5 seconds</td><td>11, 12</td><td><code>refresh=1d</code>, which the script sends; <code>refresh=off</code> did not help</td></tr>
+<tr><td>The menu and search bar are printed on every page</td><td>12, 13</td><td><code>kiosk=1</code>; plain <code>kiosk</code>, as in older guides, is enough only on 11</td></tr>
+<tr><td>A wrong dashboard name gives a PDF that says “Dashboard not found”</td><td>11, 12, 13</td><td>The script asks for the dashboard first and stops</td></tr>
+</tbody>
+</table>
+<p>Blank panels, which we saw on Grafana 13 with the older grafana-reporter, did not come up here: 24 PDFs made with only one or two processor cores had none. If you see one, <a href="grafana-reporter-alternative.html#blank">two settings of the renderer</a> make it wait longer.</p>
+<p>The boxes with the variables and the time range stay at the top of the first page on all versions; they tell the reader which client and period this is.</p>
+
+<h2 id="tool">When the script is no longer enough</h2>
+<p>For one internal dashboard the script does the job, and you can stop here. It gets tedious when the PDF goes to clients: somebody has to look after the list of recipients on the server, notice on the 1st that a report did not go out, and explain the table that ends after seven rows.</p>
+<p>That is what we built <a href="reportshift.html">ReportShift</a> for. It is one container next to Grafana 11.3 or newer, without the image renderer, with a window for setting reports up: a cover, contents, no panel cut by a page break, collapsed rows opened, tables in full at the end, a second try when something fails, and an email to the alert address you set when it still does not work.</p>
+<ul>
+<li><strong>Free:</strong> one scheduled report as a PDF, without a time limit, with “Made with ReportShift” in the footer.</li>
+<li><strong>Pro, $49 a month or $490 a year:</strong> any number of reports, one PDF per client to that client’s own recipients, and the tables as Excel or CSV.</li>
+</ul>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html#install">Install ReportShift free<span class="btn-sweep" aria-hidden="true">Install ReportShift free</span></a><span class="muted">or see <a href="files/reportshift/sample-report.pdf">a sample report (PDF)</a></span></div>
+<p>If your company already pays for Grafana Enterprise or Grafana Cloud, look there first: their own reporting sends scheduled PDFs. <a href="grafana-enterprise-reporting-cost.html">What Grafana’s reporting does and costs</a>.</p>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Can Grafana OSS email a dashboard every day or month?</summary>
+<div class="answer"><p>Not on its own: scheduled reports are part of Grafana Enterprise and Grafana Cloud. With the image renderer and the script on this page, cron can do it, and so can a separate tool such as ReportShift.</p></div>
+</details>
+<details>
+<summary>Can I use Grafana alerts to send a dashboard?</summary>
+<div class="answer"><p>Only roughly. An alert’s email can carry a picture of the panel the alert belongs to, once the image renderer is set up and screenshots are switched on (<code>capture = true</code> under <code>[unified_alerting.screenshots]</code>). It does not carry the whole dashboard, and it is sent when an alert fires, repeats or resolves, not on the 1st of the month.</p></div>
+</details>
+<details>
+<summary>Can the email contain a picture instead of a PDF?</summary>
+<div class="answer"><p>Yes. Ask for the dashboard without <code>encoding=pdf</code> and with <code>width=1280&amp;height=-1&amp;scale=2</code>, and Grafana returns one PNG of the whole dashboard. <code>send-file.sh</code> attaches it like any other file.</p></div>
+</details>
+<details>
+<summary>Does it work with Grafana in Kubernetes?</summary>
+<div class="answer"><p>Yes. The Helm chart starts the image renderer with one setting, and the script runs as a CronJob. The files are in <a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a>.</p></div>
+</details>
+<details>
+<summary>Is the token safe on the server?</summary>
+<div class="answer"><p>Whoever reads the file can see every dashboard a Viewer can and, in OSS, send any query to the organization’s data sources, but change nothing in Grafana. Keep the file readable for one user only, as above. The script passes it to curl in a file, so it does not appear in the list of processes.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs. Tabfinch is independent and not affiliated with or endorsed by Grafana Labs. The clients in the examples are invented.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>Emails Grafana OSS dashboards as PDF reports on a schedule, one for each client, through your own mail server.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html" aria-current="page">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

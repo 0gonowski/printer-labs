@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c7f6358e07">
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
-<title>PDF reports in Grafana OSS: four ways, and when each fits</title>
-<meta name="description" content="Grafana OSS has no PDF export and no scheduled reports. Four ways to get them: Enterprise or Cloud reporting, the Dashboard Reporter plugin, your own script, or ReportShift.">
+<title>PDF reports in Grafana OSS: five ways, and when each fits</title>
+<meta name="description" content="Grafana OSS has no PDF export and no scheduled reports. Five ways to get them: Enterprise or Cloud, the image renderer, a plugin, a script or ReportShift.">
 <style>
 /* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
 [data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
@@ -22,8 +22,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/grafana-oss-pdf-reports.html">
-<meta property="og:title" content="PDF reports in Grafana OSS: four ways, and when each fits">
-<meta property="og:description" content="Grafana OSS has no PDF export and no scheduled reports. Four ways to get them: Enterprise or Cloud reporting, the Dashboard Reporter plugin, your own script, or ReportShift.">
+<meta property="og:title" content="PDF reports in Grafana OSS: five ways, and when each fits">
+<meta property="og:description" content="Grafana OSS has no PDF export and no scheduled reports. Five ways to get them: Enterprise or Cloud, the image renderer, a plugin, a script or ReportShift.">
 <meta property="og:image" content="https://tabfinch.com/img/og/grafana-oss-pdf-reports.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,8 +31,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-oss-pdf-reports.png">
 <meta name="twitter:image:alt" content="The cover of a sample monthly service report from ReportShift for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Grafana OSS export a dashboard to PDF?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Export as PDF is a Grafana Enterprise feature. In OSS you can print the browser page, add the Dashboard Reporter plugin, write a headless browser script or run a tool such as ReportShift next to Grafana."}},{"@type":"Question","name":"Can Grafana OSS e-mail a dashboard on a schedule?","acceptedAnswer":{"@type":"Answer","text":"No. Scheduled reports are part of Grafana Enterprise and Grafana Cloud. Alerting in OSS e-mails notifications, which can carry a panel image once the image renderer is set up, but not reports."}},{"@type":"Question","name":"Do I need the Grafana Image Renderer?","acceptedAnswer":{"@type":"Answer","text":"For reporting in Grafana Enterprise and for the Dashboard Reporter plugin, yes. A headless browser script or ReportShift opens the dashboard in its own Chromium and does not need it."}},{"@type":"Question","name":"How do I send each client only their own data?","acceptedAnswer":{"@type":"Answer","text":"Give the dashboard a variable for the client and make sure every panel’s query filters by it. Then render the dashboard once per value: one report per client in Enterprise or Cloud, one call per value with the plugin or a script, or one report split by the variable in ReportShift Pro."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-oss-pdf-reports.html"}]},{"@type":"Article","headline":"PDF reports in Grafana OSS","description":"Grafana OSS has no PDF export and no scheduled reports. Four ways to get them: Enterprise or Cloud reporting, the Dashboard Reporter plugin, your own script, or ReportShift.","image":["https://tabfinch.com/img/og/grafana-oss-pdf-reports.png"],"datePublished":"2026-12-15","dateModified":"2026-12-18","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-oss-pdf-reports.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Grafana OSS export a dashboard to PDF?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Export as PDF is a Grafana Enterprise feature. In OSS you can print the browser page, ask the image renderer for a PDF, add the Dashboard Reporter plugin, write a headless browser script or run a tool such as ReportShift next to Grafana."}},{"@type":"Question","name":"Can Grafana OSS e-mail a dashboard on a schedule?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Scheduled reports are part of Grafana Enterprise and Grafana Cloud. With the image renderer, a short script and cron can do it. Alerting in OSS e-mails notifications, which can carry a panel image once the image renderer is set up and screenshots are switched on, but not reports."}},{"@type":"Question","name":"Do I need the Grafana Image Renderer?","acceptedAnswer":{"@type":"Answer","text":"For reporting in Grafana Enterprise, for the curl script and for the Dashboard Reporter plugin, yes. A headless browser script or ReportShift opens the dashboard in its own Chromium and does not need it."}},{"@type":"Question","name":"How do I send each client only their own data?","acceptedAnswer":{"@type":"Answer","text":"Give the dashboard a variable for the client and make sure every panel’s query filters by it. Then render the dashboard once per value: one report per client in Enterprise or Cloud, one call per value with the plugin or a script, or one report split by the variable in ReportShift Pro. Step by step, with the checks."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-oss-pdf-reports.html"}]},{"@type":"Article","headline":"PDF reports in Grafana OSS","description":"Grafana OSS has no PDF export and no scheduled reports. Five ways to get them: Enterprise or Cloud, the image renderer, a plugin, a script or ReportShift.","image":["https://tabfinch.com/img/og/grafana-oss-pdf-reports.png"],"datePublished":"2026-12-15","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-oss-pdf-reports.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,33 +53,45 @@
 
 <h1>PDF reports in Grafana OSS</h1>
 <p class="lead">Grafana OSS has no button that saves a dashboard as a PDF and no way to e-mail one on a schedule: both belong to Grafana Enterprise and Grafana Cloud. If you run the open-source edition and a client or a manager wants a monthly PDF, these are the ways to get one, what each needs and where each stops.</p>
-<p class="muted">Updated 18 December 2026. By Tabfinch, which makes ReportShift (the last way).</p>
+<p class="muted">Updated 24 December 2026. By Tabfinch, which makes ReportShift (the last way).</p>
+<p>Know what you need already? <a href="export-grafana-dashboard-to-pdf.html">Export a dashboard to PDF by hand or with a button</a> · <a href="grafana-email-dashboard-pdf-schedule.html">Email a dashboard as a PDF on a schedule</a> · <a href="grafana-table-export-csv-excel.html">Export a table to CSV or Excel</a> · <a href="grafana-reports-per-client.html">One report per client</a> · <a href="prometheus-sla-report.html">A monthly SLA report from Prometheus</a> · <a href="grafana-reports-kubernetes.html">Reports in Kubernetes</a></p>
 
 <h2>What Grafana OSS does and does not do</h2>
 <ul>
-<li><strong>Export as PDF</strong> in the dashboard’s share menu is marked “only available on Grafana Enterprise” in <a href="https://grafana.com/docs/grafana/latest/dashboards/share-dashboards-panels/">Grafana’s sharing documentation</a>, and so are <strong>scheduled reports</strong>.</li>
-<li><strong>Export as image</strong> gives a PNG of a dashboard or a panel, one at a time, and only once the Grafana Image Renderer service is set up. The <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">image renderer</a> works with OSS too; running it as a Grafana plugin is deprecated.</li>
-<li><strong>Printing the page</strong> from the browser makes a PDF in a pinch if the dashboard fits on one screen. In our test in Grafana 13.4, the panels further down printed blank even after we had scrolled to them. Page breaks fall wherever the paper ends, and a table panel prints only the rows that fit in it.</li>
+<li><strong>Export as PDF</strong> in the dashboard’s share menu is marked “only available on Grafana Enterprise” in <a href="https://grafana.com/docs/grafana/latest/visualizations/dashboards/share-dashboards-panels/">Grafana’s sharing documentation</a>, and so are <strong>scheduled reports</strong>.</li>
+<li><strong>Export as image</strong> gives a PNG of a dashboard or a panel, one at a time, and only once the Grafana Image Renderer service is set up. The <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">image renderer</a> works with OSS too; running it as a Grafana plugin is deprecated. The same renderer can also return a PDF: that is way 2 below.</li>
+<li><strong>Printing the page</strong> from the browser makes a PDF in a pinch if the dashboard fits on one screen. Printed as it opens, Grafana 11 and 12 leave the panels further down blank and Grafana 13.4 prints only the part on screen. With <code>&amp;kiosk=1</code> added to the address and one scroll to the end, all panels came out in all three. Page breaks fall wherever the paper ends, and a table panel prints only the rows that fit in it. <a href="export-grafana-dashboard-to-pdf.html#print">Step by step</a>.</li>
 </ul>
-<p>Documentation read on 15 December 2026.</p>
+<p>Documentation read and tests run on 24 December 2026, on Grafana OSS 11.6.16, 12.4.17 and 13.4.0.</p>
 
 <h2>Way 1: reporting in Grafana Enterprise or Grafana Cloud</h2>
-<p>Grafana’s own <a href="https://grafana.com/docs/grafana/latest/dashboards/create-reports/">reporting</a> e-mails a dashboard as a PDF once, hourly, daily, weekly, monthly or at custom intervals. A report can set the dashboard’s variables, attach the data of table panels as CSV (adding that data to the PDF itself is in public preview) and embed an image of the dashboard in the e-mail. It needs an SMTP server, and on Enterprise the image renderer service. Attachments are limited to 10 MB unless an administrator raises the limit.</p>
+<p>Grafana’s own <a href="https://grafana.com/docs/grafana/latest/visualizations/dashboards/create-reports/">reporting</a> e-mails a dashboard as a PDF once, hourly, daily, weekly, monthly or at custom intervals. A report can set the dashboard’s variables, attach the data of table panels as CSV (adding that data to the PDF itself is in public preview) and embed an image of the dashboard in the e-mail. It needs an SMTP server, and on Enterprise the image renderer service. Attachments are limited to 10 MB unless an administrator raises the limit.</p>
 <p>Everyone on a report gets the same PDF. The documentation describes no way to send each recipient a version filtered to them, so one PDF per client means one report per client, each with its variable set to that client.</p>
-<p>Price: Grafana’s <a href="https://grafana.com/pricing/">pricing page</a> shows no public price for self-managed Enterprise (“Contact us”), lists Grafana Cloud Pro from $19 a month plus usage, and Cloud Enterprise from a yearly spend commitment of $25,000. It does not say which plans include reporting, so ask Grafana for your case. Moving to Cloud also moves the dashboards: data sources inside your network are then reached through an agent you run for Grafana’s <a href="https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/">private data source connect</a>.</p>
+<p>Price: Grafana’s <a href="https://grafana.com/pricing/">pricing page</a> lists Grafana Cloud Pro from $19 a month plus usage, and Enterprise, in Cloud or self-hosted, at a custom price with a minimum commitment of $25,000 a year. It does not mention reporting. Grafana’s blog has counted reports among the features of Cloud Pro; <a href="grafana-enterprise-reporting-cost.html">what we found about plans and cost</a>. Moving to Cloud also moves the dashboards: data sources inside your network are then reached through an agent you run for Grafana’s <a href="https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/">private data source connect</a>.</p>
 <p><strong>When it fits:</strong> you already pay for Enterprise or Cloud, or a move there is planned anyway.</p>
 
-<h2>Way 2: the free Dashboard Reporter plugin</h2>
+<h2>Way 2: the image renderer and a short script</h2>
+<p>With the image renderer running next to Grafana, one request with <code>encoding=pdf</code> returns the whole dashboard as a PDF. curl fetches it with a Viewer service account token, curl mails it, and cron does both on the 1st. No plugin, no Python and no Node.js; it took 3 to 24 seconds per PDF on Grafana 11.6, 12.4 and 13.4. The same address behind a dashboard link gives everyone a <strong>Save as PDF</strong> button.</p>
+<ul>
+<li>The PDF is the page as the browser prints it: breaks go through panels, tables end where the panel ends, collapsed rows stay closed.</li>
+<li>One PDF per client is a loop over a list that you keep up to date.</li>
+<li>Grafana’s documentation says that the renderer can make PDFs, but we did not find <code>encoding=pdf</code> in it, so test it after an upgrade.</li>
+<li>Grafana asks for 16 GiB of memory and 4 CPU cores for the renderer; our 13-panel dashboard also printed with one or two cores.</li>
+</ul>
+<p>The complete scripts: <a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard as a PDF on a schedule</a>. The button: <a href="export-grafana-dashboard-to-pdf.html#button">Save as PDF in Grafana OSS</a>.</p>
+<p><strong>When it fits:</strong> a dashboard of graphs and numbers, and somebody who is at home in a shell.</p>
+
+<h2>Way 3: the free Dashboard Reporter plugin</h2>
 <p><a href="https://github.com/mahendrapaipuri/grafana-dashboard-reporter-app">Grafana Dashboard Reporter</a>, by Mahendra Paipuri under the Apache 2.0 licence (version 1.14.0 of 16 November 2026), is an app plugin that makes a PDF of a dashboard when its address is opened. Add that address as a dashboard link and people get a Report button; with a service account token, <code>curl</code> can fetch the same PDF. It passes on the time range and the variables, offers a simple or grid layout in portrait or landscape, and can add the data of chosen table panels at the end.</p>
 <ul>
 <li>It needs Grafana 10 or newer and the Grafana Image Renderer; with renderer 4 or newer, Chromium must also be installed where Grafana runs, or a remote Chrome set up.</li>
 <li>It is not in Grafana’s plugin catalog. You install it with <code>grafana cli --pluginUrl</code> from the project’s GitHub releases and allow it as an unsigned plugin (<code>allow_loading_unsigned_plugins</code>).</li>
-<li>It makes a PDF on request and sends nothing. For a monthly report you add a cron job that fetches the PDF and a script that mails it, and for one PDF per client a loop over the variable’s values. Its README itself points people who need reports generated and sent automatically to Grafana’s official reporting.</li>
+<li>It makes a PDF on request and sends nothing. For a monthly report you add a cron job that fetches the PDF and a script that mails it, and for one PDF per client a loop over the variable’s values. In our tests it took 34 to 115 seconds for 13 panels, and on Grafana 11.6 the panels of a “Repeat by variable” came out blank. Its README itself points people who need reports generated and sent automatically to Grafana’s official reporting.</li>
 </ul>
 <p>If you still run the older <strong>grafana-reporter</strong> by Izak Marais, which inspired this plugin, see our test of it on current versions: <a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 11, 12 and 13</a>.</p>
 <p><strong>When it fits:</strong> people who use Grafana want a PDF button, or you are happy to script the schedule and the mail yourself.</p>
 
-<h2>Way 3: your own script with a headless browser</h2>
+<h2>Way 4: your own script with a headless browser</h2>
 <p>Open the dashboard in headless Chromium with Playwright or Puppeteer, send a Viewer service account token with the requests, wait until it has loaded, print the page to PDF, then mail the file from cron. It works for a fixed report or two. What takes the time:</p>
 <ul>
 <li><strong>Lazy panels.</strong> Grafana draws panels as they scroll into view, so the script has to bring each into view and wait until every query has finished, not just for the page to load.</li>
@@ -89,19 +101,21 @@
 <li><strong>The token.</strong> A header added to every request also goes to map tiles and pictures from other sites, so limit it to Grafana’s own address.</li>
 <li><strong>Upgrades.</strong> Grafana’s page structure changes between major versions (11, 12 and 13 differ in how rows are marked, for example), so a script that reads it needs care after each upgrade.</li>
 </ul>
+<p>A script that handles the first two and the token, and that we ran on all three versions, is in <a href="export-grafana-dashboard-to-pdf.html#script">Export a Grafana dashboard to PDF</a>.</p>
 <p><strong>When it fits:</strong> one or two fixed reports, and someone who will keep the script working.</p>
 
-<h2>Way 4: ReportShift</h2>
-<p>ReportShift, which we make, is a container you run next to Grafana OSS 11.3 or newer. It does what the script above does, with those problems handled, and adds a window for setting reports up: a cover and contents, every panel in the dashboard’s layout with rows, repeated panels and collapsed rows, an appendix with the full rows of tables cut off on screen, schedules with retries, an alert e-mail when a report cannot go out, and one report per value of a variable, each to its own recipients. It sends through your mail server and needs no Grafana plugin and no image renderer.</p>
+<h2>Way 5: ReportShift</h2>
+<p>ReportShift, which we make, is a container you run next to Grafana OSS 11.3 or newer. It does what the script above does, with those problems handled, and adds a window for setting reports up: a cover and contents, every panel in the dashboard’s layout with rows, repeated panels and collapsed rows, an appendix with the full rows of tables cut off on screen, schedules with retries, an e-mail to your alert address when a report cannot go out, and one report per value of a variable, each to its own recipients. It sends through your mail server and needs no Grafana plugin and no image renderer.</p>
 <p>Free for one scheduled report, as a PDF. Pro, for any number of reports, one PDF per client and the tables as Excel or CSV, is $49 a month or $490 a year per installation. Pro checks its key with Polar once a day, so the container needs outgoing HTTPS for that, directly or through a proxy.</p>
 <div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift and a sample report<span class="btn-sweep" aria-hidden="true">See ReportShift and a sample report</span></a></div>
-<p><strong>When it fits:</strong> reports go to clients or managers every month, and nobody should have to script or babysit them.</p>
+<p><strong>When it fits:</strong> reports go to clients or managers every month, and you do not want to maintain scripts for them.</p>
 
 <h2>Side by side</h2>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Scheduled e-mail</th><th scope="col">One PDF per client</th><th scope="col">Table data</th><th scope="col">Cost</th></tr></thead>
 <tbody>
 <tr><th scope="row">Enterprise or Cloud reporting</th><td>Yes</td><td>One report per client</td><td>CSV attachment; in the PDF in preview</td><td>An Enterprise or Cloud plan</td></tr>
+<tr><th scope="row">Image renderer and curl</th><td>With cron</td><td>A loop over a list</td><td>Only the rows on screen; CSV or Excel with <a href="grafana-table-export-csv-excel.html">a script</a></td><td>Free</td></tr>
 <tr><th scope="row">Dashboard Reporter</th><td>Your cron job and mail script</td><td>One call per client</td><td>Chosen tables at the end of the PDF</td><td>Free</td></tr>
 <tr><th scope="row">Your own script</th><td>You build it</td><td>You build it</td><td>You build it</td><td>Your time</td></tr>
 <tr><th scope="row">ReportShift</th><td>Yes</td><td>One report split by a variable (Pro)</td><td>Full rows in the PDF; Excel or CSV (Pro)</td><td>Free for 1 report; Pro $49 a month</td></tr>
@@ -113,19 +127,19 @@
 <div class="faq" data-faq>
 <details>
 <summary>Can Grafana OSS export a dashboard to PDF?</summary>
-<div class="answer"><p>Not by itself. Export as PDF is a Grafana Enterprise feature. In OSS you can print the browser page, add the Dashboard Reporter plugin, write a headless browser script or run a tool such as ReportShift next to Grafana.</p></div>
+<div class="answer"><p>Not by itself. Export as PDF is a Grafana Enterprise feature. In OSS you can print the browser page, ask the image renderer for a PDF, add the Dashboard Reporter plugin, write a headless browser script or run a tool such as ReportShift next to Grafana.</p></div>
 </details>
 <details>
 <summary>Can Grafana OSS e-mail a dashboard on a schedule?</summary>
-<div class="answer"><p>No. Scheduled reports are part of Grafana Enterprise and Grafana Cloud. Alerting in OSS e-mails notifications, which can carry a panel image once the image renderer is set up, but not reports.</p></div>
+<div class="answer"><p>Not by itself. Scheduled reports are part of Grafana Enterprise and Grafana Cloud. With the image renderer, a short script and cron can do it. Alerting in OSS e-mails notifications, which can carry a panel image once the image renderer is set up and screenshots are switched on, but not reports.</p></div>
 </details>
 <details>
 <summary>Do I need the Grafana Image Renderer?</summary>
-<div class="answer"><p>For reporting in Grafana Enterprise and for the Dashboard Reporter plugin, yes. A headless browser script or ReportShift opens the dashboard in its own Chromium and does not need it.</p></div>
+<div class="answer"><p>For reporting in Grafana Enterprise, for the curl script and for the Dashboard Reporter plugin, yes. A headless browser script or ReportShift opens the dashboard in its own Chromium and does not need it.</p></div>
 </details>
 <details>
 <summary>How do I send each client only their own data?</summary>
-<div class="answer"><p>Give the dashboard a variable for the client and make sure every panel’s query filters by it. Then render the dashboard once per value: one report per client in Enterprise or Cloud, one call per value with the plugin or a script, or one report split by the variable in ReportShift Pro.</p></div>
+<div class="answer"><p>Give the dashboard a variable for the client and make sure every panel’s query filters by it. Then render the dashboard once per value: one report per client in Enterprise or Cloud, one call per value with the plugin or a script, or one report split by the variable in ReportShift Pro. <a href="grafana-reports-per-client.html">Step by step, with the checks</a>.</p></div>
 </details>
 </div>
 </section>
@@ -183,11 +197,27 @@
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
         <li><a href="grafana-oss-pdf-reports.html" aria-current="page">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -202,7 +232,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>

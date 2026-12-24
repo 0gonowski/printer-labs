@@ -201,10 +201,11 @@
   const BULLET_OF = { report: 'pwB5', reach: 'pwB1', watch: 'pwB2', rows: 'pwB3', load: 'pwB4', winners: 'pwB6' };
   // Meta publishes reach for the EU, the UK and Brazil only. A search with no such ads puts what Pro does for it
   // (every ad downloaded and exported) higher. Finding winning ads works for every search and comes first.
+  // At a limit (`first` names it) three are enough: the dialog stays short, and its buttons fit on a small screen.
   function proBullets(first, reach = true) {
     const keys = reach ? ['pwB6', 'pwB5', 'pwB1', 'pwB2', 'pwB3'] : ['pwB6', 'pwB3', 'pwB2', 'pwB5', 'pwB1'];
     const top = BULLET_OF[first];
-    return (top ? [top, ...keys.filter(k => k !== top)] : keys).map(k => t(k));
+    return (top ? [top, ...keys.filter(k => k !== top)].slice(0, 3) : keys).map(k => t(k));
   }
 
   // Age and gender of the people an ad reached in a region, as whole percentages of everyone in Meta's breakdown.

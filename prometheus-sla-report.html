@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Monthly SLA report from Prometheus: a Grafana dashboard</title>
+<meta name="description" content="Free Grafana dashboard for a monthly availability (SLA) report from Prometheus and blackbox exporter, the PromQL behind it, demo data and a sample PDF.">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+/* Names of settings are long: on a narrow phone they break instead of widening the page. */
+.prose li code, .prose td code { overflow-wrap: anywhere; }
+.sla-picture img { border: 1px solid var(--line); border-radius: 12px; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/prometheus-sla-report.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/prometheus-sla-report.html">
+<meta property="og:title" content="Monthly SLA report from Prometheus: a Grafana dashboard">
+<meta property="og:description" content="Free Grafana dashboard for a monthly availability (SLA) report from Prometheus and blackbox exporter, the PromQL behind it, demo data and a sample PDF.">
+<meta property="og:image" content="https://tabfinch.com/img/og/prometheus-sla-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of a monthly availability report: availability 99.861%, one service below target and two hours of downtime.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/prometheus-sla-report.png">
+<meta name="twitter:image:alt" content="The top of a monthly availability report: availability 99.861%, one service below target and two hours of downtime.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate uptime from Prometheus?","acceptedAnswer":{"@type":"Answer","text":"Take the average of probe_success (or up ) over the period: avg_over_time(probe_success[30d]) * 100. Each check counts as 1 or 0, so the average is the share of checks that succeeded."}},{"@type":"Question","name":"Can I use it for Kubernetes services or exporters?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose up as the metric and your job. It then shows how long Prometheus could scrape each target, which is close to, but not the same as, the service working for its users."}},{"@type":"Question","name":"Does it work with Thanos, Mimir or VictoriaMetrics?","acceptedAnswer":{"@type":"Answer","text":"It uses only standard PromQL, so it should work with any data source that answers like Prometheus. We tested it with Prometheus itself."}},{"@type":"Question","name":"Can I change the target per service?","acceptedAnswer":{"@type":"Answer","text":"The target is one number for the dashboard, chosen at the top. For clients with different targets, save a copy of the dashboard for each target."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/prometheus-sla-report.html"}]},{"@type":"Article","headline":"Monthly SLA report from Prometheus and the blackbox exporter","description":"Free Grafana dashboard for a monthly availability (SLA) report from Prometheus and blackbox exporter, the PromQL behind it, demo data and a sample PDF.","image":["https://tabfinch.com/img/og/prometheus-sla-report.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/prometheus-sla-report.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Monthly SLA report from Prometheus and the blackbox exporter</h1>
+<p class="lead">Prometheus knows whether your services answered every minute of last month. What clients and managers ask for is one page: how available was each service, how long was it down, and was the target met? This free Grafana dashboard answers that and is laid out for printing. Below are the file, the queries behind it, made-up data to try it with, and the traps we met.</p>
+<p class="muted">Updated 24 December 2026. Tested that day on Grafana OSS 11.6.16, 12.4.17 and 13.4.0 with Prometheus 3.17.0 and blackbox exporter 0.30.0. By Tabfinch, which makes ReportShift, used here for the PDF.</p>
+
+<figure class="sla-picture"><a href="files/prometheus-sla-report/sample-report.pdf"><img src="files/prometheus-sla-report/report-half.webp" srcset="files/prometheus-sla-report/report-half.webp 940w, files/prometheus-sla-report/report.webp 1880w" sizes="(max-width: 1000px) 92vw, 700px" width="940" height="664" alt="A page of the sample report for an invented client, Oakline Dental: availability 99.861%, one service below the target, two hours of downtime, three outages, a table of the two services and every day of November as a coloured square."></a></figure>
+<div class="cta"><a class="btn btn-primary" href="files/prometheus-sla-report/availability-report.json" download>Download the dashboard (JSON)<span class="btn-sweep" aria-hidden="true">Download the dashboard (JSON)</span></a><a class="btn btn-ghost" href="files/prometheus-sla-report/sample-report.pdf">See the sample report (PDF)<span class="btn-sweep" aria-hidden="true">See the sample report (PDF)</span></a></div>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#shows">What the dashboard shows</a></li>
+<li><a href="#import">Install it in your Grafana</a></li>
+<li><a href="#blackbox">Checks with the blackbox exporter, one label per client</a></li>
+<li><a href="#promql">Uptime in PromQL</a></li>
+<li><a href="#table">How much downtime an SLA allows</a></li>
+<li><a href="#demo">Try it with made-up data</a></li>
+<li><a href="#send">Send it every month as a PDF</a></li>
+<li><a href="#traps">Traps in availability numbers</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="shows">What the dashboard shows</h2>
+<ul>
+<li><strong>At the top:</strong> availability of all chosen services, how many missed the target, total downtime and the number of outages.</li>
+<li><strong>A line per service:</strong> availability, target met or missed, downtime, outages, the share of the month that was monitored at all, and the days left on its TLS certificate. The worst service comes first.</li>
+<li><strong>Every day as a square:</strong> green for a day without a failed check, orange for less than 1% of the day down, red for more.</li>
+<li><strong>Response times</strong>, and a short text that tells the reader how the numbers are made.</li>
+</ul>
+<p>Boxes at the top choose the client, the services and the target (99.9% to begin with). The time range opens on the previous month.</p>
+
+<h2 id="import">Install it in your Grafana</h2>
+<ol>
+<li>Download <a href="files/prometheus-sla-report/availability-report.json" download><code>availability-report.json</code></a>.</li>
+<li>In Grafana, open <strong>Dashboards → New → Import</strong> and upload the file.</li>
+<li>Choose your Prometheus in the first box on the dashboard.</li>
+</ol>
+<p>It reads <code>probe_success</code> from the blackbox exporter. If you do not use that, choose <code>up</code> in the <strong>Metric</strong> box: then it shows how long Prometheus could reach each target. For jobs of the blackbox exporter itself, <code>up</code> is wrong, because it only says that the exporter answered.</p>
+
+<h2 id="blackbox">Checks with the blackbox exporter, one label per client</h2>
+<p>The label <code>client</code> is what lets the dashboard, and a report, show one client at a time:</p>
+<pre>scrape_configs:
+  - job_name: blackbox
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    scrape_interval: 1m
+    static_configs:
+      - targets: [https://www.oakline-dental.example, https://booking.oakline-dental.example]
+        labels: {client: Oakline Dental}
+      - targets: [https://www.halden-moss.example]
+        labels: {client: Halden &amp; Moss}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115</pre>
+<p><strong>Keep the data long enough.</strong> Prometheus deletes data after 15 days unless told otherwise, and a report about last month then has an empty first half. Start it with <code>--storage.tsdb.retention.time=400d</code>.</p>
+
+<h2 id="promql">Uptime in PromQL</h2>
+<p>Availability of each service in the chosen period, in percent:</p>
+<pre>avg_over_time(probe_success{client=~"$client"}[$__range]) * 100</pre>
+<p>Downtime in seconds, for the time that was really monitored:</p>
+<pre>(1 - avg_over_time(probe_success[$__range]))
+  * (count_over_time(present_over_time(probe_success[10m])[$__range:10m]) * 600)</pre>
+<p>Number of outages, which is how often a check went from good to failed:</p>
+<pre>resets(probe_success[$__range])</pre>
+<p>Without planned maintenance, here Sundays from 0:00 to 4:00 UTC:</p>
+<pre>avg_over_time((probe_success unless on() (day_of_week() == 0 and on() hour() &lt; 4))[30d:1m]) * 100</pre>
+<p>Only working hours, Monday to Friday from 8:00 to 18:00 UTC:</p>
+<pre>avg_over_time((probe_success and on() (day_of_week() &gt; 0 and on() day_of_week() &lt; 6
+  and on() hour() &gt;= 8 and on() hour() &lt; 18))[30d:1m]) * 100</pre>
+<p>In the last two, <code>1m</code> is the time between two checks; put yours there, or some checks are skipped. The choice matters. In our made-up data the booking page of Oakline Dental was 99.750% available in November, and 99.143% in working hours, because the longest outage fell on a weekday. Write down in the contract which one you count.</p>
+
+<h2 id="table">How much downtime an SLA allows</h2>
+<table>
+<thead><tr><th scope="col">Target</th><th scope="col">In 30 days</th><th scope="col">In a year</th></tr></thead>
+<tbody>
+<tr><th scope="row">99%</th><td>7 h 12 min</td><td>3 days 15 h 36 min</td></tr>
+<tr><th scope="row">99.5%</th><td>3 h 36 min</td><td>1 day 19 h 48 min</td></tr>
+<tr><th scope="row">99.9%</th><td>43 min 12 s</td><td>8 h 45 min 36 s</td></tr>
+<tr><th scope="row">99.95%</th><td>21 min 36 s</td><td>4 h 22 min 48 s</td></tr>
+<tr><th scope="row">99.99%</th><td>4 min 19 s</td><td>52 min 34 s</td></tr>
+</tbody>
+</table>
+<p>A check once a minute cannot prove 99.99%: a single failed check already counts as a minute, a quarter of what is allowed.</p>
+
+<h2 id="demo">Try it with made-up data</h2>
+<p>With Docker, this starts Prometheus with 70 days of invented checks for three clients, Grafana with the dashboard, ReportShift and a mailbox that catches every email:</p>
+<pre>git clone https://github.com/tabfinch/reportshift
+cd reportshift/examples/sla-dashboard
+docker compose up -d</pre>
+<p>Grafana is then at <code>http://localhost:3000</code> (admin, admin), ReportShift at <code>http://localhost:8686</code> and the mailbox at <code>http://localhost:8025</code>. The <a href="https://github.com/tabfinch/reportshift/tree/main/examples/sla-dashboard">notes beside the file</a> say how to send the first report; <code>docker compose down -v</code> removes everything.</p>
+<p>With your own Prometheus instead, <a href="files/prometheus-sla-report/demo-data.sh" download><code>demo-data.sh</code></a> writes the same data in a form that <code>promtool</code> loads; the command is in its first lines.</p>
+
+<h2 id="send">Send it every month as a PDF</h2>
+<ul>
+<li><strong>Free, with a script:</strong> Grafana’s image renderer prints the dashboard and cron emails it. The files are in <a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard as a PDF on a schedule</a>. The page breaks fall where they fall.</li>
+<li><strong>Free, with ReportShift:</strong> the sample above comes from <a href="reportshift.html">ReportShift</a>, which we make. One report on a schedule costs nothing: every client on one PDF, or one client. It carries a “Made with ReportShift” line.</li>
+<li><strong>ReportShift Pro</strong>, $49 a month or $490 a year, sends each client a PDF with only their services, from one report.</li>
+</ul>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html#install">Install ReportShift free<span class="btn-sweep" aria-hidden="true">Install ReportShift free</span></a><span class="muted">a container next to Grafana OSS 11.3 or newer</span></div>
+
+<h2 id="traps">Traps in availability numbers</h2>
+<ul>
+<li><strong>Prometheus was down.</strong> While nothing was measured, nothing counts as down. The <strong>Monitored</strong> column shows it: below 100%, the availability covers only part of the month.</li>
+<li><strong>Checks from inside your network</strong> do not see that the internet line was down. Run the blackbox exporter where your users are.</li>
+<li><strong>One average for ten services</strong> hides the bad one: 99.9% overall can be nine perfect services and one at 99%. The table lists them one by one.</li>
+<li><strong>Time zones.</strong> The month starts at midnight in the dashboard’s time zone. Set it to the client’s, not to “browser time”.</li>
+<li><strong>Targets that changed address</strong> appear as two services, each with a part of the month.</li>
+</ul>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>How do I calculate uptime from Prometheus?</summary>
+<div class="answer"><p>Take the average of <code>probe_success</code> (or <code>up</code>) over the period: <code>avg_over_time(probe_success[30d]) * 100</code>. Each check counts as 1 or 0, so the average is the share of checks that succeeded.</p></div>
+</details>
+<details>
+<summary>Can I use it for Kubernetes services or exporters?</summary>
+<div class="answer"><p>Yes. Choose <code>up</code> as the metric and your job. It then shows how long Prometheus could scrape each target, which is close to, but not the same as, the service working for its users.</p></div>
+</details>
+<details>
+<summary>Does it work with Thanos, Mimir or VictoriaMetrics?</summary>
+<div class="answer"><p>It uses only standard PromQL, so it should work with any data source that answers like Prometheus. We tested it with Prometheus itself.</p></div>
+</details>
+<details>
+<summary>Can I change the target per service?</summary>
+<div class="answer"><p>The target is one number for the dashboard, chosen at the top. For clients with different targets, save a copy of the dashboard for each target.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs, Prometheus of the Linux Foundation. Tabfinch is independent and not affiliated with or endorsed by either. The companies, addresses and numbers in the sample are invented.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>Emails Grafana OSS dashboards as PDF reports on a schedule, one for each client, through your own mail server.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html" aria-current="page">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

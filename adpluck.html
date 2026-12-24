@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c7f6358e07">
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
-<title>AdPluck — Meta Ad Library downloads, EU reach and estimated spend</title>
-<meta name="description" content="Download Meta Ad Library ads, see how long each has run and its EU reach, and watch competitors for new ads. Pro adds an estimated spend. No account.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"AdPluck","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Firefox","description":"Adds download buttons, days-running badges, EU reach and estimated spend, watched advertisers, filters and CSV or JSON export to Meta Ad Library.","url":"https://tabfinch.com/adpluck.html","image":"https://tabfinch.com/img/adpluck-1.png","publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, monthly","price":"9.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, one-time","price":"49","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tabfinch","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"AdPluck","item":"https://tabfinch.com/adpluck.html"}]}]}</script>
-<script src="relief.js?v=c7f6358e07" defer></script>
+<title>AdPluck — Meta Ad Library downloads, reach and estimated spend</title>
+<meta name="description" content="Download Meta Ad Library ads, find likely winners, see how long each has run and its reach, and watch competitors. Pro adds an estimated spend. No account.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"AdPluck","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Firefox","description":"Adds download buttons, days-running badges, a list of likely winning ads, reach in the EU, the UK and Brazil, estimated EU spend, watched advertisers, filters and CSV or JSON export to Meta Ad Library.","url":"https://tabfinch.com/adpluck.html","image":"https://tabfinch.com/img/adpluck-1.png","publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, monthly","price":"9.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, one-time","price":"49","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tabfinch","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"AdPluck","item":"https://tabfinch.com/adpluck.html"}]}]}</script>
+<script src="relief.js?v=1b7d47ee00" defer></script>
 <link rel="canonical" href="https://tabfinch.com/adpluck.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/adpluck.html">
-<meta property="og:title" content="AdPluck — Meta Ad Library downloads, EU reach and estimated spend">
-<meta property="og:description" content="Download Meta Ad Library ads, see how long each has run and its EU reach, and watch competitors for new ads. Pro adds an estimated spend. No account.">
+<meta property="og:title" content="AdPluck — Meta Ad Library downloads, reach and estimated spend">
+<meta property="og:description" content="Download Meta Ad Library ads, find likely winners, see how long each has run and its reach, and watch competitors. Pro adds an estimated spend. No account.">
 <meta property="og:image" content="https://tabfinch.com/img/og/adpluck.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/adpluck.png">
 <meta name="twitter:image:alt" content="AdPluck's toolbar on a Meta Ad Library ad: Download, days running, EU reach and estimated EU spend.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a Facebook account?","acceptedAnswer":{"@type":"Answer","text":"No. Meta Ad Library is public, and AdPluck works on the library pages you open. It never logs in for you."}},{"@type":"Question","name":"Does it work on the rest of Facebook?","acceptedAnswer":{"@type":"Answer","text":"No. It works on Meta Ad Library pages only (facebook.com/ads/library) and does nothing anywhere else."}},{"@type":"Question","name":"Where does the EU reach come from, and why only the EU?","acceptedAnswer":{"@type":"Answer","text":"From Meta. Under EU law Meta publishes, for ads shown in the European Union, how many accounts there saw each ad at least once, and in which countries. AdPluck reads that number from the Ad Library, the same one the ad’s details show; it is Meta’s own estimate. Meta also publishes reach for ads shown in the UK and, if they were created from 22 October 2026, in Brazil, but AdPluck shows the EU figure only. For an ad not shown in the EU it shows none rather than make one up."}},{"@type":"Question","name":"How is the spend estimated, and how exact is it?","acceptedAnswer":{"@type":"Answer","text":"Meta does not publish what advertisers spend on commercial ads. AdPluck estimates it: EU reach × how many times one person sees the ad × your CPM (cost per 1,000 impressions) ÷ 1,000. The defaults are €7 and 1.5 views; set your own CPM, frequency and currency in the settings. It is an estimate for comparing ads, not an invoice: it covers the EU only, and the result depends on the numbers you put in."}},{"@type":"Question","name":"Does AdPluck send requests to Meta?","acceptedAnswer":{"@type":"Answer","text":"Only to Meta Ad Library, and only for the features you use: the EU reach of an ad and the checks of advertisers you watch. It asks for the same public data the page shows, one request every second or two."}},{"@type":"Question","name":"How does watching an advertiser work?","acceptedAnswer":{"@type":"Answer","text":"Press the eye on one of their ads. Each check opens their library page in a background tab, reads their active ads (newest first, up to 300), compares them with the previous check and closes the tab. The first check only notes what is running; new and stopped ads show from the second check. Free watches one advertiser when you press Check now; Pro watches any number and checks them once a day while your browser is open."}},{"@type":"Question","name":"What quality are the downloads?","acceptedAnswer":{"@type":"Answer","text":"The best the library has for that ad: images and videos in HD where available, carousels included. Files are named after the advertiser and the library ID."}},{"@type":"Question","name":"Can I reuse the ads I download?","acceptedAnswer":{"@type":"Answer","text":"Ad creatives belong to their owners. Use what you save for research and inspiration, not to re-upload someone else’s work."}},{"@type":"Question","name":"Where is my swipe file stored?","acceptedAnswer":{"@type":"Answer","text":"Your swipe file, your watch list and its history are kept in your browser’s storage on your computer, not on a server. Removing AdPluck deletes them."}},{"@type":"Question","name":"What if Meta changes the library?","acceptedAnswer":{"@type":"Answer","text":"If AdPluck can no longer read a page, its toolbar icon shows “!” and the popup says so, with a short diagnostic report you can copy and send. Nothing is sent by itself."}},{"@type":"Question","name":"Do I have to subscribe?","acceptedAnswer":{"@type":"Answer","text":"No. Pro is $9.99 a month or $49 once, whichever you prefer."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a Facebook account?","acceptedAnswer":{"@type":"Answer","text":"No. Meta Ad Library is public, and AdPluck works on the library pages you open. It never logs in for you."}},{"@type":"Question","name":"Does it work on the rest of Facebook?","acceptedAnswer":{"@type":"Answer","text":"No. It works on Meta Ad Library pages only (facebook.com/ads/library) and does nothing anywhere else."}},{"@type":"Question","name":"How does Find winning ads choose the ads?","acceptedAnswer":{"@type":"Answer","text":"It loads the results of your search and ranks the active ads by how many days they have run and how many versions they have. An ad counts after 30 days, or after 7 days if it has 5 versions or more, and the list keeps about the best fifth of the ads it searched. Advertisers keep paying for ads that work, so it is a strong sign, not proof of sales, which Meta does not publish. Free lists the top 3 of about 60 ads; Pro lists them all, from up to 1,000 ads."}},{"@type":"Question","name":"Where does the reach come from, and why do some ads have none?","acceptedAnswer":{"@type":"Answer","text":"From Meta. Under EU law Meta publishes, for ads shown in the European Union, how many accounts there saw each ad at least once, and in which countries. It also publishes reach for ads shown in the UK and, if they were created from 22 October 2026, in Brazil. AdPluck reads those numbers from the Ad Library, the same ones the ad’s details show; they are Meta’s own estimates. An ad shown only in other countries has no reach data, and AdPluck shows none rather than make one up."}},{"@type":"Question","name":"How is the spend estimated, and how exact is it?","acceptedAnswer":{"@type":"Answer","text":"Meta does not publish what advertisers spend on commercial ads. AdPluck estimates it: EU reach × how many times one person sees the ad × your CPM (cost per 1,000 impressions) ÷ 1,000. The defaults are €7 and 1.5 views; set your own CPM, frequency and currency in the settings. It is an estimate for comparing ads, not an invoice: it covers the EU only, not the UK or Brazil, and the result depends on the numbers you put in."}},{"@type":"Question","name":"Does AdPluck send requests to Meta?","acceptedAnswer":{"@type":"Answer","text":"Only to Meta Ad Library, and only for the features you use: the reach of an ad and the checks of advertisers you watch. It asks for the same public data the page shows, one request every second or two."}},{"@type":"Question","name":"How does watching an advertiser work?","acceptedAnswer":{"@type":"Answer","text":"Press the eye on one of their ads. Each check opens their library page in a background tab, reads their active ads (newest first, up to 300), compares them with the previous check and closes the tab. The first check only notes what is running; new and stopped ads show from the second check. Free watches one advertiser when you press Check now; Pro watches any number and checks them once a day while your browser is open."}},{"@type":"Question","name":"What quality are the downloads?","acceptedAnswer":{"@type":"Answer","text":"The best the library has for that ad: images and videos in HD where available, carousels included. Files are named after the advertiser and the library ID."}},{"@type":"Question","name":"Can I reuse the ads I download?","acceptedAnswer":{"@type":"Answer","text":"Ad creatives belong to their owners. Use what you save for research and inspiration, not to re-upload someone else’s work."}},{"@type":"Question","name":"Where is my swipe file stored?","acceptedAnswer":{"@type":"Answer","text":"Your swipe file, your watch list and its history are kept in your browser’s storage on your computer, not on a server. Removing AdPluck deletes them."}},{"@type":"Question","name":"What if Meta changes the library?","acceptedAnswer":{"@type":"Answer","text":"If AdPluck can no longer read a page, its toolbar icon shows “!” and the popup says so, with a short diagnostic report you can copy and send. Nothing is sent by itself."}},{"@type":"Question","name":"Do I have to subscribe?","acceptedAnswer":{"@type":"Answer","text":"No. Pro is $9.99 a month or $49 once, whichever you prefer."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"How to download ads from the Meta Ad Library with AdPluck","description":"The Meta Ad Library has no download button. AdPluck adds one to every ad: the film shows how to add it to Chrome, Edge or Firefox, save a video or an image, see how long an ad has been running and download the loaded ads at once.","embedUrl":"https://www.youtube.com/embed/2FHEu53VYhQ","thumbnailUrl":["https://tabfinch.com/film/adpluck.webp"],"uploadDate":"2026-12-19T09:00:00+01:00","duration":"PT1M18S","contentUrl":"https://tabfinch.com/film/adpluck.mp4"}</script>
 </head>
 <body data-product="adpluck">
@@ -51,24 +51,24 @@
       <div class="phero-text">
         <p class="pchip"><img src="img/adpluck.png" alt="" width="40" height="40">AdPluck <span>for Meta Ad Library</span></p>
         <h1>Download Meta ads and see how long they’ve been running</h1>
-        <p class="lead">AdPluck adds download buttons and days-running badges to Meta Ad Library and checks the advertisers you watch for new and stopped ads. For ads shown in the EU, it shows reach and, with Pro, estimated spend. No AdPluck account required.</p>
+        <p class="lead">AdPluck adds download buttons and days-running badges to Meta Ad Library, lists the ads most likely to be working and checks the advertisers you watch for new and stopped ads. It shows how many people an ad reached in the EU, the UK and Brazil and, with Pro, an estimated EU spend. No AdPluck account required.</p>
         <div class="stores"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div>
         <p class="rating"><a href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf/reviews?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck" aria-label="Rated 5.0 out of 5 from 3 ratings in the Chrome Web Store"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>5.0 · 3 ratings in the Chrome Web Store</a></p>
-        <p class="price-line"><strong>Free:</strong> unlimited single downloads, EU reach for the first 10 ads of each search and for any ad whose details you open, one watched advertiser. <strong>Pro</strong> adds the spend estimate, EU reach on every ad and any number of watched advertisers: $9.99 a month or $49 once.</p>
-        <p class="store-note" data-browser="safari" hidden>AdPluck doesn’t run in Safari. Open this page in Chrome, Edge, Brave or Firefox to install it.</p>
+        <p class="price-line"><strong>Free:</strong> unlimited single downloads, the top 3 likely winners of each search, reach for the first 10 ads of each search and for any ad whose details you open, one watched advertiser. <strong>Pro</strong> adds the full list of likely winners, the spend estimate, reach on every ad and any number of watched advertisers: $9.99 a month or $49 once.</p>
+        <p class="store-note">Microsoft’s store still has version 1.1.3, without Find winning ads and with EU reach only. Edge can also install the new version from the Chrome Web Store.</p><p class="store-note" data-browser="safari" hidden>AdPluck doesn’t run in Safari. Open this page in Chrome, Edge, Brave or Firefox to install it.</p>
       </div>
       <div class="phero-media"><picture><source media="(max-width: 600px)" srcset="img/adpluck-detail.webp" width="524" height="275"><img class="ui ui-tall" src="img/adpluck-1.webp" srcset="img/adpluck-1-half.webp 280w, img/adpluck-1.webp 560w" sizes="(min-width: 1160px) 560px, 94vw" width="560" height="575" alt="An ad in Meta Ad Library with AdPluck’s Download, 256 days, Copy text and Save buttons, its EU reach of 875.6K and an estimated EU spend of €9.2K, with a note that works it out: 875,615 people × 1.5 views × €7.00 CPM ÷ 1,000" fetchpriority="high"></picture></div>
     </div>
   </section>
-  <div class="container"><p class="news"><strong>New in December:</strong> each ad’s EU reach and estimated EU spend, and a watch list that shows competitors’ new and stopped ads.</p></div>
+  <div class="container"><p class="news"><strong>New in version 1.2:</strong> Find winning ads, which ranks the ads of a search by days running and versions, and reach for ads shown in the UK and Brazil.</p></div>
 
   <section class="section">
     <div class="container">
       <div class="section-head"><h2>How it works</h2></div>
       <ol class="steps">
         <li><h3>Search the library</h3><p>Open Meta Ad Library and search for a keyword or an advertiser, as you do now.</p></li>
-        <li><h3>Use the toolbar on each ad</h3><p>Download the ad, copy its text, save it to your swipe file, see its EU reach, or press the eye to watch its advertiser.</p></li>
-        <li><h3>Open the AdPluck panel</h3><p>Sort by days running or versions, filter, export to CSV or JSON, or download ads in bulk. Pro also sorts by EU reach and lifts the limits.</p></li>
+        <li><h3>Use the toolbar on each ad</h3><p>Download the ad, copy its text, save it to your swipe file, see its reach, or press the eye to watch its advertiser.</p></li>
+        <li><h3>Open the AdPluck panel</h3><p>Press Find winning ads for a ranked list, or sort, filter, export to CSV or JSON and download ads in bulk. Pro also sorts by reach and lifts the limits.</p></li>
       </ol>
     </div>
   </section>
@@ -76,6 +76,19 @@
   <section class="section">
     <div class="container">
       <div class="section-head"><h2>What AdPluck adds</h2></div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>Find the ads that are likely winning</h3>
+          <div>
+            <p>Press Find winning ads and AdPluck ranks the ads of your search by days running and versions. Advertisers keep paying for ads that work, so a long run is a strong sign. It is not proof of sales: Meta does not publish those.</p>
+            <ul class="ticks">
+              <li>Free: the top 3 of about 60 ads, in every search</li>
+              <li>Pro: the whole list, from up to 1,000 ads</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><picture><source media="(max-width: 600px)" srcset="img/adpluck-5-phone.webp" width="535" height="590"><img class="ui ui-wide" src="img/adpluck-5.webp" srcset="img/adpluck-5-half.webp 560w, img/adpluck-5.webp 1120w" sizes="(min-width: 1160px) 1120px, 94vw" width="1120" height="620" alt="AdPluck’s Find winning ads button and its list of likely winners: four invented ads, each with its place, days running and number of versions" loading="lazy"></picture></div>
+      </div>
       <div class="frow">
         <div class="frow-text">
           <h3>Watch your competitors</h3>
@@ -106,9 +119,10 @@
         <div class="frow-text">
           <h3>Export what you found to a spreadsheet</h3>
           <div>
-            <p>Each loaded ad becomes a row of a CSV or JSON file: the advertiser, the dates and days running, the ad’s text and links, its EU reach and top countries, and on Pro the estimated EU spend.</p>
+            <p>Each loaded ad becomes a row of a CSV or JSON file: the advertiser, the dates and days running, the ad’s text and links, its reach and top EU countries, and on Pro the estimated EU spend.</p>
             <ul class="ticks">
-              <li>Sort by days running or versions, and on Pro by EU reach; filter by days, versions, media, active ads, low impressions and duplicates</li>
+              <li>Sort by days running or versions, or set a minimum of either: on the first 60 ads you load for free, on every ad with Pro, which also sorts by reach</li>
+              <li>Filter by media, active ads, low impressions and duplicates, free on every ad</li>
               <li>Free: the first 25 loaded ads. Pro: every one</li>
               <li>“Load more ads” scrolls the results for you: up to 60 ads free, up to 1,000 with Pro</li>
             </ul>
@@ -118,12 +132,12 @@
       </div>
       <div class="frow">
         <div class="frow-text">
-          <h3>See each ad’s EU reach and estimated spend</h3>
+          <h3>See each ad’s reach and estimated spend</h3>
           <div>
-            <p>Meta publishes how many accounts in the European Union saw each ad. AdPluck puts that number on the ad with its top countries, and on Pro an estimated EU spend worked out from it.</p>
+            <p>Meta publishes how many accounts saw an ad in the European Union, in the UK and, for ads created from 22 October 2026, in Brazil. AdPluck puts those numbers on the ad with its top EU countries, and on Pro an estimated EU spend worked out from the EU reach.</p>
             <ul class="ticks">
-              <li>Free: the EU reach of the first 10 ads of each search, and of any ad whose details you open</li>
-              <li>Pro: every ad you load, sorting by EU reach, and the estimated spend</li>
+              <li>Free: the reach of the first 10 ads of each search, and of any ad whose details you open</li>
+              <li>Pro: every ad you load, sorting by reach, and the estimated EU spend</li>
               <li>Point at an estimate to see how it was worked out: EU reach × views per person × your CPM ÷ 1,000</li>
             </ul>
             <p>AdPluck also shows the age and gender breakdown when Meta provides it. With AdPluck Pro, you can save a printable advertiser report based on the ads loaded on the page.</p>
@@ -138,7 +152,7 @@
     <div class="container">
       <div class="section-head"><h2>Privacy</h2></div>
       <dl class="facts">
-        <div><dt>Works only on Meta Ad Library</dt><dd>It adds nothing to the rest of Facebook. For EU reach and the advertisers you watch, it asks the library for the same public data the page shows, one request every second or two.</dd></div>
+        <div><dt>Works only on Meta Ad Library</dt><dd>It adds nothing to the rest of Facebook. For reach and the advertisers you watch, it asks the library for the same public data the page shows, one request every second or two.</dd></div>
         <div><dt>Stays on your computer</dt><dd>Your swipe file, your watch list and its history are kept in your browser. We run no servers.</dd></div>
         <div><dt>No account, no tracking</dt><dd>No analytics, and it never logs in for you. A watched advertiser is checked in a background tab that closes by itself, one at a time, only while your browser is open.</dd></div>
       </dl>
@@ -149,7 +163,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Pricing</h2>
-        <p>Single downloads are free and unlimited. Pro is for research at scale: EU reach on every ad, spend estimates, watched competitors and full exports.</p>
+        <p>Single downloads are free and unlimited. Pro is for research at scale: the full list of likely winners, reach on every ad, spend estimates, watched competitors and full exports.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -158,8 +172,10 @@
           <p class="alt">No sign-up, no download counter.</p>
           <ul class="ticks">
             <li>Download button on every ad, unlimited</li>
-            <li>Days-running badges, sorting by days or versions, filters and copy text</li>
-            <li>EU reach of the first 10 ads of each search</li>
+            <li>Find winning ads: the top 3 of about 60 ads per search</li>
+            <li>Days-running badges and copy text</li>
+            <li>Sorting and filters by days or versions on the first 60 ads you load; the other filters on every ad</li>
+            <li>Reach of the first 10 ads of each search, in the EU, the UK and Brazil</li>
             <li>Watch one advertiser</li>
             <li>Export the first 25 loaded ads to CSV or JSON</li>
             <li>Swipe file for up to 25 ads</li>
@@ -171,8 +187,11 @@
           <h3>Pro</h3>
           <p class="amount">$9.99<small>a month</small></p>
           <p class="alt">or <strong>$49 once</strong>, updates included</p>
+          
           <ul class="ticks">
-            <li>EU reach on every ad, sorting by reach and an estimated EU spend</li>
+            <li>Find winning ads: the whole list, from up to 1,000 ads</li>
+            <li>Sorting and filters by days or versions on every ad you load</li>
+            <li>Reach on every ad, sorting by reach and an estimated EU spend</li>
             <li>Watch any number of advertisers, checked daily while your browser is open</li>
             <li>Export every loaded ad, with no row limit</li>
             <li>Download all the media on the page in one go</li>
@@ -199,16 +218,20 @@
           <div class="answer"><p>No. It works on Meta Ad Library pages only (facebook.com/ads/library) and does nothing anywhere else.</p></div>
         </details>
         <details>
-          <summary>Where does the EU reach come from, and why only the EU?</summary>
-          <div class="answer"><p>From Meta. Under EU law Meta publishes, for ads shown in the European Union, how many accounts there saw each ad at least once, and in which countries. AdPluck reads that number from the Ad Library, the same one the ad’s details show; it is Meta’s own estimate. Meta also publishes reach for ads shown in the UK and, if they were created from 22 October 2026, in Brazil, but AdPluck shows the EU figure only. For an ad not shown in the EU it shows none rather than make one up.</p></div>
+          <summary>How does Find winning ads choose the ads?</summary>
+          <div class="answer"><p>It loads the results of your search and ranks the active ads by how many days they have run and how many versions they have. An ad counts after 30 days, or after 7 days if it has 5 versions or more, and the list keeps about the best fifth of the ads it searched. Advertisers keep paying for ads that work, so it is a strong sign, not proof of sales, which Meta does not publish. Free lists the top 3 of about 60 ads; Pro lists them all, from up to 1,000 ads.</p></div>
+        </details>
+        <details>
+          <summary>Where does the reach come from, and why do some ads have none?</summary>
+          <div class="answer"><p>From Meta. Under EU law Meta publishes, for ads shown in the European Union, how many accounts there saw each ad at least once, and in which countries. It also publishes reach for ads shown in the UK and, if they were created from 22 October 2026, in Brazil. AdPluck reads those numbers from the Ad Library, the same ones the ad’s details show; they are Meta’s own estimates. An ad shown only in other countries has no reach data, and AdPluck shows none rather than make one up.</p></div>
         </details>
         <details>
           <summary>How is the spend estimated, and how exact is it?</summary>
-          <div class="answer"><p>Meta does not publish what advertisers spend on commercial ads. AdPluck estimates it: EU reach × how many times one person sees the ad × your CPM (cost per 1,000 impressions) ÷ 1,000. The defaults are €7 and 1.5 views; set your own CPM, frequency and currency in the settings. It is an estimate for comparing ads, not an invoice: it covers the EU only, and the result depends on the numbers you put in.</p></div>
+          <div class="answer"><p>Meta does not publish what advertisers spend on commercial ads. AdPluck estimates it: EU reach × how many times one person sees the ad × your CPM (cost per 1,000 impressions) ÷ 1,000. The defaults are €7 and 1.5 views; set your own CPM, frequency and currency in the settings. It is an estimate for comparing ads, not an invoice: it covers the EU only, not the UK or Brazil, and the result depends on the numbers you put in.</p></div>
         </details>
         <details>
           <summary>Does AdPluck send requests to Meta?</summary>
-          <div class="answer"><p>Only to Meta Ad Library, and only for the features you use: the EU reach of an ad and the checks of advertisers you watch. It asks for the same public data the page shows, one request every second or two.</p></div>
+          <div class="answer"><p>Only to Meta Ad Library, and only for the features you use: the reach of an ad and the checks of advertisers you watch. It asks for the same public data the page shows, one request every second or two.</p></div>
         </details>
         <details>
           <summary>How does watching an advertiser work?</summary>
@@ -230,6 +253,7 @@
           <summary>What if Meta changes the library?</summary>
           <div class="answer"><p>If AdPluck can no longer read a page, its toolbar icon shows “!” and the popup says so, with a short diagnostic report you can copy and send. Nothing is sent by itself.</p></div>
         </details>
+        
         <details>
           <summary>Do I have to subscribe?</summary>
           <div class="answer"><p>No. Pro is $9.99 a month or $49 once, whichever you prefer.</p></div>
@@ -245,7 +269,7 @@
         <li><a href="download-meta-ad-library-videos.html">Download videos and images from Meta Ad Library<span>How to save an ad’s creative by hand, and how to do it in one click.</span></a></li>
         <li><a href="facebook-ad-library-video-downloader.html">Ad Library video downloader, online<span>Save an ad’s video in HD without an extension: paste the code of its page.</span></a></li>
         <li><a href="meta-ad-library-long-running-ads-csv.html">Find long-running ads and export them to CSV<span>One filter hides every ad younger than 90 days, and the ads go into a spreadsheet.</span></a></li>
-        <li><a href="facebook-ad-library-reach-and-spend.html">Facebook Ad Library reach and spend<span>Where Meta shows an ad’s EU reach, and how to turn it into a spend estimate.</span></a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Facebook Ad Library reach and spend<span>Where Meta shows an ad’s reach, and how to turn it into a spend estimate.</span></a></li>
         <li><a href="facebook-ad-library-not-showing-ads.html">Facebook Ad Library not working or not showing ads?<span>Find what you see in a short table and go straight to the fix.</span></a></li>
         <li><a href="tiktok-ad-library.html">TikTok Ad Library: is your country in it?<span>AdPluck works on Meta’s library only. For TikTok, this guide lists the 34 countries and what to use in the USA.</span></a></li>
         <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html" hreflang="pt-BR">Como baixar vídeo da Biblioteca de Anúncios<span>Em português: pelo Inspecionar ou com um clique, e o tamanho de cada arquivo.</span></a></li>
@@ -280,7 +304,7 @@
         <h2>See which ads your competitors keep running</h2>
         <p>Single downloads are free and unlimited. No sign-up.</p>
       </div>
-      <div><div class="stores"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><p class="store-note" data-browser="safari" hidden>AdPluck doesn’t run in Safari. Open this page in Chrome, Edge, Brave or Firefox to install it.</p></div>
+      <div><div class="stores"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=adpluck"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><p class="store-note">Microsoft’s store still has version 1.1.3, without Find winning ads and with EU reach only. Edge can also install the new version from the Chrome Web Store.</p><p class="store-note" data-browser="safari" hidden>AdPluck doesn’t run in Safari. Open this page in Chrome, Edge, Brave or Firefox to install it.</p></div>
     </div>
   </section>
 </main>
@@ -326,11 +350,27 @@
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
         <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -345,7 +385,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>

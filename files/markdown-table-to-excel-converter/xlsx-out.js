@@ -1,6 +1,6 @@
 /*
- * Tables -> an Excel workbook (.xlsx), CSV text, or cells to paste into Excel. Used by the Markdown table to Excel
- * converter (markdown-table-to-excel-converter.html and its versions in other languages).
+ * Tables -> an Excel workbook (.xlsx), CSV text, or cells to paste into Excel. DocShift's Excel export, also used by the
+ * site's Markdown table to Excel converter (site/markdown-table-to-excel-converter.html and its other languages).
  *
  * A table is { title, header: [cell] or null, rows: [[cell]], align: ['', 'left', 'center', 'right'] }, and a cell is
  * { text, link, bold, code }. read() decides which cells are numbers and gives those a value and a number format; every
@@ -153,6 +153,124 @@
       }
     }
     return result;
+  }
+
+  // ---- tables in HTML ------------------------------------------------------------------------------------------------------
+  const RAISED = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '(': '⁽', ')': '⁾', n: 'ⁿ' };
+  const LOWERED = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', '+': '₊', '-': '₋', '(': '₍', ')': '₎' };
+  // 10<sup>6</sup> is not 106.
+  const moved = (text, map, sign) => ([...text].every(c => map[c]) ? [...text].map(c => map[c]).join('') : text && sign + text);
+  // The [2] behind a value that leads to a note below the table would make 13,515,271 another number.
+  const dropNotes = root => root.querySelectorAll('sup').forEach(n => { if (n.querySelector('a[href*="#"]') && /^\s*(?:\[[^\]]*\]\s*)+$|^\s*\d{1,3}\s*$/.test(n.textContent)) n.remove(); });
+  // A cell from its HTML. Links that make up the whole cell can be clicked in Excel; of several, each address is written
+  // behind its text, because Excel has room for one link in a cell.
+  function cellOf(root, collapse) {
+    const links = new Set();
+    const text = node => {
+      if (node.nodeType === 3) return collapse ? node.data.replace(/[ \t\r\n]+/g, ' ') : node.data;
+      if (node.nodeType !== 1 && node.nodeType !== 11) return '';
+      if (node.localName === 'br') return '\n';
+      if (node.localName === 'img') return node.getAttribute('alt') || (node.getAttribute('src') || '').split(/[?#]/)[0].split('/').pop();
+      if (node.localName === 'input') return node.type === 'checkbox' ? (node.hasAttribute('checked') ? '☑' : '☐') : '';
+      if (node.dataset?.latex) return node.dataset.latex;
+      const inner = [...node.childNodes].map(text).join('');
+      if (node.localName === 'sup') return moved(inner, RAISED, '^');
+      if (node.localName === 'sub') return moved(inner, LOWERED, '_');
+      if (node.localName === 'li') return `\n• ${inner.trim()}\n`;
+      if (/^(?:p|div|ul|ol|pre|h[1-6]|details|summary)$/.test(node.localName)) return `\n${inner}\n`;
+      if (node.localName === 'a' && /^(?:https?:|mailto:)/i.test(node.getAttribute('href') || '') && inner.trim()) links.add(node);
+      return inner;
+    };
+    let result = text(root);
+    if (links.size > 1) {
+      for (const a of links) if (!a.textContent.includes(a.getAttribute('href').replace(/^mailto:/, ''))) a.append(` (${a.getAttribute('href')})`);
+      result = text(root);
+    }
+    result = result.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{2,}/g, '\n').replace(/^[\s\u00a0]+|[\s\u00a0]+$/g, '').replace(/[\u200b\u2060\ufeff]/g, '');
+    const covers = selector => { const whole = [...root.querySelectorAll(selector)].map(n => n.textContent).join('').trim(); return !!whole && whole === root.textContent.trim(); };
+    return { text: result, link: links.size === 1 ? [...links][0].getAttribute('href') : '', bold: covers('b, strong'), code: covers('code') };
+  }
+
+  const plain = text => ({ text: text.trim(), link: '', bold: false, code: false });
+  const isEmpty = cell => !cell || !cell.text;
+  // The first row of a table without a marked heading is one unless it holds values. 2024 may well be a heading.
+  const looksLikeData = row => row.some((cell, i) => (i || row.length === 1) && /^[+−-]?[^\p{L}\d]?\d[\d.,\s]*%?$/u.test(cell.text) && !/^(?:19|20)\d\d$/.test(cell.text)) || row.every(isEmpty);
+  function table(title, header, rows, align = []) {
+    let columns = Math.max(header?.length || 0, ...rows.map(row => row.length));
+    // A last column without a single value comes from a mark too many at the end of the lines.
+    while (columns > 1 && [header || [], ...rows].every(row => isEmpty(row[columns - 1]))) columns--;
+    const expected = Math.min(columns, header?.length ?? columns);
+    const fit = row => Array.from({ length: columns }, (_, i) => row[i] || plain(''));
+    const uneven = rows.filter(row => row.length < expected || row.slice(expected).some(cell => !isEmpty(cell))).length;
+    // | | | above the line of dashes is how a table without headings is written.
+    return { title, header: header && !header.every(isEmpty) ? fit(header) : null, rows: rows.map(fit), align, uneven };
+  }
+  const guessed = (title, rows) => (looksLikeData(rows[0]) ? table(title, null, rows) : table(title, rows[0], rows.slice(1)));
+
+  // A table element, with merged cells at their first place.
+  function fromElement(element, title) {
+    const rows = [], taken = [];
+    let header = null;
+    const all = [...element.rows].filter(row => row.cells.length);
+    all.forEach((row, r) => {
+      const cells = [];
+      let c = 0;
+      for (const td of row.cells) {
+        while (taken[c] > r) c++;
+        while (cells.length < c) cells.push(plain(''));
+        const cell = cellOf(td, true);
+        if (td.localName === 'th') cell.bold = false;
+        cells.push(cell);
+        const down = Math.min(td.rowSpan || 1, 1000);
+        for (let k = 0; k < Math.min(td.colSpan || 1, 1000); k++, c++) taken[c] = r + (td.rowSpan === 0 ? all.length : down);
+      }
+      if (!r && (row.parentElement.localName === 'thead' || [...row.cells].every(td => td.localName === 'th'))) header = cells; else rows.push(cells);
+    });
+    const name = element.caption?.textContent.replace(/\s+/g, ' ').trim() || title;
+    const side = td => /^(?:center|right)$/.exec(td?.style.textAlign || td?.getAttribute('align') || '')?.[0] || '';
+    const align = Array.from(all[0].cells, (td, i) => side(all[1]?.cells[i]) || side(td));
+    if ([header || [], ...rows].flat().every(isEmpty)) return null; // a table that only places pictures
+    return header ? table(name, header, rows, all.some(row => [...row.cells].some(td => td.colSpan > 1)) ? [] : align) : guessed(name, rows);
+  }
+
+  // ---- tables in a chat ------------------------------------------------------------------------------------------------------
+  const HEADINGS = 'h1, h2, h3, h4, h5, h6';
+  // A source mark such as [2] leads to the page an answer cites. It would turn 4.2 into text, and the list it counts in
+  // is not in the workbook, so the mark goes and the cell itself becomes the link to its (first) source. In a column of
+  // nothing but marks they stay.
+  function linkSources(td) {
+    const marks = [...td.querySelectorAll('a[href]')].filter(a => /^\[\d{1,3}\]$/.test(a.textContent.trim()));
+    if (!marks.length || marks.reduce((left, a) => left.replace(a.textContent, ''), td.textContent).trim() === '') return;
+    const address = marks[0].getAttribute('href');
+    marks.forEach(a => a.remove());
+    if (td.querySelector('a[href]')) return;
+    const link = document.createElement('a');
+    link.setAttribute('href', address);
+    link.append(...td.childNodes);
+    td.append(link);
+  }
+
+  // The tables of messages in the clean form of normalize.js, in reading order. A table is named after the line in bold
+  // right above it, or else the last heading of its message.
+  function fromMessages(htmls) {
+    const tables = [];
+    for (const html of htmls) {
+      const t = document.createElement('template');
+      t.innerHTML = html;
+      let heading = '', above = '';
+      for (const n of t.content.querySelectorAll(`${HEADINGS}, p, li, pre, table`)) {
+        if (n.parentElement?.closest('table') && n.localName !== 'table') continue;
+        const name = () => { const cell = cellOf(n, true); return { ...cell, text: cell.text.replace(/\s+/g, ' ').replace(/[:：]$/, '') }; };
+        if (n.localName === 'table') {
+          if (n.querySelector('table')) continue;
+          n.querySelectorAll('td, th').forEach(linkSources);
+          const table = n.rows.length ? fromElement(n, above || heading) : null;
+          if (table) tables.push(table);
+          above = '';
+        } else if (n.matches(HEADINGS)) { heading = name().text; above = ''; } else if (n.localName === 'p') { const line = name(); above = line.bold ? line.text : ''; } else above = '';
+      }
+    }
+    return tables;
   }
 
   // ---- shared by all outputs --------------------------------------------------------------------------------------------
@@ -344,5 +462,5 @@
     return `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table>${rows}</table></body></html>`;
   }
 
-  DS.xlsx = { read, toXlsx, toCsv, toTsv, toHtml, sheetNames, width };
+  DS.xlsx = { read, toXlsx, toCsv, toTsv, toHtml, sheetNames, width, fromMessages, cellOf, dropNotes, fromElement, guessed, isEmpty, plain, table };
 })();

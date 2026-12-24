@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Periodic document review in Confluence: 4 ways to remind</title>
+<meta name="description" content="Keep SOPs and policies in Confluence reviewed on time: review dates, a review calendar, an automation and Premium approval expiry, plus a checklist.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/confluence-periodic-review.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/confluence-dokumente-regelmaessig-pruefen.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/confluence-periodic-review.html">
+<style>
+/* The guides about document control in Confluence: the purple of Tabfinch Document Control, and the boxes with a table
+   or a text to copy, shown as they arrive in Confluence. */
+[data-product="document-control"] { --accent: #7e22ce; --accent-deep: #3b0764; --accent-text: #7e22ce; --on-accent: #fff; --tint: #f3e8ff; }
+@media (prefers-color-scheme: dark) { [data-product="document-control"] { --accent-text: #d8b4fe; --tint: #231236; } }
+.paste { margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.paste-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.prose .paste-head h3 { margin: 0 auto 0 0; font-size: 1rem; }
+.paste-head [role="status"] { color: var(--muted); font-size: 14px; }
+.paste-head .mini { flex: none; }
+.sheet { padding: 14px 18px 18px; font-size: 15px; line-height: 1.55; }
+.sheet > :first-child { margin-top: 0; }
+.sheet > :last-child { margin-bottom: 0; }
+.prose .sheet table { margin: 10px 0 18px; border-radius: 8px; font-size: 14.5px; }
+.prose .sheet table:last-child { margin-bottom: 0; }
+.prose .sheet :is(th, td) { padding: 8px 11px; }
+.prose .sheet h4 { margin: 18px 0 4px; font-size: 1rem; }
+.sheet p { margin: 6px 0; }
+.sheet [data-task-local-id] { position: relative; padding: 5px 0 5px 28px; }
+.sheet [data-task-local-id]::before { content: ""; position: absolute; left: 0; top: 8px; width: 15px; height: 15px; border: 1.5px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
+.prose table .nowrap { white-space: nowrap; }
+.prose td.num, .prose th.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .prose table:has(td.num) :is(th, td) { padding: 10px 8px; font-size: 14px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/confluence-periodic-review.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/confluence-periodic-review.html">
+<meta property="og:title" content="Periodic document review in Confluence: 4 ways to remind">
+<meta property="og:description" content="Keep SOPs and policies in Confluence reviewed on time: review dates, a review calendar, an automation and Premium approval expiry, plus a checklist.">
+<meta property="og:image" content="https://tabfinch.com/img/og/confluence-periodic-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A list of five invented documents sorted by the date of their next review, from March 2027 to December 2028.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/confluence-periodic-review.png">
+<meta name="twitter:image:alt" content="A list of five invented documents sorted by the date of their next review, from March 2027 to December 2028.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ISO 9001 require a yearly review of every document?","acceptedAnswer":{"@type":"Answer","text":"No. It asks for review and approval when documents are created or updated, and that they are suitable where they are used. The interval is your decision."}},{"@type":"Question","name":"Does a review need a new revision number?","acceptedAnswer":{"@type":"Answer","text":"Only if the text changes. If the review ends with “still right”, note the review and the new date and keep the revision."}},{"@type":"Question","name":"Who should do the review?","acceptedAnswer":{"@type":"Answer","text":"The owner, with someone who uses the document. The quality manager checks that reviews take place, and does not have to do them all."}},{"@type":"Question","name":"Can the automation read the “Next review” date from the page?","acceptedAnswer":{"@type":"Answer","text":"Not directly. A search query can filter pages by label and by last edit, but Atlassian documents no field for a date in the Content properties table. For exact dates use the review calendar: an automation can filter tasks by due date."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tabfinch","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"Document control in Confluence","item":"https://tabfinch.com/confluence-document-control.html"},{"@type":"ListItem","position":3,"name":"Periodic reviews","item":"https://tabfinch.com/confluence-periodic-review.html"}]},{"@type":"Article","headline":"Periodic review of documents in Confluence","description":"Keep SOPs and policies in Confluence reviewed on time: review dates, a review calendar, an automation and Premium approval expiry, plus a checklist.","image":["https://tabfinch.com/img/og/confluence-periodic-review.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/confluence-periodic-review.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="document-control">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Tabfinch</a></li><li><a href="confluence-document-control.html">Document control in Confluence</a></li><li aria-current="page">Periodic reviews</li></ol>
+
+<h1>Periodic review of documents in Confluence</h1>
+<p class="lead">Confluence does not know when a procedure is due for review, unless you tell it. The simplest way is a “Next review” date on every page and a report sorted by it. If you want reminders, use a page of tasks with due dates or an automation. Premium has approvals that expire.</p>
+<p class="muted">Updated 24 December 2026. By Tabfinch. We make an app that sends such reminders, and this guide works without it. <a href="confluence-dokumente-regelmaessig-pruefen.html" hreflang="de" lang="de">Auf Deutsch</a></p>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#interval">How often to review</a></li>
+<li><a href="#ways">Four ways to be reminded</a></li>
+<li><a href="#dates">1. A date on every page</a></li>
+<li><a href="#calendar">2. A review calendar</a></li>
+<li><a href="#automation">3. An automation</a></li>
+<li><a href="#expiry">4. Approvals that expire (Premium)</a></li>
+<li><a href="#review">What to check in a review</a></li>
+<li><a href="#record">Recording the result</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="interval">How often to review</h2>
+<p>ISO 9001 sets no interval. Your own procedure does, and the auditor checks that you keep it. So promise only what you will do. As a starting point, we would choose:</p>
+<table>
+<thead><tr><th scope="col">Document</th><th scope="col">Interval</th></tr></thead>
+<tbody>
+<tr><td>Safety, legal duties, anything a customer or an authority inspects</td><td>12 months</td></tr>
+<tr><td>Procedures and work instructions in daily use</td><td>24 months</td></tr>
+<tr><td>Quality manual, policies that rarely change</td><td>24 to 36 months, with the management review</td></tr>
+</tbody>
+</table>
+<p>Some events do not wait for the date: an accident or a complaint, a new machine or program, a change in the law, a reorganization. Write into your procedure that these trigger a review.</p>
+
+<h2 id="ways">Four ways to be reminded</h2>
+<table>
+<thead><tr><th scope="col">Way</th><th scope="col">Plan</th><th scope="col">Who gets reminded</th><th scope="col">Good for</th></tr></thead>
+<tbody>
+<tr><td>Date on every page</td><td>any</td><td>nobody, one person looks</td><td>up to about 30 documents</td></tr>
+<tr><td>Review calendar</td><td>any</td><td>the owner, once, when you mention them</td><td>a fixed yearly plan</td></tr>
+<tr><td>Automation</td><td>any, within its monthly steps</td><td>the owner, on the page</td><td>many owners</td></tr>
+<tr><td>Approval expiry</td><td>Premium, Enterprise</td><td>the owner and whoever last asked for approval</td><td>spaces with built-in approvals</td></tr>
+</tbody>
+</table>
+
+<h2 id="dates">1. A date on every page</h2>
+<p>Put a row “Next review” into the header of each document, inside the <strong>Content properties</strong> macro. A second report page then shows what is due:</p>
+<ol>
+<li>Create a page “Reviews” and add the <strong><a href="https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-report-macro/">Content properties report</a></strong> with the label of your documents.</li>
+<li>In <strong>Columns to show</strong> enter <code>Document number, Owner, Next review</code>, and in <strong>Sort by</strong> enter <code>Next review</code>.</li>
+<li>Write the dates year first, as in 2027-06-10. Then the documents that are due come first.</li>
+</ol>
+<p>Put a monthly appointment into the calendar of whoever looks after the register. The template with the header is in <a href="confluence-document-control.html#template">Document control in Confluence</a>.</p>
+
+<h2 id="calendar">2. A review calendar</h2>
+<p>Create a page for each year, with one action item for each document. Mention the owner and add a due date with <code>//</code>. Confluence lists the item under the owner’s tasks, and dates in the past turn red. It sends a notification only for <a href="https://support.atlassian.com/confluence-cloud/docs/mention-a-person-team-or-ai-agent/">the first mention of a person on a page</a>, so an owner with three documents hears about it once.</p>
+<div class="paste">
+<div class="paste-head"><h3>Review calendar</h3><span role="status"></span><button type="button" class="mini" data-copy="box-calendar" data-done="Copied" data-selected="Selected. Press Ctrl+C" hidden>Copy</button></div>
+<div class="sheet" id="box-calendar">
+<h4>Reviews 2027, first quarter</h4>
+<div data-node-type="actionList"><div data-task-local-id="review-1" data-task-state="TODO">@owner reviews SOP-000 (link) by YYYY-MM-DD</div><div data-task-local-id="review-2" data-task-state="TODO">@owner reviews WI-000 (link) by YYYY-MM-DD</div></div>
+<h4>Reviews 2027, second quarter</h4>
+<div data-node-type="actionList"><div data-task-local-id="review-3" data-task-state="TODO">@owner reviews POL-000 (link) by YYYY-MM-DD</div></div>
+</div>
+</div>
+<p>Spread the documents over the year, so that they do not all fall due in the same week.</p>
+
+<h2 id="automation">3. An automation that comments on the page</h2>
+<p>A space admin finds this under <strong>Space settings → Automation → Create flow</strong>:</p>
+<ol>
+<li><strong>Trigger: Scheduled,</strong> once a month.</li>
+<li><strong><a href="https://support.atlassian.com/cloud-automation/docs/branches-in-confluence-automation/">Branch: related entities</a>,</strong> with this query, in which QUALITY stands for the key of your space: <code>space = "QUALITY" AND type = page AND label = "controlled-document" AND lastmodified &lt; startOfDay("-12M")</code></li>
+<li><strong>Action: <a href="https://support.atlassian.com/cloud-automation/docs/actions-in-confluence-automation/">Add comment</a>.</strong> Write <code>[~accountId:{{page.owner.accountId}}]</code> on a line of its own. It becomes a mention of the owner. On the next line write: “This document has not been changed for 12 months. Please review it and enter the next date.” In our test, text on the same line as the code was lost.</li>
+</ol>
+<p>Try it in a space with two or three pages first. For the test, put <code>now()</code> in place of <code>startOfDay("-12M")</code>, then select <strong>••• → Run scheduled flow now</strong>. Check that a second reminder on the same page still notifies the owner, because Atlassian documents a notification only for the first mention. Mind six things:</p>
+<ul>
+<li>The flow looks at the last edit, not at your “Next review” date. A new date in the header restarts the twelve months, and so does a corrected typing error. Until then, the comment comes again every month.</li>
+<li>The mention goes to the page’s owner in Confluence, who is its author until someone transfers the page, and not to the name in your header.</li>
+<li>The comments carry the name of whoever built the flow, unless you change the actor in its settings. On our test site, that person’s bell stayed silent for their own pages.</li>
+<li>Do not use the branch for <em>inactive</em> pages. There, a single view counts as activity.</li>
+<li>Every page is its own comment. An owner with 25 pages gets 25 notifications. The action <strong>Lookup pages</strong> can put them into one e-mail, but it cannot filter by label.</li>
+<li>Forty reminders use a little over 40 <a href="https://support.atlassian.com/confluence-cloud/docs/view-your-confluence-automation-usage/">automation steps</a>. Free has 50 a month for the whole subscription.</li>
+</ul>
+
+<h2 id="expiry">4. Approvals that expire (Premium and Enterprise)</h2>
+<p>If you use the built-in approvals, a space admin can turn on <strong>Set approval expiration</strong> under <strong>Space settings → General → Status and approvals</strong>. Seven days before the date, the page owner and the person who last asked for approval are notified. On the date, the status changes or a new approval starts (<a href="https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/">Atlassian’s documentation</a>). The interval belongs to the space, so documents with different intervals need different spaces. Leave “Next review” out of the header then: a new date is an edit and needs an approval of its own. The approval pane shows when the approval expires.</p>
+
+<h2 id="review">What to check in a review</h2>
+<p>Read the document with someone who works by it, at the place where they use it.</p>
+<div class="paste">
+<div class="paste-head"><h3>Review checklist</h3><span role="status"></span><button type="button" class="mini" data-copy="box-checklist" data-done="Copied" data-selected="Selected. Press Ctrl+C" hidden>Copy</button></div>
+<div class="sheet" id="box-checklist">
+<ul>
+<li>Do people work the way the document says? If not, which of the two is right?</li>
+<li>Do the forms, programs, machines and links it names still exist?</li>
+<li>Are the roles still right after changes in the organization?</li>
+<li>Have the law, a standard or a customer requirement changed since the last revision?</li>
+<li>Were there complaints, errors or accidents that the document should have prevented?</li>
+<li>Is there a second document that says the same, or something different?</li>
+<li>Does anyone still need it?</li>
+</ul>
+</div>
+</div>
+
+<h2 id="record">Recording the result</h2>
+<p>There are three possible results:</p>
+<ul>
+<li><strong>Still right.</strong> Enter the new date under “Next review” and publish. Then write a comment: “Reviewed on 2026-12-20, no change needed. Page version 16 only has the new date.” The revision number stays.</li>
+<li><strong>Needs a change.</strong> Start a new revision and <a href="confluence-page-approval.html">have it approved</a>. Until then the old one stays in effect.</li>
+<li><strong>No longer needed.</strong> Set the status to “Withdrawn” and take the page out of the register. Do not delete it: someone may ask which rule applied last year.</li>
+</ul>
+<p>If a review is late, record that too, with a reason and a new date.</p>
+<p>We have built an app that keeps the review dates and reminds owners of overdue reviews: Tabfinch Document Control for Confluence. It is in Atlassian’s review and cannot be installed yet.</p>
+
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Does ISO 9001 require a yearly review of every document?</summary>
+<div class="answer"><p>No. It asks for review and approval when documents are created or updated, and that they are suitable where they are used. The interval is your decision.</p></div>
+</details>
+<details>
+<summary>Does a review need a new revision number?</summary>
+<div class="answer"><p>Only if the text changes. If the review ends with “still right”, note the review and the new date and keep the revision.</p></div>
+</details>
+<details>
+<summary>Who should do the review?</summary>
+<div class="answer"><p>The owner, with someone who uses the document. The quality manager checks that reviews take place, and does not have to do them all.</p></div>
+</details>
+<details>
+<summary>Can the automation read the “Next review” date from the page?</summary>
+<div class="answer"><p>Not directly. A search query can filter pages by label and by last edit, but Atlassian documents no field for a date in the Content properties table. For exact dates use the review calendar: an automation can filter tasks by due date.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Checked against Atlassian’s documentation on 24 December 2026. We ran the automation that day on a test site with the Standard plan, using <code>now()</code> as the date. We did not check whether a second reminder on the same page notifies the owner again. Atlassian and Confluence are trademarks of Atlassian. Tabfinch is independent of Atlassian.</p>
+</article>
+<aside class="guide-card" aria-label="Tabfinch Document Control">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/confluence-document-control/icon.svg" alt="" width="32" height="32">Tabfinch Document Control</p>
+    <p>Our app for Confluence Cloud: document numbers, approval by the people you name, read confirmations and one register of all controlled pages.</p>
+    <p class="status">In Atlassian’s review</p>
+    <p>You cannot install it yet. The guides here need no app.</p>
+    
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<script>
+// "Copy" puts a box of the guide on the clipboard as formatted text, so that Confluence makes real tables, headings and
+// action items of it. Classes and styles of this page stay behind, and the small headings of a box become the main
+// headings of the Confluence page. Where the browser refuses, the box is selected for Ctrl+C.
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const box = document.getElementById(button.dataset.copy);
+  const said = button.parentElement.querySelector('[role="status"]');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const copy = box.cloneNode(true);
+    for (const element of copy.querySelectorAll('*')) {
+      for (const { name } of [...element.attributes]) if (!name.startsWith('data-')) element.removeAttribute(name);
+    }
+    const blob = (type, text) => new Blob([text], { type });
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': blob('text/html', copy.innerHTML.trim().replace(/(<\/?)h4>/g, '$1h2>')),
+        'text/plain': blob('text/plain', box.innerText.trim()),
+      })]);
+      said.textContent = button.dataset.done;
+    } catch {
+      getSelection().selectAllChildren(box);
+      said.textContent = button.dataset.selected;
+    }
+  });
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c7f6358e07">
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>grafana-reporter on Grafana 11, 12 and 13: what still works</title>
-<meta name="description" content="We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank on 13, and what can replace it.">
+<meta name="description" content="We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank, and what can replace it.">
 <style>
 /* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
 [data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
@@ -25,7 +25,7 @@
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/grafana-reporter-alternative.html">
 <meta property="og:title" content="grafana-reporter on Grafana 11, 12 and 13: what still works">
-<meta property="og:description" content="We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank on 13, and what can replace it.">
+<meta property="og:description" content="We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank, and what can replace it.">
 <meta property="og:image" content="https://tabfinch.com/img/og/grafana-reporter-alternative.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-reporter-alternative.png">
 <meta name="twitter:image:alt" content="A panel of a dashboard in a PDF report: the response time of five services as bars, from 96 to 318 milliseconds.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does grafana-reporter work with Grafana 12 and 13?","acceptedAnswer":{"@type":"Answer","text":"Yes. Version 2.3.1 made PDFs on Grafana 12.4.17 and 13.4.0 in our tests, with the image renderer as a separate service and a service account token. On Grafana 13 change two settings of the renderer first, or some panels come out blank."}},{"@type":"Question","name":"Is grafana-reporter still maintained?","acceptedAnswer":{"@type":"Answer","text":"There is no sign of it. The last release, 2.3.1, is from 19 November 2019 and the last commit from 6 April 2021. On 18 December 2026 it had 98 open issues."}},{"@type":"Question","name":"Why does my PDF say “Loading…” instead of showing a panel?","acceptedAnswer":{"@type":"Answer","text":"The image renderer took the picture before the panel had loaded. Raise BROWSER_READINESS_GIVE_UP_ON_FIRST_QUERY to 10s and BROWSER_READINESS_WAIT_FOR_N_QUERY_CYCLES to 10 in the renderer’s environment, then create its container again."}},{"@type":"Question","name":"Can grafana-reporter e-mail a report on a schedule?","acceptedAnswer":{"@type":"Answer","text":"No. It returns a PDF when its address is opened, so you add a cron job that fetches the file and a script that mails it. ReportShift and Grafana’s own reporting in Enterprise and Cloud send reports on a schedule."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reporter-alternative.html"}]},{"@type":"Article","headline":"grafana-reporter on Grafana 11, 12 and 13","description":"We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank on 13, and what can replace it.","image":["https://tabfinch.com/img/og/grafana-reporter-alternative.png"],"datePublished":"2026-12-18","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reporter-alternative.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reporter-alternative.html"}]},{"@type":"Article","headline":"grafana-reporter on Grafana 11, 12 and 13","description":"We ran grafana-reporter 2.3.1 on Grafana 11.6, 12.4 and 13.4. It still makes PDFs. What it needs now, why panels come out blank, and what can replace it.","image":["https://tabfinch.com/img/og/grafana-reporter-alternative.png"],"datePublished":"2026-12-18","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reporter-alternative.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
 
 <h1>grafana-reporter on Grafana 11, 12 and 13</h1>
 <p class="lead">The free <a href="https://github.com/IzakMarais/reporter">grafana-reporter</a> had its last release in November 2019, and it still turns dashboards into PDFs on today’s Grafana. We ran it on Grafana OSS 11.6, 12.4 and 13.4 to see what it needs now, what it leaves out, and why panels come out blank on Grafana 13.</p>
-<p class="muted">Updated 19 December 2026. By Tabfinch, which makes ReportShift, one of the replacements at the end.</p>
+<p class="muted">Updated 24 December 2026. By Tabfinch, which makes ReportShift, one of the replacements at the end.</p>
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
 <ul>
@@ -179,14 +179,20 @@ volumes:
 <h2 id="replace">Keep it or replace it</h2>
 <h3>Keep it</h3>
 <p>If somebody fetches the PDF from an address, the dashboard has no collapsed rows or repeated panels, and the service stays inside your network, the setup above is enough.</p>
+<h3>Without any reporter: ask the image renderer for a PDF</h3>
+<p>The renderer you already run can return the whole dashboard as a PDF, through Grafana’s own address and with a normal login instead of a token in the link. We tested that on Grafana 11.6, 12.4 and 13.4 on 24 December 2026. It repeats panels as the dashboard does, keeps row titles, and took 3 to 24 seconds. It leaves collapsed rows closed and lets page breaks run through panels.</p>
+<ul>
+<li><a href="export-grafana-dashboard-to-pdf.html#button">A Save as PDF button on the dashboard</a>, in place of the link to the reporter</li>
+<li><a href="grafana-email-dashboard-pdf-schedule.html">A script that emails the PDF on a schedule</a>, in place of cron and the reporter’s address</li>
+</ul>
 <h3>Dashboard Reporter, the free plugin that took over</h3>
-<p>Mahendra Paipuri used grafana-reporter, found the project quiet and <a href="https://github.com/IzakMarais/reporter/issues/366">wrote a new one in 2024</a>. <a href="https://github.com/mahendrapaipuri/grafana-dashboard-reporter-app">Grafana Dashboard Reporter</a> is the closest replacement: you still ask for a PDF at an address, with the time range and the variables in it. A link on the dashboard needs only the new address; a cron job also sends its token as a header. It includes repeated panels, and collapsed rows when you add <code>dashboardMode=full</code>. It needs Grafana 10 or newer, the same image renderer, and Chromium beside Grafana or on another host. It is an unsigned plugin, so Grafana has to be told to load it, and it does not schedule or mail reports.</p>
+<p>Mahendra Paipuri used grafana-reporter, found the project quiet and <a href="https://github.com/IzakMarais/reporter/issues/366">wrote a new one in 2024</a>. <a href="https://github.com/mahendrapaipuri/grafana-dashboard-reporter-app">Grafana Dashboard Reporter</a> is the closest replacement: you still ask for a PDF at an address, with the time range and the variables in it. A link on the dashboard needs only the new address; a cron job also sends its token as a header. It includes repeated panels, and collapsed rows when you add <code>dashboardMode=full</code>; in our test of version 1.14.0 the repeated panels were blank on Grafana 11.6 and fine on 12.4 and 13.4. It needs Grafana 10 or newer, the same image renderer, and Chromium beside Grafana or on another host. It is an unsigned plugin, so Grafana has to be told to load it, and it does not schedule or mail reports.</p>
 <h3>ReportShift, if reports go out by e-mail</h3>
 <p>ReportShift, which we make, is a container beside Grafana OSS 11.3 or newer. It opens the dashboard in its own Chromium, with no image renderer and no plugin, waits until every panel has finished, for up to 90 seconds, and e-mails the PDF on a schedule. On the same test dashboard it printed all 13 panels on Grafana 11.6, 12.4 and 13.4, with the row titles, and it adds the full rows of tables that are cut off. The tabs of a Grafana 13 dashboard are printed one after another. With Pro, one report can go out as a separate PDF for each client, to each client’s own addresses.</p>
-<p>It does not fit everywhere: there is no address that returns a PDF, so it cannot sit behind a link on a dashboard.</p>
+<p>It does not fit everywhere: there is no address that returns a PDF, so it cannot sit behind a link on a dashboard; the button above can.</p>
 <p>It is free for one scheduled report, as a PDF with a small “Made with ReportShift” line at the foot of each page. Pro is $49 a month or $490 a year per installation.</p>
 <div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift and a sample report<span class="btn-sweep" aria-hidden="true">See ReportShift and a sample report</span></a></div>
-<p>Grafana Enterprise and Cloud have reporting built in, and a script of your own is possible too. <a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a> compares all four ways.</p>
+<p>Grafana Enterprise and Cloud have reporting built in, and a script of your own is possible too. <a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a> compares all the ways.</p>
 
 <h2 id="move">From grafana-reporter to ReportShift</h2>
 <table>
@@ -278,11 +284,27 @@ volumes:
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
         <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
         <li><a href="grafana-reporter-alternative.html" aria-current="page">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -297,7 +319,7 @@ volumes:
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>

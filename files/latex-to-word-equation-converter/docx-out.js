@@ -245,7 +245,8 @@
     }
 
     // ---- blocks -------------------------------------------------------------------------------------------------
-    // ctx: { quote, level, bullet } — bullet is the numbering a list item's first paragraph still has to take.
+    // ctx: { quote, level, bullet, align } — bullet is the numbering a list item's first paragraph still has to take,
+    // align the side of a table column.
     baseProps(ctx) {
       const p = {};
       if (ctx.quote) {
@@ -253,6 +254,7 @@
         p.indent = { left: 567 * ctx.quote + (ctx.level >= 0 ? LIST_INDENT * (ctx.level + 1) : 0) };
         p.border = { left: { style: D.BorderStyle.SINGLE, size: 18, color: 'CBD5E1', space: 10 } };
       } else if (ctx.level >= 0) p.indent = { left: LIST_INDENT * (ctx.level + 1) };
+      else if (ctx.align) p.alignment = ctx.align === 'right' ? D.AlignmentType.RIGHT : D.AlignmentType.CENTER;
       return p;
     }
 
@@ -367,7 +369,7 @@
         const cells = [...r.children].filter(c => /^t[hd]$/.test(c.localName)).map(c => {
           const out = [];
           this.cellWidth = width - 200;
-          this.blocks(c, { level: -1, fmt: header ? { bold: true } : {} }, out);
+          this.blocks(c, { level: -1, fmt: header ? { bold: true } : {}, align: c.getAttribute('align') }, out);
           this.cellWidth = 0;
           return new D.TableCell({
             children: out.length ? out : [new D.Paragraph({ children: [] })],

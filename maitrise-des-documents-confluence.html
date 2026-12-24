@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Maîtrise des documents ISO 9001 dans Confluence : modèle</title>
+<meta name="description" content="Maîtriser procédures et politiques dans Confluence Cloud sans application : modèle de page, liste des documents, approbation et questions d’audit.">
+<link rel="alternate" hreflang="en" href="https://tabfinch.com/confluence-document-control.html">
+<link rel="alternate" hreflang="de" href="https://tabfinch.com/dokumentenlenkung-confluence.html">
+<link rel="alternate" hreflang="fr" href="https://tabfinch.com/maitrise-des-documents-confluence.html">
+<link rel="alternate" hreflang="x-default" href="https://tabfinch.com/confluence-document-control.html">
+<style>
+/* The guides about document control in Confluence: the purple of Tabfinch Document Control, and the boxes with a table
+   or a text to copy, shown as they arrive in Confluence. */
+[data-product="document-control"] { --accent: #7e22ce; --accent-deep: #3b0764; --accent-text: #7e22ce; --on-accent: #fff; --tint: #f3e8ff; }
+@media (prefers-color-scheme: dark) { [data-product="document-control"] { --accent-text: #d8b4fe; --tint: #231236; } }
+.paste { margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.paste-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.prose .paste-head h3 { margin: 0 auto 0 0; font-size: 1rem; }
+.paste-head [role="status"] { color: var(--muted); font-size: 14px; }
+.paste-head .mini { flex: none; }
+.sheet { padding: 14px 18px 18px; font-size: 15px; line-height: 1.55; }
+.sheet > :first-child { margin-top: 0; }
+.sheet > :last-child { margin-bottom: 0; }
+.prose .sheet table { margin: 10px 0 18px; border-radius: 8px; font-size: 14.5px; }
+.prose .sheet table:last-child { margin-bottom: 0; }
+.prose .sheet :is(th, td) { padding: 8px 11px; }
+.prose .sheet h4 { margin: 18px 0 4px; font-size: 1rem; }
+.sheet p { margin: 6px 0; }
+.sheet [data-task-local-id] { position: relative; padding: 5px 0 5px 28px; }
+.sheet [data-task-local-id]::before { content: ""; position: absolute; left: 0; top: 8px; width: 15px; height: 15px; border: 1.5px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
+.prose table .nowrap { white-space: nowrap; }
+.prose td.num, .prose th.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .prose table:has(td.num) :is(th, td) { padding: 10px 8px; font-size: 14px; } }
+</style>
+<link rel="canonical" href="https://tabfinch.com/maitrise-des-documents-confluence.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/maitrise-des-documents-confluence.html">
+<meta property="og:title" content="Maîtrise des documents ISO 9001 dans Confluence : modèle">
+<meta property="og:description" content="Maîtriser procédures et politiques dans Confluence Cloud sans application : modèle de page, liste des documents, approbation et questions d’audit.">
+<meta property="og:image" content="https://tabfinch.com/img/og/maitrise-des-documents-confluence.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L’en-tête d’un document maîtrisé sous forme de tableau : révision 2, approuvée par Lena Hofmann, version de page 14, prochaine revue le 10 décembre 2027.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/maitrise-des-documents-confluence.png">
+<meta name="twitter:image:alt" content="L’en-tête d’un document maîtrisé sous forme de tableau : révision 2, approuvée par Lena Hofmann, version de page 14, prochaine revue le 10 décembre 2027.">
+<meta property="og:locale" content="fr_FR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"L’ISO 9001 impose-t-elle un numéro de document?","acceptedAnswer":{"@type":"Answer","text":"Non. Un document doit être identifiable, et un titre clair avec une date peut suffire. Un numéro devient utile quand deux titres se ressemblent, ou quand un formulaire doit renvoyer à une procédure."}},{"@type":"Question","name":"La version d’une page Confluence est-elle une révision?","acceptedAnswer":{"@type":"Answer","text":"Non. Confluence compte une version à chaque publication de la page. Une révision est une version approuvée. Donnez-lui votre propre numéro et notez la version de page qui lui correspond."}},{"@type":"Question","name":"Est-ce possible avec Confluence Free?","acceptedAnswer":{"@type":"Answer","text":"Le modèle, la liste et les commentaires y fonctionnent. Mais Free n’a pas de restrictions de page: vous ne pouvez empêcher personne de modifier une page. Pour un système certifié, prévoyez Standard."}},{"@type":"Question","name":"Ces approbations sont-elles des signatures électroniques?","acceptedAnswer":{"@type":"Answer","text":"Non. Un commentaire ou une case cochée montre qui l’a fait et quand, et l’ISO 9001 ne demande pas de signature. Certains secteurs, comme les médicaments et les dispositifs médicaux, ont leurs propres règles en la matière: voyez avec la personne chargée des affaires réglementaires."}},{"@type":"Question","name":"Faut-il transférer tous nos fichiers Word dans Confluence?","acceptedAnswer":{"@type":"Answer","text":"Non. Commencez par les procédures les plus consultées. Pour le reste, une page avec l’en-tête et un lien vers le fichier suffit au début. L’essentiel est que chaque document ne soit valable qu’à un seul endroit."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tabfinch","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"Maîtrise des documents dans Confluence","item":"https://tabfinch.com/maitrise-des-documents-confluence.html"}]},{"@type":"Article","headline":"Maîtrise des documents ISO 9001 dans Confluence Cloud","description":"Maîtriser procédures et politiques dans Confluence Cloud sans application : modèle de page, liste des documents, approbation et questions d’audit.","image":["https://tabfinch.com/img/og/maitrise-des-documents-confluence.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/maitrise-des-documents-confluence.html","inLanguage":"fr"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" lang="en" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Assistance</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="document-control">
+<article class="prose">
+<ol class="crumbs"><li><a href="./">Tabfinch</a></li><li aria-current="page">Maîtrise des documents dans Confluence</li></ol>
+
+<h1>Maîtrise des documents ISO 9001 dans Confluence Cloud</h1>
+<p class="lead">Vous pouvez maîtriser vos procédures et vos politiques dans Confluence sans acheter d’application. Il vous faut un modèle de page avec un en-tête, une liste des documents qui lit ces en-têtes, une approbation liée à une version précise de la page et une page où chacun confirme sa lecture. Le modèle et la liste se trouvent plus bas, prêts à copier.</p>
+<p class="muted">Mis à jour le 24 décembre 2026. Par Tabfinch. Nous développons une application pour cet usage ; ce guide fonctionne sans elle. <a href="confluence-document-control.html" hreflang="en" lang="en">In English</a> · <a href="dokumentenlenkung-confluence.html" hreflang="de" lang="de">Auf Deutsch</a></p>
+<nav class="toc" aria-label="Sur cette page">
+<p>Sur cette page</p>
+<ul>
+<li><a href="#norme">Ce que demande le paragraphe 7.5</a></li>
+<li><a href="#formule">Quelle offre Confluence choisir</a></li>
+<li><a href="#modele">Le modèle de page</a></li>
+<li><a href="#liste">La liste des documents</a></li>
+<li><a href="#approbation">Approuver une révision, étape par étape</a></li>
+<li><a href="#lecture">Confirmer la lecture</a></li>
+<li><a href="#revue">Prévoir la revue périodique</a></li>
+<li><a href="#limites">Ce qui ne tient plus, et à partir de quelle taille</a></li>
+<li><a href="#audit">Ce qu’un auditeur peut demander à voir</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="norme">Ce que demande le paragraphe 7.5</h2>
+<p>L’ISO a publié <a href="https://www.iso.org/standard/9001" hreflang="en">une nouvelle édition de l’ISO 9001</a> le 16 septembre 2026. Les organismes certifiés selon l’édition 2015 ont <a href="https://www.dnv.com/news/2026/new-edition-of-the-quality-management-system-standard-iso-9001-released/" hreflang="en">trois ans pour passer à la nouvelle</a>. Dans les deux éditions, les informations documentées relèvent du paragraphe 7.5, qui demande, en résumé :</p>
+<ul>
+<li>On sait de quel document il s’agit, par exemple grâce à son titre, son numéro, sa date ou son auteur.</li>
+<li>Il a été vérifié et approuvé comme étant adapté à son usage.</li>
+<li>La version en vigueur est disponible où et quand on en a besoin.</li>
+<li>Les modifications sont maîtrisées, par exemple par un numéro de version, et le document est protégé contre la perte et les mauvais usages.</li>
+<li>Les documents d’origine externe dont vous dépendez, comme les normes ou les plans des clients, sont identifiés et maîtrisés eux aussi.</li>
+<li>La durée de conservation est fixée, tout comme ce que devient le document ensuite.</li>
+</ul>
+<p>La norme n’impose ni système de numérotation, ni signature, ni fréquence de revue. Vous fixez ces règles vous-même, et l’auditeur vérifie que vous suivez ce que vous avez écrit.</p>
+
+<h2 id="formule">Quelle offre Confluence choisir</h2>
+<table>
+<thead><tr><th scope="col">Fonction</th><th scope="col">Free</th><th scope="col">Standard</th><th scope="col">Premium, Enterprise</th></tr></thead>
+<tbody>
+<tr><td>Historique des versions et comparaison</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td>Propriétés du contenu et rapport</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td><a href="https://support.atlassian.com/confluence-cloud/docs/add-or-remove-page-restrictions/" hreflang="en">Limiter la modification d’une page</a></td><td>non</td><td>oui</td><td>oui</td></tr>
+<tr><td><a href="https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/" hreflang="en">Approbations intégrées (Approvals)</a></td><td>non</td><td>non</td><td>oui</td></tr>
+<tr><td><a href="https://support.atlassian.com/confluence-cloud/docs/view-your-confluence-automation-usage/" hreflang="en">Étapes d’automatisation par mois</a></td><td>50 au total</td><td>100 par utilisateur</td><td>250 ou 500 par utilisateur</td></tr>
+</tbody>
+</table>
+<p class="meta">D’après la documentation d’Atlassian, lue le 24 décembre 2026. Elle n’existe pas en français : les menus sont donc cités ici sous leur nom anglais. Dans l’interface française, ils sont traduits.</p>
+<p>En pratique, Standard est la première offre qui convienne. Avec Free, toute personne connectée peut modifier toutes les pages, approuvées ou non.</p>
+
+<h2 id="modele">Le modèle de page</h2>
+<p>Réservez un espace aux documents maîtrisés, par exemple « Qualité », où les auteurs peuvent modifier et où les autres peuvent seulement consulter. Utilisez des pages et non des <a href="https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/" hreflang="en">live docs</a> : dans un live doc, chaque modification est aussitôt visible de tous, sans étape de publication à laquelle rattacher une approbation. Un administrateur de l’espace crée ensuite le modèle :</p>
+<ol>
+<li>À côté du nom de l’espace, ouvrez <strong>More actions (•••) → Space settings → Look and feel → Templates</strong>, puis <strong>Create new template</strong>.</li>
+<li>Insérez la macro <strong><a href="https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-macro/" hreflang="en">Content properties</a></strong> (propriétés du contenu, anciennement Page properties) : tapez <code>/</code> suivi de son nom.</li>
+<li>Copiez l’en-tête ci-dessous et collez-le <em>dans la macro</em>.</li>
+<li>Copiez le plan du document et collez-le sous la macro.</li>
+<li>Donnez au modèle l’étiquette <code>document-maitrise</code>. Chaque page créée à partir du modèle la reçoit aussi, et c’est grâce à elle que la liste trouve les pages.</li>
+</ol>
+<p>Pour rédiger un document, créez une page dans l’espace, choisissez votre modèle dans le panneau de droite et remplissez l’en-tête. À la place de chaque <code>@nom</code>, tapez @ et choisissez la personne.</p>
+<div class="paste">
+<div class="paste-head"><h3>En-tête, dans la macro</h3><span role="status"></span><button type="button" class="mini" data-copy="box-tpl-header" data-done="Copié" data-selected="Sélectionné : appuyez sur Ctrl+C" hidden>Copier</button></div>
+<div class="sheet" id="box-tpl-header">
+<table><tbody>
+<tr><th>Numéro</th><td>PR-000</td></tr>
+<tr><th>Révision</th><td>1</td></tr>
+<tr><th>Statut</th><td>Projet</td></tr>
+<tr><th>Responsable</th><td>@nom</td></tr>
+<tr><th>Approuvé par</th><td></td></tr>
+<tr><th>Version de page approuvée</th><td></td></tr>
+<tr><th>En vigueur depuis</th><td>AAAA-MM-JJ</td></tr>
+<tr><th>Prochaine revue</th><td>AAAA-MM-JJ</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="paste">
+<div class="paste-head"><h3>Plan du document, sous la macro</h3><span role="status"></span><button type="button" class="mini" data-copy="box-tpl-body" data-done="Copié" data-selected="Sélectionné : appuyez sur Ctrl+C" hidden>Copier</button></div>
+<div class="sheet" id="box-tpl-body">
+<p>La version en vigueur est la page dans Confluence. Les copies imprimées ou exportées ne sont pas maîtrisées.</p>
+<h4>Objet</h4>
+<p>Ce que ce document garantit, en une ou deux phrases.</p>
+<h4>Domaine d’application</h4>
+<p>Les sites, services, produits ou cas concernés, et ceux qui ne le sont pas.</p>
+<h4>Responsabilités</h4>
+<p>Des fonctions plutôt que des noms : qui exécute, qui vérifie, qui tranche en cas de doute.</p>
+<h4>Déroulement</h4>
+<ol><li>Première étape : qui fait quoi, avec quel formulaire ou quel outil, et comment on sait que c’est fait.</li><li>Deuxième étape.</li></ol>
+<h4>Enregistrements</h4>
+<p>Ce qui prouve que le travail a été fait, où on le garde et combien de temps.</p>
+<h4>Documents liés</h4>
+<p>Liens vers les autres documents maîtrisés et vers les documents externes.</p>
+<h4>Suivi des révisions et des approbations</h4>
+<table><tbody>
+<tr><th>Révision</th><th>Version de page</th><th>Ce qui a changé et pourquoi</th><th>Soumis par, le</th><th>Approuvé par, le</th></tr>
+<tr><td>1</td><td></td><td>Première édition</td><td></td><td></td></tr>
+</tbody></table>
+</div>
+</div>
+<p class="meta">Le 24 décembre 2026, nous avons collé la version anglaise de ces deux blocs, de même structure, sur un site Confluence : titres et tableaux arrivent intacts, et la colonne de gauche du premier tableau est bien reconnue comme colonne de titres, ce dont la liste a besoin.</p>
+<p>La <strong>révision</strong> est votre propre numéro, qui augmente quand une modification a été approuvée. La <strong>version de page</strong> est celle de Confluence, qui augmente à chaque publication, même pour une faute de frappe. Notez les deux, et l’on pourra toujours rouvrir le texte exact qui a été approuvé.</p>
+
+<h2 id="liste">La liste des documents</h2>
+<p>C’est une seule page, qui rassemble les en-têtes de toutes les pages portant votre étiquette. Vous n’y saisissez rien à la main.</p>
+<ol>
+<li>Créez une page « Liste des documents » dans le même espace.</li>
+<li>Insérez la macro <strong><a href="https://support.atlassian.com/confluence-cloud/docs/insert-the-page-properties-report-macro/" hreflang="en">Content properties report</a></strong>.</li>
+<li>Indiquez l’étiquette <code>document-maitrise</code> et limitez le rapport à votre espace.</li>
+<li>Affichez les autres options de la macro. Dans <strong>Columns to show</strong>, saisissez <code>Numéro, Révision, Statut, Responsable, En vigueur depuis, Prochaine revue</code>. Dans <strong>Sort by</strong>, saisissez <code>Numéro</code>, écrit exactement comme dans l’en-tête.</li>
+</ol>
+<figure>
+<table aria-label="Exemple de liste des documents">
+<thead><tr><th scope="col">Titre</th><th scope="col">Numéro</th><th scope="col">Rév.</th><th scope="col">Statut</th><th scope="col">Prochaine revue</th></tr></thead>
+<tbody>
+<tr><td>Manuel qualité</td><td class="nowrap">MQ-001</td><td>1</td><td>Approuvé</td><td class="nowrap">2028-12-10</td></tr>
+<tr><td>Maîtrise des documents</td><td class="nowrap">PR-001</td><td>3</td><td>Approuvé</td><td class="nowrap">2027-12-10</td></tr>
+<tr><td>Audits internes</td><td class="nowrap">PR-002</td><td>2</td><td>Approuvé</td><td class="nowrap">2027-06-10</td></tr>
+<tr><td>Actions correctives</td><td class="nowrap">PR-003</td><td>1</td><td>En approbation</td><td>–</td></tr>
+<tr><td>Étalonnage des instruments</td><td class="nowrap">IT-010</td><td>4</td><td>Approuvé</td><td class="nowrap">2027-03-01</td></tr>
+</tbody>
+</table>
+<figcaption>Ce que montre le rapport, avec des documents inventés et sans deux des colonnes. Une date qui commence par l’année se trie correctement.</figcaption>
+</figure>
+<p>Sous le rapport, tenez la liste des documents externes. Aucune macro ne peut la remplir : désignez-lui un responsable.</p>
+<div class="paste">
+<div class="paste-head"><h3>Documents externes, sur la page de la liste</h3><span role="status"></span><button type="button" class="mini" data-copy="box-tpl-external" data-done="Copié" data-selected="Sélectionné : appuyez sur Ctrl+C" hidden>Copier</button></div>
+<div class="sheet" id="box-tpl-external">
+<table><tbody>
+<tr><th>Document</th><th>Édition utilisée</th><th>Emplacement</th><th>Qui surveille les nouvelles éditions</th><th>Dernière vérification</th></tr>
+<tr><td>ISO 9001</td><td>2015 ou 2026</td><td></td><td>@nom</td><td>AAAA-MM-JJ</td></tr>
+<tr><td>Plan du client, numéro</td><td></td><td></td><td>@nom</td><td>AAAA-MM-JJ</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h2 id="approbation">Approuver une révision, étape par étape</h2>
+<p>Publiez d’abord, car les approbateurs doivent citer une version qui existe déjà.</p>
+<ol>
+<li><strong>Publiez le texte terminé.</strong> Dans l’en-tête, mettez le statut « En approbation ». En publiant, écrivez « Rév. 2 à approuver » comme commentaire de version.</li>
+<li><strong>Relevez le numéro de version</strong> dans <strong>More actions (•••) → <a href="https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/" hreflang="en">Version history</a></strong>. Supposons que ce soit la 14.</li>
+<li><strong>Demandez l’approbation dans un commentaire.</strong> Mentionnez les approbateurs avec @, puis écrivez ce qui a changé, pourquoi, et quelle version ils doivent lire.</li>
+<li><strong>Chaque approbateur répond par son propre commentaire :</strong> « Approuvé, rév. 2, version de page 14. » Confluence affiche son auteur et la date de sa dernière modification. Un commentaire ne modifie pas la page.</li>
+<li><strong>Remplissez l’en-tête et le tableau de suivi,</strong> mettez le statut « Approuvé » et publiez. C’est la version 15, qui ne diffère de la 14 que par ces deux tableaux. La comparaison des versions permet de le montrer.</li>
+<li><strong>Limitez la modification de la page.</strong> Dans la fenêtre <strong>Share</strong>, réglez <strong>General access</strong> sur <strong>Open: Anyone can view</strong> et donnez le droit <strong>Can edit</strong> au seul responsable.</li>
+</ol>
+<p>Fixez une règle : personne n’approuve ses propres modifications. Avec Premium ou Enterprise, les approbations intégrées remplacent les étapes 2 à 5 : la commande <strong>Start approval</strong> accepte dix approbateurs au plus, et tous doivent répondre. Retirez alors de l’en-tête « Statut », « Approuvé par » et « Version de page approuvée », et remplissez le reste avant de lancer l’approbation, car toute modification ultérieure doit être approuvée à son tour. Pendant cette nouvelle approbation, les lecteurs voient la version déjà approuvée. À l’étape 6, les approbateurs ont eux aussi besoin du droit <strong>Can edit</strong>. Notre guide en anglais <a href="confluence-page-approval.html" hreflang="en">sur l’approbation des pages</a> compare les deux méthodes.</p>
+<p>Pour retirer un document, mettez le statut « Retiré », remplacez l’étiquette par <code>document-retire</code> et déplacez la page sous une page « Documents retirés ». Elle disparaît de la liste et conserve son historique.</p>
+
+<h2 id="lecture">Confirmer la lecture</h2>
+<p>Confluence compte les vues, mais une vue ne dit pas si la personne a compris la modification. Quand c’est important, créez une petite page avec une tâche par lecteur, dans un espace où tous les lecteurs peuvent modifier : une personne qui n’a qu’un droit de lecture <a href="https://jira.atlassian.com/browse/CONFCLOUD-72831" hreflang="en">ne peut pas cocher sa tâche</a>.</p>
+<div class="paste">
+<div class="paste-head"><h3>Page de confirmation</h3><span role="status"></span><button type="button" class="mini" data-copy="box-confirm" data-done="Copié" data-selected="Sélectionné : appuyez sur Ctrl+C" hidden>Copier</button></div>
+<div class="sheet" id="box-confirm">
+<p>Merci de lire PR-000 rév. 2 (lien vers la page), puis de cocher votre propre ligne avant le JJ/MM/AAAA.</p>
+<p>Ce qui change : une ou deux phrases.</p>
+<p>En cochant ma ligne, je confirme avoir lu cette révision et compris ce qu’elle change dans mon travail. Si quelque chose n’est pas clair, j’interroge d’abord le responsable du document.</p>
+<div data-node-type="actionList"><div data-task-local-id="reader-1" data-task-state="TODO">@nom, rév. 2 lue et comprise</div><div data-task-local-id="reader-2" data-task-state="TODO">@nom, rév. 2 lue et comprise</div><div data-task-local-id="reader-3" data-task-state="TODO">@nom, rév. 2 lue et comprise</div></div>
+</div>
+</div>
+<p>La mention @ attribue la tâche et prévient la personne. Donnez à la page l’étiquette <code>confirmation-lecture</code>, puis insérez sur une autre page la macro <strong><a href="https://support.atlassian.com/confluence-cloud/docs/insert-the-task-report-macro/" hreflang="en">Task report</a></strong> avec cette étiquette et le statut <strong>Incomplete</strong> : elle affiche les confirmations qui manquent encore. Réservez la confirmation aux révisions qui changent la façon de travailler. Pour les autres, une simple information suffit.</p>
+
+<h2 id="revue">Prévoir la revue périodique</h2>
+<p>La norme ne fixe pas de fréquence. Comme point de départ, nous proposons 12 mois pour la sécurité et les obligations légales, et 24 mois pour les procédures courantes. Une fois par mois, triez la liste par « Prochaine revue » et prévenez les responsables. Si rien ne change, saisissez la date de la prochaine revue dans l’en-tête et publiez, puis écrivez un commentaire : « Revu le 20/12/2026, aucune modification nécessaire. La version de page 16 ne contient que la nouvelle date. » La révision reste la même.</p>
+<p><strong>Un rappel automatique.</strong> Un administrateur de l’espace le crée dans <strong>Space settings → Automation → Create flow</strong> :</p>
+<ol>
+<li><strong>Trigger: Scheduled,</strong> une fois par mois.</li>
+<li><strong><a href="https://support.atlassian.com/cloud-automation/docs/branches-in-confluence-automation/" hreflang="en">Branch: related entities</a>,</strong> avec cette requête, où QUALITE représente la clé de votre espace : <code>space = "QUALITE" AND type = page AND label = "document-maitrise" AND lastmodified &lt; startOfDay("-12M")</code></li>
+<li><strong>Action: <a href="https://support.atlassian.com/cloud-automation/docs/actions-in-confluence-automation/" hreflang="en">Add comment</a>.</strong> Écrivez <code>[~accountId:{{page.owner.accountId}}]</code> seul sur une ligne : ce code devient une mention du propriétaire de la page. Sur la ligne suivante, écrivez : « Ce document n’a pas été modifié depuis 12 mois. Merci de le revoir et de saisir la date de la prochaine revue. » Lors de notre essai, le texte placé sur la même ligne que le code a été perdu.</li>
+</ol>
+<p>Essayez d’abord ce rappel dans un espace de deux ou trois pages. Pour cet essai, remplacez <code>startOfDay("-12M")</code> par <code>now()</code>, puis choisissez <strong>••• → Run scheduled flow now</strong>. Vérifiez qu’un deuxième rappel sur la même page prévient encore le propriétaire : Atlassian ne documente une notification que pour la première mention. Le rappel se fonde sur la dernière modification, et non sur la date « Prochaine revue ». Tant que personne ne modifie la page, le commentaire revient chaque mois. La mention s’adresse au propriétaire de la page dans Confluence, et non au responsable inscrit dans l’en-tête. Les autres limites sont dans notre guide en anglais <a href="confluence-periodic-review.html" hreflang="en">sur la revue périodique</a>.</p>
+
+<h2 id="limites">Ce qui ne tient plus, et à partir de quelle taille</h2>
+<p>Chaque révision demande le même travail manuel : deux modifications de la page, les commentaires d’approbation, un changement de droits et une case à cocher par lecteur. Avec une nouvelle révision par document et par an :</p>
+<table>
+<thead><tr><th scope="col">Documents</th><th scope="col">Lecteurs par document</th><th scope="col">Cases cochées par an</th><th scope="col">Notre avis</th></tr></thead>
+<tbody>
+<tr><td class="num">10</td><td class="num">10</td><td class="num">100</td><td>Cela fonctionne si une personne rigoureuse s’en occupe.</td></tr>
+<tr><td class="num">40</td><td class="num">25</td><td class="num">1 000</td><td>Cela fonctionne avec un jour fixe par mois pour vérifier les en-têtes et relancer les lecteurs.</td></tr>
+<tr><td class="num">120</td><td class="num">60</td><td class="num">7 200</td><td>Nous ne le ferions pas à la main. Un en-tête non mis à jour passe inaperçu.</td></tr>
+</tbody>
+</table>
+<p>Ce qui cède en premier :</p>
+<ul>
+<li><strong>L’en-tête dit ce que quelqu’un y a écrit.</strong> Si une personne autorisée change le texte après l’approbation, l’en-tête affiche toujours « Rév. 2, Approuvé », et la liste aussi. Personne n’est averti.</li>
+<li><strong>Un commentaire peut changer après coup.</strong> Son auteur et tout administrateur de l’espace <a href="https://support.atlassian.com/confluence-cloud/docs/comment-on-pages-and-blog-posts/" hreflang="en">peuvent le modifier</a>. Un administrateur de l’espace peut le supprimer définitivement, et son auteur aussi, tant que personne n’y a répondu. Le tableau de suivi, lui, reste dans l’historique des versions de la page.</li>
+<li><strong>Supprimer une version décale les numéros.</strong> Si l’on supprime la version 2, <a href="https://support.atlassian.com/confluence-cloud/docs/create-edit-and-publish-a-page/" hreflang="en">la version 3 devient la nouvelle 2</a>. Interdisez la suppression de versions, et notez la date à côté du numéro.</li>
+<li><strong>Le rapport montre 30 lignes à la fois.</strong> Au-delà, il se répartit sur plusieurs pages : faites alors une liste par type de document.</li>
+<li><strong>Les restrictions se règlent page par page.</strong> Le droit de modifier ne s’hérite pas de la page parente. Une nouvelle procédure reste ouverte à tous ceux qui peuvent modifier dans l’espace, jusqu’à ce que quelqu’un en limite la modification.</li>
+</ul>
+<p><strong>Un contrôle pour le premier problème.</strong> Une <a href="https://support.atlassian.com/confluence-cloud/docs/database-fields/" hreflang="en">base de données Confluence</a> peut répertorier vos pages, avec un champ qui affiche le numéro de version actuel de chacune. Inscrivez à côté la version que vous avez publiée une fois l’en-tête rempli, et augmentez ce numéro après chaque revue. Si les deux diffèrent, quelqu’un a modifié la page depuis.</p>
+<p>Nous avons développé une application qui aide à tenir ces enregistrements sur la page elle-même, sans Confluence Premium : Tabfinch Document Control for Confluence. Elle est en cours d’examen chez Atlassian et ne peut pas encore être installée.</p>
+
+
+<h2 id="audit">Ce qu’un auditeur peut demander à voir</h2>
+<p>Un auditeur peut partir de la liste, ou d’une personne à son poste et de la procédure qui s’y applique. Posez-vous ces questions sur deux de vos documents avant l’audit.</p>
+<table>
+<thead><tr><th scope="col">La question</th><th scope="col">Ce que vous montrez dans Confluence</th></tr></thead>
+<tbody>
+<tr><td>Selon quelle version travaillez-vous ?</td><td>La page elle-même, ouverte par la personne qui s’en sert, avec la révision et le statut dans l’en-tête</td></tr>
+<tr><td>Qui l’a approuvée, et était-ce avant son utilisation ?</td><td>Le tableau de suivi, les commentaires des approbateurs et « En vigueur depuis »</td></tr>
+<tr><td>Qu’est-ce qui a changé depuis la révision précédente ?</td><td>L’historique, avec la comparaison des deux versions approuvées</td></tr>
+<tr><td>Qui peut modifier cette page ?</td><td>La fenêtre Share</td></tr>
+<tr><td>Comment évitez-vous l’utilisation d’anciennes copies ?</td><td>Une seule adresse par document, la mention sur les copies imprimées, la page « Documents retirés »</td></tr>
+<tr><td>Comment les personnes concernées ont-elles été informées ?</td><td>La page de confirmation de cette révision, ou vos enregistrements de formation</td></tr>
+<tr><td>Quand le document a-t-il été revu pour la dernière fois ?</td><td>« Prochaine revue » dans la liste, et le commentaire qui consigne la dernière revue</td></tr>
+<tr><td>Comment savez-vous que cette norme ou ce plan est à jour ?</td><td>La liste des documents externes et sa colonne « Dernière vérification »</td></tr>
+<tr><td>Combien de temps conservez-vous le document, et que faites-vous si Confluence est en panne ?</td><td>Votre règle de conservation et le dernier export (<strong>Space settings → General → <a href="https://support.atlassian.com/confluence-cloud/docs/export-content-to-word-pdf-html-and-xml/" hreflang="en">Export space</a></strong>). Un PDF se lit sans Confluence, mais ne contient pas les commentaires : faites aussi un export CSV</td></tr>
+</tbody>
+</table>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>L’ISO 9001 impose-t-elle un numéro de document ?</summary>
+<div class="answer"><p>Non. Un document doit être identifiable, et un titre clair avec une date peut suffire. Un numéro devient utile quand deux titres se ressemblent, ou quand un formulaire doit renvoyer à une procédure.</p></div>
+</details>
+<details>
+<summary>La version d’une page Confluence est-elle une révision ?</summary>
+<div class="answer"><p>Non. Confluence compte une version à chaque publication de la page. Une révision est une version approuvée. Donnez-lui votre propre numéro et notez la version de page qui lui correspond.</p></div>
+</details>
+<details>
+<summary>Est-ce possible avec Confluence Free ?</summary>
+<div class="answer"><p>Le modèle, la liste et les commentaires y fonctionnent. Mais Free n’a pas de restrictions de page : vous ne pouvez empêcher personne de modifier une page. Pour un système certifié, prévoyez Standard.</p></div>
+</details>
+<details>
+<summary>Ces approbations sont-elles des signatures électroniques ?</summary>
+<div class="answer"><p>Non. Un commentaire ou une case cochée montre qui l’a fait et quand, et l’ISO 9001 ne demande pas de signature. Certains secteurs, comme les médicaments et les dispositifs médicaux, ont leurs propres règles en la matière : voyez avec la personne chargée des affaires réglementaires.</p></div>
+</details>
+<details>
+<summary>Faut-il transférer tous nos fichiers Word dans Confluence ?</summary>
+<div class="answer"><p>Non. Commencez par les procédures les plus consultées. Pour le reste, une page avec l’en-tête et un lien vers le fichier suffit au début. L’essentiel est que chaque document ne soit valable qu’à un seul endroit.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Ce guide est une aide pratique et non un conseil de certification : ce sont votre procédure et votre organisme de certification qui décident. L’ISO 9001 est publiée par l’Organisation internationale de normalisation. Atlassian et Confluence sont des marques d’Atlassian. Tabfinch est indépendant des deux.</p>
+</article>
+<aside class="guide-card" aria-label="Tabfinch Document Control">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/confluence-document-control/icon.svg" alt="" width="32" height="32">Tabfinch Document Control</p>
+    <p>Notre application pour Confluence Cloud : numéros de documents, approbation par les personnes désignées, confirmations de lecture et liste de toutes les pages maîtrisées.</p>
+    <p class="status">En cours d’examen chez Atlassian</p>
+    <p>Elle ne peut pas encore être installée. Ce guide n’en a pas besoin.</p>
+    
+  </div>
+</aside>
+</main>
+<footer class="site-footer" lang="en">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html" aria-current="page">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+<script>
+// "Copy" puts a box of the guide on the clipboard as formatted text, so that Confluence makes real tables, headings and
+// action items of it. Classes and styles of this page stay behind, and the small headings of a box become the main
+// headings of the Confluence page. Where the browser refuses, the box is selected for Ctrl+C.
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const box = document.getElementById(button.dataset.copy);
+  const said = button.parentElement.querySelector('[role="status"]');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const copy = box.cloneNode(true);
+    for (const element of copy.querySelectorAll('*')) {
+      for (const { name } of [...element.attributes]) if (!name.startsWith('data-')) element.removeAttribute(name);
+    }
+    const blob = (type, text) => new Blob([text], { type });
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': blob('text/html', copy.innerHTML.trim().replace(/(<\/?)h4>/g, '$1h2>')),
+        'text/plain': blob('text/plain', box.innerText.trim()),
+      })]);
+      said.textContent = button.dataset.done;
+    } catch {
+      getSelection().selectAllChildren(box);
+      said.textContent = button.dataset.selected;
+    }
+  });
+}
+</script>
+</body>
+</html>

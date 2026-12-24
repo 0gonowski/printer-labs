@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c7f6358e07">
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -97,7 +97,7 @@
 <tr><td>Negrito, itálico, <code>~~riscado~~</code></td><td>Igual</td></tr>
 <tr><td>Listas, inclusive numeradas e aninhadas</td><td>Listas do Word, com até nove níveis</td></tr>
 <tr><td>Tarefas com <code>- [x]</code></td><td>☑ e ☐ antes do texto</td></tr>
-<tr><td>Tabelas</td><td>Tabelas do Word. A linha de cabeçalho se repete em cada página</td></tr>
+<tr><td>Tabelas</td><td>Tabelas do Word. A linha de cabeçalho se repete em cada página, e as colunas mantêm o alinhamento</td></tr>
 <tr><td><code>`código`</code> e blocos de código</td><td>Consolas sobre fundo cinza. As linhas longas continuam na linha de baixo</td></tr>
 <tr><td>Links, inclusive <code>[texto][1]</code></td><td>Links clicáveis</td></tr>
 <tr><td>Fórmulas entre sinais <code>$</code></td><td>Equações do Word que você pode editar</td></tr>
@@ -111,7 +111,6 @@
 
 <h2>O que não é mantido</h2>
 <ul>
-<li><strong>O alinhamento das colunas nas tabelas.</strong> Todas ficam alinhadas à esquerda. No Word, selecione a coluna e escolha <strong>Página Inicial → Alinhar à Direita</strong>.</li>
 <li><strong>Links para outra parte do documento ou para outros arquivos</strong>, como <code>#instalar</code> ou <code>docs/setup.md</code>. O texto fica, sem o link.</li>
 <li><strong>Imagens da internet.</strong> A página não carrega essas imagens. No lugar de cada uma, como o selo de um README, fica o nome dela com um link.</li>
 <li><strong>Diagramas e cores.</strong> Um diagrama Mermaid continua como código, e o código tem uma cor só. Cores, tamanhos de fonte, centralização e mesclagem de células definidos em HTML se perdem.</li>
@@ -131,7 +130,7 @@
 <h3>Pandoc</h3>
 <p>O conversor mais completo é um programa gratuito de linha de comando:</p>
 <pre><code>pandoc notas.md -o notas.docx</code></pre>
-<p>Use-o para um livro ou um TCC, para centenas de arquivos ou se você precisa de notas de rodapé do Word, colunas alinhadas ou do modelo da sua empresa (<code>--reference-doc=modelo.docx</code>). Para um arquivo do GitHub, acrescente <code>-f gfm</code>. Todas as opções estão no <a href="https://pandoc.org/MANUAL.html" hreflang="en">manual (em inglês)</a>.</p>
+<p>Use-o para um livro ou um TCC, para centenas de arquivos ou se você precisa de notas de rodapé do Word ou do modelo da sua empresa (<code>--reference-doc=modelo.docx</code>). Para um arquivo do GitHub, acrescente <code>-f gfm</code>. Todas as opções estão no <a href="https://pandoc.org/MANUAL.html" hreflang="en">manual (em inglês)</a>.</p>
 <p>Nós mesmos testamos os passos no Word. Os do Google Docs, do LibreOffice e do Pandoc vêm da documentação deles.</p>
 
 <h2>Muitas fórmulas ou um arquivo .tex</h2>
@@ -219,11 +218,27 @@
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
         <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -238,7 +253,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>
@@ -382,17 +397,17 @@ A rega automática usa esta linha no `crontab`:
 
 [^1]: Com pelo menos 1,8 m de altura e bem firme, senão o vento leva.
 </script>
-<script src="files/latex-to-word-equation-converter/marked.umd.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/temml.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/mhchem.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/math.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/normalize.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/images.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/formats.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/read-latex.js?v=c7f6358e07" defer></script>
-<script src="files/markdown-to-word-converter/read-markdown.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/read-answer.js?v=c7f6358e07" defer></script>
-<script src="files/markdown-to-word-converter/open-files.js?v=c7f6358e07" defer></script>
-<script src="files/latex-to-word-equation-converter/converter.js?v=c7f6358e07" defer></script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/read-latex.js?v=1b7d47ee00" defer></script>
+<script src="files/markdown-to-word-converter/read-markdown.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/read-answer.js?v=1b7d47ee00" defer></script>
+<script src="files/markdown-to-word-converter/open-files.js?v=1b7d47ee00" defer></script>
+<script src="files/latex-to-word-equation-converter/converter.js?v=1b7d47ee00" defer></script>
 </body>
 </html>

@@ -47,6 +47,11 @@
       }
       if (name === 'ol' && /^\d+$/.test(n.getAttribute('start') || '')) el.setAttribute('start', n.getAttribute('start'));
       if (name === 'li' && startsWithBox(n)) el.setAttribute('data-task', '');
+      // The side a table column is set to (|---:| in Markdown). Without one, a cell stands on the left.
+      if (name === 'th' || name === 'td') {
+        const side = /^(?:center|right)$/i.exec(n.style?.textAlign || n.getAttribute('align') || '');
+        if (side) el.setAttribute('align', side[0].toLowerCase());
+      }
       if (name === 'code') {
         const lang = /(?:^|\s)language-([\w+#.-]+)/.exec(n.getAttribute('class') || '');
         if (lang) el.setAttribute('class', 'language-' + lang[1]);
@@ -113,13 +118,20 @@
   // A Claude artifact (or a file the assistant wrote) shown where it was made, between two rules: its title, then
   // the document itself (its headings two levels down, under the answer's own), the code, or the picture.
   const lowerHeadings = html => html.replace(/<(\/?)h([1-6])\b/g, (_, slash, n) => `<${slash}h${Math.min(6, +n + 2)}`);
+  // Changes that the chat does not hold, or not in a way that could be repeated with certainty.
+  const laterHtml = url => {
+    const now = escHtml(XP.t('docCurrent', 'Current version in Claude'));
+    return `<p><em>${escHtml(XP.t('docLater', 'This document has later changes that are not shown here.'))} ${/^https:\/\//.test(url || '') ? `<a href="${escAttr(url)}">${now}</a>` : now}</em></p>`;
+  };
   function artifactHtml(a) {
+    if (a.kind === 'doc') return `<hr>${lowerHeadings(DS.claudeDocs.html(a, laterHtml))}<hr>`;
     const title = a.title ? `<p><strong>${escHtml(a.title)}</strong></p>` : '';
     let body;
     if (a.kind === 'markdown') body = lowerHeadings(DS.math.markdownToHtml(a.content || ''));
     else if (a.kind === 'image') body = imgHtml({ src: a.src, alt: a.title });
+    else if (!a.content) body = '';
     else body = `<pre><code${a.language ? ` class="language-${escAttr(a.language)}"` : ''}>${escHtml(a.content || '')}</code></pre>`;
-    return `<hr>${title}${body}<hr>`;
+    return `<hr>${title}${a.later ? laterHtml(a.url) : ''}${body}<hr>`;
   }
 
   function partHtml(p) {
@@ -143,7 +155,8 @@
   }
 
   // One message from an adapter -> { role, html, reasoning, attachments }.
-  //   parts: [{ text } | { markdown } | { html } | { image: { src, alt } } | { artifact: { title, kind, language, content, src } }]
+  //   parts: [{ text } | { markdown } | { html } | { image: { src, alt } } | { artifact: { title, kind, language, content, src, later, url } }]
+  //          (an artifact of kind "doc" holds the calls that made it instead: see claude-docs.js)
   //          in reading order (when an adapter has them); otherwise text (a prompt), markdown or html (an answer);
   //   images: pictures attached to a prompt, shown after its text;
   //   sources: [{ title, url }] cited in an answer as [1], [2]…;

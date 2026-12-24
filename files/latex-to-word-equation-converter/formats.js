@@ -153,7 +153,9 @@
     for (const r of rows) r.forEach((s, i) => { r[i] = s.replace(/\|/g, '\\|'); });
     const cols = Math.max(...rows.map(r => r.length));
     const line = r => '| ' + Array.from({ length: cols }, (_, i) => r[i] || '').join(' | ') + ' |';
-    return [line(rows[0]), '|' + ' --- |'.repeat(cols), ...rows.slice(1).map(line)].join('\n');
+    const first = t.querySelector('tr').children;
+    const rule = Array.from({ length: cols }, (_, i) => ({ center: ':---:', right: '---:' }[first[i]?.getAttribute('align')] || '---'));
+    return [line(rows[0]), line(rule), ...rows.slice(1).map(line)].join('\n');
   }
 
   // Front matter for note apps. Values are written as JSON strings, which YAML reads as quoted strings.
@@ -242,6 +244,7 @@
     code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: .92em; }
     :not(pre) > code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
     table { border-collapse: collapse; margin: 12px 0; } th, td { border: 1px solid #bfbfbf; padding: 6px 10px; text-align: left; } th { background: #f2f4f7; }
+    [align="center"] { text-align: center; } [align="right"] { text-align: right; }
     blockquote { margin: 12px 0; padding: 2px 14px; border-left: 3px solid #cbd5e1; color: #475569; }
     mtd.tml-right { text-align: right; text-align: -webkit-right; } mtd.tml-left { text-align: left; text-align: -webkit-left; } ul > li[data-task] { list-style: none; }
     math[display="block"] { margin: 12px 0; } hr { border: 0; border-top: 1px solid #d0d4da; margin: 24px 0; }

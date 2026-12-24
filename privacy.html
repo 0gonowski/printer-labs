@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c7f6358e07">
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -47,7 +47,7 @@
 <article class="prose">
 <h1>Privacy policy</h1>
 <p class="lead">Our extensions do their work inside your browser, our Figma plugins inside Figma, Wall Framing inside SketchUp and Hourbough on your own computer, while our Shopify app keeps its settings in the merchant’s own store and Tabfinch Document Control keeps its records in the customer’s own Confluence site, in Atlassian’s cloud. ReportShift runs on the customer’s own server, next to their Grafana. We keep none of your data on our servers, and neither our products nor this website contain analytics, tracking, ads or cookies. We use Google Analytics in one place only, on our app’s page in the Shopify App Store, as <a href="#shopify-app-store-page">described below</a>.</p>
-<p class="meta">Effective date: 23 December 2026. Applies to our browser extensions DocShift, AdPluck, PicShift and BubbleBoost, to our Shopify app Finch Estimated Delivery Date, to our Figma plugins PicShift, VarShift, TokenShift and FormShift, to our desktop app Hourbough, to our Confluence app Tabfinch Document Control, to ReportShift, which sends reports from Grafana OSS dashboards, to our SketchUp extension Wall Framing, and to this website. <a href="polityka-prywatnosci.html" hreflang="pl" lang="pl">Polska wersja</a></p>
+<p class="meta">Effective date: 24 December 2026. Applies to our browser extensions DocShift, AdPluck, PicShift and BubbleBoost, to our Shopify app Finch Estimated Delivery Date, to our Figma plugins PicShift, VarShift, TokenShift and FormShift, to our desktop app Hourbough, to our Confluence app Tabfinch Document Control, to ReportShift, which sends reports from Grafana OSS dashboards, to our SketchUp extension Wall Framing, and to this website. <a href="polityka-prywatnosci.html" hreflang="pl" lang="pl">Polska wersja</a></p>
 
 <h2>Who is responsible for your data</h2>
 <p>The controller of your personal data is Piotr Ogonowski, Mazowiecka 7/1, 05-300 Wólka Mińska, who makes and sells the products named above under the name Tabfinch (“we”). For anything about your data, write to <a href="mailto:support@tabfinch.com">support@tabfinch.com</a>.</p>
@@ -59,7 +59,7 @@
 <table>
 <tr><th>Extension</th><th>What it reads</th><th>Where it goes</th></tr>
 <tr><td>DocShift</td><td>The conversation you choose to export, with its images and attachments. On ChatGPT, Claude and DeepSeek it is requested from chatgpt.com, claude.ai or chat.deepseek.com using the session you are already signed in with; on Gemini it is read from the open page. Images in the chat are loaded from the chat site’s own file servers (oaiusercontent.com for ChatGPT, googleusercontent.com for Gemini).</td><td>Converted to a document on your computer and saved to your Downloads folder. The conversation and its images are never sent to us or to anyone else. Your session is used only for the requests to the chat site you are on, and nothing from it is stored.</td></tr>
-<tr><td>AdPluck</td><td>The ads shown on Meta Ad Library pages you open: advertiser, dates, text, links and media addresses, and the EU reach Meta publishes for them. For advertisers you choose to watch, the same public data about their active ads.</td><td>Used on the page to show badges, EU reach, filters, downloads and exports. EU reach and the ads of watched advertisers are asked from Meta Ad Library itself, the site you are on. Ads you save, the advertisers you watch and the lists of their ads used to compare one check with the next are stored in your browser on your computer. Media is downloaded from Meta’s servers straight to your Downloads folder.</td></tr>
+<tr><td>AdPluck</td><td>The ads shown on Meta Ad Library pages you open: advertiser, dates, text, links and media addresses, and the reach Meta publishes for them in the EU, the UK and Brazil. For advertisers you choose to watch, the same public data about their active ads.</td><td>Used on the page to show badges, reach, likely winning ads, filters, downloads and exports. Reach and the ads of watched advertisers are asked from Meta Ad Library itself, the site you are on. Ads you save, the advertisers you watch and the lists of their ads used to compare one check with the next are stored in your browser on your computer. Media is downloaded from Meta’s servers straight to your Downloads folder.</td></tr>
 <tr><td>PicShift</td><td>The image you choose to save or convert, and the list of images on a page when you open the batch panel.</td><td>Converted on your computer and saved to your Downloads folder. Images are never uploaded.</td></tr>
 <tr><td>BubbleBoost</td><td>On the Redbubble and TeePublic pages you open: the designs’ tags and prices, and on Redbubble their favorite buttons, to copy tags, count the most used tags and favorite designs when you start a run. When you bulk upload: the images you choose and the titles, tags and descriptions you give them (typed in or from a CSV file).</td><td>Used on the page. BubbleBoost sends nothing to us. A favorite is sent to Redbubble by Redbubble’s own page, exactly as when you click the heart yourself. Designs you upload are put into each site’s own upload form, Redbubble’s Add New Work or TeePublic’s Upload A Design, and reach that site through its own page, as when you fill the form in yourself. On Redbubble the image goes as soon as it is added to the form, and the title, tags and description when the form saves. BubbleBoost runs on TeePublic only after you allow it there.</td></tr>
 </table>
@@ -227,11 +227,27 @@
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
         <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
         <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -246,7 +262,7 @@
     </nav>
   </div>
   <div class="container footer-legal">
-    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
 </footer>
 <script>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1b7d47ee00">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Export a Grafana table to CSV or Excel, by hand or daily</title>
+<meta name="description" content="Download a Grafana panel’s data as CSV, open it in Excel without broken columns, and email it on a schedule with a free script. Tested on Grafana 11 to 13.">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+/* Names of settings are long: on a narrow phone they break instead of widening the page. */
+.prose li code, .prose td code { overflow-wrap: anywhere; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/grafana-table-export-csv-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/grafana-table-export-csv-excel.html">
+<meta property="og:title" content="Export a Grafana table to CSV or Excel, by hand or daily">
+<meta property="og:description" content="Download a Grafana panel’s data as CSV, open it in Excel without broken columns, and email it on a schedule with a free script. Tested on Grafana 11 to 13.">
+<meta property="og:image" content="https://tabfinch.com/img/og/grafana-table-export-csv-excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A table of closed tickets: the number, the date and the category of each, for an invented client.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-table-export-csv-excel.png">
+<meta name="twitter:image:alt" content="A table of closed tickets: the number, the date and the category of each, for an invented client.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Grafana export to Excel (.xlsx)?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. “Download for Excel” writes a text file that Excel opens in columns. A real .xlsx file comes from the script on this page or from a tool such as ReportShift Pro."}},{"@type":"Question","name":"Why does the CSV have more rows than the panel?","acceptedAnswer":{"@type":"Answer","text":"The panel shows what fits and lets you scroll. The file holds everything the query returned for the chosen time range."}},{"@type":"Question","name":"Can I download the data of the whole dashboard at once?","acceptedAnswer":{"@type":"Answer","text":"Not in Grafana: Inspect works on one panel. Run the script once per panel, or use a report that attaches all tables."}},{"@type":"Question","name":"Can the CSV go to a folder instead of an email?","acceptedAnswer":{"@type":"Answer","text":"Yes. The script writes the file where you tell it to, for example to a network drive, so leave out send-file.sh."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-table-export-csv-excel.html"}]},{"@type":"Article","headline":"Export a Grafana table to CSV or Excel, also on a schedule","description":"Download a Grafana panel’s data as CSV, open it in Excel without broken columns, and email it on a schedule with a free script. Tested on Grafana 11 to 13.","image":["https://tabfinch.com/img/og/grafana-table-export-csv-excel.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-table-export-csv-excel.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Export a Grafana table to CSV or Excel, also on a schedule</h1>
+<p class="lead">Any panel’s data can be downloaded as a CSV file from Grafana itself, in the free edition too. Grafana OSS cannot do it every morning, or as a real Excel file. For that there is a script below: it fetches every row of a panel, not only the rows that fit on screen, and saves <code>.csv</code> or <code>.xlsx</code>.</p>
+<p class="muted">Updated 24 December 2026. We ran everything here that day on Grafana OSS 11.6.16, 12.4.17 and 13.4.0. By Tabfinch, which makes ReportShift (at the end).</p>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#hand">Download a panel’s data as CSV by hand</a></li>
+<li><a href="#excel">When Excel puts everything in one column</a></li>
+<li><a href="#script">Export a panel to CSV or Excel with a script</a></li>
+<li><a href="#schedule">Email the table as Excel every day or month</a></li>
+<li><a href="#reportshift">The table as people see it, in Excel, for each client</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2 id="hand">Download a panel’s data as CSV by hand</h2>
+<ol>
+<li>Hover over the panel, open its menu (three dots) and choose <strong>Inspect → Data</strong>.</li>
+<li>Click <strong>Data options</strong>. With <strong>Formatted data</strong> on, you get “99.87%” as on the panel; off, the bare number, which is better for calculating.</li>
+<li>If the panel has transformations, a switch there decides whether they are applied.</li>
+<li>Click <strong>Download CSV</strong>.</li>
+</ol>
+<p>The file has all rows of the query. Our table of 36 tickets shows 7 on the dashboard, and the file had 36. A Viewer can do this too; if <strong>Inspect</strong> is not in the menu, the page is probably a shared dashboard without a login.</p>
+
+<h2 id="excel">When Excel puts everything in one column</h2>
+<p>Excel splits a CSV file at the separator of your Windows region: a semicolon in much of Europe. Grafana writes commas, so the whole row lands in column A. Switch on <strong>Download for Excel</strong> under <strong>Data options</strong> before you download.</p>
+<p>What you then get depends on the version, which matters if a program reads the file:</p>
+<table>
+<thead><tr><th scope="col">Grafana</th><th scope="col">“Download for Excel” writes</th></tr></thead>
+<tbody>
+<tr><td>11.6</td><td>commas, UTF-8, and a first line <code>sep=,</code>, meant for Excel, that a script reads as data</td></tr>
+<tr><td>12.4 and 13.4</td><td>tabs, UTF-16, still named <code>.csv</code></td></tr>
+</tbody>
+</table>
+<p>None of them is an <code>.xlsx</code> workbook. If you already have a file with commas, open it in Excel through <strong>Data → From Text/CSV</strong> and choose the comma.</p>
+
+<h2 id="script">Export a panel to CSV or Excel with a script</h2>
+<p>The script below asks Grafana’s own query API for the panel’s data, so it covers the data sources that Grafana queries on the server, such as Prometheus, InfluxDB, PostgreSQL and MySQL. We ran it on Prometheus and on Grafana’s own test data. It needs a service account token with the role Viewer (<a href="grafana-email-dashboard-pdf-schedule.html#token">how to make one</a>) and Python 3.9 or newer. For <code>.xlsx</code> files install openpyxl once: <code>sudo apt install python3-openpyxl</code> on Debian and Ubuntu, whose Python refuses a plain <code>pip install</code>; <code>pip install openpyxl</code> elsewhere.</p>
+<pre>export GRAFANA_TOKEN=glsa_your_token
+python3 panel-to-csv.py http://localhost:3000 client-service "Tickets closed" tickets.xlsx --var "client=Oakline Dental"</pre>
+<p>That is Grafana’s address, the part after <code>/d/</code> in the dashboard’s address, the panel’s title (its number, if two panels share a title) and the file to write. The period is last month unless you say otherwise: <code>--from now-1d/d --to now-1d/d</code> is yesterday.</p>
+<p><a href="files/grafana-table-export-csv-excel/panel-to-csv.py" download>panel-to-csv.py</a></p>
+<pre>#!/usr/bin/env python3
+"""Saves all the data of a Grafana panel as CSV or Excel. Python 3.9 or newer; .xlsx files also need openpyxl.
+
+  export GRAFANA_TOKEN=glsa_...      # a service account token with the Viewer role
+  python3 panel-to-csv.py http://localhost:3000 client-service "Tickets closed" tickets.csv \\
+      --from now-1M/M --to now-1M/M --zone Europe/London --var "client=Oakline Dental"
+
+The panel is given by its title or its number, the dashboard by the part after /d/ in its address.
+"""
+import argparse, csv, json, os, re, sys, urllib.error, urllib.request
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+args = argparse.ArgumentParser(usage=__doc__)
+for name in ("grafana", "dashboard", "panel", "file"):
+    args.add_argument(name)
+args.add_argument("--from", dest="start", default="now-1M/M")
+args.add_argument("--to", dest="end", default="now-1M/M")
+args.add_argument("--zone", default="UTC")
+args.add_argument("--var", action="append", default=[], help="name=value")
+args.add_argument("--separator", default=",", help='";" for Excel in much of Europe')
+args.add_argument("--allow-empty", action="store_true", help="write a file even if there are no rows")
+args = args.parse_args()
+
+
+def call(path, body=None):
+    request = urllib.request.Request(
+        args.grafana.rstrip("/") + path, data=json.dumps(body).encode() if body else None,
+        headers={"Authorization": "Bearer " + os.environ["GRAFANA_TOKEN"], "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as answer:
+            return json.load(answer)
+    except urllib.error.HTTPError as error:
+        sys.exit(f"{path}: {error.code} {error.read().decode(errors='replace')[:300]}")
+
+
+def panels(items):
+    for item in items:
+        yield item
+        yield from panels(item.get("panels") or [])     # a collapsed row keeps its panels inside
+
+
+dashboard = call("/api/dashboards/uid/" + args.dashboard)["dashboard"]
+panel = next((p for p in panels(dashboard.get("panels") or [])
+              if args.panel in (p.get("title"), str(p.get("id")))), None)
+if not panel:
+    sys.exit(f"No panel {args.panel!r} in {dashboard['title']!r}")
+
+# Variables: the values saved with the dashboard, then those given with --var. Several values become a|b,
+# which is right in a Prometheus =~ filter; an SQL query needs its own list in --var.
+values = {}
+for variable in dashboard.get("templating", {}).get("list", []):
+    value = (variable.get("current") or {}).get("value", "")
+    if value in ("$__all", ["$__all"]):
+        value = variable.get("allValue") or [o["value"] for o in variable.get("options", []) if o["value"] != "$__all"] or ".*"
+    values[variable["name"]] = "|".join(map(str, value)) if isinstance(value, list) else str(value)
+values.update(pair.split("=", 1) for pair in args.var)
+
+
+def insert(match):
+    name = match[1] or match[2] or match[3]
+    if values.get(name) == "":
+        sys.exit(f"The dashboard was saved without a value of {name}: add --var {name}=...")
+    return values.get(name, match[0])                   # $__range and the like are filled in by Grafana
+
+
+def fill(value):
+    if isinstance(value, str):
+        return re.sub(r"\$\{(\w+)(?::\w+)?\}|\$(\w+)|\[\[(\w+)\]\]", insert, value)
+    if isinstance(value, list):
+        return [fill(v) for v in value]
+    return {k: fill(v) for k, v in value.items()} if isinstance(value, dict) else value
+
+
+# A graph gets one row an hour, unless the panel has a "Min interval" of its own such as 1d or 5m.
+step = re.fullmatch(r"&gt;?(\d+)([smhdw])", panel.get("interval") or "1h")
+step = int(step[1]) * {"s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800}[step[2]] * 1000 if step else 3600000
+queries = [fill({"datasource": panel.get("datasource"), "intervalMs": step, "maxDataPoints": 5000, **target})
+           for target in panel.get("targets", []) if not target.get("hide")]
+answer = call("/api/ds/query", {"from": args.start, "to": args.end, "queries": queries})
+
+zone = ZoneInfo(args.zone)
+columns, rows = ["Query"] if len(answer["results"]) &gt; 1 else [], []
+for query, result in answer["results"].items():
+    if result.get("error"):
+        sys.exit(f"Query {query}: {result['error']}")
+    for frame in result.get("frames", []):
+        fields = frame["schema"]["fields"]
+        for field in fields:
+            columns += [name for name in [*(field.get("labels") or {}), field["name"]] if name not in columns]
+        for cells in zip(*frame["data"]["values"]):
+            row = {"Query": query}
+            for field, cell in zip(fields, cells):
+                row.update(field.get("labels") or {})
+                if field["type"] == "time" and cell is not None:
+                    cell = datetime.fromtimestamp(cell / 1000, timezone.utc).astimezone(zone).replace(tzinfo=None, microsecond=0)
+                row[field["name"]] = cell
+            rows.append(row)
+if not rows and not args.allow_empty:
+    sys.exit(f"No rows from {args.panel!r}, so no file. Check --var, --from and --to, "
+             "or add --allow-empty if the table may be empty.")
+
+
+def as_text(cell):
+    """Excel would run a text such as =1+1 in a CSV file as a formula; with an apostrophe in front it stays a text."""
+    risky = isinstance(cell, str) and cell[:1] in ("=", "+", "-", "@") and not re.fullmatch(r"-[\d.,]*", cell)
+    return "'" + cell if risky else cell
+
+
+table = [columns] + [[row.get(name) for name in columns] for row in rows]
+if args.file.endswith(".xlsx"):
+    from openpyxl import Workbook
+    book = Workbook()
+    for line in table:
+        book.active.append(line)
+    for line in book.active.iter_rows():
+        for cell in line:
+            if cell.data_type == "f":                   # a text that begins with = is no formula here
+                cell.data_type = "s"
+    book.save(args.file)
+else:
+    with open(args.file, "w", newline="", encoding="utf-8-sig") as out:     # with the mark Excel needs to read accents
+        csv.writer(out, delimiter=args.separator).writerows([as_text(cell) for cell in line] for line in table)
+print(f"{len(rows)} rows, {len(columns)} columns: {args.file}")</pre>
+<p>It found the panels on all three versions, those in collapsed rows and in the tabs of Grafana 13 included. Know its limits:</p>
+<ul>
+<li>It returns what the query returns. <strong>Transformations, renamed columns and units of the panel are not applied</strong>: a column may be called <code>Value #A</code>, and 0.9987 stays 0.9987.</li>
+<li>“Last month” is cut at midnight UTC, whatever your time zone. If the hour matters, give the times in milliseconds: <code>--from 1793487600000</code> is midnight on 1 November in Warsaw.</li>
+<li>Graphs come out with one row an hour, unless the panel has its own <strong>Min interval</strong>.</li>
+<li>Without a single row, for example after a misspelt value in <code>--var</code>, it stops with an error, writes no file, and nothing is emailed. If a month without tickets is a right answer, add <code>--allow-empty</code>.</li>
+<li>A text that begins with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> gets an apostrophe in front in a CSV file, because Excel may run it as a formula. An <code>.xlsx</code> file holds it unchanged, as text.</li>
+<li>If the dashboard was saved without a value for a variable, such as the data source, the script says which one to add with <code>--var</code>.</li>
+</ul>
+
+<h2 id="schedule">Email the table as Excel every day or month</h2>
+<p>Together with <a href="grafana-email-dashboard-pdf-schedule.html#script">send-file.sh</a>, a script of a few lines sends it. Keep all of them in one folder with the two files that hold the token and the mail login:</p>
+<p><a href="files/grafana-table-export-csv-excel/table-by-email.sh" download>table-by-email.sh</a></p>
+<pre>#!/bin/sh
+# Saves the data of one panel for last month and e-mails it. Name the file .csv or .xlsx.
+set -eu
+cd "$(dirname "$0")"
+GRAFANA_TOKEN=$(sed 's/.*Bearer //' grafana-auth)
+export GRAFANA_TOKEN
+
+file=tickets-$(date +%F).xlsx
+python3 panel-to-csv.py http://localhost:3000 client-service "Tickets closed" "$file" \
+  --from now-1M/M --to now-1M/M --zone Europe/London --var "client=Oakline Dental"
+./send-file.sh office@oakline.example "Tickets closed last month" "$file"
+rm "$file"</pre>
+<p>Then a line in <code>crontab -e</code>, here for 7:00 on the first day of every month:</p>
+<pre>0 7 1 * * ~/grafana-report/table-by-email.sh</pre>
+
+<h2 id="reportshift">The table as people see it, in Excel, for each client</h2>
+<p><a href="reportshift.html">ReportShift</a>, which we make, reads the tables from the dashboard itself, after Grafana has applied the transformations and the names of the columns; in Excel, numbers and dates stay numbers and dates. It emails the dashboard as a PDF, with cut-off tables in full at the end (up to 5,000 rows each), and attaches the tables as one Excel workbook or as CSV files with a comma or a semicolon. You set it up in a window, choose the day and the recipients, and it reports failures to an alert address.</p>
+<ul>
+<li><strong>Free:</strong> one scheduled report as a PDF, full tables included.</li>
+<li><strong>Pro, $49 a month or $490 a year:</strong> the Excel and CSV files, any number of reports, and one report per client.</li>
+</ul>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift<span class="btn-sweep" aria-hidden="true">See ReportShift</span></a><span class="muted">a container next to Grafana OSS 11.3 or newer</span></div>
+<p>Grafana’s own scheduled reports can attach the CSV data of table panels too. They are part of Enterprise and Cloud: <a href="grafana-enterprise-reporting-cost.html">what they do and cost</a>.</p>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Can Grafana export to Excel (.xlsx)?</summary>
+<div class="answer"><p>Not by itself. “Download for Excel” writes a text file that Excel opens in columns. A real <code>.xlsx</code> file comes from the script on this page or from a tool such as ReportShift Pro.</p></div>
+</details>
+<details>
+<summary>Why does the CSV have more rows than the panel?</summary>
+<div class="answer"><p>The panel shows what fits and lets you scroll. The file holds everything the query returned for the chosen time range.</p></div>
+</details>
+<details>
+<summary>Can I download the data of the whole dashboard at once?</summary>
+<div class="answer"><p>Not in Grafana: <strong>Inspect</strong> works on one panel. Run the script once per panel, or use a report that attaches all tables.</p></div>
+</details>
+<details>
+<summary>Can the CSV go to a folder instead of an email?</summary>
+<div class="answer"><p>Yes. The script writes the file where you tell it to, for example to a network drive, so leave out <code>send-file.sh</code>.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs. Excel is a trademark of Microsoft. Tabfinch is independent and not affiliated with or endorsed by either. The client and the tickets in the examples are invented.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>Emails Grafana OSS dashboards as PDF reports on a schedule, one for each client, through your own mail server.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html" aria-current="page">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
