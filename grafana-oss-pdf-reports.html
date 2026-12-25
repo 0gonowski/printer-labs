@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3c21d2828b">
+<link rel="stylesheet" href="style.css?v=4307281a5d">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -59,7 +59,7 @@
 <h2>What Grafana OSS does and does not do</h2>
 <ul>
 <li><strong>Export as PDF</strong> in the dashboard’s share menu is marked “only available on Grafana Enterprise” in <a href="https://grafana.com/docs/grafana/latest/visualizations/dashboards/share-dashboards-panels/">Grafana’s sharing documentation</a>, and so are <strong>scheduled reports</strong>.</li>
-<li><strong>Export as image</strong> gives a PNG of a dashboard or a panel, one at a time, and only once the Grafana Image Renderer service is set up. The <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">image renderer</a> works with OSS too; running it as a Grafana plugin is deprecated. The same renderer can also return a PDF: that is way 2 below.</li>
+<li><strong>Export as image</strong> gives a PNG of a dashboard or a panel, one at a time, and only once the Grafana Image Renderer service is set up. The <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">image renderer</a> works with OSS too, but Grafana 13 <a href="grafana-13-image-renderer-plugin.html">no longer runs it as a plugin</a>. The same renderer can also return a PDF: that is way 2 below.</li>
 <li><strong>Printing the page</strong> from the browser makes a PDF in a pinch if the dashboard fits on one screen. Printed as it opens, Grafana 11 and 12 leave the panels further down blank and Grafana 13.4 prints only the part on screen. With <code>&amp;kiosk=1</code> added to the address and one scroll to the end, all panels came out in all three. Page breaks fall wherever the paper ends, and a table panel prints only the rows that fit in it. <a href="export-grafana-dashboard-to-pdf.html#print">Step by step</a>.</li>
 </ul>
 <p>Documentation read and tests run on 24 December 2026, on Grafana OSS 11.6.16, 12.4.17 and 13.4.0.</p>
@@ -210,6 +210,7 @@
         <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
         <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
         <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>

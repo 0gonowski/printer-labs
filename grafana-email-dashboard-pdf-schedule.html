@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3c21d2828b">
+<link rel="stylesheet" href="style.css?v=4307281a5d">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -107,7 +107,7 @@
     environment:
       AUTH_TOKEN: a-long-random-string
       BROWSER_MIN_WIDTH: "1123"</pre>
-<p>Without Docker Compose, set the same three values in the <code>[rendering]</code> section of <code>grafana.ini</code>: <code>server_url</code>, <code>callback_url</code> and <code>renderer_token</code>. <code>callback_url</code> is Grafana’s address as the renderer sees it.</p>
+<p>Without Docker Compose, set the same three values in the <code>[rendering]</code> section of <code>grafana.ini</code>: <code>server_url</code>, <code>callback_url</code> and <code>renderer_token</code>. <code>callback_url</code> is Grafana’s address as the renderer sees it. The renderer also runs <a href="grafana-13-image-renderer-plugin.html#linux">on Linux and on Windows without Docker</a>.</p>
 <p><code>BROWSER_MIN_WIDTH</code> is for the paper: at the renderer’s default of 1000 pixels, about an eighth of an A4 page in landscape stayed empty on the right. Grafana’s <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">image rendering documentation</a> covers the rest of the service’s settings.</p>
 
 <h2 id="token">2. Make a token that can only read</h2>
@@ -121,7 +121,7 @@ echo 'machine smtp.example.com login reports@example.com password your-password'
 <pre>curl -fsS -H @grafana-auth -o test.pdf \
   "http://localhost:3000/render/d/client-service?encoding=pdf&amp;pdf.format=A4&amp;pdf.landscape=true&amp;pdf.printBackground=true&amp;kiosk=1&amp;theme=light"
 head -c 4 test.pdf</pre>
-<p>The last line must print <code>%PDF</code>. If it prints <code>&lt;a h</code>, Grafana did not accept the token. If it prints <code>PNG</code>, the image renderer is not connected; Grafana 13 answers with error 500 instead.</p>
+<p>The last line must print <code>%PDF</code>. If it prints <code>&lt;a h</code>, Grafana did not accept the token. If it prints <code>PNG</code>, the image renderer is not connected; Grafana 13 <a href="grafana-13-image-renderer-plugin.html#signs">answers with error 500</a> instead.</p>
 <p>The part that matters is <code>encoding=pdf</code>. Grafana’s documentation says that the renderer can make PDFs and that some of its features belong to Enterprise and Cloud, but we did not find this address in it. Treat it as something a future version may change. On 11.6, 12.4 and 13.4 it works.</p>
 
 <h2 id="script">3. The script that makes the PDF and mails it</h2>
@@ -331,6 +331,7 @@ curl -fsS --ssl-reqd --netrc-file "$login" "$SMTP" --mail-from "$SENDER" --mail-
         <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
         <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
         <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>

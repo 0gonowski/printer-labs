@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3c21d2828b">
+<link rel="stylesheet" href="style.css?v=4307281a5d">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -96,7 +96,7 @@
 <h2 id="button">2. Add a Save as PDF button to the dashboard</h2>
 <p>Grafana’s image renderer can return a dashboard as a PDF, and a link on the dashboard can ask for it. Everyone who can open the dashboard can then click it, Viewers included. The PDF keeps the time range and the variables chosen at that moment.</p>
 <ol>
-<li>Set up the image renderer, if you have not yet: <a href="grafana-email-dashboard-pdf-schedule.html#renderer">the file for Docker Compose</a> takes a minute.</li>
+<li>Set up the image renderer, if you have not yet: <a href="grafana-email-dashboard-pdf-schedule.html#renderer">the file for Docker Compose</a> takes a minute, and there are steps <a href="grafana-13-image-renderer-plugin.html#linux">for Linux and Windows</a> without Docker. The old plugin of the same name does not run on Grafana 13.</li>
 <li>Open the dashboard’s link settings. In Grafana 11 and 12: <strong>Settings → Links → Add dashboard link</strong>, type <strong>Link</strong>. In Grafana 13: <strong>Edit</strong>, the gear in the bar on the right, then <strong>+</strong> beside <strong>Links</strong>.</li>
 <li>Title: <strong>Save as PDF</strong>. URL, with the part after <code>/d/</code> in your dashboard’s address instead of <code>client-service</code>:</li>
 </ol>
@@ -286,6 +286,7 @@ await browser.close();</pre>
         <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
         <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
         <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>

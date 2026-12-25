@@ -135,6 +135,9 @@
     return /^[A-Z]{2,3}$/.test(country) ? country : 'US';
   }
 
+  // An advertiser's name inside a sentence that runs from the right keeps its own direction, full stop included ("Nike, Inc.").
+  const named = name => (XP.dir() === 'rtl' ? `\u2068${name}\u2069` : name);
+
   // Two ads with the same advertiser, wording and link are treated as the same creative.
   function creativeKey(ad) {
     const words = (ad.text + ad.headline).trim();
@@ -241,11 +244,14 @@
     return eu.n * freq * cpm / 1000;
   }
 
+  // The mark after it keeps the "$" of "US$" on its side in a right-to-left line.
+  const amount = (currency, digits, v) => new Intl.NumberFormat(uiLang(), { style: 'currency', currency, ...digits }).format(v)
+    + (XP.dir() === 'rtl' ? '\u200e' : '');
   // short: compact (€164K); otherwise whole amounts, or the given number of decimal places (a CPM such as €7.00).
-  const money = (v, currency, short, digits = 0) => new Intl.NumberFormat(uiLang(), { style: 'currency', currency,
-    ...(short ? { notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 } : { minimumFractionDigits: digits, maximumFractionDigits: digits }) }).format(v);
+  const money = (v, currency, short, digits = 0) => amount(currency,
+    short ? { notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 } : { minimumFractionDigits: digits, maximumFractionDigits: digits }, v);
   // An estimate shown to two significant digits (€7,800 rather than €7,843), so it does not look more exact than it is.
-  const roughMoney = (v, currency) => new Intl.NumberFormat(uiLang(), { style: 'currency', currency, maximumSignificantDigits: 2 }).format(v);
+  const roughMoney = (v, currency) => amount(currency, { maximumSignificantDigits: 2 }, v);
 
   // ---------- CSV and JSON ----------
 
@@ -344,7 +350,7 @@
 
   self.AP = {
     FREE, LIBRARY_PAGES, LOAD_TARGETS, WATCH_CAP, DEFAULTS, CURRENCIES, t, normalizeAd, versionsOf, daysRunning, WIN, winnersOf, audience, proBullets, formatDate,
-    adUrl, advertiserUrl, exampleUrl, creativeKey, REGIONS, regionOf, reachBy, regionsIn, hasReach, reachLabels, reachRank, tRegion, topCountries, estimate,
+    adUrl, advertiserUrl, exampleUrl, creativeKey, named, REGIONS, regionOf, reachBy, regionsIn, hasReach, reachLabels, reachRank, tRegion, topCountries, estimate,
     compact, whole, decimal, money, roughMoney, toCsv, toJson, csvOf, sanitize, mediaFiles, loadSettings, swipeKeys, watchKeys, saveTextFile,
   };
 })();

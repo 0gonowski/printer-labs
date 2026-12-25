@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3c21d2828b">
+<link rel="stylesheet" href="style.css?v=4307281a5d">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -95,7 +95,7 @@
 <h2 id="setup">Set it up on a current Grafana</h2>
 <p>Three things have changed since most instructions for the reporter were written:</p>
 <ul>
-<li><strong>The image renderer is a service.</strong> The renderer <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">as a Grafana plugin</a> is deprecated and gets no more updates.</li>
+<li><strong>The image renderer is a service.</strong> Grafana 13 <a href="grafana-13-image-renderer-plugin.html">no longer runs it as a plugin</a>, and Grafana Labs supports only the service.</li>
 <li><strong>The renderer needs a token of its own.</strong> Grafana 13 does not start if a renderer is set up with the default one.</li>
 <li><strong>Tokens come from service accounts.</strong> <a href="https://grafana.com/docs/grafana/latest/administration/service-accounts/">Service accounts</a> have replaced API keys. Their tokens work in the reporter’s <code>apitoken</code> just the same.</li>
 </ul>
@@ -297,6 +297,7 @@ volumes:
         <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
         <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
         <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
         <li><a href="grafana-reporter-alternative.html" aria-current="page">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>

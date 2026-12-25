@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4307281a5d">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>Grafana 13 and the image renderer plugin: what to do now</title>
+<meta name="description" content="Grafana 13 skips the image renderer plugin without a word. How to run the renderer as a service with Docker, on Linux, on Windows and in Kubernetes. Tested.">
+<style>
+/* The colour of ReportShift, as on its own page: nothing of it is in style.css until the page is public. */
+[data-product="reportshift"] { --accent: #2b4c6f; --accent-deep: #142436; --accent-text: #2b4c6f; --on-accent: #fff; --tint: #e9eff5; }
+@media (prefers-color-scheme: dark) { [data-product="reportshift"] { --accent-text: #a9c4e2; --tint: #111c28; } }
+/* Names of settings are long: on a narrow phone they break instead of widening the page. */
+.prose li code, .prose td code, .prose p code, .prose h3 { overflow-wrap: anywhere; }
+</style>
+<link rel="canonical" href="https://tabfinch.com/grafana-13-image-renderer-plugin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tabfinch">
+<meta property="og:url" content="https://tabfinch.com/grafana-13-image-renderer-plugin.html">
+<meta property="og:title" content="Grafana 13 and the image renderer plugin: what to do now">
+<meta property="og:description" content="Grafana 13 skips the image renderer plugin without a word. How to run the renderer as a service with Docker, on Linux, on Windows and in Kubernetes. Tested.">
+<meta property="og:image" content="https://tabfinch.com/img/og/grafana-13-image-renderer-plugin.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A panel of a dashboard in a PDF: the response time of five services as bars, from 96 to 318 milliseconds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-13-image-renderer-plugin.png">
+<meta name="twitter:image:alt" content="A panel of a dashboard in a PDF: the response time of five services as bars, from 96 to 318 milliseconds.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do pictures in alert messages need the renderer?","acceptedAnswer":{"@type":"Answer","text":"Yes. They also need capture = true under [unified_alerting.screenshots], or GF_UNIFIED_ALERTING_SCREENSHOTS_CAPTURE: \"true\" in Docker, and an alert rule that is linked to a panel."}},{"@type":"Question","name":"Does the renderer work with the free, open-source Grafana?","acceptedAnswer":{"@type":"Answer","text":"Yes. The service is open source under the Apache 2.0 licence, and we tested it with Grafana OSS. Reports sent by Grafana itself on a schedule are part of Grafana Enterprise and Grafana Cloud."}},{"@type":"Question","name":"Can the renderer run on another machine?","acceptedAnswer":{"@type":"Answer","text":"Yes. Put its address into server_url, and into callback_url an address of Grafana that this machine can open. Let nobody else reach port 8081. The token goes over the network as it is, so use a private network or HTTPS."}},{"@type":"Question","name":"Can several Grafana servers share one renderer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The renderer accepts several tokens, so each Grafana can have its own."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-13-image-renderer-plugin.html"}]},{"@type":"Article","headline":"Grafana 13 no longer runs the image renderer plugin","description":"Grafana 13 skips the image renderer plugin without a word. How to run the renderer as a service with Docker, on Linux, on Windows and in Kubernetes. Tested.","image":["https://tabfinch.com/img/og/grafana-13-image-renderer-plugin.png"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-13-image-renderer-plugin.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container guide-layout" data-product="reportshift">
+<article class="prose">
+<ol class="crumbs"><li><a href="reportshift.html">ReportShift</a></li><li aria-current="page">Guide</li></ol>
+
+<h1>Grafana 13 no longer runs the image renderer plugin</h1>
+<p class="lead">After the update to Grafana 13, addresses with <code>/render/</code> return an error and alert messages come without pictures, if the pictures were made by the plugin <code>grafana-image-renderer</code>. Its folder is still there, but Grafana skips it and writes nothing about it in the log. The replacement is the same renderer as a separate program. Here is how to run it with Docker, on Linux and on Windows, as we tested it.</p>
+<p class="muted">Updated 25 December 2026. Tested that day with Grafana OSS 13.4 and image renderer 5.12.15. By Tabfinch, which makes ReportShift, named in the last part.</p>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#signs">Is this your problem?</a></li>
+<li><a href="#docker">With Docker Compose</a></li>
+<li><a href="#linux">On Linux, without Docker</a></li>
+<li><a href="#windows">On Windows, without Docker</a></li>
+<li><a href="#kubernetes">In Kubernetes</a></li>
+<li><a href="#before">Still on Grafana 11 or 12?</a></li>
+<li><a href="#messages">Messages and what they mean</a></li>
+<li><a href="#settings">The plugin’s old settings</a></li>
+<li><a href="#different">What looks different afterwards</a></li>
+<li><a href="#reports">If you only need PDF reports</a></li>
+<li><a href="#questions">Questions</a></li>
+</ul>
+</nav>
+
+<h2>The short answer</h2>
+<ul>
+<li><strong>The plugin will not come back.</strong> Grafana Labs <a href="https://grafana.com/whats-new/2026-04-14-grafana-image-renderer-plugin-support-removed/">removed support for it in Grafana 13</a>. Installing it again changes nothing.</li>
+<li><strong>Run the renderer as a service</strong> and add three lines to Grafana’s settings: the renderer’s address, Grafana’s own address and a token.</li>
+<li><strong>Choose a token of your own.</strong> With the default one Grafana 13 stops at start, and the example in Grafana’s documentation does not set one.</li>
+<li><strong>You can switch before the update.</strong> The service works with Grafana 11 and 12 too, and the plugin’s last version did not work for us there either. <a href="#before">What we found</a>.</li>
+<li><strong>If only PDF reports by email needed it,</strong> you may not need a renderer at all. <a href="#reports">See the end</a>.</li>
+</ul>
+
+<h2 id="signs">Is this your problem?</h2>
+<p>Open this address in the browser where you are signed in to Grafana. The UID is the part after <code>/d/</code> in the dashboard’s address:</p>
+<pre>http://localhost:3000/render/d-solo/YOUR_UID?panelId=1&amp;width=1000&amp;height=500</pre>
+<table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td>“Rendering failed. Check the Grafana server logs for the detailed error message.”</td><td>Grafana 13 without a working renderer. The reason is in its log: <code>rendering service not available</code> means that it has none.</td></tr>
+<tr><td>A picture with the words “No image renderer available/installed”</td><td>The same on Grafana 11 and 12, which answer with this picture instead of an error.</td></tr>
+<tr><td>Your panel</td><td>The renderer works.</td></tr>
+</tbody>
+</table>
+<p>Alerts go out without their picture, and the log says <code>Failed to take an image</code> with the same reason.</p>
+<p>The plugin itself is easy to miss. After an update from 12.4 to 13.4 with <code>apt</code>, its folder was still in <code>/var/lib/grafana/plugins</code> and <code>grafana-cli plugins ls</code> listed it as installed, but the server did not load it and had no error about it.</p>
+<p>A script that saves whatever comes back now stores a page of HTML under the name <code>report.png</code> or <code>report.pdf</code>. Call <code>curl</code> with <code>-f</code>, and it stops with an error instead.</p>
+
+<h2 id="docker">With Docker Compose</h2>
+<p>Save this as <code>docker-compose.override.yml</code> beside the file that starts your Grafana. If your service is not called <code>grafana</code>, change the name here and in the callback address:</p>
+<pre>services:
+  grafana:
+    environment:
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: ${RENDERER_TOKEN:?}
+
+  renderer:
+    image: grafana/grafana-image-renderer:v5.12.15
+    restart: unless-stopped
+    environment:
+      AUTH_TOKEN: ${RENDERER_TOKEN:?}</pre>
+<p>Make the token once and start both:</p>
+<pre>echo "RENDERER_TOKEN=$(openssl rand -hex 32)" &gt;&gt; .env
+docker compose up -d</pre>
+<p>On a clean machine the first picture came back after 4 seconds. The callback address is Grafana as the renderer sees it, so <code>localhost</code> is wrong there: inside the renderer’s container it means the renderer.</p>
+<p>Then take <code>grafana-image-renderer</code> out of <code>GF_INSTALL_PLUGINS</code> or <code>GF_PLUGINS_PREINSTALL</code>, if it is there. Grafana 13.4 still downloads the plugin for every new container and writes “Plugin successfully installed” into its log. It does not use it.</p>
+
+<h2 id="linux">On Linux, without Docker</h2>
+<p>For Grafana installed with <code>apt</code> or from an <code>.rpm</code>. We ran these steps on Ubuntu with Grafana’s own <code>apt</code> repository.</p>
+<h3>1. The program and a browser</h3>
+<pre>sudo curl -fsSL -o /usr/local/bin/grafana-image-renderer \
+  https://github.com/grafana/grafana-image-renderer/releases/download/v5.12.15/grafana-image-renderer-linux-amd64
+sudo chmod 755 /usr/local/bin/grafana-image-renderer</pre>
+<p>For ARM the name ends in <code>arm64</code>. The program brings no browser: install Google Chrome, or the package <code>chromium</code> on Debian. Ubuntu’s <code>chromium</code> does not work here. It is a snap, and in our test the service could not start it.</p>
+<h3>2. A token and a system service</h3>
+<pre>TOKEN=$(openssl rand -hex 32)
+echo "AUTH_TOKEN=$TOKEN" | sudo install -m 600 /dev/stdin /etc/grafana-image-renderer.env</pre>
+<p>Save this as <code>/etc/systemd/system/grafana-image-renderer.service</code>, with the path of your browser:</p>
+<pre>[Unit]
+Description=Grafana image renderer
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/grafana-image-renderer server
+Environment=SERVER_ADDR=127.0.0.1:8081 BROWSER_PATH=/usr/bin/google-chrome HOME=/tmp
+EnvironmentFile=/etc/grafana-image-renderer.env
+DynamicUser=yes
+PrivateTmp=yes
+Restart=always
+MemoryMax=4G
+
+[Install]
+WantedBy=multi-user.target</pre>
+<p>Then start it, now and with every start of the machine:</p>
+<pre>sudo systemctl daemon-reload
+sudo systemctl enable --now grafana-image-renderer</pre>
+<h3>3. Tell Grafana, in the same terminal</h3>
+<pre>printf '\n[rendering]\nserver_url = http://127.0.0.1:8081/render\ncallback_url = http://127.0.0.1:3000/\nrenderer_token = %s\n' "$TOKEN" \
+  | sudo tee -a /etc/grafana/grafana.ini &gt; /dev/null
+sudo systemctl restart grafana-server</pre>
+<p>This adds a section at the end of <code>grafana.ini</code>. The file has a <code>[rendering]</code> section already, with every line commented out, and Grafana reads both. If you have set something there before, change it there instead.</p>
+<p>On a machine with 2 CPU cores one panel took 4 to 7 seconds, and the service used up to 580 MB of memory. Grafana’s documentation asks for 4 cores and 16 GiB, because large dashboards and several pictures at once need much more.</p>
+<h3>With Docker on the same machine</h3>
+<p>Then one container can replace steps 1 and 2. Step 3 stays as it is:</p>
+<pre>TOKEN=$(openssl rand -hex 32)
+docker run -d --name grafana-renderer --restart unless-stopped --network host \
+  -e SERVER_ADDR=127.0.0.1:8081 -e AUTH_TOKEN="$TOKEN" \
+  grafana/grafana-image-renderer:v5.12.15</pre>
+
+<h2 id="windows">On Windows, without Docker</h2>
+<p>The renderer is one <code>.exe</code> file, and Microsoft Edge can be its browser. Windows 10 and 11 and Windows Server from 2022 on have it; if yours does not, install Edge or Chrome and change the path. Open PowerShell as administrator and paste this. It puts the program beside Grafana, gives it a token and starts it with Windows, under an account with few rights:</p>
+<pre>$dir = 'C:\Program Files\GrafanaLabs\image-renderer'
+New-Item -ItemType Directory -Force $dir | Out-Null
+Invoke-WebRequest -UseBasicParsing -OutFile "$dir\grafana-image-renderer.exe" `
+  'https://github.com/grafana/grafana-image-renderer/releases/download/v5.12.15/grafana-image-renderer-windows-amd64.exe'
+
+$token = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+@"
+server:
+  addr: "127.0.0.1:8081"
+  auth-token: "$token"
+browser:
+  path: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+"@ | Set-Content -Encoding ASCII "$dir\config.yaml"
+
+$task = @{
+  TaskName  = 'Grafana image renderer'
+  Action    = New-ScheduledTaskAction -Execute "$dir\grafana-image-renderer.exe" -Argument server -WorkingDirectory $dir
+  Principal = New-ScheduledTaskPrincipal -UserId 'NT AUTHORITY\LOCAL SERVICE' -LogonType ServiceAccount
+  Settings  = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -MultipleInstances IgnoreNew
+  Trigger   = (New-ScheduledTaskTrigger -AtStartup),
+              (New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 1))
+}
+Register-ScheduledTask @task
+Start-ScheduledTask 'Grafana image renderer'</pre>
+<p>The second trigger looks every minute whether the program still runs and starts it again if it does not. Then tell Grafana, in the same window:</p>
+<pre>@"
+
+[rendering]
+server_url = http://127.0.0.1:8081/render
+callback_url = http://127.0.0.1:3000/
+renderer_token = $token
+"@ | Add-Content -Encoding ASCII 'C:\Program Files\GrafanaLabs\grafana\conf\custom.ini'
+Restart-Service Grafana</pre>
+<p>Grafana’s installer leaves no <code>custom.ini</code>, so the command makes one if you have none. If yours already sets something under <code>[rendering]</code>, change it there instead.</p>
+<p>We ran both blocks on Windows Server 2025 with the <code>.msi</code> of Grafana 13.4. A panel took 6 to 10 seconds, and Edge and the renderer together used up to 850 MB of memory while they worked.</p>
+
+<h2 id="kubernetes">In Kubernetes</h2>
+<p>The Helm chart <code>grafana-community/grafana</code> has the renderer in it. <code>--set imageRenderer.enabled=true</code> starts it, makes the token and connects both. The full command, which we ran on Grafana 13.4, is in <a href="grafana-reports-kubernetes.html#renderer">Grafana PDF reports in Kubernetes</a>.</p>
+
+<h2 id="before">Still on Grafana 11 or 12?</h2>
+<p>The same steps work there, so you can switch first and update later. On 12.4 Grafana used the service at once, although the plugin was still installed, and after the update to 13.4 the pictures simply went on.</p>
+<p>We would not repair the plugin instead. Its last version, 4.1.5, failed twice for us:</p>
+<ul>
+<li><strong><code>Plugin validation failed</code> with <code>modified signature</code>.</strong> This came after installing it on 12.4 with <code>sudo grafana-cli</code>. Two files in its folder can then be read only by root, so Grafana cannot check them. <code>sudo chown -R grafana:grafana /var/lib/grafana/plugins/grafana-image-renderer</code> and a restart cured it.</li>
+<li><strong><code>File path should not include directories</code>.</strong> This came next, for every picture, on 11.6 and on 12.4. The older 3.12.9 still worked, but every version up to 4.0.16 has <a href="https://grafana.com/security/security-advisories/cve-2025-11539/">a critical security hole</a>.</li>
+</ul>
+
+<h2 id="messages">Messages and what they mean</h2>
+<h3>Using the default [rendering]renderer_token is not allowed for production settings</h3>
+<p>Grafana 13 writes this and stops. A renderer is set, but its token is still the default one, a single dash. The Docker example in <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">Grafana’s documentation</a> ended here when we ran it on 25 December 2026. Set one random value in both places: <code>renderer_token</code> or <code>GF_RENDERING_RENDERER_TOKEN</code> for Grafana, <code>AUTH_TOKEN</code> for the renderer.</p>
+<h3>rendering service not available</h3>
+<p>Grafana 13 has no renderer’s address. <code>server_url</code> is empty, or it stands in a file that Grafana does not read.</p>
+<h3>failed to send request to remote rendering service</h3>
+<p>Grafana has an address but gets no connection. The renderer is not running, or the address is wrong from where Grafana stands.</p>
+<h3>remote rendering request failed, status code: 401</h3>
+<p>The two tokens are not the same.</p>
+<h3>net::ERR_CERT_AUTHORITY_INVALID</h3>
+<p>This one is in the renderer’s log. Grafana answers over HTTPS with a certificate that the renderer’s browser does not trust. If the HTTPS comes from a proxy, point <code>callback_url</code> past it, at Grafana’s own port. If Grafana holds the certificate itself, start the renderer with <code>BROWSER_FLAGS=--ignore-certificate-errors</code>.</p>
+<h3>No image renderer available/installed</h3>
+<p>These words are in the picture itself, on Grafana 11 and 12. There is no renderer, and the answer still says 200.</p>
+<h3>“Loading…” or an empty panel in the picture</h3>
+<p>The picture was taken too early. <a href="grafana-reporter-alternative.html#blank">Two settings of the renderer</a> make it wait longer.</p>
+
+<h2 id="settings">The plugin’s old settings</h2>
+<p>Grafana’s settings still have a section <code>[plugin.grafana-image-renderer]</code>. It belongs to the plugin and does nothing without it. The service takes its settings from its own environment variables:</p>
+<table>
+<thead><tr><th scope="col">In the plugin’s section</th><th scope="col">In the service</th></tr></thead>
+<tbody>
+<tr><td><code>rendering_timezone</code></td><td><code>BROWSER_TIMEZONE</code></td></tr>
+<tr><td><code>rendering_ignore_https_errors</code></td><td><code>BROWSER_FLAGS=--ignore-certificate-errors</code></td></tr>
+<tr><td><code>rendering_args</code></td><td><code>BROWSER_FLAGS</code></td></tr>
+<tr><td><code>rendering_chrome_bin</code></td><td><code>BROWSER_PATH</code></td></tr>
+<tr><td><code>rendering_viewport_device_scale_factor</code></td><td><code>BROWSER_PAGE_SCALE_FACTOR</code></td></tr>
+<tr><td><code>rendering_viewport_max_width</code>, <code>rendering_viewport_max_height</code></td><td><code>BROWSER_MAX_WIDTH</code>, <code>BROWSER_MAX_HEIGHT</code></td></tr>
+<tr><td><code>rendering_verbose_logging</code></td><td><code>LOG_LEVEL=debug</code></td></tr>
+<tr><td><code>rendering_clustering_max_concurrency</code></td><td><code>RATE_LIMIT_MAX_LIMIT</code></td></tr>
+</tbody>
+</table>
+<p>We tried the time zone, the certificates and the browser’s path. The rest we matched by their descriptions in the <a href="https://grafana.com/docs/grafana/v11.6/setup-grafana/image-rendering/">manual of Grafana 11.6</a> and in the <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/flags/">list of the service’s settings</a>. On Windows they go into <code>config.yaml</code>, under the names that list gives beside each one.</p>
+
+<h2 id="different">What looks different afterwards</h2>
+<ul>
+<li><strong>Times are in UTC.</strong> With the plugin, a dashboard set to the browser’s time showed the server’s own time zone. The service shows UTC until you set <code>BROWSER_TIMEZONE</code>, for example to <code>Europe/Berlin</code>.</li>
+<li><strong>Small pictures come out large.</strong> Asked for 400 × 200 pixels, the plugin gave just that; the service gives 1000 × 500. Set <code>BROWSER_MIN_WIDTH</code> and <code>BROWSER_MIN_HEIGHT</code> to 100 to get small ones again.</li>
+<li><strong>A “Powered by Grafana” badge</strong> in the corner of a panel is not the renderer’s work. Grafana 12 and 13 put it there; 11.6 did not.</li>
+</ul>
+
+<h2 id="reports">If you only need PDF reports</h2>
+<p>If the plugin was there only to send a dashboard as a PDF, there are two ways now.</p>
+<h3>Keep the renderer and use a script</h3>
+<p>The service can return a whole dashboard as a PDF. <a href="grafana-email-dashboard-pdf-schedule.html">A script with curl and cron</a> emails it on a schedule, and <a href="export-grafana-dashboard-to-pdf.html#button">a Save as PDF button</a> puts it on the dashboard. Both are free.</p>
+<h3>Leave the renderer out: ReportShift</h3>
+<p>ReportShift, which we make, is a container beside Grafana OSS 11.3 or newer. It opens the dashboard in a browser of its own, so it needs no renderer and no plugin, and emails the PDF on a schedule. No panel is cut by a page break, and tables that scroll on the screen are printed in full. With Pro, one report can go out as a separate PDF for each client.</p>
+<p>It makes no pictures for alerts and has no address that returns one. For those you still need the renderer. It is free for one scheduled report, as a PDF with a small “Made with ReportShift” line on each page. Pro is $49 a month or $490 a year per installation.</p>
+<div class="cta"><a class="btn btn-primary" href="reportshift.html">See ReportShift and a sample report<span class="btn-sweep" aria-hidden="true">See ReportShift and a sample report</span></a></div>
+
+<section>
+<h2 id="questions">Questions</h2>
+<div class="faq" data-faq>
+<details>
+<summary>Do pictures in alert messages need the renderer?</summary>
+<div class="answer"><p>Yes. They also need <code>capture = true</code> under <code>[unified_alerting.screenshots]</code>, or <code>GF_UNIFIED_ALERTING_SCREENSHOTS_CAPTURE: "true"</code> in Docker, and an alert rule that is linked to a panel.</p></div>
+</details>
+<details>
+<summary>Does the renderer work with the free, open-source Grafana?</summary>
+<div class="answer"><p>Yes. The service is open source under the Apache 2.0 licence, and we tested it with Grafana OSS. Reports sent by Grafana itself on a schedule are part of Grafana Enterprise and Grafana Cloud.</p></div>
+</details>
+<details>
+<summary>Can the renderer run on another machine?</summary>
+<div class="answer"><p>Yes. Put its address into <code>server_url</code>, and into <code>callback_url</code> an address of Grafana that this machine can open. Let nobody else reach port 8081. The token goes over the network as it is, so use a private network or HTTPS.</p></div>
+</details>
+<details>
+<summary>Can several Grafana servers share one renderer?</summary>
+<div class="answer"><p>Yes. The renderer accepts several tokens, so each Grafana can have its own.</p></div>
+</details>
+</div>
+</section>
+
+<p class="meta">Grafana is a trademark of Grafana Labs. Tabfinch is independent and not affiliated with or endorsed by Grafana Labs.</p>
+</article>
+<aside class="guide-card" aria-label="ReportShift">
+  <div class="guide-card-body">
+    <p class="pchip"><img src="files/reportshift/icon.svg" alt="" width="32" height="32">ReportShift</p>
+    <p>Emails Grafana OSS dashboards as PDF reports on a schedule. No image renderer and no plugin needed.</p>
+    <a class="btn btn-primary" href="reportshift.html#install">Install it free<span class="btn-sweep" aria-hidden="true">Install it free</span></a>
+    <p>Free: 1 scheduled report, as a PDF. Pro: $49 a month. <a class="arrow-link" href="reportshift.html">How it works</a></p>
+  </div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-13-image-renderer-plugin.html" aria-current="page">Image renderer on Grafana 13</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

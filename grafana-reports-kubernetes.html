@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3c21d2828b">
+<link rel="stylesheet" href="style.css?v=4307281a5d">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -78,7 +78,7 @@ helm upgrade --install grafana grafana-community/grafana --namespace monitoring 
   --set-string imageRenderer.env.BROWSER_MIN_WIDTH=1123</pre>
 <p>If Grafana is already installed, put these three values into your own values file. Or run the command with your release’s name and namespace, <code>--reuse-values</code> to keep your settings, and <code>--version</code> with the chart version that <code>helm list</code> shows, such as <code>14.9.0</code> for <code>grafana-14.9.0</code>; without that it also updates Grafana. Without a tag the chart uses the renderer’s <code>latest</code> image. The width makes a dashboard fill an A4 page in landscape. We ran it both ways: a new installation with chart 15.5.4, and an existing one on chart 14.9.0, which kept its settings and its Grafana version.</p>
 <p>Grafana <a href="https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/">asks for</a> 4 CPU cores and 16 GiB of memory for the renderer. The chart sets no requests or limits for it, so set your own.</p>
-<p>With <strong>kube-prometheus-stack</strong> the same values go under <code>grafana:</code>, because it includes this chart.</p>
+<p>With <strong>kube-prometheus-stack</strong> the same values go under <code>grafana:</code>, because it includes this chart. If your values list the plugin <code>grafana-image-renderer</code>, take it out: <a href="grafana-13-image-renderer-plugin.html">Grafana 13 no longer runs it</a>.</p>
 
 <h2 id="secret">2. Put the scripts and the passwords into the cluster</h2>
 <p>Download <a href="files/grafana-email-dashboard-pdf-schedule/grafana-report.sh" download>grafana-report.sh</a>, <a href="files/grafana-email-dashboard-pdf-schedule/send-file.sh" download>send-file.sh</a>, <a href="files/grafana-reports-per-client/all-clients.sh" download>all-clients.sh</a> and <a href="files/grafana-reports-per-client/clients.csv" download>clients.csv</a>. What each does is explained in <a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard as a PDF on a schedule</a>. In <code>clients.csv</code>, write one client and one address per line. Then:</p>
@@ -246,6 +246,7 @@ kubectl -n monitoring port-forward service/reportshift 8686</pre>
         <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
         <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
         <li><a href="grafana-reports-kubernetes.html" aria-current="page">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
         <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
         <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
