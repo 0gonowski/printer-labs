@@ -195,16 +195,36 @@
   const share = text => count(text, THEIR_LETTERS) / count(text, LETTERS); // NaN for a text without letters
   const isRightToLeft = text => share(text) > 0.3;
 
-  // The words of a block without its code, which is written from left to right in every language.
+  // The words of a block without its code and its addresses, which are written from left to right in every language.
   function wordsOf(node) {
     const copy = node.cloneNode(true);
     copy.querySelectorAll('pre, code').forEach(n => n.remove());
-    return copy.textContent;
+    return copy.textContent.replace(/https?:\/\/\S+/g, ' ');
+  }
+
+  // A number with a sign, and what is written close after it: -4, −2.5%, +12 °C. In a text from right to left its sign
+  // would stand behind it. Not the end of a range (5-10) or of a Hebrew "at" (ב-4).
+  const SIGNED = '(?<![\\p{L}\\p{N}])(?<!\\p{N}\\s)[-−+±][$€£¥₪]?\\d+(?:[.,]\\d+)*(?:\\s?[%‰$€£¥₪]|\\s?°[CFK]?)?';
+  const SIGNED_NUMBERS = new RegExp(SIGNED, 'gu');
+  function directNumbers(block) {
+    const texts = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), found = [];
+    while (texts.nextNode()) if (texts.currentNode.nodeValue.search(SIGNED_NUMBERS) >= 0 && !texts.currentNode.parentElement.closest('pre, code, [data-latex], [dir="ltr"]')) found.push(texts.currentNode);
+    for (const node of found) {
+      let at = 0;
+      const text = node.nodeValue, parts = [];
+      for (const { 0: number, index } of text.matchAll(SIGNED_NUMBERS)) {
+        const span = Object.assign(document.createElement('span'), { dir: 'ltr', textContent: number });
+        parts.push(text.slice(at, index), span);
+        at = index + number.length;
+      }
+      node.replaceWith(...parts, text.slice(at));
+    }
   }
 
   // Gives dir="rtl" to the blocks of a message written that way, a list or a table as a whole, and dir="ltr" to what in
-  // it is not: code, and a whole sentence in Latin letters, but not a name or a number alone. The HTML and the PDF need no
-  // more; the Word file gets marks of its own. Returns whether the message as a whole is written from right to left.
+  // it is not: code, an address, a number with its sign, and a whole sentence in Latin letters, but not a name or a number
+  // alone. The HTML and the PDF need no more; the Word file gets marks of its own. Returns whether the message as a whole
+  // is written from right to left.
   function direct(root) {
     if (!count(root.textContent, THEIR_LETTERS)) return false; // most texts, and long ones are read while somebody types
     const whole = isRightToLeft(wordsOf(root));
@@ -214,27 +234,36 @@
       const rtl = n.localName !== 'pre' && (whole ? !(part < 0.15) || (!part && !isLatinSentence(text)) : part > 0.5);
       if (rtl || whole) n.setAttribute('dir', rtl ? 'rtl' : 'ltr');
       if (!rtl) continue;
-      n.querySelectorAll('pre, code').forEach(c => c.setAttribute('dir', 'ltr'));
+      n.querySelectorAll('pre, code, a').forEach(c => { if (c.localName !== 'a' || /^\s*https?:\/\/\S+\s*$/.test(c.textContent)) c.setAttribute('dir', 'ltr'); });
       n.querySelectorAll('td, th').forEach(c => {
         if (!isLatinSentence(wordsOf(c))) return;
         c.setAttribute('dir', 'ltr');
         if (!c.hasAttribute('align')) c.setAttribute('align', 'right');
       });
+      directNumbers(n);
     }
     return whole;
   }
 
   // A text cut where the direction changes: [[piece, is it written from right to left], …]. rtl: the paragraph is.
   // What stands between two words of one kind goes with them, and what stands between two kinds with the paragraph. The
-  // point after a whole sentence in Latin letters belongs to the sentence.
-  const LATIN = new RegExp(`${OURS}(?:[^${THEIRS}]*(?![${THEIRS}])[\\p{L}\\p{N}])?[+#%/]*`, 'gu');
+  // point after a whole sentence in Latin letters belongs to the sentence, but not the point after some Latin words at
+  // the end of somebody else's. Signs that end an address, and a bracket that closes one opened in Latin letters, are theirs.
+  const LATIN = new RegExp(`(?:${SIGNED}\\s?[*·×/]?\\s?)?${OURS}(?:[^${THEIRS}]*(?![${THEIRS}])[\\p{L}\\p{N}])?[+#%/]*|${SIGNED}`, 'gu');
   const ARABIC = new RegExp(`[${THEIRS}](?:(?:(?!${OURS})[^])*[${THEIRS}])?`, 'gu');
+  const OPENING = { ')': '(', ']': '[', '}': '{' };
+  function endOfLatin(text, start, end) {
+    if (/:\/\/\S*$/.test(text.slice(start, end))) end += /^[-=&_~]*/.exec(text.slice(end))[0].length;
+    for (let sign; (sign = OPENING[text[end]]) && text.slice(start, end).split(sign).length > text.slice(start, end).split(text[end]).length;) end++;
+    const alone = /(?:^|[.!?…؟]\s+)[^\p{L}\p{N}]*$/u.test(text.slice(0, start)) && /\s\S+\s/.test(text.slice(start, end));
+    return alone ? end + (/^[.!?…]*(?=\s|$)/.exec(text.slice(end))?.[0].length || 0) : end;
+  }
   function pieces(text, rtl) {
     const list = [];
     let at = 0;
     for (const found of text.matchAll(rtl ? LATIN : ARABIC)) {
       let end = found.index + found[0].length;
-      if (rtl && /\s\S+\s/.test(found[0])) end += /^[.!?…]*(?=\s|$)/.exec(text.slice(end))?.[0].length || 0;
+      if (rtl) end = endOfLatin(text, found.index, end);
       if (found.index > at) list.push([text.slice(at, found.index), rtl]);
       list.push([text.slice(found.index, end), !rtl]);
       at = end;

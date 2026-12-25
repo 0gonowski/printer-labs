@@ -126,18 +126,21 @@
     const where = url === null ? '' : ` ${/^https:\/\//.test(url || '') ? `<a href="${escAttr(url)}">${now}</a>` : now}`;
     return `<p><em>${escHtml(XP.t('docLater', 'This document has later changes that are not shown here.'))}${where}</em></p>`;
   };
+  // What no adapter could read, or this code could not convert, says so in its place instead of vanishing.
+  const unreadHtml = doc => `<p><em>${escHtml(doc ? XP.t('docUnread', 'The text of this document could not be read.') : XP.t('partUnread', 'This part of the chat could not be read.'))}</em></p>`;
   const wordsIn = html => { const box = document.createElement('template'); box.innerHTML = html; return box.content.textContent.replace(/\s+/g, ' ').trim().toLowerCase(); };
   // A document that reads as text, as HTML; null for code and pictures.
-  function documentHtml(a) {
-    if (a.kind === 'page') return DS.claudeWidgets.pageHtml(a.content || '') || null;
+  function documentHtml(a, unread) {
+    if (a.kind === 'page') return DS.claudeWidgets.pageHtml(a.content || '', unread) || null;
     if (a.kind === 'html') return a.content || '';
     return a.kind === 'markdown' ? DS.math.markdownToHtml(a.content || '') : null;
   }
-  function artifactHtml(a) {
+  function artifactHtml(a, unread) {
     if (a.kind === 'doc') return `<hr>${lowerHeadings(DS.claudeDocs.html(a, laterHtml))}<hr>`;
     const title = a.title ? `<p><strong>${escHtml(a.title)}</strong></p>` : '', note = a.later ? laterHtml(a.url) : '';
+    if (a.unread) return `<hr>${title}${unread(true)}<hr>`;
     let body;
-    const written = documentHtml(a);
+    const written = documentHtml(a, unread);
     if (written != null) {
       body = lowerHeadings(written);
       // A document usually opens with its name as a heading; then the name is not printed twice.
@@ -150,50 +153,66 @@
     return `<hr>${title}${note}${body}<hr>`;
   }
 
-  function partHtml(p) {
+  // unread(document): the line that stands for what could not be read.
+  function partHtml(p, unread) {
+    if (p.missing) return (p.title ? `<p><strong>${escHtml(p.title)}</strong></p>` : '') + unread();
     if (p.text != null) return textToHtml(p.text);
     if (p.quote != null) return `<blockquote>${textToHtml(p.quote)}</blockquote>`;
     if (p.markdown != null) return DS.math.markdownToHtml(p.markdown);
     if (p.html != null) return p.html;
     if (p.image) return imgHtml(p.image);
-    if (p.artifact) return artifactHtml(p.artifact);
-    if (p.chart) return DS.claudeWidgets.chartHtml(p.chart);
-    if (p.widget) return lowerHeadings(DS.claudeWidgets.widgetHtml(p.widget));
+    if (p.artifact) return artifactHtml(p.artifact, unread);
+    if (p.chart) return DS.claudeWidgets.chartHtml(p.chart, unread);
+    if (p.widget) return lowerHeadings(DS.claudeWidgets.widgetHtml(p.widget, unread));
     return '';
+  }
+  // A part that cannot be converted leaves the others alone: its words come as they are, or a line stands for it.
+  function partOrLine(p, unread) {
+    try { return partHtml(p, unread); } catch {
+      const words = p?.markdown ?? p?.artifact?.content;
+      if (typeof words === 'string' && words.trim()) return textToHtml(words);
+      return p?.artifact ? artifactHtml({ title: p.artifact.title, unread: true }, unread) : unread();
+    }
   }
 
   // The numbered sources cited in an answer, in the order of the [n] marks the adapter put in the text.
+  const sourcesHead = () => `<p><strong>${escHtml(XP.t('srcHeading', 'Sources'))}</strong></p>`;
   function sourcesHtml(sources) {
-    const items = sources.map(s => {
+    const items = sources.filter(Boolean).map(s => {
       const url = /^https?:\/\//i.test(s.url || '') ? s.url : '';
       const title = String(s.title || '').trim();
       if (!url) return `<li>${escHtml(title || '—')}</li>`;
       return `<li>${title && title !== url ? escHtml(title) + ' ' : ''}<a href="${escAttr(url)}">${escHtml(url)}</a></li>`;
     });
-    return `<p><strong>${escHtml(XP.t('srcHeading', 'Sources'))}</strong></p><ol>${items.join('')}</ol>`;
+    return `${sourcesHead()}<ol>${items.join('')}</ol>`;
   }
 
-  // One message from an adapter -> { role, html, reasoning, attachments }.
+  // One message from an adapter -> { role, html, reasoning, attachments, unread, unreadDocs }.
   //   parts: [{ text } | { quote } | { markdown } | { html } | { image: { src, alt } } | { artifact: { title, kind, language, content, src, later, url } }
-  //           | { chart } | { widget }]
+  //           | { chart } | { widget } | { missing: true, title }]
   //          (quote: the passage a prompt answers; an artifact of kind "html" is a piece of the page; one of kind "page" is
   //          HTML, shown as a document when it reads as one, see claude-widgets.js, also for chart and widget; one of kind
-  //          "doc" holds the calls that made it instead, see claude-docs.js)
+  //          "doc" holds the calls that made it instead, see claude-docs.js; "missing" is something of the chat that the
+  //          adapter could not read, and an artifact with "unread" a document it has only the name of)
   //          in reading order (when an adapter has them); otherwise text (a prompt), markdown or html (an answer);
   //   images: pictures attached to a prompt, shown after its text;
-  //   sources: [{ title, url }] cited in an answer as [1], [2]…;
+  //   sources: [{ title, url }] cited in an answer as [1], [2]…; sourcesUnread: true when it has some that are not known;
   //   attachments: [{ name, text }] pasted text and files, printed in full at the end of the document;
   //   reasoning: the model's reasoning (Markdown), left out unless the user asks for it.
+  // unread: how many lines of the message say that something could not be read; unreadDocs: how many of them stand for a
+  // whole document.
   function toMessage(m) {
     const role = m.role === 'user' ? 'user' : 'assistant';
-    let raw;
-    if (Array.isArray(m.parts)) raw = m.parts.map(partHtml).join('');
-    else if (role === 'user') raw = m.html ? m.html : textToHtml(m.text || '');
-    else raw = m.html != null ? m.html : DS.math.markdownToHtml(m.markdown || '');
-    if (Array.isArray(m.images)) raw += m.images.map(imgHtml).join('');
+    let lost = 0, lostDocs = 0;
+    const unread = doc => { lost++; if (doc) lostDocs++; return unreadHtml(doc); };
+    const parts = Array.isArray(m.parts) ? m.parts : [m.html ? { html: m.html } : role === 'user' ? { text: m.text || '' } : { markdown: m.markdown || '' }];
+    const images = (Array.isArray(m.images) ? m.images : []).map(image => ({ image }));
+    let raw = [...parts, ...images].map(p => partOrLine(p, unread)).join('');
     if (Array.isArray(m.sources) && m.sources.length) raw += sourcesHtml(m.sources);
+    else if (m.sourcesUnread) raw += sourcesHead() + unread();
     const out = { role, html: sanitize(raw) };
-    if (typeof m.reasoning === 'string' && m.reasoning.trim()) out.reasoning = sanitize(DS.math.markdownToHtml(m.reasoning));
+    if (lost) Object.assign(out, { unread: lost, unreadDocs: lostDocs });
+    if (typeof m.reasoning === 'string' && m.reasoning.trim()) out.reasoning = sanitize(partOrLine({ markdown: m.reasoning }, unread));
     const attachments = (Array.isArray(m.attachments) ? m.attachments : [])
       .map(a => ({ name: String(a && a.name || '').trim().slice(0, 200), text: typeof a?.text === 'string' ? a.text : '' }))
       .filter(a => a.name || a.text);

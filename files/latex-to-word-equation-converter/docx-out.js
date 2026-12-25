@@ -347,7 +347,9 @@
         this.paragraphs(this.segments(n, ctx.fmt || {}, []), this.propsFor(ctx, { heading: D.HeadingLevel[HEADINGS[tag]] }), out);
         this.textSize = this.bodySize;
       } else if (tag === 'p') {
-        this.paragraphs(this.segments(n, ctx.fmt || {}, []), this.propsFor(ctx), out);
+        // The title of a document made in the chat stands under a rule, and neither is left behind at the foot of a page.
+        const title = n.previousElementSibling?.localName === 'hr' && n.childNodes.length === 1 && n.firstChild.localName === 'strong';
+        this.paragraphs(this.segments(n, ctx.fmt || {}, []), this.propsFor(ctx, title ? { keepNext: true } : {}), out);
       } else if (tag === 'ul' || tag === 'ol') {
         this.list(n, ctx, out);
       } else if (tag === 'li') {
@@ -359,7 +361,7 @@
       } else if (tag === 'table') {
         this.addTable(this.table(n), out);
       } else if (tag === 'hr') {
-        out.push(new D.Paragraph({ children: [], border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: 'BFBFBF', space: 1 } } }));
+        out.push(new D.Paragraph({ children: [], keepNext: !!n.nextElementSibling || undefined, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: 'BFBFBF', space: 1 } } }));
       } else {
         this.blocks(n, ctx, out);
       }

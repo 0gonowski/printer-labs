@@ -41,8 +41,9 @@
   // 【4†source】 or 【4†L12-L30】, described by their place in the text (metadata.citations) or as above; one that is not
   // described cites the page of another mark with the same number.
   // Every cited page gets a number in the answer, shown as a linked [n] where it was cited, and is added to
-  // turn.sources; turn.cited (a Map) belongs to this function. An entity keeps its name and a link its label. Carousels,
-  // maps and other widgets are left out, except a chart, which becomes a table.
+  // turn.sources; turn.cited (a Map) belongs to this function. turn.sourcesUnread is set when a mark names web pages that
+  // the chat does not hold. An entity keeps its name and a link its label. Carousels, maps and other widgets are left out,
+  // except a chart, which becomes a table.
   function cite(text, meta, turn, pages = new Map()) {
     const s = string(text).replace(/[\ue203\ue204]/g, ''), info = object(meta);
     const number = page => {
@@ -98,7 +99,11 @@
     for (const { 0: mark, 1: inside, index: from } of s.matchAll(/\ue200(?:([^\ue200\ue201]*)\ue201|[^\ue200\ue201\n]*$)/g)) {
       const [kind, ...fields] = string(inside).split('\ue202');
       const say = () => {
-        if (kind === 'cite') return marks(fields.map(id => pages.get(id)).filter(Boolean));
+        if (kind === 'cite') {
+          const known = fields.map(id => pages.get(id)).filter(Boolean);
+          if (!known.length && fields.some(id => /(?:search|news|view|fetch|open)\d+$/.test(id))) turn.sourcesUnread = true;
+          return marks(known);
+        }
         if (kind !== 'url') return nameIn(kind, fields);
         const url = address(fields[1]) || address(pages.get(fields[1])?.url);
         return url ? `[${fields[0] || url}](${inMarkdown(url)})` : fields[0];
@@ -192,16 +197,19 @@
   // ---- Deep Research ----------------------------------------------------------------------------------------------
   // A report is not a message of its own: it is kept in the state of the widget that shows it, inside the message of a
   // tool, in one of these places. Returns { id, text, meta } of a finished report, or null.
-  function report(meta) {
+  function statesIn(meta) {
     const info = object(meta), sdk = parsed(info.chatgpt_sdk);
-    for (const holder of [sdk.widget_state, sdk.tool_response_metadata, info, info.tool_response_metadata].map(parsed)) {
-      for (const state of [holder, parsed(holder.venus_widget_state)]) {
-        const message = object(state.report_message), text = list(object(message.content).parts).filter(string).join('\n\n');
-        if (text.trim()) return { id: string(message.id) || text, text, meta: object(message.metadata) };
-      }
+    return [sdk.widget_state, sdk.tool_response_metadata, info, info.tool_response_metadata].map(parsed).flatMap(holder => [holder, parsed(holder.venus_widget_state)]);
+  }
+  function report(meta) {
+    for (const state of statesIn(meta)) {
+      const message = object(state.report_message), text = list(object(message.content).parts).filter(string).join('\n\n');
+      if (text.trim()) return { id: string(message.id) || text, text, meta: object(message.metadata) };
     }
     return null;
   }
+  // Whether such a widget says that its report is ready. Without a text in the places above, the report is lost.
+  const reportReady = meta => statesIn(meta).some(state => state.status === 'completed' && Object.entries(state).some(([key, value]) => /report/.test(key) && value));
 
   // ---- prompts ----------------------------------------------------------------------------------------------------
   // What the user typed, as the chat shows it: { quotes, text }. The passages of an answer they selected come before it,
@@ -279,17 +287,18 @@
       read(message) {
         const author = object(message.author), to = string(message.recipient), waiting = call;
         call = null;
-        if (author.role === 'tool' && /^canmore\./.test(string(author.name))) return waiting && finish(waiting, object(object(message.metadata).canvas));
+        if (author.role === 'tool' && /^(?:canmore|\w*canvas\w*)\./.test(string(author.name))) return waiting && finish(waiting, object(object(message.metadata).canvas));
         const done = waiting && finish(waiting, {}); // a call whose reply is not in the chat
-        if (author.role === 'assistant' && /^canmore\.(?:create|update|rewrite)_textdoc$/.test(to)) {
+        const does = author.role === 'assistant' && /^(?:canmore|\w*canvas\w*)\.(create|update|rewrite)_\w+$/.exec(to)?.[1];
+        if (does) {
           const content = object(message.content), data = parsed(string(content.text) || list(content.parts).filter(string).join(''));
-          if (to === 'canmore.rewrite_textdoc' && string(data.content)) data.updates = [{ pattern: '.*', replacement: data.content }];
-          call = { make: to === 'canmore.create_textdoc', data };
+          if (does === 'rewrite' && string(data.content)) data.updates = [{ pattern: '.*', replacement: data.content }];
+          call = { make: does === 'create', data };
         }
         return done;
       },
     };
   }
 
-  self.DocShiftChatGPT = { cite, learnPages, markdownOf, drafts, report, promptOf, madeFor, altOf, canvases };
+  self.DocShiftChatGPT = { cite, learnPages, markdownOf, drafts, report, reportReady, promptOf, madeFor, altOf, canvases };
 })();
