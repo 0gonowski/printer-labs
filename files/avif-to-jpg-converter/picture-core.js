@@ -151,5 +151,5 @@ const PictureCore = (() => {
     self.postMessage({ able });
   }
 
-  return { kind, convert };
+  return { kind, crc32, convert };
 })();

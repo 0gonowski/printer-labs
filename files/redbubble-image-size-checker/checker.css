@@ -1,0 +1,63 @@
+/* The Redbubble image size checker: a row for every design with its size, what the two shops can print it on, and what to
+   repair. The band that takes the files and the bar above the list are the picture converter's (style.css). */
+.conv-open .btn, .conv-open .mini { flex: none; }
+#designs { display: grid; gap: 1px; margin: 12px 0 0; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); list-style: none; }
+#designs > li { display: grid; grid-template-columns: 88px minmax(0, 1fr) 214px; grid-template-rows: auto 1fr; align-items: start; gap: 8px 20px; padding: 18px 0; }
+#designs > li + li { border-top: 1px solid var(--line); }
+/* A middle grey, on which both white and black artwork shows. Squares here would look like a fault the page warns of. */
+#designs .pic-shown { grid-row: 1 / 3; width: 88px; height: 88px; background: #8b9098; }
+#designs .waiting .pic-shown, #designs .failed .pic-shown { background: var(--surface-2); }
+#designs .pic-shown canvas { max-width: 88px; max-height: 88px; border-radius: 8px; box-shadow: none; background: none; }
+#designs .pic-about strong { font-size: 16px; font-weight: 620; }
+.size-notes { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.size-notes li { position: relative; padding-left: 24px; font-size: 14.5px; line-height: 1.5; }
+.size-notes li::before { content: ""; position: absolute; top: .42em; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--line-strong); }
+.size-notes .bad::before { background: #d3262c; -webkit-mask: none; mask: none; }
+.size-sites { display: grid; grid-area: 1 / 3 / 3; gap: 10px; margin: 0; font-size: 14.5px; line-height: 1.4; }
+.size-sites > div { padding-left: 12px; border-left: 3px solid var(--line-strong); }
+.size-sites > .good { border-color: #1a8f4c; }
+.size-sites dt { color: var(--muted); font-size: 13px; }
+.size-sites dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.size-more { grid-area: 2 / 2; font-size: 14.5px; }
+.size-more summary { width: fit-content; min-height: 24px; color: var(--muted); font-weight: 560; cursor: pointer; }
+.size-more summary:hover { color: var(--ink); }
+.size-more summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.size-lists { display: grid; gap: 18px; padding: 12px 0 4px; }
+.size-lists h3 { margin: 0 0 6px; font-size: 14px; font-weight: 650; letter-spacing: 0; }
+.size-lists ul { margin: 0; padding: 0; columns: 3 220px; column-gap: 28px; list-style: none; }
+.size-lists li { padding: 2px 0; break-inside: avoid; }
+.size-lists li span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.size-after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px 48px; margin-top: 24px; }
+.size-after h2 { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.01em; }
+.size-after p { margin: 0 0 14px; font-size: 15px; line-height: 1.55; }
+.size-after p:last-child { margin: 0; }
+.size-make { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.size-make select { flex: 1 1 240px; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.size-make select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#conv-done p { overflow-wrap: anywhere; }
+#conv-done .bad { padding-left: 12px; border-left: 3px solid #d3262c; }
+#conv-done .note { padding-left: 12px; border-left: 3px solid var(--line-strong); }
+.link-button { padding: 0; border: 0; background: none; color: var(--accent-text); font: inherit; font-weight: 560; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.size-short td:nth-child(-n + 2), .size-chart td { white-space: nowrap; }
+.size-chart td { font-variant-numeric: tabular-nums; }
+.size-chart .group th { padding-top: 22px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  #designs > li { grid-template-columns: 88px minmax(0, 1fr); }
+  .size-sites { grid-area: 2 / 2; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4px; }
+  .size-more { grid-area: 3 / 2; }
+  .size-after { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  #designs { padding: 0 14px; }
+  #designs > li { grid-template-columns: 64px minmax(0, 1fr); gap: 10px 14px; }
+  #designs .pic-shown { width: 64px; height: 64px; }
+  #designs .pic-shown canvas { max-width: 64px; max-height: 64px; }
+  #designs .pic-shown { grid-row: 1; }
+  .size-sites { grid-area: 2 / 1 / auto / -1; }
+  .size-more { grid-area: 3 / 1 / auto / -1; }
+  .size-short :is(th, td) { padding-inline: 10px; }
+}
