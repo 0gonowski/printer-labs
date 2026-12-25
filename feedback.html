@@ -19,6 +19,7 @@
 .ask h2 { margin: 0 0 12px; }
 .ask fieldset { margin: 0 0 16px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px 20px; }
 .ask fieldset[hidden] { display: none; }
+.ask fieldset label[hidden] { display: none; }
 .ask fieldset label { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
 .ask input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
 .ask textarea { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 16px; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; resize: vertical; }
@@ -51,6 +52,7 @@
 <h2 id="ask-title">What made you remove it?</h2>
 <fieldset id="ask-reasons">
 <legend class="sr-only">Reason</legend>
+<label hidden><input type="radio" name="reason" value="enough"> The free plan is enough for me</label>
 <label><input type="radio" name="reason" value="broken"> It did not work</label>
 <label><input type="radio" name="reason" value="missing"> It lacks something I need</label>
 <label><input type="radio" name="reason" value="once"> I only needed it once</label>
@@ -263,7 +265,8 @@
 </script>
 <script>
 // Which product sent the visitor (?p=) and from where (?from=uninstall|note|question) only change the texts on this page: the
-// title, the report's subject, and which product's fixes show. Without the script every product's fixes stay listed.
+// title, the question, the report's subject, and which product's fixes show. Without the script every product's fixes
+// stay listed.
 (() => {
   const PRODUCTS = {
     docshift: { name: 'DocShift', store: 'https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba' },
@@ -295,11 +298,12 @@
     ask(p.name);
   }
 
-  // The one question: after removing an extension (?from=uninstall), or from the free plan of one (?from=question).
+  // The one question: after removing an extension (?from=uninstall), from its upgrade dialog (?from=question) or from the
+  // note that asks for a rating (?from=note).
   // Only the product, the place, the reason and the sentence are sent (answers/worker.js).
   function ask(name) {
-    const place = removed ? 'uninstall' : q.get('from') === 'question' ? 'question' : '';
-    if (!place) return;
+    const place = q.get('from');
+    if (!['uninstall', 'question', 'note'].includes(place)) return;
     const $ = (part) => document.getElementById('ask' + part);
     const form = $('');
     const status = $('-status');
@@ -307,9 +311,16 @@
     if (place === 'question') {
       document.getElementById('title').textContent = `One question about ${name}`;
       document.getElementById('lead').textContent = 'We read every answer, and the next version starts from them.';
-      $('-title').textContent = 'What is missing for Pro to be worth it to you?';
+      $('-title').textContent = 'What keeps you from getting Pro?';
+      // The reasons of someone who still uses the free plan, not of someone who removed the extension.
+      for (const [value, shown] of [['enough', true], ['broken', false], ['limit', false]]) form.querySelector(`[value="${value}"]`).parentElement.hidden = !shown;
+      $('-label').textContent = 'What would make it worth it? One sentence is enough, in any language (optional)';
+    } else if (place === 'note') {
+      document.getElementById('title').textContent = `Something missing or not working in ${name}?`;
+      document.getElementById('lead').textContent = 'Tell us in one sentence. For a problem, look at the quick fixes below first.';
+      $('-title').textContent = `What should ${name} do that it does not do yet?`;
       $('-reasons').hidden = true;
-      $('-label').textContent = 'One sentence is enough';
+      $('-label').textContent = 'One sentence is enough, in any language';
     } else {
       $('-title').textContent = `What made you remove ${name}?`;
     }
@@ -317,7 +328,7 @@
       e.preventDefault();
       const reason = form.querySelector('[name="reason"]:checked')?.value || '';
       const text = $('-text').value.trim();
-      if (!reason && !text) { status.textContent = place === 'question' ? 'Write a few words first.' : 'Pick a reason or write a few words first.'; return; }
+      if (!reason && !text) { status.textContent = place === 'note' ? 'Write a few words first.' : 'Pick a reason or write a few words first.'; return; }
       $('-send').disabled = true;
       status.textContent = 'Sending…';
       const sent = await fetch('https://answers.tabfinch.com/answer', {
