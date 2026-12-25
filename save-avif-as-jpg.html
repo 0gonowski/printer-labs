@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/save-avif-as-jpg.png">
 <meta name="twitter:image:alt" content="PicShift’s submenu after a right-click on a picture in the browser: PNG, JPG, WebP, GIF, PDF and Copy image as PNG.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are my images saving as AVIF?","acceptedAnswer":{"@type":"Answer","text":"Because the website sent AVIF. The files are smaller, so the page loads faster, and Chrome and Firefox tell every site that they can show them. In our test the same Cloudinary photo arrived as a 41 KB AVIF with Chrome’s request, and as a 101 KB JPG when the request did not mention AVIF and WebP."}},{"@type":"Question","name":"Can I stop Chrome or Firefox from saving AVIF?","acceptedAnswer":{"@type":"Answer","text":"In Firefox, yes, for sites that also hold a JPG or PNG: change image.http.accept in about:config. The steps are in our Firefox guide. Chrome has no lasting setting for this. Its developer tools have a “Disable AVIF image format” box in the Rendering tab, meant for testing pages."}},{"@type":"Question","name":"Can you save AVIF as JPG without losing quality?","acceptedAnswer":{"@type":"Answer","text":"Not quite. JPG loses a little detail, which you will hardly see in a photo at high quality. PNG adds no loss of its own, but the file is much larger: a photo from Cloudinary’s demo took 43 KB as AVIF, 120 KB as JPG and 689 KB as PNG."}},{"@type":"Question","name":"Can I save an animated AVIF as a GIF?","acceptedAnswer":{"@type":"Answer","text":"Yes, with PicShift: choose GIF in its menu. An animated AVIF with 8 frames kept all 8 in our test, in Chromium 159 and in Firefox 150. JPG, PNG and the Windows script keep only the first frame."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/save-avif-as-jpg.html"}]},{"@type":"Article","headline":"How to save an AVIF image as JPG or PNG","description":"Save an AVIF picture as JPG or PNG: in Paint or Preview, a whole folder at once in Windows, from the website itself, or with a right-click in Chrome and Firefox.","image":["https://tabfinch.com/img/og/save-avif-as-jpg.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-avif-as-jpg.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/save-avif-as-jpg.html"}]},{"@type":"Article","headline":"How to save an AVIF image as JPG or PNG","description":"Save an AVIF picture as JPG or PNG: in Paint or Preview, a whole folder at once in Windows, from the website itself, or with a right-click in Chrome and Firefox.","image":["https://tabfinch.com/img/og/save-avif-as-jpg.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-avif-as-jpg.html"}]}</script>
 </head>
 <body data-product="picshift">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
 
 <h1>How to save an AVIF image as JPG or PNG</h1>
 <p class="lead">To turn an AVIF image into a JPG or PNG, open the file in Paint on Windows or Preview on a Mac and save it from there as JPEG or PNG. For a whole folder on Windows, use the short script below. “Save image as…” in Chrome and Firefox does not help: it saves the AVIF the website sent. To get a JPG straight from the page, change one word in the picture’s address, where the site allows it, or use an extension.</p>
-<p class="muted">Updated 23 December 2026. By Tabfinch, the maker of PicShift (part 4). That day we tried Paint on Windows 10, ran the script and PicShift there on AVIF files we had made ourselves, and tried the addresses on public pictures from each service. PicShift ran in Chromium 159 and Firefox 150. We have not tried Windows 11. The Mac steps come from Apple’s help; we have not tried those either.</p>
+<p class="muted">Updated 23 December 2026. By <a href="about.html">Tabfinch</a>, the maker of PicShift (part 4). That day we tried Paint on Windows 10, ran the script and PicShift there on AVIF files we had made ourselves, and tried the addresses on public pictures from each service. PicShift ran in Chromium 159 and Firefox 150. We have not tried Windows 11. The Mac steps come from Apple’s help; we have not tried those either.</p>
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
 <ul>
@@ -212,9 +212,8 @@ foreach ($file in Get-ChildItem *.avif) {
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -261,6 +260,7 @@ foreach ($file in Get-ChildItem *.avif) {
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-reports-kubernetes.png">
 <meta name="twitter:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work with kube-prometheus-stack?","acceptedAnswer":{"@type":"Answer","text":"Yes. Its Grafana comes from the same chart, so the renderer’s values go under grafana:. The Service has another name, usually kube-prometheus-stack-grafana: use it in GRAFANA or GRAFANA_URL."}},{"@type":"Question","name":"Why does the CronJob not repeat a failed run?","acceptedAnswer":{"@type":"Answer","text":"A second run would start the list again, and clients who already have their report would get it twice. Look into the log, then send the missing one with a job of its own or by hand."}},{"@type":"Question","name":"Can the reports go to a bucket instead of email?","acceptedAnswer":{"@type":"Answer","text":"With the script, yes: replace its last line with the upload command of your storage, and use an image that has it. ReportShift sends email only."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reports-kubernetes.html"}]},{"@type":"Article","headline":"Grafana PDF reports in Kubernetes","description":"Email Grafana dashboards as PDF from Kubernetes: the image renderer with one Helm setting, a free CronJob in curl, and ReportShift as a Deployment. Tested.","image":["https://tabfinch.com/img/og/grafana-reports-kubernetes.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reports-kubernetes.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reports-kubernetes.html"}]},{"@type":"Article","headline":"Grafana PDF reports in Kubernetes","description":"Email Grafana dashboards as PDF from Kubernetes: the image renderer with one Helm setting, a free CronJob in curl, and ReportShift as a Deployment. Tested.","image":["https://tabfinch.com/img/og/grafana-reports-kubernetes.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reports-kubernetes.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
 
 <h1>Grafana PDF reports in Kubernetes</h1>
 <p class="lead">Grafana from the Helm chart is the open-source edition, so it has no scheduled reports. In a cluster you can add them in two ways: with the image renderer and a CronJob, which is free and needs only curl, or with a container that has a window for reports. Both sets of files are below, as we ran them.</p>
-<p class="muted">Updated 24 December 2026. We ran both that day on Kubernetes 1.37 (k3s) with the grafana-community Helm chart 15.5.4, which installs Grafana 13.4.1. By Tabfinch, which makes ReportShift (the second way).</p>
+<p class="muted">Updated 24 December 2026. We ran both that day on Kubernetes 1.37 (k3s) with the grafana-community Helm chart 15.5.4, which installs Grafana 13.4.1. By <a href="about.html">Tabfinch</a>, which makes ReportShift (the second way).</p>
 
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
@@ -212,9 +212,8 @@ kubectl -n monitoring port-forward service/reportshift 8686</pre>
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -261,6 +260,7 @@ kubectl -n monitoring port-forward service/reportshift 8686</pre>
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-reports-per-client.png">
 <meta name="twitter:image:alt" content="The recipients of a monthly report split by client: two invented clients, Halden &amp; Moss and Oakline Dental, each with its own e-mail addresses.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Grafana Enterprise send each client a different report?","acceptedAnswer":{"@type":"Answer","text":"Yes, with one report per client, each with its variable set to that client. Its documentation, read on 24 December 2026, describes no way to split one report by a variable. More in what Grafana’s reporting does and costs."}},{"@type":"Question","name":"Does it work by site, team or server instead of client?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any variable works the same way. Change client in the scripts to the name of yours."}},{"@type":"Question","name":"How long does it take for 50 clients?","acceptedAnswer":{"@type":"Answer","text":"The script makes one PDF after another. At the 3 to 24 seconds we measured per PDF, 50 clients take between 3 and 20 minutes."}},{"@type":"Question","name":"What should a monthly client report contain?","acceptedAnswer":{"@type":"Answer","text":"Availability against the agreed target, outages with dates, response times, and what your team did that month. A ready dashboard for the first three is in the monthly availability report for Prometheus."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reports-per-client.html"}]},{"@type":"Article","headline":"One Grafana report per client, from a single dashboard","description":"Send every client a PDF of the same Grafana dashboard with only their own data. A free script for Grafana OSS, what to check first, and what to automate.","image":["https://tabfinch.com/img/og/grafana-reports-per-client.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reports-per-client.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-reports-per-client.html"}]},{"@type":"Article","headline":"One Grafana report per client, from a single dashboard","description":"Send every client a PDF of the same Grafana dashboard with only their own data. A free script for Grafana OSS, what to check first, and what to automate.","image":["https://tabfinch.com/img/og/grafana-reports-per-client.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-reports-per-client.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
 
 <h1>One Grafana report per client, from a single dashboard</h1>
 <p class="lead">One dashboard, ten or fifty clients, and each should see only their own servers, sites or tickets. In Grafana OSS a dashboard variable and a loop do that. Below are the free steps, including the check that matters most: that no panel shows one client another client’s numbers.</p>
-<p class="muted">Updated 24 December 2026. We ran everything here that day on Grafana OSS 11.6.16, 12.4.17 and 13.4.0. By Tabfinch, which makes ReportShift (at the end).</p>
+<p class="muted">Updated 24 December 2026. We ran everything here that day on Grafana OSS 11.6.16, 12.4.17 and 13.4.0. By <a href="about.html">Tabfinch</a>, which makes ReportShift (at the end).</p>
 
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
@@ -197,9 +197,8 @@ exit $failed</pre>
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -246,6 +245,7 @@ exit $failed</pre>
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

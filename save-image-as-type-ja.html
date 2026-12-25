@@ -38,7 +38,7 @@
 <meta name="twitter:image:alt" content="画像を右クリックしたときの PicShift のサブメニュー：PNG、JPG、WebP、GIF、PDF、画像をPNGとしてコピー。">
 <meta property="og:locale" content="ja_JP">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"画像が WebP で保存されるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"サイトが WebP の画像を送っているからです。WebP や AVIF はファイルが小さく表示が速いので、多くのサイトで使われています。Chrome は届いた画像をそのままの形式で保存します。"}},{"@type":"Question","name":"WebP を JPG や PNG に変換すると画質は落ちますか？","acceptedAnswer":{"@type":"Answer","text":"PNG なら落ちません。JPG は画像をもう一度圧縮するので細部が少し失われますが、写真ではほとんど分かりません。ロゴ、スクリーンショット、背景が透過の画像には PNG を選んでください。JPG は透過に対応していません。Windows 10 のペイントも透過を保てず、保存時にその旨の警告が出ます。透過を残すには、画像の URL を書き換える（方法3）か、拡張機能を使います。"}},{"@type":"Question","name":"マルウェアの警告は誤検知ではありませんか？","acceptedAnswer":{"@type":"Answer","text":"この拡張機能については誤検知ではありません。XDA が複数のバージョンを比べたところ、1.7.2 はサーバーから受け取ったリストをもとに、見えないフレームでアフィリエイトリンクを開いていました。削除してください。"}},{"@type":"Question","name":"ページの画像をまとめて JPG で保存できますか？","acceptedAnswer":{"@type":"Answer","text":"PicShift なら、ページの何もないところを右クリックして ［このページの画像をすべて保存…］ を選びます。画像にチェックを付け、JPG を選んで ［選択した画像を保存］ をクリックします。無料では一度に5枚まで、Pro では枚数の制限がありません。すでにパソコンにある WebP や AVIF のファイルは、 AVIF を JPG に変換する無料ツール でまとめて変換できます。ファイルはアップロードされません。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"ガイド","item":"https://tabfinch.com/save-image-as-type-ja.html"}]},{"@type":"Article","headline":"「画像を JPG/PNG/WebP として保存」のマルウェア警告と、代わりの保存方法","description":"Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（Save image as Type）が無効になった理由と削除方法。WebP 画像を JPG や PNG で保存する方法を、拡張機能なしの手順から紹介します。","image":["https://tabfinch.com/img/og/save-image-as-type-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-image-as-type-ja.html","inLanguage":"ja"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"ガイド","item":"https://tabfinch.com/save-image-as-type-ja.html"}]},{"@type":"Article","headline":"「画像を JPG/PNG/WebP として保存」のマルウェア警告と、代わりの保存方法","description":"Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（Save image as Type）が無効になった理由と削除方法。WebP 画像を JPG や PNG で保存する方法を、拡張機能なしの手順から紹介します。","image":["https://tabfinch.com/img/og/save-image-as-type-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-image-as-type-ja.html","inLanguage":"ja"}]}</script>
 </head>
 <body data-product="picshift">
 <a class="skip" href="#main">本文へスキップ</a>
@@ -59,7 +59,7 @@
 
 <h1>「画像を JPG/PNG/WebP として保存」のマルウェア警告と、代わりの保存方法</h1>
 <p class="lead">Chrome の拡張機能「画像を JPG/PNG/WebP として保存」（英語名 Save image as Type）は、マルウェアとして無効にされました。誤検知ではありません。まず<a href="#remove">削除してください</a>（同じ名前の別の拡張機能もあるため、ID での見分け方も書きました）。WebP の画像を JPG や PNG で保存するだけなら、別の拡張機能は必要ありません。画像を右クリックして<strong>［画像をコピー］</strong>を選び、ペイントに貼り付ければ、JPEG や PNG で保存できます。頻繁に保存するなら、拡張機能を入れると手順が短くなります。</p>
-<p class="muted">2026年12月23日更新。執筆：Tabfinch（このページで紹介する拡張機能のひとつ、PicShift の開発元）。ほかの言語：<a href="webp-als-jpg-speichern.html" hreflang="de" lang="de">Deutsch</a> · <a href="guardar-imagen-como-jpg-png-webp.html" hreflang="es" lang="es">Español</a> · <a href="enregistrer-image-webp-en-jpg.html" hreflang="fr" lang="fr">Français</a> · <a href="salvar-imagem-como-tipo.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="luu-anh-webp-thanh-jpg-png.html" hreflang="vi" lang="vi">Tiếng Việt</a></p>
+<p class="muted">2026年12月23日更新。執筆：<a href="about.html" hreflang="en">Tabfinch</a>（このページで紹介する拡張機能のひとつ、PicShift の開発元）。ほかの言語：<a href="webp-als-jpg-speichern.html" hreflang="de" lang="de">Deutsch</a> · <a href="guardar-imagen-como-jpg-png-webp.html" hreflang="es" lang="es">Español</a> · <a href="enregistrer-image-webp-en-jpg.html" hreflang="fr" lang="fr">Français</a> · <a href="salvar-imagem-como-tipo.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="luu-anh-webp-thanh-jpg-png.html" hreflang="vi" lang="vi">Tiếng Việt</a></p>
 <nav class="toc" aria-label="目次">
 <p>目次</p>
 <ul>
@@ -210,9 +210,8 @@
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -259,6 +258,7 @@
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

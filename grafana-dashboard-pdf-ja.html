@@ -43,7 +43,7 @@
 <meta name="twitter:image:alt" content="The cover of a sample monthly service report for an invented client, Oakline Dental: the period, the dashboard, its filters and the time zone.">
 <meta property="og:locale" content="ja_JP">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Grafana OSSだけで、ダッシュボードを自動でメール送信できますか？","acceptedAnswer":{"@type":"Answer","text":"単体ではできません。定期レポートはGrafana EnterpriseとGrafana Cloudの機能です。Image Rendererとこのページのスクリプトを使えば、cronで送れます。ReportShiftのような別のツールを使う方法もあります。"}},{"@type":"Question","name":"Grafanaのアラートでダッシュボードを送れますか？","acceptedAnswer":{"@type":"Answer","text":"一部しか送れません。Image Rendererを用意してスクリーンショットを有効にすると（ [unified_alerting.screenshots] の capture = true ）、アラートのメールに該当パネルの画像を付けられます。ダッシュボード全体は付きません。送信されるのも毎月1日ではなく、アラートの発生時、再通知時、解消時です。"}},{"@type":"Question","name":"Grafanaのレポート機能はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"公式の料金ページによると、Enterpriseプランは、クラウドでも自社サーバーでも、年間25,000ドル以上の契約が条件です。Cloud Proは月額19ドルからで、使用量に応じた料金が加わります（2026年12月24日確認）。詳しくは Grafana reporting cost （英語）をご覧ください。"}},{"@type":"Question","name":"データは社内のネットワークにとどまりますか？","acceptedAnswer":{"@type":"Answer","text":"はい。スクリプトの場合、Grafana、レンダラー、メールサーバーはすべて自社のものです。ReportShiftも自社のネットワーク内で動きます。Pro版だけは、1日1回、api.polar.shに接続してライセンスキーを確認します。"}},{"@type":"Question","name":"Kubernetesでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。レンダラーはHelmチャートの設定1つで有効になり、スクリプトはCronJobとして動かせます。ファイルは Grafana PDF reports in Kubernetes （英語）にあります。"}},{"@type":"Question","name":"サーバーに置いたトークンは安全ですか？","acceptedAnswer":{"@type":"Answer","text":"ファイルを読める人は、Viewerが見られるすべてのダッシュボードを閲覧できます。OSS版では、組織のデータソースに任意のクエリを送ることもできます。ただし、Grafanaの中は何も変更できません。ファイルは手順2のとおり、1人のユーザーだけが読める状態にしておいてください。スクリプトはトークンをファイル経由でcurlに渡すため、プロセスの一覧には表示されません。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://tabfinch.com/grafana-dashboard-pdf-ja.html"}]},{"@type":"Article","headline":"GrafanaのダッシュボードをPDFにして、毎日・毎週・毎月メールで送る","description":"Grafana OSSには定期レポート機能がありません。curlとcronでダッシュボードをPDFにし、メールで送る無料スクリプトを紹介します。Grafana 11、12、13で動作確認済み。","image":["https://tabfinch.com/img/og/grafana-dashboard-pdf-ja.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-dashboard-pdf-ja.html","inLanguage":"ja"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://tabfinch.com/grafana-dashboard-pdf-ja.html"}]},{"@type":"Article","headline":"GrafanaのダッシュボードをPDFにして、毎日・毎週・毎月メールで送る","description":"Grafana OSSには定期レポート機能がありません。curlとcronでダッシュボードをPDFにし、メールで送る無料スクリプトを紹介します。Grafana 11、12、13で動作確認済み。","image":["https://tabfinch.com/img/og/grafana-dashboard-pdf-ja.png"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-dashboard-pdf-ja.html","inLanguage":"ja"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -64,7 +64,7 @@
 
 <h1>GrafanaのダッシュボードをPDFにして、毎日・毎週・毎月メールで送る</h1>
 <p class="lead">定期レポートはGrafana EnterpriseとGrafana Cloudの機能で、オープンソース版にはありません。ただし、Grafanaの画像レンダラー（Image Renderer）はダッシュボード全体をPDFで返せます。これに<code>curl</code>と<code>cron</code>を組み合わせれば、レポートを毎日、毎週、毎月メールで送れます。このページでは、スクリプトの全文、バージョンごとの問題点、有料の専用ツールを検討したほうがよい場面を説明します。</p>
-<p class="muted">2026年12月24日更新。ここで紹介する内容はすべて、同じ日にGrafana OSS 11.6.16、12.4.17、13.4.0とImage Renderer 5.12.15で実行し、確認しました。執筆：Tabfinch（最後に紹介するReportShiftの開発元）。
+<p class="muted">2026年12月24日更新。ここで紹介する内容はすべて、同じ日にGrafana OSS 11.6.16、12.4.17、13.4.0とImage Renderer 5.12.15で実行し、確認しました。執筆：<a href="about.html" hreflang="en">Tabfinch</a>（最後に紹介するReportShiftの開発元）。
 <a href="grafana-email-dashboard-pdf-schedule.html" hreflang="en" lang="en">In English</a> ·
 <a href="grafana-dashboard-pdf-per-e-mail.html" hreflang="de" lang="de">Auf Deutsch</a> ·
 <a href="grafana-dashboard-pdf-por-correo.html" hreflang="es" lang="es">En español</a> ·
@@ -295,9 +295,8 @@ curl -fsS --ssl-reqd --netrc-file "$login" "$SMTP" --mail-from "$SENDER" --mail-
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -344,6 +343,7 @@ curl -fsS --ssl-reqd --netrc-file "$login" "$SMTP" --mail-from "$SENDER" --mail-
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

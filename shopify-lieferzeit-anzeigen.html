@@ -33,7 +33,7 @@
 <meta name="twitter:image:alt" content="Tabfinch: the missing buttons for the sites you work on. DocShift, AdPluck, PicShift and BubbleBoost.">
 <meta property="og:locale" content="de_DE">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie kann ich die Lieferzeit in Shopify einstellen oder anpassen?","acceptedAnswer":{"@type":"Answer","text":"Für den Checkout unter Einstellungen, Versand und Zustellung: Dort schaltest du die automatischen Lieferdaten ein. Wenn du aus Deutschland versendest, kannst du stattdessen die Bearbeitungszeit und bei den Versandtarifen die Transportzeit selbst festlegen. Die Produktseite übernimmt diese Werte nicht. Dort änderst du den Textblock, das Metafeld, die Einstellungen oben im Code oder die Einstellungen deiner App."}},{"@type":"Question","name":"Zeigt Shopify die Lieferzeit automatisch auf der Produktseite an?","acceptedAnswer":{"@type":"Answer","text":"In Shops aus Deutschland, Österreich und der Schweiz nicht. Shopifys eigene Schätzung erscheint auf Produktseiten nur mit Shop Promise, einem Programm für Shops in den USA."}},{"@type":"Question","name":"Kann jede Variante eine eigene Lieferzeit haben?","acceptedAnswer":{"@type":"Answer","text":"Ja, mit einem Metafeld für Varianten statt für Produkte. Im Code von Weg 2 ersetzt du product.metafields.custom.lieferzeit.value dann durch variante.metafields.custom.lieferzeit.value. Prüfe in deinem Theme, ob sich der Text beim Wechsel der Variante mitändert. In Finch gibst du ganzen Produkten oder einzelnen SKUs mit einer Regel zusätzliche Bearbeitungstage."}},{"@type":"Question","name":"Was mache ich mit ausverkauften Produkten?","acceptedAnswer":{"@type":"Answer","text":"Zeig keine Lieferzeit an, solange du sie nicht einhalten kannst. Unser Code mit Datum und Finch blenden sie bei Varianten aus, die man nicht kaufen kann, auch wenn der Kunde die Variante wechselt. Der Code aus Weg 2 prüft das nur beim Laden der Seite. Ein einfacher Textblock kann das nicht."}},{"@type":"Question","name":"Wie zeige ich für Österreich und die Schweiz eine andere Lieferzeit?","acceptedAnswer":{"@type":"Answer","text":"Dafür brauchst du eine App, die das Land deiner Kunden kennt. In Finch legst du eine Lieferzone für AT und eine für CH an, jede mit eigener Lieferzeit. Beide sind im kostenlosen Tarif möglich. Das Land ergibt sich aus dem Shopify-Markt, in dem der Kunde einkauft."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify-Apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Anleitung","item":"https://tabfinch.com/shopify-lieferzeit-anzeigen.html"}]},{"@type":"Article","headline":"Shopify: Lieferzeit auf der Produktseite anzeigen","description":"Lieferzeit in Shopify anzeigen und anpassen: als Textblock, als Metafeld je Produkt, als berechnetes Lieferdatum mit kostenlosem Code oder mit einer App.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/shopify-lieferzeit-anzeigen.html","inLanguage":"de"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shopify-Apps","item":"https://tabfinch.com/shopify.html"},{"@type":"ListItem","position":2,"name":"Anleitung","item":"https://tabfinch.com/shopify-lieferzeit-anzeigen.html"}]},{"@type":"Article","headline":"Shopify: Lieferzeit auf der Produktseite anzeigen","description":"Lieferzeit in Shopify anzeigen und anpassen: als Textblock, als Metafeld je Produkt, als berechnetes Lieferdatum mit kostenlosem Code oder mit einer App.","image":["https://tabfinch.com/img/preview.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/shopify-lieferzeit-anzeigen.html","inLanguage":"de"}]}</script>
 </head>
 <body data-section="shopify">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -54,7 +54,7 @@
 
 <h1>Shopify: Lieferzeit auf der Produktseite anzeigen</h1>
 <p class="lead">In einem Shop in Deutschland, Österreich oder der Schweiz zeigt Shopify ohne App Lieferdaten erst im Checkout, und auch dort nur, wenn du sie einschaltest. Auf die Produktseite bringst du die Lieferzeit selbst. Haben alle Produkte dieselbe Lieferzeit, reicht ein Textblock. Unterscheidet sie sich je Produkt, nimmst du ein Metafeld. Für ein echtes Datum wie „Mo., 28. – Do., 31. Dez.“ brauchst du etwas Code oder eine App.</p>
-<p class="muted">Aktualisiert am 23. Dezember 2026. Von Tabfinch, dem Entwickler von Finch Estimated Delivery Date (Weg 4). <a href="shopify-estimated-delivery-date.html" hreflang="en" lang="en">In English</a> · <a href="shopify-delai-de-livraison.html" hreflang="fr" lang="fr">En français</a> · <a href="shopify-tiempo-de-entrega.html" hreflang="es" lang="es">En español</a></p>
+<p class="muted">Aktualisiert am 23. Dezember 2026. Von <a href="about.html" hreflang="en">Tabfinch</a>, dem Entwickler von Finch Estimated Delivery Date (Weg 4). <a href="shopify-estimated-delivery-date.html" hreflang="en" lang="en">In English</a> · <a href="shopify-delai-de-livraison.html" hreflang="fr" lang="fr">En français</a> · <a href="shopify-tiempo-de-entrega.html" hreflang="es" lang="es">En español</a></p>
 
 <h2>Welcher Weg passt zu deinem Shop?</h2>
 <table>
@@ -195,9 +195,8 @@
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -244,6 +243,7 @@
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

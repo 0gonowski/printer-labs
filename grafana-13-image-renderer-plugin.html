@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/grafana-13-image-renderer-plugin.png">
 <meta name="twitter:image:alt" content="A panel of a dashboard in a PDF: the response time of five services as bars, from 96 to 318 milliseconds.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do pictures in alert messages need the renderer?","acceptedAnswer":{"@type":"Answer","text":"Yes. They also need capture = true under [unified_alerting.screenshots], or GF_UNIFIED_ALERTING_SCREENSHOTS_CAPTURE: \"true\" in Docker, and an alert rule that is linked to a panel."}},{"@type":"Question","name":"Does the renderer work with the free, open-source Grafana?","acceptedAnswer":{"@type":"Answer","text":"Yes. The service is open source under the Apache 2.0 licence, and we tested it with Grafana OSS. Reports sent by Grafana itself on a schedule are part of Grafana Enterprise and Grafana Cloud."}},{"@type":"Question","name":"Can the renderer run on another machine?","acceptedAnswer":{"@type":"Answer","text":"Yes. Put its address into server_url, and into callback_url an address of Grafana that this machine can open. Let nobody else reach port 8081. The token goes over the network as it is, so use a private network or HTTPS."}},{"@type":"Question","name":"Can several Grafana servers share one renderer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The renderer accepts several tokens, so each Grafana can have its own."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-13-image-renderer-plugin.html"}]},{"@type":"Article","headline":"Grafana 13 no longer runs the image renderer plugin","description":"Grafana 13 skips the image renderer plugin without a word. How to run the renderer as a service with Docker, on Linux, on Windows and in Kubernetes. Tested.","image":["https://tabfinch.com/img/og/grafana-13-image-renderer-plugin.png"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-13-image-renderer-plugin.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ReportShift","item":"https://tabfinch.com/reportshift.html"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://tabfinch.com/grafana-13-image-renderer-plugin.html"}]},{"@type":"Article","headline":"Grafana 13 no longer runs the image renderer plugin","description":"Grafana 13 skips the image renderer plugin without a word. How to run the renderer as a service with Docker, on Linux, on Windows and in Kubernetes. Tested.","image":["https://tabfinch.com/img/og/grafana-13-image-renderer-plugin.png"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/grafana-13-image-renderer-plugin.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
 
 <h1>Grafana 13 no longer runs the image renderer plugin</h1>
 <p class="lead">After the update to Grafana 13, addresses with <code>/render/</code> return an error and alert messages come without pictures, if the pictures were made by the plugin <code>grafana-image-renderer</code>. Its folder is still there, but Grafana skips it and writes nothing about it in the log. The replacement is the same renderer as a separate program. Here is how to run it with Docker, on Linux and on Windows, as we tested it.</p>
-<p class="muted">Updated 25 December 2026. Tested that day with Grafana OSS 13.4 and image renderer 5.12.15. By Tabfinch, which makes ReportShift, named in the last part.</p>
+<p class="muted">Updated 25 December 2026. Tested that day with Grafana OSS 13.4 and image renderer 5.12.15. By <a href="about.html">Tabfinch</a>, which makes ReportShift, named in the last part.</p>
 
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
@@ -312,9 +312,8 @@ Restart-Service Grafana</pre>
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -361,6 +360,7 @@ Restart-Service Grafana</pre>
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

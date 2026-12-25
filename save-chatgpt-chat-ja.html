@@ -41,7 +41,7 @@
 <meta name="twitter:image:alt" content="DocShiftでWordに書き出したChatGPTの回答。コンデンサーの電圧の式が、編集できるWordの数式になっている。">
 <meta property="og:locale" content="ja_JP">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ChatGPTの会話はいつまで保存されますか？","acceptedAnswer":{"@type":"Answer","text":"ログインして使っている通常のチャットは、自分で削除するまでアカウントに残ります。会社や学校のワークスペースでは、そこで決められた期間で削除されることもあります。削除したチャットは元に戻せません。一時チャットは、保存しない限り履歴に表示されません（ OpenAIのヘルプ ）。ログインせずに使った会話は その場のセッションにしか残らない ので、必要ならすぐに印刷するかコピーしてください。"}},{"@type":"Question","name":"ChatGPTに頼んで、WordやPDFで出力してもらえますか？","acceptedAnswer":{"@type":"Answer","text":"はい。「この回答をWordファイルにして」のように頼めます。ただし、ChatGPTが文書を新しく書き直すので、元の会話と文章が変わることがあります。会話をそのまま残したいときは、このページの方法を使ってください。Deep Researchのレポートは、 完成したものをWord、PDF、Markdownでダウンロードできます 。"}},{"@type":"Question","name":"会話の一部だけを保存できますか？","acceptedAnswer":{"@type":"Answer","text":"回答1つなら、コピーしてWordに貼り付けるのが簡単です。印刷の場合は、印刷画面の「ページ」で範囲を指定します。DocShiftでは、残したいメッセージだけにチェックを入れます。"}},{"@type":"Question","name":"DocShiftは会話をサーバーに送りますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ブラウザーでChatGPTにログインしている状態を利用して会話を読み取り、ブラウザーの中でファイルを作って、パソコンに保存します。利用状況の収集もしていません。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"ガイド","item":"https://tabfinch.com/save-chatgpt-chat-ja.html"}]},{"@type":"Article","headline":"ChatGPTの会話をPDFやWordに保存する方法","description":"ChatGPTには、会話をPDFやWordで保存するボタンがありません。印刷、Wordへのコピー、共有リンク、データのエクスポートでできることと、行の右端が切れにくい印刷設定を、実際に試した結果をもとに説明します。","image":["https://tabfinch.com/img/og/save-chatgpt-chat-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-chatgpt-chat-ja.html","inLanguage":"ja"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"拡張機能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"ガイド","item":"https://tabfinch.com/save-chatgpt-chat-ja.html"}]},{"@type":"Article","headline":"ChatGPTの会話をPDFやWordに保存する方法","description":"ChatGPTには、会話をPDFやWordで保存するボタンがありません。印刷、Wordへのコピー、共有リンク、データのエクスポートでできることと、行の右端が切れにくい印刷設定を、実際に試した結果をもとに説明します。","image":["https://tabfinch.com/img/og/save-chatgpt-chat-ja.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/save-chatgpt-chat-ja.html","inLanguage":"ja"}]}</script>
 </head>
 <body data-product="docshift">
 <a class="skip" href="#main">本文へスキップ</a>
@@ -62,7 +62,7 @@
 
 <h1>ChatGPTの会話をPDFやWordに保存する方法</h1>
 <p class="lead">ChatGPTには、会話をPDFやWordファイルで保存するボタンがありません。何もインストールしない場合は、ブラウザーの印刷でPDFにする、回答をWordに貼り付ける、共有リンクを作る、全チャットのデータをエクスポートする、という方法があります。長い会話をまとめてWordやPDFにしたい場合は、私たちが作っているDocShiftのような拡張機能も使えます。</p>
-<p class="muted">2026年12月23日更新。執筆：Tabfinch（方法5で紹介するDocShiftの開発元）。ほかの言語：<a href="save-chatgpt-chat-as-pdf.html" hreflang="en" lang="en">English</a> · <a href="chatgpt-chat-exportieren.html" hreflang="de" lang="de">Deutsch</a> · <a href="exporter-conversation-chatgpt.html" hreflang="fr" lang="fr">Français</a> · <a href="esportare-chat-chatgpt.html" hreflang="it" lang="it">Italiano</a> · <a href="exportar-conversa-chatgpt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="pasar-chatgpt-a-word.html" hreflang="es" lang="es">Español</a> · <a href="save-chatgpt-chat-ko.html" hreflang="ko" lang="ko">한국어</a></p>
+<p class="muted">2026年12月23日更新。執筆：<a href="about.html" hreflang="en">Tabfinch</a>（方法5で紹介するDocShiftの開発元）。ほかの言語：<a href="save-chatgpt-chat-as-pdf.html" hreflang="en" lang="en">English</a> · <a href="chatgpt-chat-exportieren.html" hreflang="de" lang="de">Deutsch</a> · <a href="exporter-conversation-chatgpt.html" hreflang="fr" lang="fr">Français</a> · <a href="esportare-chat-chatgpt.html" hreflang="it" lang="it">Italiano</a> · <a href="exportar-conversa-chatgpt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="pasar-chatgpt-a-word.html" hreflang="es" lang="es">Español</a> · <a href="save-chatgpt-chat-ko.html" hreflang="ko" lang="ko">한국어</a></p>
 <nav class="toc" aria-label="目次">
 <p>目次</p>
 <ul>
@@ -196,7 +196,7 @@
 </section>
 
 <p>Geminiをお使いの場合：<a href="save-gemini-chat-ja.html">Geminiの会話を保存する方法</a></p>
-<p class="meta">保存済みの.mdファイルには：<a href="markdown-to-word-ja.html">MarkdownをWordに変換</a>（無料、インストール不要）。英語のガイド：<a href="chatgpt-equations-to-word.html" hreflang="en" lang="en">How to get ChatGPT and Gemini equations into Word</a> · <a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude chat to Word</a> · <a href="export-deepseek-to-word-pdf.html" hreflang="en" lang="en">Export a DeepSeek chat to Word or PDF</a></p>
+<p class="meta">保存済みの.mdファイルには：<a href="markdown-to-word-ja.html">MarkdownをWordに変換</a>（無料、インストール不要）。英語のガイド：<a href="chatgpt-equations-to-word.html" hreflang="en" lang="en">How to get ChatGPT and Gemini equations into Word</a> · <a href="export-claude-to-word.html" hreflang="en" lang="en">Export a Claude or DeepSeek chat to Word or PDF</a></p>
 <p class="meta">DocShiftは独立したソフトウェアで、OpenAI、Google、Anthropic、DeepSeek、Microsoftとは関係ありません。</p>
 
 </article>
@@ -231,9 +231,8 @@
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -280,6 +279,7 @@
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

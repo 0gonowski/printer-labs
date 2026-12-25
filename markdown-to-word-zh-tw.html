@@ -44,7 +44,7 @@
 <meta name="twitter:image:alt" content="Markdown 轉 Word 工具裡的頂樓菜園計畫：標題和菜圃表格，和 Word 檔裡一樣。">
 <meta property="og:locale" content="zh_TW">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"檔案會上傳到伺服器嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。瀏覽器只從我們的網站載入轉換用的程式，其他都在你的電腦上完成。這個網頁的安全設定擋掉了上傳和對其他網站的連線，內容也不會留存。"}},{"@type":"Question","name":"可以一次轉換很多個 md 檔嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。一次開啟全部檔案，需要的話逐一檢查，再按全部下載的按鈕。每個 md 檔都會變成一個同名的 Word 檔。瀏覽器可能會先問你，是否允許這個網頁下載多個檔案。"}},{"@type":"Question","name":"為什麼別的工具轉出來還留著 ** 星號？","acceptedAnswer":{"@type":"Answer","text":"Markdown 的規則是照英文訂的：粗體以標點結尾時，後面要有空格或另一個標點，才算粗體。中文不加空格，所以 **「重點」**是這個 常常會原封不動地留著星號，AI 的回答裡尤其常見。這個網頁會認出這種寫法，直接轉成粗體。"}},{"@type":"Question","name":"為什麼我的換行不見了？","acceptedAnswer":{"@type":"Answer","text":"在 Markdown 裡，只換一行仍算同一段，空一行才是新的段落。許多筆記軟體還是會照原樣顯示換行。想保留的話，勾選輸入欄下方的方塊。"}},{"@type":"Question","name":"怎麼加上目錄？","acceptedAnswer":{"@type":"Answer","text":"在 Word 裡把游標放在要插入目錄的位置，選 「參考資料」→「目錄」 。標題已經套用 Word 的樣式，目錄會自動產生。"}},{"@type":"Question","name":"可以反過來，把 Word 轉成 Markdown 嗎？","acceptedAnswer":{"@type":"Answer","text":"這個網頁只能從 Markdown 轉成 Word。要反過來轉，可以用 Google 文件開啟 Word 檔，選 「檔案」→「下載」→「Markdown (.md)」 ，或用 Pandoc，圖片會另外存到一個資料夾： pandoc report.docx -t gfm --extract-media=images -o report.md 這兩個做法都來自官方說明，我們沒有實際試過。"}},{"@type":"Question","name":"手機可以用嗎？","acceptedAnswer":{"@type":"Answer","text":"版面會配合手機螢幕，按「開啟 md 檔」，再選手機裡的檔案就行。目前我們只在電腦上模擬手機螢幕測試過，還沒有用真的手機試過。"}},{"@type":"Question","name":"有什麼限制？","acceptedAnswer":{"@type":"Answer","text":"每個檔案最大 5 MB，以 Markdown 來說，相當於一本很厚的書。檔案數量和轉換次數都沒有限制。UTF-8、UTF-16 和舊的 Big5 編碼都讀得出來。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"擴充功能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Markdown 轉 Word","item":"https://tabfinch.com/markdown-to-word-zh-tw.html"}]},{"@type":"Article","headline":"Markdown 轉 Word","description":"開啟 md 檔，先看預覽，再下載成 Word 文件（.docx）。標題、清單、表格和公式都會保留。免註冊，檔案不會上傳。也說明 md 檔怎麼開、怎麼轉成 PDF。","image":["https://tabfinch.com/img/og/markdown-to-word-zh-tw.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/markdown-to-word-zh-tw.html","inLanguage":"zh-TW"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"擴充功能","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Markdown 轉 Word","item":"https://tabfinch.com/markdown-to-word-zh-tw.html"}]},{"@type":"Article","headline":"Markdown 轉 Word","description":"開啟 md 檔，先看預覽，再下載成 Word 文件（.docx）。標題、清單、表格和公式都會保留。免註冊，檔案不會上傳。也說明 md 檔怎麼開、怎麼轉成 PDF。","image":["https://tabfinch.com/img/og/markdown-to-word-zh-tw.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/markdown-to-word-zh-tw.html","inLanguage":"zh-TW"}]}</script>
 </head>
 <body data-section="extensions">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -250,9 +250,8 @@
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -299,6 +298,7 @@
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>

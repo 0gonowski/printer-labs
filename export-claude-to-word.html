@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
-<title>Export a Claude chat to Word or PDF, with its equations</title>
-<meta name="description" content="Claude’s help describes no button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.">
+<title>Export a Claude or DeepSeek chat to Word or PDF, with equations</title>
+<meta name="description" content="Neither Claude nor DeepSeek has a button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.">
 <link rel="alternate" hreflang="en" href="https://tabfinch.com/export-claude-to-word.html">
 <link rel="alternate" hreflang="de" href="https://tabfinch.com/claude-chat-exportieren.html">
 <link rel="alternate" hreflang="es" href="https://tabfinch.com/exportar-chat-claude.html">
@@ -21,8 +21,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/export-claude-to-word.html">
-<meta property="og:title" content="Export a Claude chat to Word or PDF, with its equations">
-<meta property="og:description" content="Claude’s help describes no button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.">
+<meta property="og:title" content="Export a Claude or DeepSeek chat to Word or PDF, with equations">
+<meta property="og:description" content="Neither Claude nor DeepSeek has a button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.">
 <meta property="og:image" content="https://tabfinch.com/img/og/export-claude-to-word.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,8 +30,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tabfinch.com/img/og/export-claude-to-word.png">
 <meta name="twitter:image:alt" content="A Claude answer exported to Word by DocShift, with numbered source links and an editable equation.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Claude export a conversation to Word?","acceptedAnswer":{"@type":"Answer","text":"Not with a button. You can copy answers into Word, convert them with pandoc, print the chat to PDF, ask Claude to write a .docx, or use an extension such as DocShift to export the whole chat."}},{"@type":"Question","name":"How do I save a Claude artifact as a Word document?","acceptedAnswer":{"@type":"Answer","text":"If you made it with Claude Docs, click Share, then Export, and choose Word (.docx). An artifact from a chat before 16 September 2026 has controls at the top of its panel to copy or download it; convert the Markdown with pandoc, or export the chat with DocShift, which puts such an artifact into the Word file where Claude made it."}},{"@type":"Question","name":"Will the equations be editable in Word?","acceptedAnswer":{"@type":"Answer","text":"With pandoc or DocShift, yes: they become Word’s own equations. Copying and pasting is not dependable, because the formulas can arrive as text."}},{"@type":"Question","name":"Can I export a Claude chat to PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print the chat and choose Save as PDF, or pick PDF in DocShift’s export window, which opens a print view with the equations in place; choose Save as PDF there. Artifacts from before 16 September 2026 are included too; a document made with Claude Docs is not, so export it from its own menu."}},{"@type":"Question","name":"What does Claude’s own data export give me?","acceptedAnswer":{"@type":"Answer","text":"All your conversations at once, in a ZIP of data files (JSON). It is a backup, not a document you can read or edit in Word, and it lists newer artifacts only as links. Choose Settings → Privacy → Export data on the web or in the desktop app; Claude e-mails you a link that expires after 24 hours and may work only once. If you get several ZIP files, unzip each into its own folder, because files with the same name can overwrite each other. On a Team or Enterprise plan the button appears only if an owner has allowed it."}},{"@type":"Question","name":"How do I export a Claude Code conversation?","acceptedAnswer":{"@type":"Answer","text":"Claude Code has a command for it: type /export and choose whether to copy the conversation or save it to a file, or type /export notes.txt to write straight to that file. You get plain text. The methods on this page are for chats on claude.ai."}},{"@type":"Question","name":"Does DocShift send my chat anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It reads the chat in your browser with your own session, builds the file there and saves it to your computer. Nothing is uploaded."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/export-claude-to-word.html"}]},{"@type":"Article","headline":"How to export a Claude chat to Word or PDF, with its equations","description":"Claude’s help describes no button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.","image":["https://tabfinch.com/img/og/export-claude-to-word.png"],"datePublished":"2026-12-03","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/export-claude-to-word.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Claude export a conversation to Word?","acceptedAnswer":{"@type":"Answer","text":"Not with a button. You can copy answers into Word, convert them with pandoc, print the chat to PDF, ask Claude to write a .docx, or use an extension such as DocShift to export the whole chat."}},{"@type":"Question","name":"How do I save a Claude artifact as a Word document?","acceptedAnswer":{"@type":"Answer","text":"If you made it with Claude Docs, click Share, then Export, and choose Word (.docx). An artifact from a chat before 16 September 2026 has controls at the top of its panel to copy or download it; convert the Markdown with pandoc, or export the chat with DocShift, which puts such an artifact into the Word file where Claude made it."}},{"@type":"Question","name":"Will the equations be editable in Word?","acceptedAnswer":{"@type":"Answer","text":"With pandoc or DocShift, yes: they become Word’s own equations. Copying and pasting is not dependable, because the formulas can arrive as text."}},{"@type":"Question","name":"Can I export a Claude chat to PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print the chat and choose Save as PDF, or pick PDF in DocShift’s export window, which opens a print view with the equations in place; choose Save as PDF there. Artifacts from before 16 September 2026 are included too; a document made with Claude Docs is not, so export it from its own menu."}},{"@type":"Question","name":"Can DeepSeek export a chat to Word or PDF?","acceptedAnswer":{"@type":"Answer","text":"Not with a button. You can copy answers into Word, convert them with pandoc, print the chat to PDF, or use an extension such as DocShift to export the whole chat. What differs from Claude is above."}},{"@type":"Question","name":"What does Claude’s own data export give me?","acceptedAnswer":{"@type":"Answer","text":"All your conversations at once, in a ZIP of data files (JSON). It is a backup, not a document you can read or edit in Word, and it lists newer artifacts only as links. Choose Settings → Privacy → Export data on the web or in the desktop app; Claude e-mails you a link that expires after 24 hours and may work only once. If you get several ZIP files, unzip each into its own folder, because files with the same name can overwrite each other. On a Team or Enterprise plan the button appears only if an owner has allowed it."}},{"@type":"Question","name":"How do I export a Claude Code conversation?","acceptedAnswer":{"@type":"Answer","text":"Claude Code has a command for it: type /export and choose whether to copy the conversation or save it to a file, or type /export notes.txt to write straight to that file. You get plain text. The methods on this page are for chats on claude.ai."}},{"@type":"Question","name":"Does DocShift send my chat anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It reads the chat in your browser with your own session, builds the file there and saves it to your computer. Nothing is uploaded."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Extensions","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"DocShift","item":"https://tabfinch.com/docshift.html"},{"@type":"ListItem","position":3,"name":"Guide","item":"https://tabfinch.com/export-claude-to-word.html"}]},{"@type":"Article","headline":"How to export a Claude or DeepSeek chat to Word or PDF, with its equations","description":"Neither Claude nor DeepSeek has a button that saves a chat to Word. What copying, pandoc, printing and asking Claude each lose, and how to export the whole chat.","image":["https://tabfinch.com/img/og/export-claude-to-word.png"],"datePublished":"2026-12-03","dateModified":"2026-12-25","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/export-claude-to-word.html"}]}</script>
 </head>
 <body data-product="docshift">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,9 +50,9 @@
 <article class="prose">
 <ol class="crumbs"><li><a href="./">Extensions</a></li><li><a href="docshift.html">DocShift</a></li><li aria-current="page">Guide</li></ol>
 
-<h1>How to export a Claude chat to Word or PDF, with its equations</h1>
-<p class="lead">Claude’s help describes no button that saves a whole conversation as a Word document or a PDF. You can copy answers, convert them, print the page or ask Claude to write a file, and each way loses something: copied equations can arrive as plain text, artifacts stay behind, web sources drop out. Here is what each method keeps, and a one-click export for whole chats.</p>
-<p class="muted">Updated 23 December 2026. By Tabfinch, the maker of DocShift (method 5). Claude’s menu names come from <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic’s help</a>, read that day. <a href="claude-chat-exportieren.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="exportar-chat-claude.html" hreflang="es" lang="es">En español</a></p>
+<h1>How to export a Claude or DeepSeek chat to Word or PDF, with its equations</h1>
+<p class="lead">Claude’s help describes no button that saves a whole conversation as a Word document or a PDF. You can copy answers, convert them, print the page or ask Claude to write a file, and each way loses something: copied equations can arrive as plain text, artifacts stay behind, web sources drop out. Here is what each method keeps, and how to export a whole chat at once. The steps are for Claude; <a href="#deepseek">what differs in DeepSeek</a> has its own section.</p>
+<p class="muted">Updated 25 December 2026. By <a href="about.html">Tabfinch</a>, the maker of DocShift (method 5). Claude’s menu names come from <a href="https://support.claude.com/en/articles/9450526-export-your-claude-data">Anthropic’s help</a>, read on 23 December. <a href="claude-chat-exportieren.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="exportar-chat-claude.html" hreflang="es" lang="es">En español</a></p>
 
 <h2>What gets lost, and why</h2>
 <p>Claude writes its answers in Markdown, writes math in LaTeX and draws it on the page, keeps artifacts (documents, code, charts) in a panel beside the chat, and marks web sources with small citation buttons. Word needs its own formatting, its own equation format (OMML) and the artifacts’ content in the document itself. Every method below is a different way of bridging that gap.</p>
@@ -90,7 +90,7 @@
 <tr><td>Pandoc</td><td>Word equations</td><td>Copy or download each</td><td>One answer at a time</td><td>Free, needs a terminal</td></tr>
 <tr><td>Print to PDF</td><td>As on screen, in a PDF</td><td>Can be incomplete</td><td>Yes, as a PDF</td><td>Free</td></tr>
 <tr><td>Claude writes a .docx</td><td>Depends on the file Claude writes</td><td>If you ask</td><td>Rewritten by Claude</td><td>Your Claude usage</td></tr>
-<tr><td>DocShift</td><td>Word equations</td><td>In place, from before 16 September 2026</td><td>Yes, or the messages you tick</td><td>5 Word or PDF exports a week free</td></tr>
+<tr><td>DocShift</td><td>Word equations</td><td>In place, if made before 16 September 2026</td><td>Yes, or the messages you tick</td><td>5 Word or PDF exports a week free</td></tr>
 </tbody>
 </table>
 
@@ -117,6 +117,16 @@
 <p>DocShift reads the chat the way claude.ai itself does, with your own signed-in session, builds the file in your browser and saves it on your computer. Nothing is uploaded. Five Word or PDF exports a week are free, and they come back every Monday; Markdown, web page and text exports have no limit. Pro is $3.99 a month or $19.99 once, with unlimited exports and your own font, margins, header and footer.</p>
 <div class="cta"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=export-claude-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=export-claude-to-word"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add DocShift to Edge</span></a><span class="status" data-store="firefox">Firefox version coming soon</span><p class="touch-note">Extensions install on a computer, in Chrome, Edge, Brave or Firefox.</p><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><span class="muted">5 Word or PDF exports a week free, no account</span></div>
 
+<h2 id="deepseek">Exporting a DeepSeek chat: what is different</h2>
+<p>DeepSeek has no button that saves a conversation as a document either. Methods 1, 2, 3 and 5 work for it in the same way. What to watch for:</p>
+<ul>
+<li><strong>Copied equations</strong> can arrive in Word as LaTeX code or loose symbols. For pandoc, use the copy button under the answer and check that the text holds signs such as <code>**</code> or <code>$</code>.</li>
+<li><strong>Sources.</strong> When DeepSeek searches the web, it marks the pages it used with small citation numbers. After copying or pandoc only the bare numbers are left. DocShift turns them into linked [n] marks and puts a numbered list of the sources under each answer.</li>
+<li><strong>Reasoning.</strong> DeepThink writes its reasoning in a separate block. DocShift leaves it out unless you tick it in the export window.</li>
+<li><strong>Printing.</strong> A long chat may print only the part that has loaded, and long code lines are cut at the edge of the page. DocShift reads the whole conversation from DeepSeek’s own data, on the branch you are looking at, and its PDF view wraps long code lines.</li>
+</ul>
+<picture><source media="(max-width: 600px)" srcset="img/docshift-3-phone.webp" width="540" height="590"><img class="ui ui-wide" src="img/docshift-3.webp" srcset="img/docshift-3-half.webp 559w, img/docshift-3.webp 1118w" width="1118" height="618" alt="Four small browser windows, chatgpt.com, gemini.google.com, claude.ai and chat.deepseek.com, each with a short chat and DocShift’s Export button in the corner" sizes="(min-width: 1160px) 690px, 94vw" loading="lazy"></picture>
+
 <section>
 <h2>Questions</h2>
 <div class="faq" data-faq>
@@ -137,6 +147,10 @@
 <div class="answer"><p>Yes. Print the chat and choose Save as PDF, or pick PDF in DocShift’s export window, which opens a print view with the equations in place; choose Save as PDF there. Artifacts from before 16 September 2026 are included too; a document made with Claude Docs is not, so export it from its own menu.</p></div>
 </details>
 <details>
+<summary>Can DeepSeek export a chat to Word or PDF?</summary>
+<div class="answer"><p>Not with a button. You can copy answers into Word, convert them with pandoc, print the chat to PDF, or use an extension such as DocShift to export the whole chat. <a href="#deepseek">What differs from Claude</a> is above.</p></div>
+</details>
+<details>
 <summary>What does Claude’s own data export give me?</summary>
 <div class="answer"><p>All your conversations at once, in a ZIP of data files (JSON). It is a backup, not a document you can read or edit in Word, and it lists newer artifacts only as links. Choose Settings → Privacy → Export data on the web or in the desktop app; Claude e-mails you a link that expires after 24 hours and may work only once. If you get several ZIP files, unzip each into its own folder, because files with the same name can overwrite each other. On a Team or Enterprise plan the button appears only if an owner has allowed it.</p></div>
 </details>
@@ -153,7 +167,7 @@
 
 <p>Related: <a href="markdown-to-word-converter.html">convert Markdown to Word online</a> · <a href="latex-to-word-equation-converter.html">LaTeX to Word equation converter</a> · <a href="chatgpt-to-google-docs.html#gemini">Claude and Gemini to Google Docs</a> · <a href="chatgpt-equations-to-word.html">How to get ChatGPT and Gemini equations into Word</a> · <a href="export-gemini-to-word-pdf.html">Export a Gemini chat to Word or PDF</a> · <a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a>.</p>
 
-<p class="meta">DocShift is independent software, not affiliated with Anthropic.</p>
+<p class="meta">DocShift is independent software, not affiliated with Anthropic or DeepSeek.</p>
 </article>
 <aside class="guide-card" data-product="docshift" aria-label="DocShift">
   <div class="guide-card-body">
@@ -185,9 +199,8 @@
         <li><a href="free-tools.html">Free online tools</a></li>
         <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
         <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html" aria-current="page">Export a Claude chat to Word</a></li>
+        <li><a href="export-claude-to-word.html" aria-current="page">Export a Claude or DeepSeek chat</a></li>
         <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li><a href="export-deepseek-to-word-pdf.html">Export a DeepSeek chat to Word or PDF</a></li>
         <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
         <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
         <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
@@ -234,6 +247,7 @@
     <nav aria-label="Tabfinch">
       <h2 class="footer-h">Help</h2>
       <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
         <li><a href="mailto:support@tabfinch.com">Support</a></li>
         <li><a href="feedback.html">Something not working?</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
