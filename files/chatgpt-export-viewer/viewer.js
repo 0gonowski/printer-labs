@@ -353,7 +353,6 @@
     if (!filling && (down || up)) batch(run, !down);
   });
 
-  const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
   function turnOf({ role, html, heading, label, n }) {
     const turn = element('section', '', `turn ${role || ''}`);
     if (n !== undefined) turn.dataset.n = n;
@@ -369,7 +368,6 @@
       page.content.querySelectorAll('img').forEach(img => { const id = /^asset:(.+)/.exec(img.getAttribute('src'))?.[1]; if (id) { img.removeAttribute('src'); img.dataset.id = id; } });
       page.content.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
       page.content.querySelectorAll('table').forEach(table => { const frame = element('div', '', 'conv-table'); table.replaceWith(frame); frame.append(table); });
-      if (RIGHT_TO_LEFT.test(html)) page.content.querySelectorAll('p, li, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, table, td, th').forEach(e => { e.dir = 'auto'; });
       holder.append(page.content);
       turn.append(holder);
     }

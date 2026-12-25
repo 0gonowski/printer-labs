@@ -187,10 +187,67 @@
   const toMarkdown = (conv, opts) => compose(conv, opts, false);
   const toText = (conv, opts) => compose(conv, opts, true);
 
+  // ---- Arabic, Hebrew, Persian, Urdu: writing from right to left ----------------------------------------------
+  const THEIRS = '\\u0590-\\u08ff\\ufb1d-\\ufdff\\ufe70-\\ufefc', OURS = `(?![${THEIRS}])\\p{L}`;
+  const LETTERS = /\p{L}/gu, THEIR_LETTERS = new RegExp(`(?=\\p{L})[${THEIRS}]`, 'gu');
+  const count = (text, pattern) => (text.match(pattern) || []).length;
+  const share = text => count(text, THEIR_LETTERS) / count(text, LETTERS); // NaN for a text without letters
+  const isRightToLeft = text => share(text) > 0.3;
+
+  // The words of a block without its code, which is written from left to right in every language.
+  function wordsOf(node) {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll('pre, code').forEach(n => n.remove());
+    return copy.textContent;
+  }
+
+  // Gives dir="rtl" to the blocks of a message written that way, a list or a table as a whole, and dir="ltr" to what in
+  // it is not: code, and a whole sentence in Latin letters, but not a name or a number alone. The HTML and the PDF need no
+  // more; the Word file gets marks of its own. Returns whether the message as a whole is written from right to left.
+  function direct(root) {
+    if (!count(root.textContent, THEIR_LETTERS)) return false; // most texts, and long ones are read while somebody types
+    const whole = isRightToLeft(wordsOf(root));
+    const isLatinSentence = text => !count(text, THEIR_LETTERS) && text.trim().split(/\s+/).length > 3;
+    for (const n of root.children) {
+      const text = wordsOf(n), part = share(text);
+      const rtl = n.localName !== 'pre' && (whole ? !(part < 0.15) || (!part && !isLatinSentence(text)) : part > 0.5);
+      if (rtl || whole) n.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+      if (!rtl) continue;
+      n.querySelectorAll('pre, code').forEach(c => c.setAttribute('dir', 'ltr'));
+      n.querySelectorAll('td, th').forEach(c => {
+        if (!isLatinSentence(wordsOf(c))) return;
+        c.setAttribute('dir', 'ltr');
+        if (!c.hasAttribute('align')) c.setAttribute('align', 'right');
+      });
+    }
+    return whole;
+  }
+
+  // A text cut where the direction changes: [[piece, is it written from right to left], …]. rtl: the paragraph is.
+  // What stands between two words of one kind goes with them, and what stands between two kinds with the paragraph. The
+  // point after a whole sentence in Latin letters belongs to the sentence.
+  const LATIN = new RegExp(`${OURS}(?:[^${THEIRS}]*(?![${THEIRS}])[\\p{L}\\p{N}])?[+#%/]*`, 'gu');
+  const ARABIC = new RegExp(`[${THEIRS}](?:(?:(?!${OURS})[^])*[${THEIRS}])?`, 'gu');
+  function pieces(text, rtl) {
+    const list = [];
+    let at = 0;
+    for (const found of text.matchAll(rtl ? LATIN : ARABIC)) {
+      let end = found.index + found[0].length;
+      if (rtl && /\s\S+\s/.test(found[0])) end += /^[.!?…]*(?=\s|$)/.exec(text.slice(end))?.[0].length || 0;
+      if (found.index > at) list.push([text.slice(at, found.index), rtl]);
+      list.push([text.slice(found.index, end), !rtl]);
+      at = end;
+    }
+    if (at < text.length || !list.length) list.push([text.slice(at), rtl]);
+    return list;
+  }
+
   // ---- HTML with MathML -------------------------------------------------------------------------------------
-  // Replaces math spans with MathML from temml. Returns the HTML and how many formulas fell back to LaTeX text.
+  // Replaces math spans with MathML from temml. Returns the HTML, how many formulas fell back to LaTeX text, and whether
+  // the message is written from right to left.
+  const dirOf = rtl => (rtl ? ' dir="rtl"' : '');
   function withMathml(html) {
-    const frag = parse(html);
+    const frag = parse(html), rtl = direct(frag);
     let fallbacks = 0;
     frag.querySelectorAll('span[data-latex]').forEach(s => {
       const latex = s.getAttribute('data-latex');
@@ -209,7 +266,7 @@
     });
     const box = frag.ownerDocument.createElement('div'); // still the inert document: no picture loads here
     box.append(frag);
-    return { html: box.innerHTML, fallbacks };
+    return { html: box.innerHTML, fallbacks, rtl };
   }
 
   // What browsers that draw plain MathML Core leave out of Temml's formulas: the strokes of \cancel, the frame of \fbox,
@@ -239,13 +296,13 @@
     body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; max-width: 820px; margin: 40px auto; padding: 0 20px; }
     h1.title { font-size: 30px; margin: 0 0 4px; } .meta { color: #64748b; margin: 0 0 28px; }
     .label { font-weight: 700; color: #2563eb; margin: 28px 0 6px; font-size: 14px; }
-    .turn.user { background: #f8fafc; border-left: 3px solid #cbd5e1; padding: 2px 14px; }
+    .turn.user { background: #f8fafc; border-inline-start: 3px solid #cbd5e1; padding: 2px 14px; }
     pre { background: #f3f4f6; border: 1px solid #e5e7eb; padding: 12px; overflow: auto; border-radius: 6px; }
     code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: .92em; }
     :not(pre) > code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
-    table { border-collapse: collapse; margin: 12px 0; } th, td { border: 1px solid #bfbfbf; padding: 6px 10px; text-align: left; } th { background: #f2f4f7; }
+    table { border-collapse: collapse; margin: 12px 0; } th, td { border: 1px solid #bfbfbf; padding: 6px 10px; text-align: start; } th { background: #f2f4f7; }
     [align="center"] { text-align: center; } [align="right"] { text-align: right; }
-    blockquote { margin: 12px 0; padding: 2px 14px; border-left: 3px solid #cbd5e1; color: #475569; }
+    blockquote { margin: 12px 0; padding: 2px 14px; border-inline-start: 3px solid #cbd5e1; color: #475569; }
     mtd.tml-right { text-align: right; text-align: -webkit-right; } mtd.tml-left { text-align: left; text-align: -webkit-left; } ul > li[data-task] { list-style: none; }
     math[display="block"] { margin: 12px 0; } hr { border: 0; border-top: 1px solid #d0d4da; margin: 24px 0; }
     img { max-width: 100%; height: auto; } .appendix { margin-top: 48px; border-top: 1px solid #d0d4da; }`;
@@ -254,25 +311,26 @@
     let fallbacks = 0;
     const body = [];
     if (opts.includeTitle) {
-      body.push(`<h1 class="title">${esc(conv.title)}</h1>`);
-      if (conv.dateText) body.push(`<p class="meta">${esc(conv.dateText)}</p>`);
+      const side = dirOf(isRightToLeft(conv.title)); // the date stays with the title
+      body.push(`<h1 class="title"${side}>${esc(conv.title)}</h1>`);
+      if (conv.dateText) body.push(`<p class="meta"${side}>${esc(conv.dateText)}</p>`);
     }
     conv.messages.forEach((m, i) => {
       const r = withMathml(m.html);
       fallbacks += r.fallbacks;
-      if (opts.labels) body.push(`<p class="label">${esc(m.role === 'user' ? conv.names.user : conv.names.assistant)}</p>`);
+      if (opts.labels) body.push(`<p class="label"${dirOf(r.rtl)}>${esc(m.role === 'user' ? conv.names.user : conv.names.assistant)}</p>`);
       else if (i) body.push('<hr>');
-      body.push(`<section class="turn ${m.role}">${r.html}</section>`);
+      body.push(`<section class="turn ${m.role}"${dirOf(r.rtl)}>${r.html}</section>`);
     });
     if (conv.appendix) {
       const r = withMathml(conv.appendix);
       fallbacks += r.fallbacks;
-      body.push(`<section class="appendix">${r.html}</section>`);
+      body.push(`<section class="appendix"${dirOf(r.rtl)}>${r.html}</section>`);
     }
     const html = `<!doctype html>\n<html lang="${esc(lang || 'en')}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n` +
       `<title>${esc(conv.title)}</title>\n<style>${DOC_CSS}</style>\n</head>\n<body>\n${body.join('\n')}\n</body>\n</html>\n`;
     return { html, fallbacks };
   }
 
-  DS.formats = { toMarkdown, toText, toHtml, withMathml, DOC_CSS, MATH_CSS };
+  DS.formats = { toMarkdown, toText, toHtml, withMathml, isRightToLeft, direct, dirOf, pieces, DOC_CSS, MATH_CSS };
 })();

@@ -10,9 +10,13 @@
   const PAGE = { a4: { width: 11906, height: 16838 }, letter: { width: 12240, height: 15840 } };
   const MM = 56.6929; // twips per millimetre
   const HEADINGS = { h1: 'HEADING_1', h2: 'HEADING_2', h3: 'HEADING_3', h4: 'HEADING_4', h5: 'HEADING_5', h6: 'HEADING_6' };
+  const LARGER = { h1: 1.6, h2: 1.4, h3: 1.2 }; // headings against the text
+  const CELL_SIDES = 200; // the empty room at both sides of a table cell, together
+  const WIDE = /[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/;
   const BLOCK = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'pre', 'blockquote', 'table', 'hr', 'li',
     'thead', 'tbody', 'tr', 'div']);
-  const LIST_INDENT = 720;
+  const LIST_INDENT = 720, MARK = 360; // MARK: the room a list's bullet or number takes
+  const QUOTE_INDENT = 260;            // from the bar of a quote to its text
   // Clean HTML (see normalize.js) parsed in an inert template.
   const parse = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content; };
   const NUM_FORMATS = ['DECIMAL', 'LOWER_LETTER', 'LOWER_ROMAN'];
@@ -49,7 +53,7 @@
       text: ordered ? `%${l + 1}.` : BULLETS[l % 3],
       start: ordered ? start : 1,
       alignment: D.AlignmentType.LEFT,
-      style: { paragraph: { indent: { left: LIST_INDENT * (l + 1), hanging: 360 } } },
+      style: { paragraph: { indent: { left: LIST_INDENT * (l + 1), hanging: MARK } } },
     }));
   }
 
@@ -62,6 +66,7 @@
       this.indent = 0;      // twips taken by the current list or quote indent
       this.cellWidth = 0;   // twips of the table cell being written, 0 outside tables
       this.instance = 0;
+      this.textSize = this.bodySize = Math.round((opts.style?.size || 11) * 2); // half points
       this.numbering = new Map([['ds-bullet', listLevels(false)], ['ds-num', listLevels(true)]]);
       const page = PAGE[opts.pageSize] || PAGE.a4;
       const m = opts.style?.margins;
@@ -79,11 +84,11 @@
     }
 
     // ---- equations ----------------------------------------------------------------------------------------
-    // alone: an inline formula that is the only thing in its paragraph (a table cell, say). Word would centre it
-    // as a display equation, so it is written as an equation paragraph aligned left instead.
-    math(latex, display, alone) {
+    // side: of an inline formula that is the only thing in its paragraph (a table cell, say) or in its line. Word would
+    // centre it as a display equation, so it is written as an equation paragraph on that side instead.
+    math(latex, display, side) {
       try {
-        const comp = this.equation(DS.math.latexToOmml(latex, display, this.opts.forGoogleDocs), alone && 'left');
+        const comp = this.equation(DS.math.latexToOmml(latex, display, this.opts.forGoogleDocs, display || side ? 0 : this.textSize), side);
         this.equations++;
         return comp;
       } catch {
@@ -156,13 +161,14 @@
       return out;
     }
 
-    run(text, fmt, brk) {
-      return new D.TextRun({
-        text, break: brk ? 1 : 0,
+    // Word asks every piece of a text which way it is written. rtl: its paragraph goes from right to left.
+    runs(text, fmt, brk, rtl) {
+      return (fmt.code ? [[text, false]] : DS.formats.pieces(text, !!rtl)).map(([piece, right], i) => new D.TextRun({
+        text: piece, break: i ? 0 : brk || 0, rightToLeft: right || undefined,
         bold: fmt.bold || undefined, italics: fmt.italics || undefined, strike: fmt.strike || undefined,
         superScript: fmt.sup || undefined, subScript: fmt.sub || undefined,
         style: fmt.link ? 'Hyperlink' : fmt.code ? 'DSInlineCode' : undefined,
-      });
+      }));
     }
 
     // Segments -> one or more paragraphs (display math always gets a paragraph of its own).
@@ -173,54 +179,71 @@
         else lines[lines.length - 1].push(s);
       }
       let first = true;
-      const paraProps = () => { const p = first ? props.first() : props.rest(); first = false; return p; };
+      const paraProps = () => {
+        const p = first ? props.first() : props.rest();
+        first = false;
+        // A table has no space under it in Word; headings bring their own. In a cell the space goes between paragraphs.
+        if (props.cell) return { ...p, spacing: { before: out.length ? 80 : 0, after: 0 } };
+        return out[out.length - 1] instanceof D.Table && !p.heading ? { ...p, spacing: { before: 160 } } : p;
+      };
+      // Beside a formula with a line to itself Word draws the bar of a quote as if the text was not indented.
+      const formulaProps = () => {
+        const p = paraProps();
+        const [[side, bar]] = Object.entries(p.border || { none: null });
+        return { ...p, alignment: D.AlignmentType.CENTER, ...(bar && { border: { [side]: { ...bar, space: 0 } } }) };
+      };
       for (const line of lines) {
         if (!Array.isArray(line)) {
           const table = this.linedArray(line.latex);
           if (table) { this.addTable(table, out); continue; }
           const steps = this.opts.forGoogleDocs && this.equationLines(line.latex);
-          if (steps) { for (const children of steps) out.push(new D.Paragraph({ ...paraProps(), alignment: D.AlignmentType.CENTER, children })); continue; }
-          out.push(new D.Paragraph({ ...paraProps(), alignment: D.AlignmentType.CENTER, children: [this.math(line.latex, true)] }));
+          if (steps) { for (const children of steps) out.push(new D.Paragraph({ ...formulaProps(), children })); continue; }
+          out.push(new D.Paragraph({ ...formulaProps(), children: [this.math(line.latex, true)] }));
           continue;
         }
-        const children = this.inlineChildren(line);
+        const children = this.inlineChildren(line, props.side, props.rtl);
         if (children.length) out.push(new D.Paragraph({ ...paraProps(), children }));
       }
       if (first && props.keepEmpty) out.push(new D.Paragraph({ ...paraProps(), children: [] }));
     }
 
-    inlineChildren(segs) {
-      // trim whitespace at the start and end of the paragraph and around line breaks
-      const s = segs.map(x => ({ ...x }));
+    inlineChildren(segs, side, rtl) {
+      // trim whitespace and line breaks at the start and end of the paragraph, and whitespace around line breaks
+      let s = segs.map(x => ({ ...x }));
+      const blank = x => x && (x.t === 'br' || (x.t === 'text' && !x.text.trim()));
+      while (blank(s[0])) s.shift();
+      while (blank(s[s.length - 1])) s.pop();
       for (let i = 0; i < s.length; i++) {
         if (s[i].t !== 'text') continue;
         const prev = s[i - 1], next = s[i + 1];
         if (!prev || prev.t === 'br' || (prev.t === 'text' && /\s$/.test(prev.text))) s[i].text = s[i].text.replace(/^\s+/, '');
         if (!next || next.t === 'br') s[i].text = s[i].text.replace(/\s+$/, '');
       }
+      s = s.filter(x => x.t !== 'text' || x.text);
       const out = [];
-      const maths = s.filter(x => x.t === 'math');
-      if (maths.length === 1 && s.every(x => x.t === 'math' || (x.t === 'text' && !x.text))) return [this.math(maths[0].latex, false, true)];
-      let brk = false;
+      // Word centres a formula that has a line to itself, too. Google Docs does not. In a quote (no side) a character
+      // that does not show keeps such a formula a part of the text, and with it the bar of the quote in its place.
+      const ends = x => !x || (x.t === 'br' && !this.opts.forGoogleDocs);
+      let brk = 0;
       let link = null;
       const flushLink = () => { if (link) { out.push(new D.ExternalHyperlink({ link: link.href, children: link.runs })); link = null; } };
-      for (const x of s) {
-        if (x.t === 'br') { brk = true; continue; }
-        if (x.t === 'math') { flushLink(); out.push(this.math(x.latex, false)); continue; }
-        if (x.t === 'img') {
+      for (const [i, x] of s.entries()) {
+        if (x.t === 'br') { brk = Math.min(brk + 1, 2); continue; }
+        if (x.t !== 'text') {
           flushLink();
-          if (brk) { out.push(new D.TextRun({ text: '', break: 1 })); brk = false; }
-          out.push(this.image(x));
+          if (brk) { out.push(new D.TextRun({ text: '', break: brk })); brk = 0; }
+          const alone = x.t === 'math' && ends(s[i - 1]) && ends(s[i + 1]);
+          out.push(x.t === 'math' ? this.math(x.latex, false, alone && side) : this.image(x));
+          if (alone && !side) out.push(new D.TextRun('\u200b'));
           continue;
         }
-        if (!x.text && !brk) continue;
-        const r = this.run(x.text, x.fmt, brk);
-        brk = false;
+        const r = this.runs(x.text, x.fmt, brk, rtl);
+        brk = 0;
         if (x.fmt.link) {
           if (link && link.href !== x.fmt.link) flushLink();
           link = link || { href: x.fmt.link, runs: [] };
-          link.runs.push(r);
-        } else { flushLink(); out.push(r); }
+          link.runs.push(...r);
+        } else { flushLink(); out.push(...r); }
       }
       flushLink();
       return out;
@@ -245,16 +268,32 @@
     }
 
     // ---- blocks -------------------------------------------------------------------------------------------------
-    // ctx: { quote, level, bullet, align } — bullet is the numbering a list item's first paragraph still has to take,
-    // align the side of a table column.
+    // ctx: { quote, around, level, bullet, align, cell } — quote says how many quotes the block is in, around how many
+    // lists the outermost of them is in, bullet is the numbering a list item's first paragraph still has to take, align
+    // the side of a table column, cell that it is in a table, rtl that it is written from right to left. In such a
+    // paragraph Word takes left for right in an indent and an alignment, but not in a border or beside a formula.
+    // Where the text of a block starts. The lists inside a quote go in less, so that its bar can stay in place: Word
+    // draws it at most 31 points from the text.
+    left(ctx) {
+      const lists = ctx.level >= 0 ? ctx.level + 1 : 0;
+      return ctx.quote ? LIST_INDENT * ctx.around + QUOTE_INDENT * ctx.quote + MARK * (lists - ctx.around) : LIST_INDENT * lists;
+    }
+
+    bar(ctx, start) {
+      const at = LIST_INDENT * ctx.around + QUOTE_INDENT * (ctx.quote - 1);
+      return { [ctx.rtl ? 'right' : 'left']: { style: D.BorderStyle.SINGLE, size: 18, color: 'CBD5E1', space: Math.min(31, Math.round((start - at) / 20)) } };
+    }
+
     baseProps(ctx) {
-      const p = {};
+      const p = {}, left = this.left(ctx);
       if (ctx.quote) {
         p.style = 'DSQuote';
-        p.indent = { left: 567 * ctx.quote + (ctx.level >= 0 ? LIST_INDENT * (ctx.level + 1) : 0) };
-        p.border = { left: { style: D.BorderStyle.SINGLE, size: 18, color: 'CBD5E1', space: 10 } };
-      } else if (ctx.level >= 0) p.indent = { left: LIST_INDENT * (ctx.level + 1) };
-      else if (ctx.align) p.alignment = ctx.align === 'right' ? D.AlignmentType.RIGHT : D.AlignmentType.CENTER;
+        p.indent = { left };
+        p.border = this.bar(ctx, left);
+      } else if (ctx.level >= 0) p.indent = { left };
+      else if (ctx.align === 'center') p.alignment = D.AlignmentType.CENTER;
+      else if (ctx.align && !ctx.rtl) p.alignment = D.AlignmentType.RIGHT;
+      if (ctx.rtl) p.bidirectional = true;
       return p;
     }
 
@@ -265,19 +304,21 @@
           if (ctx.bullet && !ctx.bullet.used) {
             ctx.bullet.used = true;
             delete p.indent;
-            if (ctx.quote) p.indent = { left: 567 * ctx.quote + LIST_INDENT * (ctx.level + 1), hanging: 360 };
+            if (ctx.quote) { p.indent = { left: this.left(ctx), hanging: MARK }; p.border = this.bar(ctx, this.left(ctx) - MARK); }
             p.numbering = { reference: ctx.bullet.reference, level: ctx.level, instance: ctx.bullet.instance };
           }
           return p;
         },
         rest: () => ({ ...this.baseProps(ctx), ...extra }),
         keepEmpty: !!(ctx.bullet && !ctx.bullet.used),
+        side: !ctx.quote && ((!(ctx.level >= 0) && ctx.align) || (ctx.rtl ? 'right' : 'left')),
+        cell: ctx.cell, rtl: ctx.rtl,
       };
     }
 
     blocks(container, ctx, out) {
       const outer = this.indent;
-      this.indent = (ctx.quote ? 567 * ctx.quote : 0) + (ctx.level >= 0 ? LIST_INDENT * (ctx.level + 1) : 0);
+      this.indent = this.left(ctx);
       let pending = [];
       const flush = () => {
         if (!pending.length) return;
@@ -300,8 +341,11 @@
 
     block(n, ctx, out) {
       const tag = n.localName;
+      if (n.hasAttribute('dir')) ctx = { ...ctx, rtl: n.getAttribute('dir') === 'rtl' };
       if (HEADINGS[tag]) {
+        this.textSize = Math.round(this.bodySize * (LARGER[tag] || 1));
         this.paragraphs(this.segments(n, ctx.fmt || {}, []), this.propsFor(ctx, { heading: D.HeadingLevel[HEADINGS[tag]] }), out);
+        this.textSize = this.bodySize;
       } else if (tag === 'p') {
         this.paragraphs(this.segments(n, ctx.fmt || {}, []), this.propsFor(ctx), out);
       } else if (tag === 'ul' || tag === 'ol') {
@@ -311,7 +355,7 @@
       } else if (tag === 'pre') {
         this.code(n, ctx, out);
       } else if (tag === 'blockquote') {
-        this.blocks(n, { ...ctx, quote: (ctx.quote || 0) + 1, bullet: ctx.bullet }, out);
+        this.blocks(n, { ...ctx, quote: (ctx.quote || 0) + 1, around: ctx.quote ? ctx.around : (ctx.level ?? -1) + 1 }, out);
       } else if (tag === 'table') {
         this.addTable(this.table(n), out);
       } else if (tag === 'hr') {
@@ -343,8 +387,10 @@
         parts.forEach((p, k) => { if (k) kids.push(new D.Tab()); if (p) kids.push(p); });
         children.push(new D.TextRun({ children: kids.length ? kids : [''], break: i ? 1 : 0 }));
       });
-      const p = this.propsFor(ctx).first();
+      const p = this.propsFor({ ...ctx, rtl: false }).first();
       delete p.style; delete p.border;
+      // The frame and the shade go 4 points beyond the text; with this they end where the paragraphs do.
+      if (!p.numbering) p.indent = { left: (p.indent?.left || 0) + 80, right: 80 };
       out.push(new D.Paragraph({
         ...p, style: 'DSCode', children,
         shading: { type: D.ShadingType.CLEAR, color: 'auto', fill: 'F3F4F6' },
@@ -360,51 +406,87 @@
 
     table(t) {
       const rows = [...t.querySelectorAll(':scope > tr, :scope > thead > tr, :scope > tbody > tr, :scope > tfoot > tr')];
-      const cols = Math.max(1, ...rows.map(r => [...r.children].filter(c => /^t[hd]$/.test(c.localName)).length));
-      const width = Math.floor(this.contentWidth / cols);
+      const cellsOf = r => [...r.children].filter(c => /^t[hd]$/.test(c.localName));
+      const cols = Math.max(1, ...rows.map(r => cellsOf(r).length));
+      const widths = this.columnWidths(rows.map(cellsOf), cols), rtl = t.getAttribute('dir') === 'rtl';
       const border = { style: D.BorderStyle.SINGLE, size: 4, color: 'BFBFBF' };
       const borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
       const trs = rows.map(r => {
         const header = r.parentElement.localName === 'thead' || [...r.children].every(c => c.localName === 'th');
-        const cells = [...r.children].filter(c => /^t[hd]$/.test(c.localName)).map(c => {
+        const shading = header ? { type: D.ShadingType.CLEAR, color: 'auto', fill: 'F2F4F7' } : undefined;
+        const cells = cellsOf(r).map((c, i) => {
           const out = [];
-          this.cellWidth = width - 200;
-          this.blocks(c, { level: -1, fmt: header ? { bold: true } : {}, align: c.getAttribute('align') }, out);
+          this.cellWidth = widths[i] - CELL_SIDES;
+          this.blocks(c, { level: -1, fmt: header ? { bold: true } : {}, align: c.getAttribute('align'), cell: true, rtl: rtl && c.getAttribute('dir') !== 'ltr' }, out);
           this.cellWidth = 0;
           return new D.TableCell({
-            children: out.length ? out : [new D.Paragraph({ children: [] })],
-            width: { size: width, type: D.WidthType.DXA },
-            shading: header ? { type: D.ShadingType.CLEAR, color: 'auto', fill: 'F2F4F7' } : undefined,
-            margins: { top: 60, bottom: 60, left: 100, right: 100 },
+            children: out.length ? out : [new D.Paragraph({ children: [], spacing: { after: 0 } })],
+            width: { size: widths[i], type: D.WidthType.DXA }, shading,
+            margins: { top: 80, bottom: 80, left: CELL_SIDES / 2, right: CELL_SIDES / 2 },
           });
         });
-        while (cells.length < cols) cells.push(new D.TableCell({ children: [new D.Paragraph({ children: [] })], width: { size: width, type: D.WidthType.DXA } }));
-        return new D.TableRow({ children: cells, tableHeader: header || undefined });
+        while (cells.length < cols) cells.push(new D.TableCell({ children: [new D.Paragraph({ children: [], spacing: { after: 0 } })], width: { size: widths[cells.length], type: D.WidthType.DXA }, shading }));
+        return new D.TableRow({ children: cells, tableHeader: header || undefined, cantSplit: true });
       });
-      return new D.Table({ rows: trs, width: { size: width * cols, type: D.WidthType.DXA }, columnWidths: Array(cols).fill(width), borders });
+      return new D.Table({ rows: trs, width: { size: this.contentWidth, type: D.WidthType.DXA }, columnWidths: widths, borders, visuallyRightToLeft: rtl || undefined });
+    }
+
+    // The columns share the width of the page as they do in the chat: each gets the room of its longest word, and the rest
+    // is divided by how much the columns hold. Measured in letters of average width; Chinese ones are twice as wide.
+    columnWidths(rows, cols) {
+      const letters = text => [...text].reduce((n, c) => n + (WIDE.test(c) ? 2 : 1), 0);
+      const drawn = latex => latex.replace(/\\(?:left|right|big|Big|text|math[a-z]+|operatorname|[,;:! ])/g, '').replace(/\\[a-zA-Z]+/g, 'x').replace(/[\s{}^_&\\]/g, '').length + 1;
+      const columns = Array.from({ length: cols }, () => ({ word: 1, longest: 0, sum: 0, count: 0 }));
+      for (const cells of rows) cells.forEach((cell, i) => {
+        let line = 0, longest = 0;
+        for (const s of this.segments(cell, {}, [])) {
+          if (s.t === 'br') { longest = Math.max(longest, line); line = 0; continue; }
+          const words = s.t === 'text' ? s.text.split(/\s+/).map(w => (WIDE.test(w) ? 2 : letters(w))) : [s.t === 'img' ? 12 : drawn(s.latex)];
+          columns[i].word = Math.max(columns[i].word, ...words);
+          line += s.t === 'text' ? letters(s.text) : s.t === 'img' ? 40 : words[0];
+        }
+        longest = Math.max(longest, line);
+        const c = columns[i];
+        c.longest = Math.max(c.longest, longest); c.sum += longest; c.count++;
+      });
+      const letter = this.bodySize * 5.5; // twips: a little more than half the size of the text
+      const need = columns.map(c => Math.min(c.word, 24) * letter + CELL_SIDES);
+      // Between the average and the longest text, in steps, so that columns of short numbers come out alike.
+      const wish = columns.map((c, i) => Math.max(need[i], Math.ceil(Math.min(60, (c.longest + c.sum / (c.count || 1)) / 2) / 6) * 6 * letter + CELL_SIDES));
+      const total = list => list.reduce((a, b) => a + b, 0), all = this.contentWidth, spare = all - total(need);
+      const share = spare <= 0 ? need.map(n => n * all / total(need))
+        : total(wish) <= all ? wish.map(w => w * all / total(wish))
+          : need.map((n, i) => n + spare * (wish[i] - n) / (total(wish) - total(need)));
+      const widths = share.map(Math.floor);
+      widths[cols - 1] += all - total(widths);
+      return widths;
     }
 
     // ---- document -----------------------------------------------------------------------------------------------
     build(conv) {
       const o = this.opts;
       const children = [];
+      const line = (text, props, rtl = DS.formats.isRightToLeft(text)) => new D.Paragraph({ ...props, bidirectional: rtl || undefined, children: this.runs(text, {}, 0, rtl) });
+      const message = html => { const root = parse(html); return { root, rtl: DS.formats.direct(root) }; };
       if (o.includeTitle) {
-        children.push(new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [new D.TextRun(conv.title)] }));
-        if (conv.dateText) children.push(new D.Paragraph({ style: 'DSMeta', children: [new D.TextRun(conv.dateText)] }));
+        children.push(line(conv.title, { heading: D.HeadingLevel.TITLE }));
+        if (conv.dateText) children.push(line(conv.dateText, { style: 'DSMeta' }, DS.formats.isRightToLeft(conv.title)));
       }
       for (const m of conv.messages) {
-        if (o.labels) children.push(new D.Paragraph({ style: 'DSLabel', children: [new D.TextRun(m.role === 'user' ? conv.names.user : conv.names.assistant)] }));
+        const { root, rtl } = message(m.html);
+        if (o.labels) children.push(line(m.role === 'user' ? conv.names.user : conv.names.assistant, { style: 'DSLabel' }, rtl));
         else if (children.length) children.push(new D.Paragraph({ children: [], spacing: { after: 0 } }));
-        this.blocks(parse(m.html), { level: -1 }, children);
+        this.blocks(root, { level: -1, rtl }, children);
       }
       // Pasted text and files, in full, on pages of their own after the conversation.
       if (conv.appendix) {
         children.push(new D.Paragraph({ children: [], pageBreakBefore: true, spacing: { after: 0 } }));
-        this.blocks(parse(conv.appendix), { level: -1 }, children);
+        const { root, rtl } = message(conv.appendix);
+        this.blocks(root, { level: -1, rtl }, children);
       }
 
       const font = o.style?.font || 'Calibri';
-      const size = Math.round((o.style?.size || 11) * 2);
+      const size = this.bodySize;
       const head = { font, color: '1F2937', bold: true };
       // Chinese in code: from the same font as in the text, when the caller names one for it.
       const mono = typeof font === 'object' ? { ...font, ascii: MONO, hAnsi: MONO, cs: MONO } : MONO;
@@ -429,9 +511,9 @@
           default: {
             document: { run: { font, size }, paragraph: { spacing: { after: 120, line: 276 } } },
             title: { run: { font, size: 44, bold: true, color: '0F172A' }, paragraph: { spacing: { after: 60 } } },
-            heading1: { run: { ...head, size: Math.round(size * 1.6) }, paragraph: { ...keep, spacing: { before: 320, after: 120 } } },
-            heading2: { run: { ...head, size: Math.round(size * 1.4) }, paragraph: { ...keep, spacing: { before: 280, after: 100 } } },
-            heading3: { run: { ...head, size: Math.round(size * 1.2) }, paragraph: { ...keep, spacing: { before: 240, after: 80 } } },
+            heading1: { run: { ...head, size: Math.round(size * LARGER.h1) }, paragraph: { ...keep, spacing: { before: 320, after: 120 } } },
+            heading2: { run: { ...head, size: Math.round(size * LARGER.h2) }, paragraph: { ...keep, spacing: { before: 280, after: 100 } } },
+            heading3: { run: { ...head, size: Math.round(size * LARGER.h3) }, paragraph: { ...keep, spacing: { before: 240, after: 80 } } },
             heading4: { run: { ...head, size }, paragraph: { ...keep, spacing: { before: 200, after: 60 } } },
             heading5: { run: { ...head, size }, paragraph: keep }, heading6: { run: { ...head, size, italics: true }, paragraph: keep },
           },

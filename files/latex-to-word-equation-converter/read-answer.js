@@ -284,9 +284,39 @@
     return parts;
   }
 
+  // Markdown joins neighbouring lines to one. In a text somebody pastes they mostly are lines: the answers A to D of a
+  // question, the steps of a solution, an address. To be joined again is only a text that was cut to a width, and there no
+  // line is much shorter than the longest one, unless the next word had no room in it. Returns what marked calls for
+  // every piece of the text. text: with marks where the formulas of math stand.
+  const LISTED = /^(?:\*\*|__)?(?:\(?(?:[A-Za-z]|\d{1,2})[).]|[•◦▪‣●○■□►▶➤→⇒✓✔✗✅❌☐☑–—])(?:\*\*|__|\s|$)/u;
+  const SENTENCE_END = /[.!?…:;。！？：；](?:["'»”’)\]]|\*\*|__)*$/u;
+  function lineKeeper(text, math, indents) {
+    const length = line => line.replace(MARK, (all, n) => math[n].source || `$${math[n].latex}$`).length;
+    const prose = splitCode(text, indents).filter((part, i) => i % 2 === 0).join('\n').split('\n').map(line => line.trim());
+    const width = Math.max(0, ...prose.filter(line => /\s/.test(line) && line[0] !== '|').map(length));
+    const wasCut = width >= 45 && width <= 130;
+    const areLines = paragraph => {
+      const lines = paragraph.trim().split('\n').map(line => line.trim()), before = lines.slice(0, -1);
+      return !wasCut || lines.slice(1).some(line => LISTED.test(line)) || before.filter(line => SENTENCE_END.test(line)).length * 2 > before.length
+        || before.some((line, i) => length(line) + 1 + length(lines[i + 1].split(/\s/)[0]) < width * 0.72);
+    };
+    // A display formula has a line of its own as it is.
+    const isDisplay = n => n !== undefined && math[n].display;
+    const beside = (before, after) => isDisplay(before.split(OPEN).pop().match(/^(\d+)\S\s*$/)?.[1]) || (after.trimStart().startsWith(OPEN) && isDisplay(after.match(/\d+/)[0]));
+    const broken = tokens => tokens.flatMap(token => {
+      if (token.tokens) return [{ ...token, tokens: broken(token.tokens) }];
+      if (token.type !== 'text' || !token.text.includes('\n')) return [token];
+      const lines = token.text.split('\n').map((line, i) => (i ? line.replace(/^[ \t]+/, '') : line));
+      return lines.flatMap((line, i) => [...(i ? [beside(lines[i - 1], line) ? { ...token, raw: '\n', text: '\n' } : { type: 'br', raw: '\n' }] : []), { ...token, raw: line, text: line }]);
+    });
+    return token => {
+      if (/^(?:paragraph|text)$/.test(token.type) && token.tokens && token.raw.trim().includes('\n') && areLines(token.raw)) token.tokens = broken(token.tokens);
+    };
+  }
+
   // Markdown -> { html, formulas: [{ latex, display }], loose: LaTeX left in the text, front: settings above the text were
-  // left out }. how: { breaks: every line break is kept, image(img): see parse }. A page that loads read-markdown.js
-  // reads the Markdown of notes and READMEs too.
+  // left out }. how: { breaks: every line break is kept, or none is; without it lineKeeper decides, image(img): see
+  // parse }. A page that loads read-markdown.js reads the Markdown of notes and READMEs too.
   function read(markdown, picture, how = {}) {
     const latexText = window.ReadLatex.is(markdown), notes = latexText ? null : window.ReadMarkdown;
     const { text: source, front } = notes ? notes.open(clean(markdown), splitCode) : { text: clean(markdown) };
@@ -326,7 +356,8 @@
       return s.replace(new RegExp(`${SPAN[0]}(\\d+)${SPAN[1]}`, 'g'), (all, n) => code[n]);
     }).join('');
 
-    const page = parse(window.marked.parse(DS.math.showTags(out), { gfm: true, breaks: !!how.breaks, async: false }), picture, how.image);
+    const walkTokens = how.breaks === undefined && !latexText ? lineKeeper(out, math, !!notes) : null;
+    const page = parse(window.marked.parse(DS.math.showTags(out), { gfm: true, breaks: !!how.breaks, async: false, walkTokens }), picture, how.image);
     notes?.finish(page.content);
     page.content.querySelectorAll('p').forEach(p => {
       for (const n of p.childNodes) if (n.nodeType === 3) n.data = n.data.replace(n.previousSibling ? /(\n)[ \t]+/g : /(^|\n)[ \t]+/g, '$1');

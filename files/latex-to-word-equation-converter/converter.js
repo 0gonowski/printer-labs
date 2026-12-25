@@ -125,6 +125,7 @@
     const addresses = [];
     const page = document.createElement('template');
     page.innerHTML = html;
+    DS.formats.direct(page.content);
     const blocks = [...page.content.childNodes];
     const shown = document.createDocumentFragment();
     let last = performance.now();
@@ -177,6 +178,8 @@
     answer = null;
     done.replaceChildren();
     const text = box.value;
+    // Arabic and Hebrew start on the right. Not dir="auto", with which Chrome takes seconds to show a long text.
+    box.dir = DS.formats.isRightToLeft(text.slice(0, 5000)) ? 'rtl' : 'ltr';
     if (!text.trim()) { showEmpty(); return; }
     loadWriter().catch(() => {}); // fetched while the text is being read, so that the button answers at once
     let next;

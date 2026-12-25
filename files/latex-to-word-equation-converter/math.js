@@ -378,6 +378,9 @@
   const NOTHING = '\u200b';
   const BRACKETS = { '(': 1, '[': 1, '{': 1, '⟨': 1, '⌊': 1, '⌈': 1, ')': -1, ']': -1, '}': -1, '⟩': -1, '⌋': -1, '⌉': -1 };
   const BARS = new Set([...'|∣‖∥']);
+  // Shapes that stand before the names of points, "△ABC". Word would set them apart from it, as it does a plus sign.
+  const SHAPES = new Set([...'△▽▲▼⊙◯']);
+  const MATH_FONT = '<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>';
   // Arrows (and the long equals sign) that carry a text above or below and grow with it.
   const ARROWS = new Set([...'→←↔⇒⇐⇔⇌⇋⇄⇆↦↪↩⇀⇁↼↽↠↞=']);
 
@@ -391,14 +394,56 @@
   const unwrap = n => { while (n && name(n) === 'mrow' && n.children.length === 1) n = n.children[0]; return n; };
 
   // whole: the one element a display formula consists of, or null. forGoogleDocs: brackets in one part (see fence()) and
-  // nothing written that is not to be seen.
+  // nothing written that is not to be seen. textSize: the size of the text around a formula inside a sentence, in half
+  // points, or nothing.
   class Converter {
-    constructor(whole, forGoogleDocs) { this.whole = whole; this.forGoogleDocs = forGoogleDocs; }
+    constructor(whole, forGoogleDocs, textSize) { this.whole = whole; this.forGoogleDocs = forGoogleDocs; this.textSize = textSize; this.size = 0; }
 
-    run(text, { sty, nor } = {}) {
+    // shape: a sign written as text, in the font of the formula.
+    run(text, { sty, nor, shape } = {}) {
       if (!text) return '';
-      const pr = nor ? '<m:nor/>' : sty ? `<m:sty m:val="${sty}"/>` : '';
-      return `<m:r>${pr ? `<m:rPr>${pr}</m:rPr>` : ''}<m:t xml:space="preserve">${esc(text)}</m:t></m:r>`;
+      const pr = nor || shape ? '<m:nor/>' : sty ? `<m:sty m:val="${sty}"/>` : '';
+      const font = shape || (this.size && !nor) ? MATH_FONT : '';
+      const size = this.size ? `<w:sz w:val="${this.size}"/><w:szCs w:val="${this.size}"/>` : '';
+      return `<m:r>${pr ? `<m:rPr>${pr}</m:rPr>` : ''}${font || size ? `<w:rPr>${font}${size}</w:rPr>` : ''}<m:t xml:space="preserve">${esc(text)}</m:t></m:r>`;
+    }
+
+    // Word draws the parts of a fraction inside a sentence at 11/15 of the text. \dfrac asks for the full size, as the
+    // chat shows it, so its parts are written that much larger.
+    fraction(n) {
+      const before = this.size;
+      if (this.textSize && this.inDisplayStyle(n)) this.size = Math.round(this.textSize * 15 / 11);
+      const bar = /^0(\.0*)?([a-z]+)?$/.test(n.getAttribute('linethickness') || '') ? '<m:fPr><m:type m:val="noBar"/></m:fPr>' : '';
+      const [top, bottom] = kids(n).map(part => this.part(this.conv(part)));
+      this.size = before;
+      return `<m:f>${bar}<m:num>${top}</m:num><m:den>${bottom}</m:den></m:f>`;
+    }
+
+    // \dfrac and \displaystyle leave their mark on an element around the fraction. An index, a power or the part of
+    // another fraction in between ends it.
+    inDisplayStyle(n) {
+      for (let child = n, parent = n.parentElement; parent; child = parent, parent = parent.parentElement) {
+        if (parent.hasAttribute('displaystyle')) return parent.getAttribute('displaystyle') === 'true';
+        if (/^(mfrac|mroot|m(sub|sup|under|over)+|mmultiscripts)$/.test(name(parent)) && (name(parent) === 'mfrac' || parent.firstElementChild !== child)) return false;
+      }
+      return false;
+    }
+
+    // "…, ⊙O" is a circle, "a ⊙ b" an operation: it has a value before it.
+    startsName(n) {
+      let before = n.previousElementSibling;
+      while (before && name(before) === 'mspace') before = before.previousElementSibling;
+      return !before || name(before) === 'mtext' || (name(before) === 'mo' && before.getAttribute('form') !== 'postfix');
+    }
+
+    // A sign struck out by \not for which there is no character, "25 is not divisible by 6" with its three dots, say.
+    struck(xml, text) { return this.forGoogleDocs ? this.run(text + '\u0338') : this.box(xml, '', 'BLTR'); }
+
+    sign(t, options) {
+      if (t === '⟂') t = '⊥'; // the one Word sets apart from its neighbours
+      if (t === '|\u0338') t = '∤';
+      const bare = t.replace('⟂', '⊥').replace(/\u0338$/, '');
+      return bare && bare !== t ? this.struck(this.run(bare, options), bare) : this.run(t, options);
     }
 
     // A part that must not be empty: a base, a limit, a numerator.
@@ -795,29 +840,29 @@
         case 'mrow': {
           if (k.length >= 2 && this.isFence(k[0]) && this.isFence(k[k.length - 1])) return this.delim(txt(k[0]).trim(), txt(k[k.length - 1]).trim(), k.slice(1, -1));
           if (/(^|;)border:/.test(css(n))) return this.box(this.row(k)); // \boxed
+          if (k.length === 3 && txt(k[0]) === '\u0338') return this.struck(this.conv(k[2]), txt(k[2]).trim()); // \not
           // \cancelto{0}{x}: x struck through, with the 0 as its power.
           if (k.length === 2 && cls(k[0]) === 'menclose' && name(k[1]) === 'mover') return this.attach(this.box(this.conv(kids(k[0])[0]), '', 'BLTR'), '', this.conv(kids(k[1])[1]));
           return this.row(k);
         }
         case 'mi': {
           const t = txt(n);
-          const plain = n.getAttribute('mathvariant') === 'normal' || [...t].length > 1;
-          return this.run(t, plain ? { sty: 'p' } : {});
+          if (SHAPES.has(t)) return this.run(t, { shape: true });
+          const plain = n.getAttribute('mathvariant') === 'normal' || [...t.replace(/\u0338$/, '')].length > 1;
+          return this.sign(t, plain ? { sty: 'p' } : {});
         }
         case 'mn': return this.run(txt(n));
         case 'mo': {
           // A stroke of \not comes as a character of its own; joined with its sign it is one that Word knows.
           const t = txt(n).normalize('NFC');
           if (/^[a-z]{2,}$/i.test(t)) return this.run('\u2004') + this.run(t, { sty: 'p' }) + this.run('\u2004'); // \bmod
+          if (SHAPES.has(t) && this.startsName(n)) return this.run(t, { shape: true });
           // \mid: the bar that Word sets apart from its neighbours.
-          return this.run(t === '|' && n.hasAttribute('lspace') && !n.hasAttribute('minsize') ? '∣' : t);
+          return this.sign(t === '|' && n.hasAttribute('lspace') && !n.hasAttribute('minsize') ? '∣' : t);
         }
         case 'mtext': case 'ms': return this.run(txt(n), { nor: true });
         case 'mspace': return this.space(n);
-        case 'mfrac': {
-          const bar = /^0(\.0*)?([a-z]+)?$/.test(n.getAttribute('linethickness') || '') ? '<m:fPr><m:type m:val="noBar"/></m:fPr>' : '';
-          return `<m:f>${bar}<m:num>${this.part(this.conv(k[0]))}</m:num><m:den>${this.part(this.conv(k[1]))}</m:den></m:f>`;
-        }
+        case 'mfrac': return this.fraction(n);
         case 'msqrt': return `<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg></m:deg><m:e>${this.part(this.row(k))}</m:e></m:rad>`;
         case 'mroot': return `<m:rad><m:deg>${this.conv(k[1])}</m:deg><m:e>${this.part(this.conv(k[0]))}</m:e></m:rad>`;
         case 'msub': case 'msup': case 'msubsup': case 'munder': case 'mover': case 'munderover': {
@@ -849,17 +894,17 @@
   // The one element a formula consists of (Temml adds the LaTeX source beside it), or null.
   const wholeOf = math => { let n = math; while (n && /^(math|semantics|mrow)$/.test(name(n))) { const k = kids(n).filter(c => name(c) !== 'annotation'); n = k.length === 1 ? k[0] : null; } return n; };
 
-  // MathML string -> OMML string (<m:oMath> for inline, <m:oMathPara> for display).
-  function mathmlToOmml(mathml, display, forGoogleDocs) {
+  // MathML string -> OMML string (<m:oMath> for inline, <m:oMathPara> for display). textSize: see Converter.
+  function mathmlToOmml(mathml, display, forGoogleDocs, textSize) {
     const math = parseMath(mathml);
-    const inner = new Converter(display ? wholeOf(math) : null, forGoogleDocs).conv(math);
+    const inner = new Converter(display ? wholeOf(math) : null, forGoogleDocs, forGoogleDocs ? 0 : textSize).conv(math);
     if (!inner) throw new Error('empty formula');
     const om = `<m:oMath>${inner}</m:oMath>`;
     return display ? `<m:oMathPara>${om}</m:oMathPara>` : om;
   }
 
-  function latexToOmml(latex, display, forGoogleDocs) {
-    return mathmlToOmml(latexToMathml(latex, display), display, forGoogleDocs);
+  function latexToOmml(latex, display, forGoogleDocs, textSize) {
+    return mathmlToOmml(latexToMathml(latex, display), display, forGoogleDocs, textSize);
   }
 
   // A display formula that is an array with horizontal lines, such as a truth table or a written addition. Word's

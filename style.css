@@ -951,7 +951,7 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 #preview h2 { font-size: 1.25rem; }
 #preview > :first-child { margin-top: 0; }
 #preview :is(p, ul, ol, pre, blockquote, .conv-table) { margin: 0 0 .8em; }
-#preview :is(ul, ol) { padding-left: 1.6em; }
+#preview :is(ul, ol) { padding-inline-start: 1.6em; }
 #preview li[data-task] { list-style: none; }
 #preview pre { padding: 12px 14px; overflow-x: auto; border-radius: 8px; background: #f3f3f1; font: 13px/1.55 var(--mono); }
 #preview :not(pre) > code { font: .9em var(--mono); }
@@ -959,11 +959,11 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 /* A formula that Google Docs will not show as it is here. */
 #preview .lost { outline: 2px dashed #dc3d43; outline-offset: 2px; border-radius: 2px; }
 #preview math[display="block"].lost { width: fit-content; margin: 1.7em auto; padding: 4px 0; outline-offset: 8px; }
-#preview blockquote { padding-left: 14px; border-left: 3px solid #d5d0c6; }
+#preview blockquote { padding-inline-start: 14px; border-inline-start: 3px solid #d5d0c6; }
 #preview a { color: #0f766e; }
 #preview .conv-table { overflow-x: auto; }
 #preview table { border-collapse: collapse; }
-#preview :is(th, td) { padding: 6px 12px; border: 1px solid #bbb; text-align: left; vertical-align: top; }
+#preview :is(th, td) { padding: 6px 12px; border: 1px solid #bbb; text-align: start; vertical-align: top; }
 #preview math { font-size: 1.12em; }
 #preview math[display="block"] { max-width: 100%; margin: .6em 0; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
 /* Temml, which draws the formulas, marks the sides of aligned equations with these classes. */
