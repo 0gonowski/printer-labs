@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4307281a5d">
+<link rel="stylesheet" href="style.css?v=dc7f7ed2f6">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -150,8 +150,9 @@
 <li><strong>El trabajo de ChatGPT.</strong> Las notas de su razonamiento, el código que ejecutó, sus búsquedas y las instrucciones ocultas quedan fuera hasta que marques su casilla.</li>
 <li><strong>Las imágenes</strong> aparecen en el chat y en el archivo de Word si están en el ZIP. Quienes leen exportaciones con otros programas cuentan que a veces faltan algunas. La página dice cuántas le faltan a un chat.</li>
 <li><strong>Los archivos subidos y las grabaciones</strong> se nombran en el chat. Con una casilla van dentro del ZIP de archivos Markdown. De un chat de voz ves la transcripción.</li>
-<li><strong>Los documentos de Canvas</strong> aparecen en el chat, donde se escribieron. Si ChatGPT cambió solo una parte, ves la parte nueva y no todo el texto otra vez.</li>
-<li><strong>Los mapas, listas de compras y gráficos</strong> no tienen texto propio. Sus datos aparecen con la segunda casilla.</li>
+<li><strong>Los informes de Deep Research</strong> aparecen enteros, con las páginas que citan numeradas debajo.</li>
+<li><strong>Los documentos de Canvas</strong> aparecen en el chat, donde se escribieron, y otra vez enteros donde ChatGPT los cambió. Si un cambio no se puede repetir con seguridad, ves la parte nueva.</li>
+<li><strong>Los gráficos</strong> aparecen como una tabla con sus números. Los mapas y las listas de compras no tienen texto propio: sus datos aparecen con la segunda casilla.</li>
 <li><strong>Los proyectos y los GPT personalizados</strong> no tienen nombre en la exportación, solo un código. Elige un proyecto en <strong>Mostrar</strong>: lleva el título de su chat más reciente.</li>
 <li><strong>Los chats de grupo</strong> están en un archivo aparte, <code>group_chats.json</code>. No sabemos cómo está hecho, así que la página solo te avisa cuando lo hay.</li>
 <li><strong>Los chats eliminados</strong> no se recuperan con una exportación, dice OpenAI. Los vacíos se cuentan, pero no salen en la lista.</li>
@@ -429,13 +430,13 @@
 {"id":"69430000-0000-4000-8000-000000000025","title":"Presupuesto de primavera","create_time":1776002400,"update_time":1776002500,"default_model_slug":"gpt-5-2","current_node":"m2","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1776002400,"content":{"content_type":"text","parts":["Suma: abono 48, semillas 23, madera 32, malla 19"]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1776002450,"content":{"content_type":"text","parts":["| Concepto | Costo |\n|---|---:|\n| Abono | $48 |\n| Semillas | $23 |\n| Madera | $32 |\n| Malla | $19 |\n| **Total** | **$122** |"]},"metadata":{}}}},"gizmo_id":"g-p-68f1a2b3c4d6"},
 {"id":"69430000-0000-4000-8000-000000000026","title":"Cuándo sembrar frijoles","create_time":1745049300,"update_time":1745049400,"default_model_slug":"gpt-5-2","current_node":"m2","mapping":{"r":{"id":"r","message":null,"parent":null},"m1":{"id":"m1","parent":"r","message":{"id":"m1","author":{"role":"user"},"create_time":1745049300,"content":{"content_type":"text","parts":["¿Cuándo puedo sembrar frijoles al aire libre cerca de la costa?"]},"metadata":{}}},"m2":{"id":"m2","parent":"m1","message":{"id":"m2","author":{"role":"assistant"},"create_time":1745049350,"content":{"content_type":"text","parts":["Cuando la tierra ya no baje de 12 °C, cerca de la costa casi siempre a mediados de la primavera. \ue200cite\ue202turn0search0\ue201 En interior puedes empezar cuatro semanas antes."]},"metadata":{"content_references":[{"type":"grouped_webpages","matched_text":"\ue200cite\ue202turn0search0\ue201","items":[{"title":"Calendario de siembra","url":"https://example.org/calendario-de-siembra"}]}]}}}}}]
 </script>
-<script src="files/latex-to-word-equation-converter/marked.umd.js?v=4307281a5d" defer></script>
-<script src="files/latex-to-word-equation-converter/temml.js?v=4307281a5d" defer></script>
-<script src="files/latex-to-word-equation-converter/mhchem.js?v=4307281a5d" defer></script>
-<script src="files/latex-to-word-equation-converter/math.js?v=4307281a5d" defer></script>
-<script src="files/latex-to-word-equation-converter/normalize.js?v=4307281a5d" defer></script>
-<script src="files/latex-to-word-equation-converter/images.js?v=4307281a5d" defer></script>
-<script src="files/latex-to-word-equation-converter/formats.js?v=4307281a5d" defer></script>
-<script src="files/chatgpt-export-viewer/viewer.js?v=4307281a5d" defer></script>
+<script src="files/latex-to-word-equation-converter/marked.umd.js?v=dc7f7ed2f6" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=dc7f7ed2f6" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=dc7f7ed2f6" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=dc7f7ed2f6" defer></script>
+<script src="files/latex-to-word-equation-converter/normalize.js?v=dc7f7ed2f6" defer></script>
+<script src="files/latex-to-word-equation-converter/images.js?v=dc7f7ed2f6" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=dc7f7ed2f6" defer></script>
+<script src="files/chatgpt-export-viewer/viewer.js?v=dc7f7ed2f6" defer></script>
 </body>
 </html>

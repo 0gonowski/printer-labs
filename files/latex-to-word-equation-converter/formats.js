@@ -9,7 +9,8 @@
   const isBlockMath = n => n.nodeType === 1 && n.localName === 'span' && n.getAttribute('data-display') === 'block';
 
   // ---- Markdown ---------------------------------------------------------------------------------------------
-  const mdEscape = s => s.replace(/([\\`*_$[\]<>~])/g, '\\$1');
+  // A number in brackets, such as a cited file ("[3]"), stays as it is: see the citations in mdInline.
+  const mdEscape = s => s.replace(/\[\d{1,3}\](?![(:])|[\\`*_$[\]<>~]/g, m => (m.length > 1 ? m : '\\' + m));
   const mdUrl = u => u.replace(/[()\s]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
 
   // Markdown reads ** and * as marks only right next to the text and within one paragraph: spaces at the ends stay

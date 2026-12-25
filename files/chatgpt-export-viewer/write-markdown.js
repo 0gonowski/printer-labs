@@ -64,7 +64,8 @@
 
   // An answer: \( … \) and \[ … \] become $ … $ and $$ … $$, code left alone, and a price beside a formula gets a backslash,
   // or the note app would take the text between two $ signs for a formula. A linked [1] keeps its brackets outside the
-  // link, because [[1]] is a link to a note in Obsidian.
+  // link, because [[1]] is a link to a note in Obsidian. A bracket or star written as a number (&#40;, see markdownOf in
+  // chatgpt-answers.js) becomes a sign again.
   function answer(markdown, words) {
     const { text, math } = protectMath(markdown.trim());
     const formula = k => {
@@ -74,6 +75,7 @@
     };
     const lines = byLine(text, line => outsideCode(line, piece => {
       const shown = piece
+        .replace(/(?<!\])&#4([01]);/g, (all, n) => '()'[n]).replace(/&#(42|95|96);/g, (all, n) => `\\${String.fromCharCode(n)}`)
         .replace(/<(?=[a-z/!?])(?!https?:|mailto:|\/?(?:br|sup|sub|b|strong|i|em|u|s|del|kbd|mark)\s*\/?>)/gi, '\\<')
         .replace(/!\[(?=\])/g, `[${words.picture}`).replace(/!\[(?=[^\]\n]*\][([])/g, '[').replace(/!\[/g, '\\![')
         .replace(/\[\[(\d{1,3})\]\]\((https?:[^)\s]+)\)/g, '[[$1]($2)]');
@@ -92,6 +94,7 @@
       return quoted(`${label}\n\n${p.code === undefined ? answer(p.markdown, words) : block(p.code, p.language)}`);
     }
     if (p.text !== undefined) return typed(p.text);
+    if (p.quote !== undefined) return quoted(typed(p.quote));
     if (p.markdown !== undefined) return answer(p.markdown, words);
     if (p.code !== undefined) return block(p.code, p.language);
     if (p.canvas) {
@@ -109,7 +112,7 @@
     return all.flatMap(({ role, parts, sources }) => {
       const texts = parts.filter(p => options.steps || !p.step).map(p => part(p, words, linked));
       if (!texts.length) return [];
-      if (sources.length) texts.push(`**${words.sources}**`, sources.map(({ url, title }, i) => `${i + 1}. ${title ? `${plain(title)} ` : ''}<${url.replace(/[<>\s]/g, encodeURIComponent)}>`).join('\n'));
+      if (sources.length) texts.push(`**${words.sources}**`, sources.map(({ url, title }, i) => `${i + 1}. ${[title && plain(title), url && `<${url.replace(/[<>\s]/g, encodeURIComponent)}>`].filter(Boolean).join(' ')}`).join('\n'));
       return [`**${words[role]}**`, ...texts];
     });
   }

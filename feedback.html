@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4307281a5d">
+<link rel="stylesheet" href="style.css?v=dc7f7ed2f6">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -164,6 +164,7 @@
         <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
         <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
         <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="redbubble-image-size-checker.html">Redbubble image sizes</a></li>
         <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
         <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
         <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
@@ -269,11 +270,13 @@
 // stay listed.
 (() => {
   const PRODUCTS = {
-    docshift: { name: 'DocShift', store: 'https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba' },
-    adpluck: { name: 'AdPluck', store: 'https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf' },
-    picshift: { name: 'PicShift', store: 'https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo' },
-    bubbleboost: { name: 'BubbleBoost', store: 'https://chromewebstore.google.com/detail/redbubble-bulk-upload-cop/meecmjdgiakkppbmgbffjhpkhngngnmm' },
+    docshift: { name: 'DocShift', chrome: 'https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba', edge: 'https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph', firefox: '#' },
+    adpluck: { name: 'AdPluck', chrome: 'https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf', edge: 'https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd', firefox: 'https://addons.mozilla.org/firefox/addon/adpluck/' },
+    picshift: { name: 'PicShift', chrome: 'https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo', edge: 'https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm', firefox: 'https://addons.mozilla.org/firefox/addon/picshift/' },
+    bubbleboost: { name: 'BubbleBoost', chrome: 'https://chromewebstore.google.com/detail/redbubble-bulk-upload-cop/meecmjdgiakkppbmgbffjhpkhngngnmm', edge: 'https://microsoftedge.microsoft.com/addons/detail/chpllnkjobmpbddmhdodikolmcbagepp', firefox: 'https://addons.mozilla.org/firefox/addon/bubbleboost/' },
   };
+  // The store this browser installs from. A product that is not in it has an empty address, and then no link.
+  const browser = /\bEdg\//.test(navigator.userAgent) ? 'edge' : /\bFirefox\//.test(navigator.userAgent) ? 'firefox' : 'chrome';
   const q = new URLSearchParams(location.search);
   const id = q.get('p');
   const p = PRODUCTS[id] && document.querySelector(`.fixes[data-for="${id}"]`) ? PRODUCTS[id] : null;
@@ -289,9 +292,9 @@
     const subject = encodeURIComponent(`${p.name}: something is not working`);
     const body = encodeURIComponent('What happened:\r\n\r\nWhat you expected:\r\n\r\nBrowser and version:\r\n');
     document.getElementById('report').href += `?subject=${subject}&body=${body}`;
-    if (removed && /^https:\/\/chromewebstore\.google\.com\//.test(p.store)) {
+    if (removed && p[browser].startsWith('https://')) {
       const a = document.createElement('a');
-      a.href = p.store + '?utm_source=tabfinch_site&utm_medium=website&utm_campaign=feedback';
+      a.href = p[browser] + '?utm_source=tabfinch_site&utm_medium=website&utm_campaign=feedback';
       a.textContent = `Changed your mind? Reinstall ${p.name}`;
       document.getElementById('reinstall').append(a);
     }

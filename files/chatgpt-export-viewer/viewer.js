@@ -32,7 +32,7 @@
   // ---- the worker -----------------------------------------------------------------------------------------------------
   // It starts from a script made here, not from its own address: only so it takes over this page's security policy, which
   // forbids every connection. If it does not start, the same scripts run in the page.
-  const CORE = [`${ENGINE}math.js`, ...['adapter-chatgpt.js', 'zip.js', 'read-export.js', 'write-markdown.js', 'core.js'].map(name => HERE + name)].map(url => url + VERSION);
+  const CORE = [`${ENGINE}math.js`, ...['chatgpt-answers.js', 'zip.js', 'read-export.js', 'write-markdown.js', 'core.js'].map(name => HERE + name)].map(url => url + VERSION);
   let core = null, asked = 0;
   const waiting = new Map();
   const load = url => new Promise((resolve, reject) => { const s = element('script'); s.src = url; s.onload = resolve; s.onerror = () => { s.remove(); reject(new Error(url)); }; document.head.append(s); });

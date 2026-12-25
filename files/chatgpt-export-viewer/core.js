@@ -184,7 +184,7 @@
   }
 
   // ---- searching ----------------------------------------------------------------------------------------------------
-  const wordsOf = part => part.text ?? part.markdown ?? part.code ?? (part.canvas ? `${part.canvas.title}\n${part.canvas.content}` : (part.picture || part.file)?.name) ?? '';
+  const wordsOf = part => part.text ?? part.quote ?? part.markdown ?? part.code ?? (part.canvas ? `${part.canvas.title}\n${part.canvas.content}` : (part.picture || part.file)?.name) ?? '';
 
   // Chats that have every word of the search in their title or messages. Each comes with the message that has the most of
   // the words: its number (the older versions count on after the chat itself) and the text around the first word in it.

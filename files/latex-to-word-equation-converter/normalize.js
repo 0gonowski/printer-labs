@@ -13,7 +13,7 @@
   // A picture's address: the web, a picture already in memory (data:, or blob: from the chat page), or "asset:"
   // followed by an id the chat site's adapter turns into an address when the file is made (ChatGPT's files).
   // An <img> with any other address is dropped. Nothing is loaded here: the template below is inert.
-  const IMG_SRC = /^(?:https?:\/\/[^\s"]+|blob:https:\/\/[^\s"]+|data:image\/(?:png|jpeg|gif|webp|bmp|avif|svg\+xml);base64,[A-Za-z0-9+/=]+|asset:[\w:/.-]{1,300})$/i;
+  const IMG_SRC = /^(?:https?:\/\/[^\s"]+|blob:https:\/\/[^\s"]+|data:image\/(?:png|jpeg|gif|webp|bmp|avif|svg\+xml);base64,[A-Za-z0-9+/=]+|asset:[\w:/.-]{1,1200})$/i;
 
   function cleanNode(src, doc) {
     const out = doc.createDocumentFragment();
@@ -115,31 +115,50 @@
 
   const imgHtml = im => im && im.src ? `<p><img src="${escAttr(im.src)}"${im.alt ? ` alt="${escAttr(im.alt)}"` : ''}></p>` : '';
 
-  // A Claude artifact (or a file the assistant wrote) shown where it was made, between two rules: its title, then
-  // the document itself (its headings two levels down, under the answer's own), the code, or the picture.
+  // A document made in the chat (a Claude artifact, a file the assistant wrote, ChatGPT's Canvas or draft) shown where it
+  // was made, between two rules: its title, then the document itself (its headings two levels down, under the answer's
+  // own), the code, or the picture.
   const lowerHeadings = html => html.replace(/<(\/?)h([1-6])\b/g, (_, slash, n) => `<${slash}h${Math.min(6, +n + 2)}`);
-  // Changes that the chat does not hold, or not in a way that could be repeated with certainty.
+  // Changes that the chat does not hold, or not in a way that could be repeated with certainty. url: where Claude has the
+  // document as it is now; null for a document of another site.
   const laterHtml = url => {
     const now = escHtml(XP.t('docCurrent', 'Current version in Claude'));
-    return `<p><em>${escHtml(XP.t('docLater', 'This document has later changes that are not shown here.'))} ${/^https:\/\//.test(url || '') ? `<a href="${escAttr(url)}">${now}</a>` : now}</em></p>`;
+    const where = url === null ? '' : ` ${/^https:\/\//.test(url || '') ? `<a href="${escAttr(url)}">${now}</a>` : now}`;
+    return `<p><em>${escHtml(XP.t('docLater', 'This document has later changes that are not shown here.'))}${where}</em></p>`;
   };
+  const wordsIn = html => { const box = document.createElement('template'); box.innerHTML = html; return box.content.textContent.replace(/\s+/g, ' ').trim().toLowerCase(); };
+  // A document that reads as text, as HTML; null for code and pictures.
+  function documentHtml(a) {
+    if (a.kind === 'page') return DS.claudeWidgets.pageHtml(a.content || '') || null;
+    if (a.kind === 'html') return a.content || '';
+    return a.kind === 'markdown' ? DS.math.markdownToHtml(a.content || '') : null;
+  }
   function artifactHtml(a) {
     if (a.kind === 'doc') return `<hr>${lowerHeadings(DS.claudeDocs.html(a, laterHtml))}<hr>`;
-    const title = a.title ? `<p><strong>${escHtml(a.title)}</strong></p>` : '';
+    const title = a.title ? `<p><strong>${escHtml(a.title)}</strong></p>` : '', note = a.later ? laterHtml(a.url) : '';
     let body;
-    if (a.kind === 'markdown') body = lowerHeadings(DS.math.markdownToHtml(a.content || ''));
+    const written = documentHtml(a);
+    if (written != null) {
+      body = lowerHeadings(written);
+      // A document usually opens with its name as a heading; then the name is not printed twice.
+      const opening = /^\s*<(h[1-6])\b[^>]*>[\s\S]*?<\/\1>/.exec(body)?.[0];
+      if (opening && a.title && wordsIn(opening) === wordsIn(title)) return `<hr>${opening}${note}${body.slice(opening.length)}<hr>`;
+    }
     else if (a.kind === 'image') body = imgHtml({ src: a.src, alt: a.title });
     else if (!a.content) body = '';
     else body = `<pre><code${a.language ? ` class="language-${escAttr(a.language)}"` : ''}>${escHtml(a.content || '')}</code></pre>`;
-    return `<hr>${title}${a.later ? laterHtml(a.url) : ''}${body}<hr>`;
+    return `<hr>${title}${note}${body}<hr>`;
   }
 
   function partHtml(p) {
     if (p.text != null) return textToHtml(p.text);
+    if (p.quote != null) return `<blockquote>${textToHtml(p.quote)}</blockquote>`;
     if (p.markdown != null) return DS.math.markdownToHtml(p.markdown);
     if (p.html != null) return p.html;
     if (p.image) return imgHtml(p.image);
     if (p.artifact) return artifactHtml(p.artifact);
+    if (p.chart) return DS.claudeWidgets.chartHtml(p.chart);
+    if (p.widget) return lowerHeadings(DS.claudeWidgets.widgetHtml(p.widget));
     return '';
   }
 
@@ -155,8 +174,11 @@
   }
 
   // One message from an adapter -> { role, html, reasoning, attachments }.
-  //   parts: [{ text } | { markdown } | { html } | { image: { src, alt } } | { artifact: { title, kind, language, content, src, later, url } }]
-  //          (an artifact of kind "doc" holds the calls that made it instead: see claude-docs.js)
+  //   parts: [{ text } | { quote } | { markdown } | { html } | { image: { src, alt } } | { artifact: { title, kind, language, content, src, later, url } }
+  //           | { chart } | { widget }]
+  //          (quote: the passage a prompt answers; an artifact of kind "html" is a piece of the page; one of kind "page" is
+  //          HTML, shown as a document when it reads as one, see claude-widgets.js, also for chart and widget; one of kind
+  //          "doc" holds the calls that made it instead, see claude-docs.js)
   //          in reading order (when an adapter has them); otherwise text (a prompt), markdown or html (an answer);
   //   images: pictures attached to a prompt, shown after its text;
   //   sources: [{ title, url }] cited in an answer as [1], [2]…;

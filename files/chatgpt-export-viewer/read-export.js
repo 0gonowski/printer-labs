@@ -6,13 +6,14 @@
  * A chat: { id, title, created, updated, model, gpt, project, archived, messages, others }
  *   messages: [{ role: 'user'|'assistant', parts, sources }], the branch ChatGPT shows;
  *   others: [{ of, to, messages }], older versions: of is 'prompt' or 'answer' and to the prompt it belongs to;
- *   a part is one of { text } { markdown } { picture } { file } { voice } { canvas } { code }, and { step: true } marks
- *   what ChatGPT itself keeps folded or hidden: reasoning, code it ran, search queries, hidden instructions.
+ *   a part is one of { text } { quote } { markdown } { picture } { file } { voice } { canvas } { code }, and { step: true }
+ *   marks what ChatGPT itself keeps folded or hidden: reasoning, code it ran, search queries, hidden instructions.
+ * Marks of citations, drafts and reports are read by the code DocShift reads chatgpt.com with (chatgpt-answers.js).
  */
 (() => {
   'use strict';
 
-  const { cite } = self.DocShiftAdapter;
+  const { cite, learnPages, markdownOf, drafts, report, promptOf, madeFor, altOf, canvases } = self.DocShiftChatGPT;
   const object = value => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
   const list = value => (Array.isArray(value) ? value : []);
   const string = value => (typeof value === 'string' ? value : '');
@@ -142,7 +143,7 @@
       // An edited prompt is named by the one that took its place, an answer by the prompt it answers.
       const to = typed ? before?.children.find(node => used.has(node) && isPrompt(node)) : path(nodes, before).findLast(isPrompt);
       branch.forEach(node => used.add(node));
-      const versions = read(branch, {});
+      const versions = read(branch, {}, path(nodes, before));
       if (versions.length) others.push({ of: typed ? 'prompt' : 'answer', to: to ? begins(to) : '', messages: versions });
     }
     // Nodes that name each other as parents hang from nothing; their text is kept all the same.
@@ -166,34 +167,68 @@
   const SHOWN_CODE = /^(?:python|container\.exec|jupyter|code_interpreter)/;
 
   // Nodes in reading order -> messages. As on the ChatGPT page, everything between two prompts is one answer, except that
-  // each run of a scheduled task is an answer of its own.
-  function read(nodes, found) {
-    const out = [], canvases = new Map();
+  // each run of a scheduled task is an answer of its own. before: the nodes a branch hangs from, whose searches its answers
+  // may cite.
+  function read(nodes, found, before = []) {
+    const out = [], pages = new Map(), reports = new Set(), canvas = canvases();
+    let changed = null; // the parts a call has put in for a canvas document, until the reply to it says what became of them
+    for (const node of before) learnPages(object(node.message.metadata), pages);
     const turn = (role, task = '') => {
       const last = out.at(-1);
       if (role === 'assistant' && last?.role === role && (!task || last.task === task || !last.task)) { last.task ||= task; return last; }
-      const next = { role, task, parts: [], sources: [], cited: new Map(), ids: [] };
+      const next = { role, task, parts: [], sources: [], cited: new Map(), ids: [], documents: new Map() };
       out.push(next);
       return next;
     };
     for (const node of nodes) {
       const { message } = node, content = typeof message.content === 'string' ? { parts: [message.content] } : object(message.content), meta = object(message.metadata);
       const role = object(message.author).role || (message.content ? 'assistant' : '');
-      const parts = role ? partsOf(role, message, content, meta, canvases, turn, found) : [];
+      learnPages(meta, pages);
+      settle(changed, canvas.read(message), object(meta.canvas));
+      changed = null;
+      const parts = role ? partsOf(role, message, content, meta, turn, found, pages) : [], research = report(meta);
+      if (research && !reports.has(research.id)) { reports.add(research.id); parts.push(...answered(research.text, research.meta, turn('assistant'), pages)); }
       if (parts.length) {
         const own = role === 'user' && parts.some(part => !part.step);
         const to = turn(own ? 'user' : 'assistant', own ? '' : string(meta.automation_id));
         to.parts.push(...parts);
         to.ids.push(node.id, string(message.id));
+        if (/^canmore\./.test(string(message.recipient))) changed = { parts, documents: to.documents };
       }
     }
+    settle(changed, canvas.read({}), {});
+    for (const message of out) message.parts = message.parts.filter(part => !part.gone);
     return out.filter(message => message.parts.length).map(({ role, parts, sources, ids }) => ({ role, parts, sources, ids }));
   }
 
-  function partsOf(role, message, content, meta, canvases, turn, found) {
+  // The text of an answer: its drafts as documents, its widgets as steps.
+  const answered = (text, meta, answer, pages) => heavy(text) || [
+    ...drafts(cite(...cited(text, meta), answer, pages), meta).map(({ draft, markdown }) => (draft ? { canvas: { kind: 'markdown', ...draft } } : { markdown })),
+    ...widgets(text, meta),
+  ];
+
+  // What a call put in for a canvas document, once the reply is known: the whole document, where an answer first touched it
+  // and as it was at the end of the answer. The pieces that were put in stay when the document cannot be made with
+  // certainty, and a change that failed is only a step.
+  function settle(changed, doc, reply) {
+    if (!changed) return;
+    const pieces = changed.parts.filter(part => part.canvas);
+    for (const part of pieces) if (doc && part.canvas.change) Object.assign(part.canvas, { title: doc.title, kind: doc.kind, language: doc.language });
+    if (reply.is_failure === true || reply.error_type) {
+      for (const part of pieces) { Object.assign(part, { step: true, kind: 'call', code: part.canvas.content, language: part.canvas.language }); delete part.canvas; }
+    } else if (doc?.sure) {
+      const { id, title, kind, language, content } = doc, first = changed.documents.get(id) || pieces[0] || changed.parts[0];
+      for (const part of changed.parts) if (part !== first) part.gone = true;
+      for (const key of Object.keys(first)) delete first[key];
+      first.canvas = { title, kind, language, content };
+      changed.documents.set(id, first);
+    }
+  }
+
+  function partsOf(role, message, content, meta, turn, found, pages) {
     const type = string(content.content_type) || 'text', to = string(message.recipient) || 'all', name = string(object(message.author).name);
     const step = (kind, text, language) => (text.trim() ? [{ step: true, kind, ...(language === undefined ? { markdown: text.trim() } : { code: text, language }) }] : []);
-    if (type === 'user_editable_context' || type === 'model_editable_context' || role === 'system' || meta.is_visually_hidden_from_conversation) {
+    if (type === 'user_editable_context' || type === 'model_editable_context' || role === 'system' || (meta.is_visually_hidden_from_conversation && !meta.is_async_task_result_message)) {
       return step('hidden', strings(content).join('\n\n'), '');
     }
     if (type === 'thoughts') {
@@ -203,7 +238,7 @@
     if (type === 'reasoning_recap') return step('reasoning', strings(content).join('\n\n'));
 
     if (role === 'user') {
-      const parts = pieces(content, text => [{ text }]);
+      const parts = pieces(content, all => { const { quotes, text } = promptOf(all); return [...quotes.map(quote => ({ quote })), ...(text ? [{ text }] : [])]; });
       if (!parts.length) parts.push(...unknown(content));
       const shown = new Set(parts.map(part => part.picture?.id || part.voice?.id).filter(Boolean));
       const files = list(meta.attachments).map(a => ({ id: fileId(a?.id), name: string(a?.name).trim(), type: string(a?.mime_type) })).filter(a => a.id || a.name);
@@ -213,15 +248,12 @@
 
     if (role === 'assistant' && to !== 'all') {
       const said = string(content.text) || strings({ parts: content.parts }).join('\n\n');
-      if (to.startsWith('canmore.')) return canvas(to, said, canvases) || step('call', said, 'json');
+      if (to.startsWith('canmore.')) return pieceOf(to, said) || step('call', said, 'json');
       return SHOWN_CODE.test(to) ? step('ran', said, string(content.language).replace('unknown', '') || 'python') : step('call', said, '');
     }
 
     if (role === 'tool') {
-      const pictures = [
-        ...pieces(content, () => []),
-        ...list(object(meta.aggregate_result).messages).filter(m => m?.message_type === 'image').map(m => ({ picture: { id: fileId(m.image_url), name: '' } })),
-      ].filter(part => part.picture || part.voice);
+      const pictures = [...pieces(content, () => []).filter(part => part.voice), ...madeFor(message).map(({ pointer, alt }) => ({ picture: { id: fileId(pointer), name: '', alt } }))];
       const said = strings({ ...content, parts: list(content.parts).filter(part => !/asset_pointer$/.test(object(part).content_type)) }).join('\n\n');
       return [...step(type === 'execution_output' ? 'output' : 'tool', said, ''), ...pictures].map(part => (part.step && name ? { ...part, name } : part));
     }
@@ -230,10 +262,10 @@
     if (string(meta.model_slug)) found.model = meta.model_slug;
     if (type === 'code') return string(content.text).trim() ? [{ code: content.text, language: string(content.language).replace('unknown', '') }] : [];
     if (type === 'execution_output') return step('output', string(content.text), '');
-    const instead = string(object(meta.model_dil_v2).fallbackMarkdown);
-    if (instead.trim()) return heavy(instead) || drafts(instead.replace(/<escape>([\s\S]*?)<\/escape>/g, '$1'));
     const answer = turn('assistant', string(meta.automation_id));
-    const parts = pieces(content, text => heavy(text) || [...drafts(cite(...cited(text, meta), answer)), ...widgets(text, meta)]);
+    // An interactive answer has one text, and the same in Markdown beside it.
+    const instead = markdownOf('', meta) && markdownOf(list(content.parts).filter(string).join('\n\n'), meta);
+    const parts = instead ? answered(instead, meta, answer, pages) : pieces(content, text => answered(text, meta, answer, pages));
     if (parts.length && meta.is_thinking_preamble_message === true) return parts.flatMap(part => (part.markdown ? step('reasoning', part.markdown) : [part]));
     return parts.length ? parts : unknown(content);
   }
@@ -268,7 +300,7 @@
     const references = list(meta.content_references).filter(r => {
       const place = string(r?.matched_text), name = string(r?.name) || string(r?.title);
       if (!mark(place) || !name || string(r.url) || list(r.items).length || /^\ue200(?!filecite)/.test(place)) return true;
-      if (place.startsWith('\ue200')) shown = shown.replaceAll(place, ` [${name}]`);
+      if (place.startsWith('\ue200')) shown = shown.split(place).reduce((before, after) => `${before}${/\s$|^$/.test(before) ? '' : ' '}[${name}]${after}`);
       return false;
     });
     if (lost.length) references.push({ type: 'sources_footnote', matched_text: ' ', sources: lost });
@@ -294,8 +326,7 @@
       const type = string(object(part).content_type);
       if (type === 'image_asset_pointer') {
         flush();
-        const more = object(part.metadata);
-        out.push({ picture: { id: fileId(part.asset_pointer), name: '', alt: (string(object(more.dalle).prompt) || string(object(more.generation).prompt)).replace(/\s+/g, ' ').trim().slice(0, 300) } });
+        out.push({ picture: { id: fileId(part.asset_pointer), name: '', alt: altOf(part) } });
       } else if (/asset_pointer$/.test(type)) {
         // Speech: the words stand beside the recording as an "audio_transcription".
         flush();
@@ -314,40 +345,17 @@
     return { step: true, kind: 'widget', name: kind, code: [data.replaceAll('\ue202', '\n'), beside].filter(part => part.trim()).join('\n'), language: '' };
   }).filter(part => part.code);
 
-  // ":::writing{variant="email" subject="…"} … :::" is a draft ChatGPT shows as a card of its own.
-  function drafts(markdown) {
-    const out = [], open = /^:::writing\{([^\n]*)\}[ \t]*\n/gm, close = /\n:::[ \t]*(?=\n|$)/g;
-    let from = 0;
-    for (let start; (start = open.exec(markdown));) {
-      close.lastIndex = open.lastIndex - 1;
-      const end = close.exec(markdown);
-      if (!end) break;
-      const of = name => new RegExp(`\\b${name}="([^"]*)"`).exec(start[1])?.[1] || '';
-      out.push({ markdown: markdown.slice(from, start.index) }, { canvas: { title: of('subject') || of('title'), kind: 'markdown', content: markdown.slice(open.lastIndex, end.index) } });
-      from = open.lastIndex = close.lastIndex;
-    }
-    out.push({ markdown: markdown.slice(from) });
-    return out.filter(part => part.canvas || part.markdown.trim());
-  }
-
-  // A canvas document: made with its whole text, then changed by patterns. A change of the whole text is the new text. A
-  // smaller one is shown as the piece that was put in: running somebody's pattern could stop the page.
-  function canvas(tool, said, canvases) {
+  // What a call says about a canvas document: its text, or the pieces that a change puts in (see settle).
+  function pieceOf(tool, said) {
     let data;
     try { data = object(JSON.parse(said)); } catch { return null; }
-    const shape = type => (/^code\//.test(type) ? { kind: 'code', language: type.slice(5) } : { kind: 'markdown', language: '' });
     if (tool === 'canmore.create_textdoc' && typeof data.content === 'string') {
-      const made = { title: string(data.name), ...shape(string(data.type)), content: data.content };
-      canvases.set('last', made);
-      return [{ canvas: made }];
+      const code = /^code\/(.*)/.exec(string(data.type))?.[1];
+      return [{ canvas: { title: string(data.name), kind: code === undefined ? 'markdown' : 'code', language: code || '', content: data.content } }];
     }
     if (tool === 'canmore.update_textdoc' && Array.isArray(data.updates)) {
-      const last = canvases.get('last') || { title: '', kind: 'markdown', language: '' };
-      return data.updates.map(u => {
-        if (!string(u?.replacement).trim()) return { step: true, kind: 'call', code: JSON.stringify(u), language: 'json' }; // a passage was taken out
-        const whole = /^\(?\.\*\)?$/.test(string(u.pattern));
-        return { canvas: { title: last.title, kind: last.kind, language: last.language, content: u.replacement, change: whole ? 'new' : 'piece' } };
-      });
+      return data.updates.map(u => (string(u?.replacement).trim() ? { canvas: { title: '', kind: 'markdown', language: '', content: u.replacement, change: /^\(?\.\*\)?$/.test(string(u.pattern)) ? 'new' : 'piece' } }
+        : { step: true, kind: 'call', code: JSON.stringify(u), language: 'json' })); // a passage was taken out
     }
     return null;
   }
