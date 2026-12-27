@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4307281a5d">
+<link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+<title>DocShift for Google Docs: AI answers with real equations</title>
+<meta name="description" content="A Google Docs add-on: paste an answer from ChatGPT, Gemini or Claude and get headings, lists, tables, code and equations, in a new document or at your cursor.">
+<meta name="robots" content="noindex">
+<script src="relief.js?v=4307281a5d" defer></script>
+<style>
+main .pchip span { display: inline; }
+.gd-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 28px; }
+.facts code { padding: .1em .35em; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); font: .82em var(--mono); overflow-wrap: anywhere; }
+.gd-after { max-width: var(--read); margin: 36px 0 0; }
+.gd-mark { max-width: var(--read); margin: 0 auto clamp(48px, 6vw, 72px); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body data-section="extensions">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+    <nav class="site-nav" aria-label="Main"><a href="./" aria-current="true"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 8.5h4.25a3 3 0 1 1 4 0h4.25v4.25a3 3 0 1 1 0 4V21H3z"/></svg>Extensions</a><a href="figma.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M12 21 6 11.5 8.5 3.5h7l2.5 8z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.6" r="1.9"/></svg><span>Figma<span class="tab-rest"> plugins</span></span><span class="soon">Soon</span></a><a href="shopify.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><path d="M3 9 4.8 3.5h14.4L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12.5V21h15v-8.5M10 21v-5.5h4V21"/></svg><span>Shopify<span class="tab-rest"> apps</span></span></a><a href="desktop.html"><svg class="tab-icon" viewBox="2 2 20 20" aria-hidden="true"><rect x="3" y="3.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/></svg><span>Desktop<span class="tab-rest"> apps</span></span></a></nav>
+    <div class="header-end">
+      <a class="nav-support" href="mailto:support@tabfinch.com">Support</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Extensions"><div class="container"><a href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18">DocShift</a><a href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18">AdPluck</a><a href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18">PicShift</a><a href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18">BubbleBoost</a></div></nav>
+<main id="main" data-product="docshift">
+  <section class="phero">
+    <div class="phero-bg" aria-hidden="true"><div class="relief"></div></div>
+    <div class="container phero-grid">
+      <div class="phero-text">
+        <p class="pchip"><img src="img/docshift.png" alt="" width="40" height="40">DocShift <span>for Google Docs™</span></p>
+        <h1>AI answers in Google Docs, with equations you can edit</h1>
+        <p class="lead"><strong>DocShift Markdown and LaTeX Equations</strong> is an add-on for Google Docs. Paste an answer from ChatGPT, Gemini, Claude or DeepSeek into its sidebar and get a finished document: headings, nested lists, tables, code, links, and equations instead of backslashes and dollar signs.</p>
+        <div class="gd-actions">
+          <p class="status">On its way to the Google Workspace Marketplace</p>
+        </div>
+        <p class="price-line"><strong>Free:</strong> text, lists, tables, code and clean-up without a limit, and 10 results with equations every month.</p>
+      </div>
+      <div class="phero-media"><picture><source media="(max-width: 600px)" srcset="files/docshift-google-docs/paste-phone-half.webp 440w, files/docshift-google-docs/paste-phone.webp 880w" sizes="92vw" width="440" height="760"><img class="ui ui-wide" src="files/docshift-google-docs/paste-half.webp" srcset="files/docshift-google-docs/paste-half.webp 920w, files/docshift-google-docs/paste.webp 1840w" sizes="(max-width: 1000px) 92vw, 920px" width="920" height="580" alt="A lab report in a document: a heading, two equations, a list inside a list and a table of temperatures. Beside it the DocShift sidebar with the pasted answer, still full of # and **, its preview, and the buttons New document and Insert here." fetchpriority="high"></picture></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Three ways to use it</h2>
+        <p>You see the finished result in the sidebar before anything goes into a document. The pictures show an invented lab report.</p>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>A new document with equations you can click</h3>
+          <div>
+            <p>Press <strong>New document</strong>, and DocShift makes a document in your Google Drive. Its formulas are Google Docs equations: click one and change it like one you typed yourself.</p>
+            <ul class="ticks">
+              <li>Fractions, roots, powers, sums, integrals, limits, Greek letters</li>
+              <li>Matrices and case distinctions, which Google Docs has no equation for, come as sharp pictures, and DocShift says how many there are</li>
+              <li>The document is named after the first heading of the answer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><picture><source media="(max-width: 600px)" srcset="files/docshift-google-docs/new-document-phone-half.webp 440w, files/docshift-google-docs/new-document-phone.webp 880w" sizes="92vw" width="440" height="760"><img class="ui ui-wide" src="files/docshift-google-docs/new-document-half.webp" srcset="files/docshift-google-docs/new-document-half.webp 920w, files/docshift-google-docs/new-document.webp 1840w" sizes="(max-width: 1000px) 92vw, 920px" width="920" height="580" alt="A new document with a logarithm of two fractions, a sum with limits and a square root as real equations. The sidebar says that “Finding k from two readings” is in your Google Drive and offers to open it." loading="lazy"></picture></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>In the document you have open, at the cursor</h3>
+          <div>
+            <p>Press <strong>Insert here</strong>, and the answer goes where your cursor is or replaces what you have selected: in the text, in a table cell, in a header or a footer.</p>
+            <ul class="ticks">
+              <li>Headings take the heading styles of your document</li>
+              <li>Short formulas such as x² + α or H₂O become text; larger ones go in as sharp pictures that keep their LaTeX in the description</li>
+              <li>One click on <strong>Undo</strong> takes the answer out again</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><picture><source media="(max-width: 600px)" srcset="files/docshift-google-docs/insert-here-phone-half.webp 440w, files/docshift-google-docs/insert-here-phone.webp 880w" sizes="92vw" width="440" height="760"><img class="ui ui-wide" src="files/docshift-google-docs/insert-here-half.webp" srcset="files/docshift-google-docs/insert-here-half.webp 920w, files/docshift-google-docs/insert-here.webp 1840w" sizes="(max-width: 1000px) 92vw, 920px" width="920" height="580" alt="Between the headings Method and Results of a report stand a numbered list with points inside it and a table with three cups. The sidebar says that the answer is in the document and offers Undo." loading="lazy"></picture></div>
+      </div>
+      <div class="frow">
+        <div class="frow-text">
+          <h3>Clean up an answer that is already there</h3>
+          <div>
+            <p>Is the document full of ** and $ from an earlier paste? Open <strong>Clean up</strong> and press <strong>Search the document</strong>. DocShift lists the places with raw Markdown and LaTeX, shows each one finished, and changes only the ones you tick.</p>
+            <ul class="ticks">
+              <li>Select a part of the document to search only there</li>
+              <li>Money stays money: “it costs $5 or $10” does not turn into a formula</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frow-media"><picture><source media="(max-width: 600px)" srcset="files/docshift-google-docs/clean-up-phone-half.webp 440w, files/docshift-google-docs/clean-up-phone.webp 880w" sizes="92vw" width="440" height="760"><img class="ui ui-wide" src="files/docshift-google-docs/clean-up-half.webp" srcset="files/docshift-google-docs/clean-up-half.webp 920w, files/docshift-google-docs/clean-up.webp 1840w" sizes="(max-width: 1000px) 92vw, 920px" width="920" height="580" alt="A document with stars, dollar signs and pipes from an earlier paste. The sidebar lists the places it found, each one shown finished with a tick beside it, above the button Clean up 5 places." loading="lazy"></picture></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="permissions">
+    <div class="container">
+      <div class="section-head">
+        <h2>What it asks Google for, and why</h2>
+        <p>The first time you start DocShift, Google shows you what it wants to do in your account. There are three permissions.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>The document you have open</dt><dd>DocShift reads where your cursor is and what you have selected, searches the text when you press “Search the document”, and writes the finished answer. <code>documents.currentonly</code></dd></div>
+        <div><dt>The files it makes itself</dt><dd>When you press “New document”, it creates that document in your Drive. It cannot open or list your other files. <code>drive.file</code></dd></div>
+        <div><dt>Its menu and sidebar</dt><dd>DocShift works in a sidebar beside your document, and Google asks for a permission to show one. The sidebar is where you paste the answer, see the preview and press the buttons. <code>script.container.ui</code></dd></div>
+      </dl>
+      <p class="gd-after">We run no server for the add-on. Your browser reads the text you paste, and a script in your own Google account writes it into your document, so we never see it. DocShift does not ask for your name or e-mail address, and it has no analytics and no ads. The <a href="privacy.html#docshift-google-docs">privacy policy</a> says what it reads, where the text goes and what it keeps.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>At a glance</h2></div>
+      <dl class="facts">
+        <div><dt>Name in the Marketplace</dt><dd>DocShift Markdown and LaTeX Equations</dd></div>
+        <div><dt>Works in</dt><dd>Google Docs in a browser on a computer</dd></div>
+        <div><dt>What you can paste</dt><dd>Answers from ChatGPT, Gemini, Claude and DeepSeek, and any other text in Markdown with LaTeX</dd></div>
+        <div><dt>Free</dt><dd>Text, lists, tables, code, links and clean-up without a limit; 10 results with equations in every calendar month</dd></div>
+        <div><dt>Languages</dt><dd>English, German, Spanish, French, Italian, Japanese, Polish and Brazilian Portuguese, by the language of your Google account</dd></div>
+        <div><dt>Made by</dt><dd>Tabfinch. DocShift is independent and not connected with Google, OpenAI, Anthropic or DeepSeek.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq" data-faq>
+        <details>
+          <summary>How do I start it?</summary>
+          <div class="answer"><p>In a document choose Extensions → DocShift Markdown and LaTeX Equations → Paste an AI answer. The sidebar opens at the right. Copy the answer in the chat with its Copy button, paste it into the box, look at the preview, then press “New document” or “Insert here”. “Try an example” fills in a sample answer.</p></div>
+        </details>
+        <details>
+          <summary>How is it different from the DocShift browser extension?</summary>
+          <div class="answer"><p>The <a href="docshift.html">browser extension</a> saves a whole chat from ChatGPT, Gemini, Claude or DeepSeek as a Word or PDF file. The add-on works inside Google Docs with the answer you paste. They are separate, and each has its own free plan.</p></div>
+        </details>
+        <details>
+          <summary>Why do some formulas become pictures?</summary>
+          <div class="answer"><p>Google gives add-ons no way to write an equation at the cursor. So “Insert here” writes short formulas as text and puts larger ones in as pictures, with their LaTeX in the description. In a new document they are real equations. Only what Google Docs has no equation for, such as a matrix, stays a picture there.</p></div>
+        </details>
+        <details>
+          <summary>DocShift does not start. What can I do?</summary>
+          <div class="answer"><p>Add-ons often fail when several Google accounts are signed in in the same browser. Open the document in a browser profile or a private window with only the one account. If that does not help, <a href="mailto:support@tabfinch.com">write to us</a>.</p></div>
+        </details>
+        <details>
+          <summary>How do I remove it?</summary>
+          <div class="answer"><p>In Google Docs choose Extensions → Add-ons → Manage add-ons, open the menu on DocShift’s card and uninstall it. Your documents stay as they are. You can also take the permissions back in your Google Account, under the connections to third-party apps.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <p class="gd-mark"><a href="privacy.html#docshift-google-docs">Privacy policy</a> · <a href="terms.html#docshift-google-docs">Terms</a> · <a href="mailto:support@tabfinch.com">Support</a>. Google Docs™ and Gemini™ are trademarks of Google LLC. ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic, PBC.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
+      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+    </div>
+    <nav aria-label="Extensions">
+      <h2 class="footer-h">Extensions</h2>
+      <ul>
+        <li><a class="footer-product" href="docshift.html"><img src="img/docshift.png" alt="" width="18" height="18" loading="lazy">DocShift</a></li>
+        <li><a class="footer-product" href="adpluck.html"><img src="img/adpluck.png" alt="" width="18" height="18" loading="lazy">AdPluck</a></li>
+        <li><a class="footer-product" href="picshift.html"><img src="img/picshift.png" alt="" width="18" height="18" loading="lazy">PicShift</a></li>
+        <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2 class="footer-h">Guides</h2>
+      <ul>
+        <li><a href="free-tools.html">Free online tools</a></li>
+        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
+        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+        <li><a href="redbubble-image-size-checker.html">Redbubble image sizes</a></li>
+        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
+        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tabfinch">
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="about.html">About Tabfinch</a></li>
+        <li><a href="mailto:support@tabfinch.com">Support</a></li>
+        <li><a href="feedback.html">Something not working?</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of sale</a></li>
+        <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+        
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+// Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first
+// store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
+// nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
+// button (or its "coming soon" chip) to the front of every card.
+(() => {
+  const ua = navigator.userAgent;
+  const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
+  const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
+  const choose = id => {
+    for (const [group, items] of groups) {
+      const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
+      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      if (!pick) continue;
+      for (const button of buttons) {
+        button.classList.toggle('btn-primary', button === pick);
+        button.classList.toggle('btn-ghost', button !== pick);
+      }
+      group.append(...items);
+      group.prepend(pick);
+    }
+  };
+  const picker = document.querySelector('[data-picker]');
+  if (picker) {
+    const note = id => { for (const line of picker.querySelectorAll('[data-note]')) line.hidden = line.dataset.note !== id; };
+    if (!safari) picker.querySelector(`input[value="${mine}"]`).checked = true;
+    picker.addEventListener('change', event => { choose(event.target.value); note(event.target.value); });
+    note(safari ? 'safari' : mine);
+    picker.hidden = false;
+  }
+  // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
+  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
+  // screens have a line of their own in the stylesheet.
+  if (mine === 'edge') {
+    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+      button.hidden = false;
+      const chrome = button.parentElement.querySelector('[data-store="chrome"]');
+      if (chrome) chrome.hidden = true;
+    }
+  }
+  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+  }
+  choose(mine);
+  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
+  for (const link of document.querySelectorAll('a[data-share]')) {
+    link.addEventListener('click', event => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      const name = link.dataset.shareTitle;
+      navigator.share({ title: name, text: link.dataset.shareText || `${name}, to install on my computer`, url: link.dataset.share })
+        .catch(error => { if (error.name !== 'AbortError') location.href = link.href; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
