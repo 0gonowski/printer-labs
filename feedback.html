@@ -82,6 +82,17 @@
 <li>A formula came out wrong? Report it with the formula text: those reports get fixed first.</li>
 </ul>
 </div>
+<div class="fixes" data-for="docshift-docs">
+<h3>DocShift for Google Docs</h3>
+<ul>
+<li>No DocShift in the Extensions menu? Reload the document once after installing. The entry is called “DocShift Markdown and LaTeX Equations”.</li>
+<li>“Google does not let DocShift into this document”? The browser is usually signed in to several Google accounts. Open the document in a private window, or in a browser profile with only the one account, and start DocShift there.</li>
+<li>An equation went in as a picture? Google lets no add-on write an equation at the cursor. Press “New document” instead: there the equations are ones you can click and edit.</li>
+<li>A formula stayed as LaTeX? Copy the answer with the chat’s own Copy button instead of selecting it with the mouse, which breaks formulas apart. If it still stays, send us the formula.</li>
+<li>Do not want the answer in the document after all? Press “Undo” in the sidebar, or go back to an earlier version under File → Version history.</li>
+<li>Used this month’s 10 free results with equations? Text, tables, code and clean-up go on without a limit, and the count starts again on the first day of the month.</li>
+</ul>
+</div>
 <div class="fixes" data-for="adpluck">
 <h3>AdPluck</h3>
 <ul>
@@ -312,6 +323,7 @@
 (() => {
   const PRODUCTS = {
     docshift: { name: 'DocShift', chrome: 'https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba', edge: 'https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph', firefox: '#' },
+    'docshift-docs': { name: 'DocShift for Google Docs', chrome: '', edge: '', firefox: '' },
     adpluck: { name: 'AdPluck', chrome: 'https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf', edge: 'https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd', firefox: 'https://addons.mozilla.org/firefox/addon/adpluck/' },
     picshift: { name: 'PicShift', chrome: 'https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo', edge: 'https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm', firefox: 'https://addons.mozilla.org/firefox/addon/picshift/' },
     bubbleboost: { name: 'BubbleBoost', chrome: 'https://chromewebstore.google.com/detail/redbubble-bulk-upload-cop/meecmjdgiakkppbmgbffjhpkhngngnmm', edge: 'https://microsoftedge.microsoft.com/addons/detail/chpllnkjobmpbddmhdodikolmcbagepp', firefox: 'https://addons.mozilla.org/firefox/addon/bubbleboost/' },
