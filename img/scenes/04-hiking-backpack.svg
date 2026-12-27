@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="a04-shadow">
+      <stop offset="0" stop-color="#14302E" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#14302E" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="a04-body">
+      <path d="M604 610 C604 566 632 540 672 540 L808 540 C848 540 876 566 876 610 L886 906 C886 936 866 958 836 958 L644 958 C614 958 594 936 594 906 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- sky, sun, two ridges and the ground -->
+  <rect width="1080" height="1080" fill="#DDE6DE"/>
+  <circle cx="300" cy="618" r="62" fill="#E7B655"/>
+  <path d="M0 770 L160 610 L290 706 L470 528 L640 696 L770 616 L900 724 L1080 600 L1080 920 L0 920 Z" fill="#B5CCC5"/>
+  <path d="M470 528 L512 570 L490 566 L472 586 L452 564 L428 570 Z" fill="#F4EDDD"/>
+  <path d="M0 866 L180 712 L330 818 L520 652 L700 806 L860 730 L1080 856 L1080 930 L0 930 Z" fill="#7FA39E"/>
+  <path d="M520 652 L566 692 L542 688 L522 710 L500 686 L474 692 Z" fill="#F4EDDD"/>
+  <rect y="906" width="1080" height="174" fill="#4E7672"/>
+  <ellipse cx="760" cy="960" rx="250" ry="26" fill="url(#a04-shadow)"/>
+
+  <!-- backpack, seen from the front -->
+  <rect x="888" y="716" width="34" height="130" rx="10" fill="#F4EDDD"/>
+  <rect x="893" y="700" width="24" height="22" rx="4" fill="#2B2D2F"/>
+  <path d="M604 610 C604 566 632 540 672 540 L808 540 C848 540 876 566 876 610 L886 906 C886 936 866 958 836 958 L644 958 C614 958 594 936 594 906 Z" fill="#C8623B"/>
+  <path d="M596 800 C572 806 566 832 566 870 L566 922 C566 942 580 954 598 954 Z" fill="#A84E2C"/>
+  <path d="M884 800 C908 806 914 832 914 870 L914 922 C914 942 900 954 882 954 Z" fill="#A84E2C"/>
+  <rect x="640" y="730" width="200" height="180" rx="26" fill="#B55632"/>
+  <rect x="800" y="530" width="96" height="440" fill="#3A160A" opacity=".14" clip-path="url(#a04-body)"/>
+  <path d="M664 768 C702 752 778 752 816 768" fill="none" stroke="#F4EDDD" stroke-width="5" stroke-linecap="round"/>
+  <rect x="806" y="762" width="12" height="26" rx="4" fill="#F4EDDD"/>
+  <rect x="676" y="630" width="18" height="106" fill="#2B2D2F"/>
+  <rect x="786" y="630" width="18" height="106" fill="#2B2D2F"/>
+
+  <!-- sleeping mat strapped on top -->
+  <rect x="632" y="430" width="216" height="64" rx="32" fill="#E2B157"/>
+  <circle cx="816" cy="462" r="32" fill="#EBC47A"/>
+  <circle cx="816" cy="462" r="19" fill="none" stroke="#C99636" stroke-width="5"/>
+  <circle cx="816" cy="462" r="6" fill="#C99636"/>
+  <rect x="672" y="426" width="14" height="80" fill="#2B2D2F"/>
+  <rect x="760" y="426" width="14" height="80" fill="#2B2D2F"/>
+
+  <!-- lid, buckles and the maker's patch -->
+  <path d="M610 566 C610 512 660 488 740 488 C820 488 870 512 870 566 L870 622 C870 636 858 646 844 646 L636 646 C622 646 610 636 610 622 Z" fill="#A84E2C"/>
+  <rect x="669" y="664" width="32" height="24" rx="5" fill="#F4EDDD"/>
+  <rect x="677" y="672" width="16" height="8" rx="2" fill="#2B2D2F"/>
+  <rect x="779" y="664" width="32" height="24" rx="5" fill="#F4EDDD"/>
+  <rect x="787" y="672" width="16" height="8" rx="2" fill="#2B2D2F"/>
+  <rect x="710" y="552" width="60" height="34" rx="7" fill="#F4EDDD"/>
+  <path d="M720 578 L736 560 L746 571 L752 564 L762 578 Z" fill="#2B2D2F"/>
+
+  <!-- type -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="80" y="116" font-size="28" font-weight="700" letter-spacing="6" fill="#1F3336">RIDGEWREN OUTDOOR</text>
+    <text x="74" y="258" font-size="112" font-weight="700" letter-spacing="-3" fill="#1F3336">Carry less.</text>
+    <text x="74" y="374" font-size="112" font-weight="700" letter-spacing="-3" fill="#1F3336">Climb further.</text>
+  </g>
+  <rect x="80" y="972" width="440" height="66" rx="33" fill="#F4EDDD"/>
+  <text x="300" y="1016" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="600" fill="#1F3336" text-anchor="middle">Lifetime repair guarantee</text>
+</svg>

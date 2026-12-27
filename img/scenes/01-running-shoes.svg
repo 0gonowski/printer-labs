@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="a01-shadow">
+      <stop offset="0" stop-color="#5E4416" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#5E4416" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="a01-upper">
+      <path d="M246 752 C236 692 244 622 262 576 C266 562 280 552 293 557 C312 598 352 622 404 610 C432 602 450 564 470 538 C480 524 500 520 510 531 L716 676 C800 692 880 714 904 748 C910 758 912 764 910 772 L246 784 Z"/>
+    </clipPath>
+    <clipPath id="a01-midsole">
+      <path d="M232 742 C320 756 520 774 716 768 L880 752 C906 750 926 762 920 778 C914 796 882 806 842 816 L700 840 L334 840 C290 840 256 828 244 806 C232 788 228 764 232 742 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1080" height="1080" fill="#F1EADC"/>
+  <circle cx="654" cy="704" r="262" fill="#E2B157"/>
+
+  <!-- shoe, toe to the right -->
+  <g transform="translate(44 24)">
+    <ellipse cx="580" cy="850" rx="380" ry="24" fill="url(#a01-shadow)"/>
+
+    <!-- heel loop and the inside of the collar, seen through the opening -->
+    <path d="M262 580 C238 566 244 534 272 544" fill="none" stroke="#A24C2C" stroke-width="9" stroke-linecap="round"/>
+    <path d="M290 560 L474 534 L474 606 L300 624 Z" fill="#24504D"/>
+
+    <!-- upper with its panels -->
+    <path d="M246 752 C236 692 244 622 262 576 C266 562 280 552 293 557 C312 598 352 622 404 610 C432 602 450 564 470 538 C480 524 500 520 510 531 L716 676 C800 692 880 714 904 748 C910 758 912 764 910 772 L246 784 Z" fill="#3F7F7A"/>
+    <g clip-path="url(#a01-upper)">
+      <path d="M200 500 L322 500 L322 590 C348 640 372 710 380 800 L200 800 Z" fill="#C8633E"/>
+      <path d="M770 640 C748 690 742 744 748 800 L940 800 L940 640 Z" fill="#2F625E"/>
+      <path d="M506 531 L714 677 L687.6 714.7 L479.6 568.7 Z" fill="#2F625E"/>
+    </g>
+    <path d="M293 557 C312 598 352 622 404 610 C432 602 450 564 470 538" fill="none" stroke="#FBF6EC" stroke-width="9" stroke-linecap="round"/>
+    <g fill="none" stroke="#FBF6EC" stroke-width="11" stroke-linecap="round">
+      <path d="M525.5 552 L509.4 574.9"/><path d="M564.8 579.6 L548.7 602.5"/><path d="M604.1 607.2 L588 630.1"/>
+      <path d="M643.4 634.7 L627.3 657.6"/><path d="M682.7 662.3 L666.6 685.2"/>
+    </g>
+
+    <!-- outsole, then the cushioned midsole on top of it -->
+    <path d="M232 742 C320 756 520 774 716 768 L880 752 C906 750 926 762 920 778 C914 796 882 806 842 816 L700 840 L334 840 C290 840 256 828 244 806 C232 788 228 764 232 742 Z" fill="#2B2D2F" transform="translate(0 9)"/>
+    <path d="M232 742 C320 756 520 774 716 768 L880 752 C906 750 926 762 920 778 C914 796 882 806 842 816 L700 840 L334 840 C290 840 256 828 244 806 C232 788 228 764 232 742 Z" fill="#FBF6EC"/>
+    <g clip-path="url(#a01-midsole)">
+      <path d="M220 792 C340 804 480 812 620 842 L220 852 Z" fill="#C8633E"/>
+    </g>
+    <path d="M650 816 C720 808 790 796 884 776" fill="none" stroke="#DDD3BF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- type -->
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#26282A">
+    <text x="80" y="116" font-size="28" font-weight="700" letter-spacing="6">DUNLIN PACE</text>
+    <text x="74" y="266" font-size="126" font-weight="700" letter-spacing="-3">Miles feel</text>
+    <text x="74" y="394" font-size="126" font-weight="700" letter-spacing="-3">shorter.</text>
+  </g>
+  <rect x="80" y="952" width="424" height="68" rx="34" fill="#26282A"/>
+  <text x="292" y="997" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="600" fill="#F1EADC" text-anchor="middle">Free shipping this week</text>
+</svg>

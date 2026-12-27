@@ -42,13 +42,49 @@
   src: url(fonts/inter-vietnamese-opsz-normal.woff2) format("woff2");
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303, U+0309, U+0323, U+1EA0-1EF9, U+20AB;
 }
-/* Arial stretched to Inter's metrics, so the text does not jump when the font arrives. */
+/* Piazzolla (SIL Open Font License, fonts/LICENSE-Piazzolla.txt), the headings' typeface, from Fontsource's
+   @fontsource-variable/piazzolla 6.0.1, cut with fontTools to its display size (opsz 30) and the weights 500 to 700:
+   31 KB instead of 56. The letters beyond Latin 1 are, as with Inter, only those of the pages that have them. */
+@font-face {
+  font-family: "Piazzolla";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/piazzolla-latin.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Piazzolla";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/piazzolla-polish-turkish.woff2) format("woff2");
+  unicode-range: U+0104-0107, U+0118-0119, U+011E-011F, U+0130, U+0141-0144, U+015A-015B, U+015E-015F, U+0179-017C;
+}
+@font-face {
+  font-family: "Piazzolla";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/piazzolla-vietnamese.woff2) format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303, U+0309, U+0323, U+1EA0-1EF9, U+20AB;
+}
+/* Arial and Georgia with Inter's and Piazzolla's widths and heights, so the text does not jump when the fonts arrive. */
 @font-face {
   font-family: "Inter Fallback";
   src: local("Arial");
   size-adjust: 107.4%;
   ascent-override: 90.2%;
   descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Piazzolla Fallback";
+  font-weight: 500 700;
+  src: local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"), local("NotoSerif-Bold");
+  size-adjust: 82.6%;
+  ascent-override: 134.4%;
+  descent-override: 37.5%;
   line-gap-override: 0%;
 }
 
@@ -85,8 +121,9 @@
   --bezel-tone: #fff;
   --btn-drop: 2px 3px 6px -1px rgb(17 18 21 / .22);
   --font: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: "Piazzolla", "Piazzolla Fallback", Georgia, serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-  --max: 1200px;
+  --max: clamp(1280px, 85vw, 1480px);
   --read: 720px;
   --header-h: 64px;
   --i-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
@@ -122,24 +159,30 @@
     --btn-drop: 2px 3px 6px -1px rgb(0 0 0 / .6);
   }
 }
-[data-product] { --mark: var(--accent); --bezel-tone: #000; }
-[data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --relief: .32; --glow: #14b8a6; }
-[data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --relief: .3; --glow: #3d8bff; }
-[data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --relief: .26; --glow: #6366f1; }
-[data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --relief: .24; --glow: #ef4444; }
+/* --ground is the calm colour its plumage lies on. */
+[data-product] { --mark: var(--accent); --bezel-tone: #000; --ground: color-mix(in srgb, var(--accent) 62%, var(--accent-deep)); }
+[data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --coat: url(img/plumage/docshift.webp); }
+[data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --coat: url(img/plumage/adpluck.webp); }
+[data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --coat: url(img/plumage/picshift.webp); }
+[data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --coat: url(img/plumage/bubbleboost.webp); }
 /* The Figma plugins and Hourbough: their icons' colours, a shade deeper where white text has to be read on them. */
-[data-product="formshift"] { --accent: #dc2626; --accent-deep: #6b1111; --accent-text: #b91c1c; --on-accent: #fff; --tint: #fdeaea; }
-[data-product="varshift"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; }
-[data-product="tokenshift"] { --accent: #0b7f75; --accent-deep: #0a3b37; --accent-text: #0b7f75; --on-accent: #fff; --tint: #e2f3f1; }
-[data-product="delivery-date"] { --accent: #15803d; --accent-deep: #0c3d1f; --accent-text: #15803d; --on-accent: #fff; --tint: #e7f5ec; }
-[data-product="hourbough"] { --accent: #b03828; --accent-deep: #4a1a12; --accent-text: #a1321f; --on-accent: #fff; --tint: #f3ebe1; }
+[data-product="formshift"] { --accent: #dc2626; --accent-deep: #6b1111; --accent-text: #b91c1c; --on-accent: #fff; --tint: #fdeaea; --coat: url(img/plumage/bubbleboost.webp); }
+[data-product="varshift"] { --accent: #c2410c; --accent-deep: #5c1f08; --accent-text: #c2410c; --on-accent: #fff; --tint: #fdeee4; --coat: url(img/plumage/wall-framing.webp); }
+[data-product="tokenshift"] { --accent: #0b7f75; --accent-deep: #0a3b37; --accent-text: #0b7f75; --on-accent: #fff; --tint: #e2f3f1; --coat: url(img/plumage/docshift.webp); }
+[data-product="delivery-date"] { --accent: #15803d; --accent-deep: #0c3d1f; --accent-text: #15803d; --on-accent: #fff; --tint: #e7f5ec; --coat: url(img/plumage/sla-reports.webp); }
+[data-product="hourbough"] { --accent: #b03828; --accent-deep: #4a1a12; --accent-text: #a1321f; --on-accent: #fff; --tint: #f3ebe1; --coat: url(img/plumage/wall-framing.webp); }
+/* These set their other colours in their own pages and guides. */
+[data-product="reportshift"] { --coat: url(img/plumage/reportshift.webp); }
+[data-product="wall-framing"] { --coat: url(img/plumage/wall-framing.webp); }
+[data-product="document-control"] { --coat: url(img/plumage/document-control.webp); }
+[data-product="slareports"] { --coat: url(img/plumage/sla-reports.webp); }
 /* In dark mode the buttons keep the product's own colour with white text (pastel fills read as disabled); links and
    tints take a lighter or deeper tone of it. */
 @media (prefers-color-scheme: dark) {
-  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; --relief: .16; }
-  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; --relief: .18; }
-  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; --relief: .17; }
-  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; --relief: .18; }
+  [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; }
+  [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; }
+  [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; }
+  [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; }
   [data-product="formshift"] { --accent-text: #fca5a5; --tint: #2b1213; }
   [data-product="varshift"] { --accent-text: #fdba74; --tint: #2b1a0e; }
   [data-product="tokenshift"] { --accent-text: #5eead4; --tint: #0e2624; }
@@ -155,9 +198,12 @@ a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: color-mix(in srgb, var(--brand) 30%, transparent); }
-h1, h2, h3 { margin: 0; font-weight: 650; line-height: 1.1; letter-spacing: -.018em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-weight: 650; line-height: 1.1; letter-spacing: -.006em; text-wrap: balance; }
+h1, h2 { font-family: var(--display); font-weight: 620; word-spacing: .05em; }
 p { margin: 0 0 1em; }
 p, li, dd, figcaption { text-wrap: pretty; }
+/* Piazzolla has no Korean, Japanese or Chinese letters: there the headings stay in the text's typeface. */
+:root:is(:lang(ko), :lang(ja), :lang(zh)) { --display: var(--font); }
 /* Korean comes in the system's own font. Its lines break between words, and its blocks need more air between lines. */
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 :root:lang(ko) :is(h1, h2, h3) { line-height: 1.3; }
@@ -172,9 +218,9 @@ p:last-child { margin-bottom: 0; }
 small { font-size: inherit; }
 strong { font-weight: 650; }
 math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; }
-.container { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+.container { width: min(100% - 64px, var(--max)); margin-inline: auto; }
 .muted { color: var(--muted); }
-@media (max-width: 600px) { .container { width: min(100% - 40px, var(--max)); } }
+@media (max-width: 760px) { .container { width: calc(100% - 40px); } }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); font-weight: 560; text-decoration: none; }
 .skip:focus { top: 12px; }
@@ -190,21 +236,22 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .brand-mark .body { fill: var(--ink); }
 .brand-mark .eye { fill: var(--bg); }
 .brand-mark .beak { fill: var(--brand); }
-.site-nav { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: var(--seg); box-shadow: inset 0 0 0 1px var(--line); }
-.site-nav a { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; transition: color .15s, background-color .15s; }
+.site-nav { display: flex; align-items: stretch; align-self: stretch; gap: 6px; }
+.site-nav a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px; color: var(--muted); font-size: 14.5px; font-weight: 560; text-decoration: none; white-space: nowrap; transition: color .15s; }
 .site-nav a:hover { color: var(--ink); }
-.site-nav a[aria-current] { background: var(--thumb); color: var(--ink); box-shadow: 0 1px 2px rgb(17 18 21 / .08), 0 0 0 1px var(--thumb-ring); }
-.soon { padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); font-size: 11px; font-weight: 560; line-height: 18px; }
+.site-nav a[aria-current] { color: var(--ink); }
+.site-nav a[aria-current]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: currentColor; }
+.soon { color: var(--muted); font-size: 12.5px; font-weight: 450; }
 /* Each section's own line icon (no brand logos: see SECTIONS in tools/site.mjs). */
 .tab-icon { flex: none; width: 16px; height: 16px; margin-right: -1px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
 .header-end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-.nav-support { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; transition: color .15s, background-color .15s; }
+.nav-support { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 9px; color: var(--muted); font-size: 14.5px; font-weight: 560; text-decoration: none; white-space: nowrap; transition: color .15s, background-color .15s; }
 .nav-support:hover { color: var(--ink); background: var(--seg); }
 .header-cta .btn { --r: 11px; --bezel-w: 3px; --chin: 5px; min-height: 40px; padding: 0 14px; font-size: 14px; }
 .header-cta .btn svg { width: 14px; height: 14px; }
 
 .section-nav { border-bottom: 1px solid var(--line); }
-.section-nav .container { display: flex; gap: 4px; width: min(100% - 28px, var(--max) + 20px); overflow-x: auto; scrollbar-width: none; }
+.section-nav .container { display: flex; gap: 4px; width: min(100% - 44px, var(--max) + 20px); overflow-x: auto; scrollbar-width: none; }
 .section-nav .container::-webkit-scrollbar { display: none; }
 /* The row scrolls sideways on phones and so clips anything drawn outside it: the focus ring goes inside the tab, and
    the row is 10 px wider on each side than the page, so the tabs' icons still line up with it. */
@@ -216,12 +263,16 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 
 @media (max-width: 760px) {
   .site-header { position: relative; background: var(--bg); }
-  .header-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand end" "nav nav"; gap: 10px 12px; height: auto; padding: 12px 0; }
+  .header-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand end" "nav nav"; gap: 6px 12px; height: auto; padding: 12px 0 0; }
   .brand { grid-area: brand; }
   .header-end { grid-area: end; }
   .site-nav { grid-area: nav; justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { flex: none; }
+  .site-nav a { min-height: 40px; }
+  .site-nav a:first-child { padding-left: 0; }
+  .site-nav a:first-child::after { left: 0; }
+  .site-nav a[aria-current]::after { bottom: 0; }
   .site-nav a:focus-visible { outline-offset: -3px; }
   .section-nav img { display: none; }
 }
@@ -297,11 +348,11 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 /* A long link under a feature wraps on narrow phones instead of widening the page; the arrow stays after the text. */
 .frow-text .arrow-link { white-space: normal; }
 
-/* Tick lists: a check in a small disc of the product's colour. */
-.ticks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.ticks li { position: relative; padding-left: 32px; }
-.ticks li::before { content: ""; position: absolute; left: 0; top: .15em; width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 13%, transparent); }
-.ticks li::after { content: ""; position: absolute; left: 4px; top: calc(.15em + 4px); width: 12px; height: 12px; background: var(--accent-text); -webkit-mask: var(--i-check) center / contain no-repeat; mask: var(--i-check) center / contain no-repeat; }
+/* Lists of what a product or a plan has: a line between the points, no ticks. */
+.ticks { margin: 0; padding: 0; list-style: none; }
+.ticks li { padding: 11px 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.ticks li:last-child { padding-bottom: 0; }
+.ticks + p { margin-top: 18px; }
 
 /* Interface pictures, cut out of the store screenshots by the build */
 .ui { border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--edge), var(--shadow-lg); }
@@ -315,50 +366,12 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (hover: none) and (pointer: coarse) { .film::after { display: none; } }
 @media (prefers-color-scheme: dark) { .ui, .detail, .compare .page, .md-sample { filter: brightness(.92); } }
 
-/* Home */
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: center; gap: 72px; padding: clamp(56px, 8vw, 104px) 0 clamp(56px, 7vw, 88px); }
-.hero h1 { max-width: 11.5em; font-size: clamp(2.6rem, 1.4rem + 4vw, 4.4rem); line-height: 1.08; letter-spacing: -.022em; }
-.hero .lead { max-width: 31em; margin-top: 26px; color: var(--muted); font-size: clamp(1.1rem, 1rem + .4vw, 1.28rem); line-height: 1.55; }
-/* The headline's missing button: a dashed slot like the ones in the card beside it. It starts its line, so it hangs
-   into the margin by its own padding and border, and the word lines up with the others. */
-.slot { display: inline-block; margin-left: calc(-.1em - 2px); padding: 0 .1em .06em; border: 2px dashed var(--brand); border-radius: .2em; background: color-mix(in srgb, var(--brand) 6%, transparent); line-height: 1; }
-.assure { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 34px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 560; }
-.assure li { position: relative; padding-left: 28px; }
-.assure li::before { content: ""; position: absolute; left: 0; top: .1em; width: 19px; height: 19px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.assure li::after { content: ""; position: absolute; left: 4px; top: calc(.1em + 4px); width: 11px; height: 11px; background: var(--ink); -webkit-mask: var(--i-check) center / contain no-repeat; mask: var(--i-check) center / contain no-repeat; }
-@media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
-
-/* "What each extension adds": the real button of each product, sitting in the dashed slot of the site that lacked it. */
-.adds { display: grid; gap: 4px; margin: 0; padding: 8px; list-style: none; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lg); }
-.adds a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 18px; align-items: center; gap: 14px; padding: 14px; border-radius: 15px; text-decoration: none; transition: background-color .15s; }
-.adds a:hover { background: var(--surface-2); }
-.adds a:hover .adds-name { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
-/* An arrow ends each row: the rows are links to the extensions’ pages. */
-.adds a::after { content: ""; grid-area: 1 / -2; width: 18px; height: 18px; background: var(--muted); -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; transition: transform .2s, background-color .15s; }
-.adds a:hover::after { background: var(--accent-text); transform: translateX(3px); }
-.adds-icon { width: 40px; height: 40px; }
-.adds-name { display: block; font-size: 15.5px; font-weight: 650; letter-spacing: -.015em; }
-.adds-site { display: block; margin-top: 1px; color: var(--muted); font-size: 13.5px; }
-.adds-ui { display: flex; align-items: center; gap: 6px; padding: 7px; border: 1.5px dashed color-mix(in srgb, var(--accent) 38%, transparent); border-radius: 13px; background: color-mix(in srgb, var(--accent) 5%, transparent); }
-.mock { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 8px; font: 600 14px/1 var(--font); letter-spacing: -.01em; white-space: nowrap; }
-.mock svg { width: 15px; height: 15px; }
-.mock-docshift { background: #fff; color: #0f172a; border: 1px solid rgb(15 23 42 / .14); border-radius: 17px; box-shadow: 0 4px 14px rgb(15 23 42 / .16); }
-.mock-adpluck { background: #fff; color: #07204e; border: 1px solid #bcd6ff; }
-.mock-days { background: #15803d; color: #fff; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 13px; }
-.mock-picshift { background: #fff; color: #1f2937; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgb(0 0 0 / .1); border-radius: 6px; font-weight: 500; }
-.mock-picshift img { width: 16px; height: 16px; }
-.mock-bubbleboost { background: #e41321; color: #fff; border-radius: 17px; }
-@media (max-width: 460px) {
-  .adds a { grid-template-columns: 36px minmax(0, 1fr) 18px; }
-  .adds-icon { width: 36px; height: 36px; }
-  .adds-ui { grid-column: 1 / -1; justify-self: start; }
-}
-
-/* The extensions, as cards: a close-up of the interface on the product's tint, then the pitch, the plans and the button. */
-.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+/* The products of a section, as cards: a close-up of the interface on the product's plumage, then the pitch, the plans and
+   the button. */
+.pgrid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .pcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-sm); transition: box-shadow .25s, transform .25s; }
 .pcard:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-.pcard-shot { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 16 / 9; overflow: hidden; padding: clamp(20px, 3vw, 36px); background: var(--tint); }
+.pcard-shot { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 16 / 9; overflow: hidden; padding: clamp(20px, 3vw, 36px); background: var(--accent-deep) var(--coat) 100% 30% / max(1100px, 100%) auto; }
 /* The phone crop's <picture> lets the image be the panel's only grid item, so it scales into the panel. */
 .pcard-shot picture { display: contents; }
 .pcard-shot source { display: none; }
@@ -366,7 +379,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .pcard-body { display: flex; flex: 1; flex-direction: column; gap: 18px; padding: 26px 28px 26px; }
 .pcard-head { display: flex; align-items: center; gap: 14px; }
 .pcard-head img { width: 48px; height: 48px; }
-.pcard h2 { font-size: 1.5rem; letter-spacing: -.018em; }
+.pcard h2 { font-size: 1.8rem; letter-spacing: 0; }
 .pcard h2 a { text-decoration: none; }
 .pcard h2 a:hover { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .pcard .for { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
@@ -378,8 +391,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .pcard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: auto; padding-top: 2px; }
 /* An odd card out at the end spans the row, picture beside the text. */
 @media (min-width: 980px) {
-  .pgrid > .pcard:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
-  .pgrid > .pcard:last-child:nth-child(odd) .pcard-shot { flex: 0 0 calc(50% - 12px); aspect-ratio: auto; }
+  .pgrid > .pcard:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .pgrid > .pcard:last-of-type:nth-of-type(odd) .pcard-shot { flex: 0 0 calc(50% - 12px); aspect-ratio: auto; }
 }
 @media (max-width: 860px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .pcard-body { padding: 22px 20px; } }
@@ -415,25 +428,31 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .section { padding: clamp(64px, 7.5vw, 104px) 0; border-top: 1px solid var(--line); }
 .band { background: var(--band); }
 .section-head { max-width: var(--read); margin-bottom: clamp(36px, 4vw, 52px); }
-.section-head h2 { font-size: clamp(1.85rem, 1.25rem + 1.9vw, 2.7rem); line-height: 1.1; letter-spacing: -.02em; }
+.section-head h2 { font-size: clamp(2.15rem, 1.35rem + 2.5vw, 3.4rem); line-height: 1.04; letter-spacing: -.01em; }
 .section-head p { margin-top: 16px; color: var(--muted); font-size: 1.125rem; line-height: 1.6; }
 .section-head a { color: var(--accent-text); }
 
-/* Principles on the home page, privacy facts and steps on a product's: three columns under a rule, the icon or the
-   number hanging beside the title. */
-.principles, .facts, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; margin: 0; padding: 0; list-style: none; }
-.principles li, .facts div { display: grid; align-content: start; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
-.principles h3, .facts dt, .steps h3 { font-size: 1.1rem; font-weight: 650; line-height: 1.35; letter-spacing: -.015em; }
-.principles p, .facts dd { margin: 0; color: var(--muted); font-size: 15.5px; }
+/* Privacy facts and steps on a product's page: three columns under a rule, the number above the title. */
+.facts, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; margin: 0; padding: 0; list-style: none; }
+.facts div { display: grid; align-content: start; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.facts dt, .steps h3 { font-size: 1.1rem; font-weight: 650; line-height: 1.35; letter-spacing: -.015em; }
+.facts dd { margin: 0; color: var(--muted); font-size: 15.5px; }
+.container:has(> .facts > :nth-child(5)) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: 32px 72px; }
+.container:has(> .facts > :nth-child(5)) > .section-head { margin: 0; }
+.facts:has(> :nth-child(5)) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.facts:has(> :nth-child(5)) div { grid-template-columns: 168px minmax(0, 1fr); gap: 4px 24px; padding: 15px 0; border-color: var(--line); }
+.facts:has(> :nth-child(5)) dt { font-size: 1rem; line-height: 1.6; }
+.facts:has(> :nth-child(5)) dd { max-width: 40em; color: var(--ink); font-size: 1rem; line-height: 1.6; }
 .steps { counter-reset: step; }
 .steps li { counter-increment: step; padding-top: 24px; border-top: 1px solid var(--line-strong); }
 .steps li::before { content: counter(step); display: block; margin-bottom: 10px; color: var(--accent-text); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.steps h3 { margin-bottom: 8px; }
+.steps h3 { margin-bottom: 8px; font: 620 1.4rem/1.2 var(--display); letter-spacing: 0; word-spacing: .05em; }
 .steps p { color: var(--muted); font-size: 15.5px; }
-.maker { display: flex; align-items: flex-start; gap: 16px; max-width: 40em; margin-top: 56px; color: var(--muted); font-size: 15.5px; }
-.maker .brand-mark { width: 30px; height: 30px; margin-top: 2px; }
-.maker strong { color: var(--ink); }
-@media (max-width: 860px) { .principles, .facts, .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 860px) {
+  .facts, .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .container:has(> .facts > :nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) { .facts:has(> :nth-child(5)) div { grid-template-columns: minmax(0, 1fr); } }
 
 /* Questions: the heading and a way to ask beside the list on wide screens. */
 .container:has(> .faq) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: 40px 72px; }
@@ -463,50 +482,75 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 1000px) { .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .ptiles { grid-template-columns: 1fr; } }
 
-/* The page of a section with no product yet, and the top of a section's page above its cards (.intro) */
+/* The page of a section with no product yet, and the top of a section's page above its cards (.intro). Both lie under the
+   home page's sky; where the browser can, the header is clear until the page is scrolled. */
+body:has(:is(.soon-page, .intro))::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 760px; background: linear-gradient(180deg, #a9cee8 0, #c8dfec 30%, #e6ebe9 58%, #f6f1e8 80%, var(--bg) 100%); }
+@supports (animation-timeline: scroll()) {
+  body:has(:is(.soon-page, .intro)) > .site-header { animation: header-in linear both; animation-timeline: scroll(); animation-range: 0 96px; }
+  @keyframes header-in { from { border-color: transparent; background-color: transparent; -webkit-backdrop-filter: saturate(1) blur(0); backdrop-filter: saturate(1) blur(0); } }
+}
+@media (prefers-color-scheme: dark) { body:has(:is(.soon-page, .intro))::before { background: linear-gradient(180deg, #0b1628 0, #172a48 32%, #27415f 58%, #1b2431 80%, var(--bg) 100%); } }
 .soon-page, .intro { padding: clamp(64px, 8vw, 112px) 0; }
 .intro { padding-bottom: clamp(32px, 4vw, 48px); }
 /* The orange dot marks what is still to come (on phones the tabs of such sections carry it); a section with products
    does not get it. */
 :is(.soon-page, .intro) > * { max-width: var(--read); }
-:is(.soon-page, .intro) h1 { margin-bottom: 20px; font-size: clamp(2.4rem, 1.5rem + 3vw, 3.6rem); line-height: 1.05; letter-spacing: -.022em; }
-:is(.soon-page, .intro) .lead { color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
+:is(.soon-page, .intro) h1 { margin-bottom: 24px; font-size: clamp(2.7rem, 1.6rem + 3.8vw, 4.6rem); line-height: 1; letter-spacing: -.012em; }
+:is(.soon-page, .intro) .lead { color: color-mix(in srgb, var(--ink) 80%, transparent); font-size: 1.2rem; line-height: 1.55; }
 :is(.soon-page, .intro) a { color: var(--accent-text); }
 .soon-page:has(+ .lost-tiles) { padding-bottom: 40px; }
-.lost-tiles { padding-bottom: clamp(72px, 8vw, 112px); }
+.lost-tiles { position: relative; padding-bottom: clamp(72px, 8vw, 112px); }
 
-/* Product pages: the hero on the product's tint, which ends partway down the picture. Over a wide picture the text is
-   centred, so the first screen holds both; a tall picture stands beside the text. The picture sits in a light frame,
-   like a window on the tint. */
-.phero { --pad-end: clamp(40px, 5vw, 72px); --cut: calc(clamp(72px, 14vw, 220px) + var(--pad-end)); background: linear-gradient(var(--tint) 0 calc(100% - var(--cut)), var(--bg) 0); }
+/* Product pages: the hero lies on the finch's plumage in the product's colour, which ends partway down the picture. Over a
+   wide picture the headline and the buttons stand on the left, what the product does and costs beside them, so the picture
+   starts in the first view; a tall picture stands beside all of it. The picture sits in a light frame, like a window, and
+   the finch on its edge. */
+.phero { --pad-end: clamp(40px, 5vw, 72px); --cut: calc(clamp(72px, 14vw, 220px) + var(--pad-end)); position: relative; isolation: isolate; }
 .phero:has(.ui-tall) { --cut: 0px; }
-.phero-grid { padding: clamp(32px, 4vw, 52px) 0 0; }
+.phero-grid { padding: clamp(36px, 4.4vw, 60px) 0 0; }
+.phero-text { --ink: #fff; --muted: rgb(255 255 255 / .86); --accent-text: #fff; --line: rgb(255 255 255 / .3); color: #fff; }
+.phero-text .star { fill: #ffd37a; }
+.phero-text .status { border-color: rgb(255 255 255 / .3); background: rgb(255 255 255 / .12); }
+.phero-text :focus-visible { outline-color: #fff; }
 .phero-grid:not(:has(.ui-tall)) { padding-bottom: var(--pad-end); }
-.phero-grid:not(:has(.ui-tall)) .phero-text { max-width: 880px; margin-inline: auto; text-align: center; }
-.phero-grid:not(:has(.ui-tall)) h1 { max-width: 17em; margin-inline: auto; }
-.phero-grid:not(:has(.ui-tall)) .lead { margin-inline: auto; }
-.phero-grid:not(:has(.ui-tall)) .stores { justify-content: center; }
-.phero-media { margin-top: clamp(26px, 3vw, 40px); padding: 11px; }
+.phero-text .stores { gap: 9px; }
+.phero-text .btn { padding-inline: 17px; }
+.phero-grid:not(:has(.ui-tall)) .phero-text { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); align-content: start; column-gap: clamp(40px, 6.5vw, 92px); }
+.phero-grid:not(:has(.ui-tall)) .phero-text > * { grid-column: 2; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > .pchip { grid-column: 1 / -1; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > h1 { grid-area: 2 / 1; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > .lead { grid-area: 2 / 2; margin-top: 4px; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > :is(.stores, div) { grid-area: 3 / 1; align-self: start; margin-top: 30px; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > .price-line { grid-area: 3 / 2; margin-top: 30px; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > .rating { grid-area: 4 / 1; }
+.phero-media { position: relative; margin-top: clamp(30px, 3.6vw, 52px); padding: 11px; }
 .phero-media .ui { margin-inline: auto; box-shadow: 0 0 0 1px var(--edge), 0 0 0 10px color-mix(in srgb, var(--surface) 62%, transparent), 0 0 0 11px var(--edge), var(--shadow-lg); }
 .phero-grid:has(.ui-tall) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: center; gap: 72px; padding-bottom: clamp(48px, 6vw, 80px); }
 .phero-grid:has(.ui-tall) .phero-media { margin-top: 0; }
+.phero-grid:has(.ui-tall) .lead { margin-top: 28px; }
+.phero-grid .phero-media:has(.sla-sample) { margin-top: 84px; }
+@media (max-width: 900px) {
+  .phero-grid:not(:has(.ui-tall)) .phero-text { display: block; }
+  .phero-grid:not(:has(.ui-tall)) .phero-text > .lead { margin-top: 20px; }
+  .phero-grid:not(:has(.ui-tall)) .phero-text > .price-line { margin-top: 18px; }
+}
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
 .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .55; }
 .crumbs a, .prose .crumbs a { color: inherit; text-decoration: none; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
-.pchip { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 5px 15px 5px 5px; border: 1px solid var(--edge); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-xs); font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
-.pchip img { width: 30px; height: 30px; }
-.pchip span { color: var(--muted); font-weight: 400; }
-.phero h1 { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.06; letter-spacing: -.022em; }
+.pchip { display: flex; align-items: center; gap: 13px; margin: 0 0 clamp(20px, 2.4vw, 32px); font: 620 1.55rem/1.1 var(--display); letter-spacing: -.003em; }
+/* On its own colour a product's icon stands on a white tile, or its shape would be lost. */
+.pchip img { width: 46px; height: 46px; padding: 6px; border-radius: 12px; background: #fff; }
+.pchip span { align-self: end; padding-bottom: 9px; color: var(--muted); font: 400 15px/1.2 var(--font); letter-spacing: -.006em; }
+.phero h1 { font-size: clamp(2.6rem, 1.4rem + 3.8vw, 4.7rem); line-height: 1; letter-spacing: -.012em; }
 .phero .lead { max-width: 34em; margin-top: 20px; color: var(--muted); font-size: clamp(1.08rem, 1rem + .3vw, 1.2rem); line-height: 1.6; }
 .phero .stores { margin-top: 28px; }
 .price-line { margin: 18px 0 0; color: var(--muted); font-size: 14.5px; }
 .price-line strong { color: var(--ink); }
 .phero .price-line { max-width: 40em; }
-.phero-grid:not(:has(.ui-tall)) .price-line { margin-inline: auto; }
 /* "New in December": the latest additions, in a line right under a product's hero, outside it, so the hero keeps its
    own layout. */
-.news { max-width: 46em; margin: 0 auto clamp(30px, 3.5vw, 44px); color: var(--muted); font-size: 15px; text-align: center; }
+.container > .news { max-width: 52em; margin: 0 0 clamp(30px, 3.5vw, 44px); color: var(--muted); font-size: 15px; }
 .news strong { color: var(--ink); }
 .phero:has(.ui-tall) + .container > .news { margin-top: clamp(26px, 3vw, 36px); }
 .phero .side-link { margin: 14px 0 0; font-size: 15px; }
@@ -515,64 +559,41 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 @media (max-width: 1000px) { .phero-grid:has(.ui-tall) { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 @media (max-width: 480px) { .pchip span { display: none; } }
 
-/* Behind the hero, a relief map in the product's colour, after "Pattern" by AatreyuShau on uiverse.io (MIT License,
-   notice at the end of this file). tools/site.mjs writes its contour lines as vector paths (img/relief.svg, and a
-   tall one for the tall heroes of narrow screens), a mask that is filled here with the colour, so the lines stay sharp
-   at any size. relief.js sends light along the same lines in --glow, a brighter shade of the colour (the light shade
-   in the dark), and shifts the map a little with the mouse. When the page opens the map rises into place, then
-   drifts slowly; only its transform moves. --relief is the strength of the lines, set per product so that each colour
-   stands out from its tint about as much. Behind the text the map fades to a trace: --calm is the quiet ellipse, which
-   follows the hero’s height and is never narrower than the centred text (its width is in px: Chrome drops a gradient
-   whose size mixes % and px). On phones the text fills the width, so there the map shows at the top of the hero only. */
-.phero { position: relative; isolation: isolate; }
-.phero-bg { --calm: ellipse 640px 54% at 50% 39%; position: absolute; inset: 0 0 var(--cut); z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .1) 60%, #000); mask-image: radial-gradient(var(--calm), rgb(0 0 0 / .1) 60%, #000); }
-/* Beside a tall picture the quiet part is centred on the text column: half the picture’s 480px and the 72px gap left of
-   the middle. */
-.phero:has(.ui-tall) .phero-bg { --calm: ellipse 700px 58% at calc(50% - 276px) 62%; }
-.relief { position: absolute; inset: -12% -8%; color: var(--glow); }
-.relief::before { content: ""; position: absolute; inset: 0; background: var(--accent); -webkit-mask: url(img/relief.svg) center / cover no-repeat; mask: url(img/relief.svg) center / cover no-repeat; opacity: var(--relief, .3); }
-.relief canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (prefers-color-scheme: dark) {
-  .relief { color: var(--accent-text); }
-  .relief::before { background: var(--accent-text); }
-}
-@media (max-width: 1000px) {
-  .phero:has(.ui-tall) .phero-bg { --calm: ellipse 80% 36% at 50% 26%; }
-  .relief::before { -webkit-mask-image: url(img/relief-tall.svg); mask-image: url(img/relief-tall.svg); }
-}
-/* On phones the lines fade from the top; by the lead they are dim enough for its grey text to keep a 4.5:1 contrast
-   over any line, in every product's colour (DocShift's, the strongest, allows at most 35 %). */
-@media (max-width: 760px) { .phero-bg { -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .32) 160px, rgb(0 0 0 / .08) 40%); mask-image: linear-gradient(#000, rgb(0 0 0 / .32) 160px, rgb(0 0 0 / .08) 40%); } }
-@keyframes relief-rise { from { opacity: 0; scale: 1.14; } }
-@keyframes relief-drift { from { translate: -3% -2.4%; rotate: -.8deg; } to { translate: 3% 2.4%; rotate: .8deg; } }
-@media (prefers-reduced-motion: no-preference) {
-  .relief { animation: relief-rise 1.6s cubic-bezier(.2, .7, .2, 1) both, relief-drift 30s ease-in-out -15s infinite alternate; }
-}
+/* The plumage of the finch, in a product's colour (drawn by tools/finch/pictures.mjs): behind the scenes of the home page
+   and behind a product's hero. finch/light.js moves the light over it with the pointer. */
+.coat { position: absolute; inset: 0; overflow: clip; border-radius: inherit; pointer-events: none; }
+.coat img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
+.coat i { position: absolute; left: -480px; top: -480px; width: 960px; height: 960px; background: radial-gradient(closest-side, rgb(255 255 255 / .9), rgb(255 255 255 / .34) 38%, transparent); mix-blend-mode: soft-light; opacity: 0; transition: opacity .5s; }
+/* The finch itself, in its own small canvas (finch/actor.js) */
+.finch { left: 0; top: 0; z-index: 26; pointer-events: none; }
+.phero .coat { inset: 0 0 var(--cut); z-index: -1; border-radius: 0 0 28px 28px; background: linear-gradient(97deg, var(--ground) 12%, color-mix(in srgb, var(--ground) 52%, transparent) 52%, transparent 88%), var(--coat) 100% 0 / cover no-repeat var(--accent-deep); }
 
 /* DocShift: the same formula pasted by hand and exported */
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; }
 .compare figure { display: flex; flex-direction: column; margin: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 24px; background: var(--band); }
-.compare .good { border-color: color-mix(in srgb, var(--accent) 22%, transparent); background: var(--tint); }
+.compare .good { border-color: transparent; background: var(--coat) 100% 40% / 1500px auto var(--ground); color: #fff; }
 .compare figcaption { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-weight: 650; }
 .compare figcaption::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #dc3d43; -webkit-mask: var(--i-cross) center / 12px no-repeat, radial-gradient(circle, #000 70%, transparent 71%); -webkit-mask-composite: xor; mask: var(--i-cross) center / 12px no-repeat exclude, radial-gradient(circle, #000 70%, transparent 71%); }
-.compare .good figcaption::before { background: var(--accent); -webkit-mask: var(--i-check) center / 12px no-repeat, radial-gradient(circle, #000 70%, transparent 71%); -webkit-mask-composite: xor; mask: var(--i-check) center / 12px no-repeat exclude, radial-gradient(circle, #000 70%, transparent 71%); }
+.compare .good figcaption::before { background: #fff; -webkit-mask: var(--i-check) center / 12px no-repeat, radial-gradient(circle, #000 70%, transparent 71%); -webkit-mask-composite: xor; mask: var(--i-check) center / 12px no-repeat exclude, radial-gradient(circle, #000 70%, transparent 71%); }
 .compare .page { flex: 1; padding: 28px 32px; border: 1px solid #dadce0; border-radius: 6px; background: #fff; color: #1f1f1f; box-shadow: var(--shadow-md); font: 17px/1.55 Calibri, Carlito, "Segoe UI", sans-serif; letter-spacing: 0; }
 .compare .raw { margin-top: 14px; color: #1f1f1f; font-family: Consolas, "Cascadia Mono", monospace; font-size: 15.5px; text-decoration: underline wavy #e5484d; text-decoration-skip-ink: none; text-underline-offset: 4px; word-break: break-all; }
 .compare .eq { margin-top: 18px; text-align: center; }
 .compare .eq math { display: inline math; padding: 6px 14px; border: 1px solid #b7c4cc; border-radius: 3px; background: #f3f6f8; font-size: 1.3em; }
 .compare .verdict { margin-top: 16px; color: var(--muted); font-size: 15px; }
-.compare .good .verdict { color: var(--ink); font-weight: 560; }
+.compare .good .verdict { color: #fff; font-weight: 560; }
 @media (max-width: 760px) { .compare { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .compare .page { padding: 22px 20px; } .compare .eq math { font-size: 1.1em; } }
 
 /* Feature rows: a wide picture goes under its text at full width; a tall one stands beside it, and a row without a
-   picture keeps the wide rows' heading beside its text. Each picture sits on a panel of the product's tint, which runs
-   to the screen's edges on phones. */
+   picture keeps the wide rows' heading beside its text. Each picture sits on the product's plumage, another part of it each
+   time, which runs to the screen's edges on phones. */
 .frow + .frow, .steps + .frow { margin-top: clamp(72px, 9vw, 120px); }
-.frow-text h3 { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.05rem); line-height: 1.15; letter-spacing: -.018em; }
+.frow-text h3 { font: 620 clamp(1.6rem, 1.2rem + 1.2vw, 2.15rem)/1.14 var(--display); letter-spacing: -.003em; word-spacing: .05em; }
 .frow-text p { max-width: 34em; color: var(--muted); font-size: 1.06rem; }
 .frow .ticks { margin-top: 20px; }
-.frow-media { padding: clamp(16px, 4vw, 48px); border-radius: 28px; background: var(--tint); }
+.frow-media { overflow: clip; padding: clamp(16px, 4vw, 56px); border-radius: 28px; background: var(--coat) 100% 0 / 1900px auto var(--ground); }
+.frow:nth-child(2n) .frow-media { background-position: 20% 100%; }
+.frow:nth-child(3n) .frow-media { background-position: 62% 46%; }
 .frow-media .ui { margin-inline: auto; }
 .frow:not(:has(.ui-tall)) .frow-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 64px; }
 .frow:not(:has(.ui-tall)) .frow-media { margin-top: 40px; }
@@ -594,7 +615,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   :is(.frow-media, .phero-media, .prose) :is(.fade-right, .fade-left)::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; pointer-events: none; }
   :is(.frow-media, .phero-media, .prose) .fade-right::after { right: 0; border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgb(255 255 255 / 0), #fff 88%); }
   :is(.frow-media, .phero-media, .prose) .fade-left::after { left: 0; border-radius: 12px 0 0 12px; background: linear-gradient(270deg, rgb(255 255 255 / 0), #fff 88%); }
-  .shot-note { display: block; margin: 14px 4px 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; text-align: center; }
+  .shot-note { display: block; margin: 14px 4px 0; color: #fff; font-size: 14.5px; line-height: 1.5; text-align: center; }
   .md-sample { padding: 16px 18px; font-size: 13px; }
 }
 @media (max-width: 600px) and (prefers-color-scheme: dark) { :is(.frow-media, .phero-media, .prose) :is(.fade-right, .fade-left)::after { filter: brightness(.92); } }
@@ -615,7 +636,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .plan > .alt { grid-row: 3; margin: 0 0 24px; color: var(--muted); font-size: 15px; }
 .plan .alt strong { color: var(--ink); }
 .plan > .trial { grid-row: 4; margin: -6px 0 24px; padding: 11px 14px; border-radius: 12px; background: var(--tint); font-size: 15px; font-weight: 560; }
-.plan > .ticks { grid-row: 5; align-content: start; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15.5px; }
+.plan > .ticks { grid-row: 5; align-content: start; font-size: 15.5px; }
 .plan-cta { grid-row: 6; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 30px; }
 .plan-cta .btn { width: 100%; }
 .plan:not(.plan-pro) .btn-primary { --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); }
@@ -627,7 +648,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .caution { padding: 16px 20px; border: 1px solid rgb(217 119 6 / .35); border-radius: 16px; background: rgb(217 119 6 / .07); font-size: 15px; }
 .caution strong { display: block; margin-bottom: 2px; color: var(--ink); }
 
-.guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.guides { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .guides a { position: relative; display: block; height: 100%; padding: 22px 60px 22px 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-xs); font-weight: 650; letter-spacing: -.015em; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
 .guides a::after { content: ""; position: absolute; right: 24px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: var(--accent-text); -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; transition: transform .2s; }
 .guides a:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow-md); }
@@ -649,19 +670,19 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 
 /* The closing call to action: a panel of the product's deep colour. */
 .cta-band { padding: 0 0 clamp(72px, 8vw, 112px); }
-.cta-band .container { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px 36px; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--accent-deep); color: #fff; box-shadow: var(--shadow-lg); }
+.cta-band .container { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px 36px; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: linear-gradient(97deg, color-mix(in srgb, var(--accent) 44%, var(--accent-deep)) 18%, transparent 92%), var(--coat, none) 100% 34% / 1500px auto no-repeat var(--accent-deep); color: #fff; box-shadow: var(--shadow-lg); }
 .cta-icon { width: 64px; height: 64px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .5); }
-.cta-band h2 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.25rem); letter-spacing: -.02em; }
+.cta-band h2 { font-size: clamp(1.85rem, 1.3rem + 1.8vw, 2.8rem); line-height: 1.06; letter-spacing: -.008em; }
 .cta-band h2 + p { margin-top: 8px; color: rgb(255 255 255 / .8); }
-.cta-band .btn { --btn-drop: 2px 3px 6px -1px rgb(0 0 0 / .45); }
-.cta-band .btn-primary { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
-.cta-band .btn-ghost { --face: color-mix(in srgb, var(--accent-deep), #fff 8%); --face-ink: #fff; --sweep: #fff; --sweep-ink: #111215; --bezel: color-mix(in srgb, var(--accent-deep), #fff 30%); }
+:is(.cta-band, .phero-text) .btn { --btn-drop: 2px 3px 6px -1px rgb(0 0 0 / .45); }
+:is(.cta-band, .phero-text) .btn-primary { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
+:is(.cta-band, .phero-text) .btn-ghost { --face: color-mix(in srgb, var(--accent-deep), #fff 8%); --face-ink: #fff; --sweep: #fff; --sweep-ink: #111215; --bezel: color-mix(in srgb, var(--accent-deep), #fff 30%); }
 .cta-band .status { border-color: rgb(255 255 255 / .25); background: rgb(255 255 255 / .08); color: #fff; }
-.cta-band :is(.store-note, .touch-note) { max-width: 30em; color: rgb(255 255 255 / .75); }
+.cta-band :is(.store-note, .touch-note) { max-width: 30em; color: rgb(255 255 255 / .82); }
 .cta-band :focus-visible { outline-color: #fff; }
 @media (hover: none) and (pointer: coarse) {
-  .cta-band .stores > .phone-only { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
-  .cta-band .stores > .btn-primary:not(.phone-only) { --face: color-mix(in srgb, var(--accent-deep), #fff 8%); --face-ink: #fff; --sweep: #fff; --sweep-ink: #111215; --bezel: color-mix(in srgb, var(--accent-deep), #fff 30%); }
+  :is(.cta-band, .phero-text) .stores > .phone-only { --face: #fff; --face-ink: #111215; --sweep: var(--accent); --sweep-ink: #fff; --bezel: color-mix(in srgb, var(--accent-deep), #fff 62%); }
+  :is(.cta-band, .phero-text) .stores > .btn-primary:not(.phone-only) { --face: color-mix(in srgb, var(--accent-deep), #fff 8%); --face-ink: #fff; --sweep: #fff; --sweep-ink: #111215; --bezel: color-mix(in srgb, var(--accent-deep), #fff 30%); }
 }
 @media (max-width: 900px) {
   .cta-band .container { grid-template-columns: auto minmax(0, 1fr); }
@@ -674,8 +695,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 
 /* Text pages: privacy, terms, guides, feedback */
 .prose { max-width: 36em; padding: clamp(48px, 6vw, 80px) 0 clamp(72px, 8vw, 112px); font-size: 17px; line-height: 1.72; }
-.prose h1 { margin-bottom: 20px; font-size: clamp(2.05rem, 1.45rem + 2.2vw, 3rem); line-height: 1.08; letter-spacing: -.02em; }
-.prose h2 { margin: 2.6em 0 .55em; font-size: 1.6rem; line-height: 1.2; letter-spacing: -.018em; }
+.prose h1 { margin-bottom: 20px; font-size: clamp(2.3rem, 1.5rem + 2.8vw, 3.6rem); line-height: 1.04; letter-spacing: -.01em; }
+.prose h2 { margin: 2.4em 0 .5em; font-size: 1.9rem; line-height: 1.15; letter-spacing: -.003em; }
 .prose h3 { margin: 1.9em 0 .4em; font-size: 1.18rem; line-height: 1.3; letter-spacing: -.015em; }
 .prose .lead { color: var(--muted); font-size: 1.22rem; line-height: 1.6; }
 .prose .lead + .muted { font-size: 14px; }
@@ -716,9 +737,11 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 
 /* Guides: the article, and beside it the extension it is about */
 .guide-layout { display: grid; grid-template-columns: minmax(0, 38rem) 320px; justify-content: space-between; gap: 64px; }
-.guide-card { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; margin: clamp(48px, 6vw, 80px) 0 104px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(var(--tint), var(--surface) 140px); box-shadow: var(--shadow-md); }
-.guide-card-body { display: grid; gap: 14px; padding: 22px; }
-.guide-card .pchip { margin: 0 0 2px; justify-self: start; color: var(--ink); font-size: 15px; }
+.guide-card { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; margin: clamp(48px, 6vw, 80px) 0 104px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-md); }
+.guide-card-body { display: grid; gap: 14px; padding: 0 22px 22px; }
+/* Its name lies on the product's plumage. */
+.guide-card .pchip { margin: 0 -22px 6px; padding: 22px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent-deep) 45%, transparent), transparent 70%), var(--accent-deep) var(--coat) 100% 20% / 760px auto; color: #fff; font-size: 1.3rem; }
+.guide-card .pchip a { color: inherit; }
 .guide-card p { margin: 0; color: var(--muted); font-size: 15px; }
 .guide-card .stores, .guide-card .btn { width: 100%; }
 @media (max-width: 1000px) {
@@ -739,7 +762,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .grab-steps { display: grid; align-content: start; gap: 22px; margin: 0; padding: 0; counter-reset: step; list-style: none; }
 .grab-steps li { position: relative; padding-left: 52px; counter-increment: step; }
 .grab-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tint); color: var(--accent-text); font-size: 16px; font-weight: 650; }
-.grab-steps h2 { margin: 0 0 4px; font-size: 1.12rem; line-height: 34px; letter-spacing: -.012em; }
+.grab-steps h2 { margin: 0 0 4px; font-family: var(--font); font-size: 1.12rem; line-height: 34px; letter-spacing: -.012em; }
 .grab-steps p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
 .grab-steps p + p { margin-top: 6px; }
 .grab-steps strong { color: var(--ink); font-weight: 560; }
@@ -765,7 +788,7 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 .grab-phone p { margin: 0 0 14px; }
 .found { margin-top: 36px; padding: 26px 28px 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-md); }
 .found-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.found-head h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.65rem); line-height: 1.25; letter-spacing: -.018em; }
+.found-head h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.65rem); line-height: 1.25; letter-spacing: -.003em; }
 .found-head h2:focus, .got-file:focus, .got-ad:focus { outline: none; }
 .got-ad { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
 .got-ad h3 { margin: 0; font-size: 1.08rem; font-weight: 650; overflow-wrap: anywhere; }
@@ -820,7 +843,7 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .calc-page { padding-top: clamp(48px, 6vw, 80px); }
 .calc-head { max-width: 44em; }
-.calc-head h1 { margin-bottom: 20px; font-size: clamp(2.05rem, 1.45rem + 2.2vw, 3rem); line-height: 1.08; letter-spacing: -.02em; }
+.calc-head h1 { margin-bottom: 20px; font-size: clamp(2.3rem, 1.5rem + 2.8vw, 3.6rem); line-height: 1.04; letter-spacing: -.01em; }
 .calc-head .lead { color: var(--muted); font-size: 1.22rem; line-height: 1.6; }
 .calc-head .muted { font-size: 14px; }
 .calc-head .muted a { color: inherit; }
@@ -916,7 +939,7 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
    themes, as in Word. Both boxes share one height, so neither pushes the other away while a long answer is read. */
 .conv-page { padding-top: clamp(32px, 3.6vw, 48px); }
 .conv-page .calc-head { max-width: 62em; }
-.conv-page h1 { margin-bottom: 14px; font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.6rem); }
+.conv-page h1 { margin-bottom: 14px; font-size: clamp(2.15rem, 1.6rem + 2vw, 3.2rem); line-height: 1.04; }
 .conv-page .lead { font-size: 1.12rem; }
 /* The steps after the download, beside the heading of latex-to-google-docs.html. */
 .conv-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 24px 32px; }
@@ -946,7 +969,7 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 #conv-notes code { font: .9em var(--mono); }
 .conv #preview { padding: 24px 28px; overflow: auto; background: #fff; color: #17181b; font-size: 15px; line-height: 1.6; overflow-wrap: break-word; }
 #preview .conv-empty { max-width: 30em; color: #5c6068; }
-#preview :is(h1, h2, h3, h4, h5, h6) { margin: 1.3em 0 .5em; font-size: 1.05rem; font-weight: 650; line-height: 1.3; }
+#preview :is(h1, h2, h3, h4, h5, h6) { margin: 1.3em 0 .5em; font-family: var(--font); font-size: 1.05rem; font-weight: 650; line-height: 1.3; }
 #preview h1 { font-size: 1.4rem; }
 #preview h2 { font-size: 1.25rem; }
 #preview > :first-child { margin-top: 0; }
@@ -1103,7 +1126,7 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
 .conv #source { box-sizing: border-box; height: clamp(300px, calc(100vh - 480px), 620px); margin: 0; padding: 16px 20px; overflow: auto; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); color: var(--ink); font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .conv #source:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .conv #source .conv-empty { margin: 0; color: var(--muted); font: 15px/1.5 var(--sans, inherit); }
-.conv-word .conv-bar h2 { font-size: 1.08rem; font-weight: 650; }
+.conv-word .conv-bar h2 { font-family: var(--font); font-size: 1.08rem; font-weight: 650; }
 .conv-word #preview { padding: 0 24px; }
 .conv-word #preview > .conv-empty { margin: 24px 0; }
 #preview .eq-list { margin: 0; padding: 0; list-style: none; }
@@ -1167,28 +1190,61 @@ kbd { display: inline-block; min-width: 1.9em; margin: 0 1px; padding: 0 .42em; 
   .week span { height: 40px; font-size: 13px; }
 }
 
+/* Partner programme (partnerzy.html): the form that gives out a code, the code once given, the ready-made texts. */
+.partner-places { font-weight: 600; }
+.partner-js { color: var(--muted); }
+.partner-form { margin: 24px 0; padding: 24px 28px 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-xs); }
+.partner-form :is(input[type="email"], input[type="text"]) { width: 100%; max-width: 26em; height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.partner-form :is(input, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.partner-form .btn { margin-top: 4px; }
+.partner-form .calc-error { margin-top: 16px; }
+.partner-consent { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.5; }
+.partner-consent input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.partner-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.partner-done { margin: 24px 0; padding: 20px 24px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 18px; background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.partner-done:focus { outline: none; }
+.partner-code-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 0; }
+.partner-code-line strong { font: 650 1.5rem var(--mono); letter-spacing: .04em; }
+.partner-text-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.partner-text-head h3 { margin: 0; }
+.partner-text { margin: 12px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.partner-stats { margin: 16px 0 0; font-weight: 600; }
+@media (max-width: 600px) { .partner-form { padding: 18px 18px 20px; border-radius: 18px; } }
+
 /* Footer */
-.site-footer { padding: 72px 0 40px; border-top: 1px solid var(--line); background: var(--band); font-size: 14.5px; }
-.footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
-.footer-about p { max-width: 32ch; margin-top: 16px; color: var(--muted); }
-.footer-about a:not(.brand) { color: var(--ink); }
-.footer-h { margin-bottom: 16px; font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
-.site-footer ul { display: grid; gap: 10px; margin: 0; padding: 0; color: var(--muted); list-style: none; }
-.site-footer nav a { color: var(--muted); text-decoration: none; transition: color .15s; }
-.site-footer nav a:hover { color: var(--ink); text-decoration: underline; }
+/* The page ends as a day does: the sky at the end of the home page's morning, with the name standing on the horizon. */
+.site-footer { position: relative; isolation: isolate; overflow: clip; padding-top: 88px; background: linear-gradient(180deg, var(--bg) 0, #fbeedd 34%, #f9d9b6 70%, #f4b98a 100%); font-size: 14.5px; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+.footer-about p { max-width: 17em; margin-top: 18px; font: 560 1.5rem/1.2 var(--display); letter-spacing: 0; text-wrap: balance; }
+.footer-h { margin-bottom: 14px; font: 650 14px/1.4 var(--font); letter-spacing: -.01em; }
+.site-footer ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.site-footer li, .site-footer nav a { color: color-mix(in srgb, var(--ink) 74%, transparent); text-decoration: none; transition: color .15s; }
+.site-footer nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
 .footer-product { display: inline-flex; align-items: center; gap: 9px; }
 .footer-product img { width: 18px; height: 18px; }
-.footer-legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.6; }
-@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; } }
-@media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+.footer-guides { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgb(17 18 21 / .16); }
+.footer-guides > .footer-h { margin-bottom: 26px; font: 620 1.5rem/1.2 var(--display); letter-spacing: 0; }
+.footer-topics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 28px; font-size: 13.5px; line-height: 1.45; }
+.footer-topics ul { gap: 8px; }
+.footer-topics .footer-h { font-size: 13.5px; }
+.footer-legal { margin-top: 64px; color: color-mix(in srgb, var(--ink) 72%, transparent); font-size: 13px; line-height: 1.6; }
+.footer-legal p { max-width: 110ch; }
+/* Cut by the end of the page. The empty <i> is as high as a capital letter: the finch stands on it. */
+.wordmark { position: relative; margin: clamp(88px, 13.5vw, 204px) 0 -.09em; color: var(--ink); font: 640 min(23.4vw, 440px)/.68 var(--display); letter-spacing: -.012em; font-variant-ligatures: none; text-align: center; white-space: nowrap; user-select: none; }
+.wordmark i { display: inline-block; width: .62em; height: .644em; margin-right: -.62em; }
+@media (prefers-color-scheme: dark) {
+  .site-footer { background: linear-gradient(180deg, var(--bg) 0, #111724 40%, #16233a 74%, #22395a 100%); }
+  .footer-guides { border-color: rgb(255 255 255 / .16); }
+}
+@media (max-width: 1100px) { .footer-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-about { grid-column: 1 / -1; } }
+@media (max-width: 620px) { .site-footer { padding-top: 64px; } .footer-grid, .footer-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .pcard:hover { transform: none; } }
 
-/* Notices for the elements from uiverse.io that the buttons and the relief map behind a product's hero follow, each
-   published under the MIT License:
+/* Notices for the elements from uiverse.io that the buttons follow, each published under the MIT License:
    "Loading screen on the monitor", copyright (c) 2026 arthur_6104 (Arthur Feltz);
-   "Loading..." text loader by doniaskima, copyright (c) 2023 Uiverse.io;
-   "Pattern", copyright (c) 2026 AatreyuShau (Rusty).
+   "Loading..." text loader by doniaskima, copyright (c) 2023 Uiverse.io.
 
    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
    documentation files (the "Software"), to deal in the Software without restriction, including without limitation the

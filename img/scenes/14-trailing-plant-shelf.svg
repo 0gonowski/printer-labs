@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="s14-under" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B98F78" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#B98F78" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="s14-shadow">
+      <stop offset="0" stop-color="#4A3214" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#4A3214" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="s14-pot">
+      <path d="M320 372 A130 18 0 0 0 580 372 L560 492 C558 508 510 516 450 516 C390 516 342 508 340 492 Z"/>
+    </clipPath>
+    <!-- one leaf pointing up from its base at 0,0; the right half is shaded -->
+    <g id="s14-leaf">
+      <path d="M0 0 C26 -6 30 -36 0 -62 C-30 -36 -26 -6 0 0 Z"/>
+      <path d="M0 0 C26 -6 30 -36 0 -62 Z" fill="#1E2E22" opacity=".2"/>
+    </g>
+  </defs>
+
+  <!-- backdrop: a plain wall -->
+  <rect width="900" height="1200" fill="#EBD2C1"/>
+
+  <g transform="translate(0 -66)">
+    <!-- shelf: brackets, its shadow on the wall, the board -->
+    <g fill="none" stroke="#5B5A56" stroke-width="8" stroke-linecap="round">
+      <path d="M186 532 V612 M186 606 L238 544"/>
+      <path d="M714 532 V612 M714 606 L662 544"/>
+    </g>
+    <rect x="140" y="532" width="620" height="44" fill="url(#s14-under)"/>
+    <rect x="140" y="500" width="620" height="32" rx="3" fill="#B98A52"/>
+    <rect x="140" y="500" width="620" height="9" rx="3" fill="#D2A870"/>
+    <ellipse cx="468" cy="512" rx="170" ry="11" fill="url(#s14-shadow)"/>
+
+    <!-- far side of the rim and the soil -->
+    <ellipse cx="450" cy="372" rx="130" ry="18" fill="#FCF8F0"/>
+    <ellipse cx="450" cy="374" rx="117" ry="13" fill="#4B3D33"/>
+
+    <!-- leaves standing above the rim: darker row behind, lighter row in front -->
+    <g fill="#4C7052">
+      <use href="#s14-leaf" transform="translate(450 362) scale(1.4)"/>
+      <use href="#s14-leaf" transform="translate(410 364) rotate(-28) scale(1.4)"/>
+      <use href="#s14-leaf" transform="translate(490 364) rotate(28) scale(1.4)"/>
+      <use href="#s14-leaf" transform="translate(372 368) rotate(-55) scale(1.3)"/>
+      <use href="#s14-leaf" transform="translate(528 368) rotate(55) scale(1.3)"/>
+    </g>
+    <g fill="#6B9166">
+      <use href="#s14-leaf" transform="translate(430 376) rotate(-14) scale(1.15)"/>
+      <use href="#s14-leaf" transform="translate(470 376) rotate(14) scale(1.15)"/>
+      <use href="#s14-leaf" transform="translate(394 378) rotate(-42) scale(1.15)"/>
+      <use href="#s14-leaf" transform="translate(506 378) rotate(42) scale(1.15)"/>
+      <use href="#s14-leaf" transform="translate(358 378) rotate(-70) scale(1.1)"/>
+      <use href="#s14-leaf" transform="translate(542 378) rotate(70) scale(1.1)"/>
+    </g>
+
+    <!-- pot: speckled cream glaze -->
+    <path d="M320 372 A130 18 0 0 0 580 372 L560 492 C558 508 510 516 450 516 C390 516 342 508 340 492 Z" fill="#F2EBDD"/>
+    <g clip-path="url(#s14-pot)">
+      <g fill="#B9A586">
+        <circle cx="372" cy="420" r="2.6"/><circle cx="408" cy="446" r="2.2"/><circle cx="446" cy="424" r="3"/>
+        <circle cx="388" cy="478" r="2.4"/><circle cx="430" cy="490" r="2.6"/><circle cx="470" cy="462" r="2.2"/>
+        <circle cx="528" cy="436" r="2.4"/><circle cx="542" cy="482" r="2.2"/><circle cx="356" cy="454" r="2"/>
+      </g>
+      <path d="M515 350 L515 372 L505 492 C504 508 480 516 450 516 L450 530 L600 530 L600 350 Z" fill="#2B2620" opacity=".13"/>
+      <rect x="352" y="408" width="14" height="70" rx="7" fill="#FFFFFF" opacity=".6" transform="rotate(-9 359 443)"/>
+    </g>
+    <path d="M320 372 A130 18 0 0 0 580 372 L567 374 A117 13 0 0 1 333 374 Z" fill="#FCF8F0"/>
+
+    <!-- trailing vines, drawn over the pot and the shelf -->
+    <g fill="none" stroke="#3F5E45" stroke-width="4.5" stroke-linecap="round">
+      <path d="M362 374 C316 344 266 372 262 430 C258 510 272 590 264 680 C262 720 266 750 264 780"/>
+      <path d="M390 378 C356 364 320 396 318 452 C316 540 328 660 322 780 C318 860 326 940 322 1010"/>
+      <path d="M486 382 C498 410 496 450 500 500 C502 540 496 580 498 620"/>
+      <path d="M512 378 C546 364 580 396 582 452 C584 540 572 640 578 740 C582 800 574 850 578 900"/>
+      <path d="M540 374 C586 344 636 372 640 430 C644 500 632 550 638 620"/>
+    </g>
+    <g fill="#6B9166">
+      <use href="#s14-leaf" transform="translate(296 369) rotate(-55) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(269 399) rotate(232) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(262 430) rotate(150) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(262 490) rotate(212)"/>
+      <use href="#s14-leaf" transform="translate(264 551) rotate(146)"/>
+      <use href="#s14-leaf" transform="translate(267 614) rotate(214) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(264 680) rotate(148) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(264 731) rotate(210) scale(.85)"/>
+      <use href="#s14-leaf" transform="translate(264 780) rotate(178) scale(.9)"/>
+    </g>
+    <g fill="#4C7052">
+      <use href="#s14-leaf" transform="translate(342 390) rotate(225) scale(.85)"/>
+      <use href="#s14-leaf" transform="translate(318 452) rotate(148)"/>
+      <use href="#s14-leaf" transform="translate(318 508) rotate(214)"/>
+      <use href="#s14-leaf" transform="translate(320 571) rotate(146)"/>
+      <use href="#s14-leaf" transform="translate(323 638) rotate(212)"/>
+      <use href="#s14-leaf" transform="translate(324 708) rotate(148)"/>
+      <use href="#s14-leaf" transform="translate(322 780) rotate(214)"/>
+      <use href="#s14-leaf" transform="translate(321 840) rotate(146) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(322 899) rotate(212) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(323 956) rotate(148) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(322 1010) rotate(182) scale(.9)"/>
+    </g>
+    <g fill="#6B9166">
+      <use href="#s14-leaf" transform="translate(496 433) rotate(148) scale(.85)"/>
+      <use href="#s14-leaf" transform="translate(500 500) rotate(212) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(498 560) rotate(148) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(498 620) rotate(180) scale(.9)"/>
+    </g>
+    <g fill="#4C7052">
+      <use href="#s14-leaf" transform="translate(559 390) rotate(135) scale(.85)"/>
+      <use href="#s14-leaf" transform="translate(582 452) rotate(212)"/>
+      <use href="#s14-leaf" transform="translate(581 520) rotate(146)"/>
+      <use href="#s14-leaf" transform="translate(578 592) rotate(214)"/>
+      <use href="#s14-leaf" transform="translate(576 665) rotate(148)"/>
+      <use href="#s14-leaf" transform="translate(578 740) rotate(212) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(578 824) rotate(146) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(578 900) rotate(178) scale(.9)"/>
+    </g>
+    <g fill="#6B9166">
+      <use href="#s14-leaf" transform="translate(606 369) rotate(55) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(633 399) rotate(128) scale(.9)"/>
+      <use href="#s14-leaf" transform="translate(640 430) rotate(210) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(639 494) rotate(146)"/>
+      <use href="#s14-leaf" transform="translate(636 555) rotate(214) scale(.95)"/>
+      <use href="#s14-leaf" transform="translate(638 620) rotate(178) scale(.9)"/>
+    </g>
+  </g>
+</svg>

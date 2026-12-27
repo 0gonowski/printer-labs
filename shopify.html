@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4307281a5d">
+<link rel="preload" href="fonts/piazzolla-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=556d9e71c7">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -13,6 +14,7 @@
 <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
 <title>Shopify apps: Finch Estimated Delivery Date — Tabfinch</title>
 <meta name="description" content="Finch Estimated Delivery Date shows shoppers when their order will arrive, under the buy button of every product page. Free plan with no view limit; Pro $6.99 a month with a 14-day free trial.">
+<script type="module" src="finch/visit.js?v=556d9e71c7"></script>
 <link rel="canonical" href="https://tabfinch.com/shopify.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tabfinch">
@@ -50,7 +52,7 @@
   <section class="products" aria-label="Shopify apps">
     <div class="container">
       <div class="pgrid">
-        <article class="pcard" data-product="delivery-date">
+        <article class="pcard" data-product="delivery-date" data-visit="0.87">
           <div class="pcard-shot"><img class="detail" src="img/delivery-date.webp" srcset="img/delivery-date-half.webp 460w, img/delivery-date.webp 920w" sizes="(min-width: 1160px) 560px, (min-width: 820px) 46vw, 92vw" width="920" height="546" alt="The buy buttons of a product page in a Shopify store, with “Order within 2 h 15 min”, an estimated delivery range and an Ordered, Shipped, Delivered timeline under them"></div>
           <div class="pcard-body">
             <div class="pcard-head"><img src="img/delivery-date.png" alt="" width="48" height="48"><div><h2>Finch Estimated Delivery Date</h2><p class="for">Delivery dates on product pages</p></div></div>
@@ -110,7 +112,7 @@
   <div class="container footer-grid">
     <div class="footer-about">
       <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
-      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html" aria-current="page">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+      <p>Small tools that add what websites and apps left out.</p>
     </div>
     <nav aria-label="Extensions">
       <h2 class="footer-h">Extensions</h2>
@@ -121,55 +123,16 @@
         <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
       </ul>
     </nav>
-    <nav aria-label="Guides">
-      <h2 class="footer-h">Guides</h2>
+    <nav aria-label="More tools">
+      <h2 class="footer-h">More tools</h2>
       <ul>
         <li><a href="free-tools.html">Free online tools</a></li>
-        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
-        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
-        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
-        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
-        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
-        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
-        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
-        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
-        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
-        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
-        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
-        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
-        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
-        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
-        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
-        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
-        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
-        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
-        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
-        <li><a href="redbubble-image-size-checker.html">Redbubble image sizes</a></li>
-        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
-        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
-        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
-        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
-        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
-        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
-        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
-        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
-        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
-        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
-        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
-        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
-        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
-        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
-        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
-        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
-        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
-        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
-        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
-        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
-        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
-        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="figma.html">Figma plugins</a></li>
+        <li><a href="shopify.html" aria-current="page">Shopify apps</a></li>
+        <li><a href="desktop.html">Desktop apps</a></li>
+        <li><a href="reportshift.html">Reports from Grafana OSS</a></li>
+        <li><a href="wall-framing.html">Wall Framing for SketchUp</a></li>
+        
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -181,12 +144,91 @@
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="terms.html">Terms of sale</a></li>
         <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+        
       </ul>
     </nav>
   </div>
+  <nav class="container footer-guides" aria-label="Guides">
+    <h2 class="footer-h">Guides</h2>
+    <div class="footer-topics">
+      <div>
+        <h3 class="footer-h">Chats to Word</h3>
+        <ul>
+          <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+          <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+          <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
+          <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+          <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+          <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+          <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Meta Ad Library</h3>
+        <ul>
+          <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+          <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+          <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+          <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+          <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+          <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+          <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+          <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+          <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+          <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Images and prints</h3>
+        <ul>
+          <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+          <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+          <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+          <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+          <li><a href="redbubble-image-size-checker.html">Redbubble image sizes</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Grafana reports</h3>
+        <ul>
+          <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+          <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+          <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+          <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+          <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+          <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+          <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+          <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+          <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+          <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+          <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+          <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+          <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+          <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+          <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
+          <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Shops, documents, walls</h3>
+        <ul>
+          <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+          <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+          <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+          <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+          <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+          <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+          <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li>
+          <li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
   <div class="container footer-legal">
     <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
+  <p class="wordmark" aria-hidden="true" data-wordmark><i></i>Tabfinch</p>
 </footer>
 <script>
 // Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4307281a5d">
+<link rel="preload" href="fonts/piazzolla-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=556d9e71c7">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -14,6 +15,21 @@
 <title>Tabfinch: extensions for ChatGPT, Meta Ad Library, Redbubble</title>
 <meta name="description" content="DocShift exports AI chats to Word, AdPluck downloads Meta Ad Library ads, PicShift saves any image as PNG or JPG, BubbleBoost bulk uploads to Redbubble and TeePublic.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":"https://tabfinch.com/img/logo.png","sameAs":["https://www.youtube.com/@tabfinchhq","https://www.youtube.com/@tabfinchapps"],"email":"support@tabfinch.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@tabfinch.com","url":"https://tabfinch.com/feedback.html"}},{"@type":"WebSite","name":"Tabfinch","url":"https://tabfinch.com/"}]}</script>
+<link rel="stylesheet" href="home.css?v=556d9e71c7">
+<script>
+// The finch can come (three.js needs WebGL 2) and may move: hide what it brings, until it is here or has not come in time.
+(d => { d.classList.add('top'); if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.WebGL2RenderingContext) return;
+  d.classList.add('live', 'waiting'); setTimeout(() => d.classList.contains('ready') || d.classList.remove('live', 'waiting'), 6000); })(document.documentElement);
+</script>
+<link rel="modulepreload" href="finch/vendor/gsap-3.15.1/gsap.js" fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="finch/vendor/motion-15.0.3/motion.js" fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="finch/vendor/three-0.188.0/three.js" fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="finch/light.js?v=556d9e71c7" fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="finch/actor.js?v=556d9e71c7" fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="finch/bird.js?v=556d9e71c7" fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="finch/shape.js?v=556d9e71c7" fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="finch/coat.bin?v=556d9e71c7" as="fetch" crossorigin fetchpriority="low" media="(prefers-reduced-motion: no-preference)">
+<script type="module" src="finch/home.js?v=556d9e71c7"></script>
 <link rel="canonical" href="https://tabfinch.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tabfinch">
@@ -31,7 +47,7 @@
 <meta name="google-site-verification" content="dIZj72uYc4pHXkREYgymBrBg-g4v1l65LRnrPRS6Rco">
 <meta name="msvalidate.01" content="C3AB949E09D393B3681B9D79F6645C38">
 </head>
-<body data-section="extensions">
+<body class="home" data-section="extensions">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-row">
@@ -45,10 +61,11 @@
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1>The missing<br> <span class="slot">buttons</span> for the sites you work on.</h1>
+  <section class="sky" data-sky>
+    <div class="air" aria-hidden="true"></div>
+    <div class="sky-in">
+      <h1><span class="h1-a"><span class="h1-the">The</span> <span>missing</span> <span class="slot"><a class="pill" href="#extensions">buttons</a><picture class="finch-still" aria-hidden="true"><source srcset="img/plumage/finch-night.webp" media="(prefers-color-scheme: dark)"><img src="img/plumage/finch-day.webp" alt="" width="540" height="687" loading="lazy"></picture></span></span> <span class="h1-b"><span>for</span> <span>the</span> <span>sites</span> <span>you</span> <span>work</span> <span>on.</span></span></h1>
+      <div class="sky-foot">
         <p class="lead">Four small browser extensions, each adding what a website left out. They work inside your browser and are free to start.</p>
         <ul class="assure">
           <li>No sign-up</li>
@@ -56,81 +73,158 @@
           <li>Free plan, no time limit</li>
         </ul>
       </div>
-      <ul class="adds" aria-label="What each extension adds">
-        <li data-product="docshift"><a href="docshift.html" aria-label="DocShift: an Export button for ChatGPT, Gemini, Claude and DeepSeek">
-          <img class="adds-icon" src="img/docshift.png" alt="" width="40" height="40">
-          <span><span class="adds-name">DocShift</span><span class="adds-site">ChatGPT, Gemini, Claude and DeepSeek</span></span>
-          <span class="adds-ui" aria-hidden="true"><span class="mock mock-docshift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>Export</span></span></a></li>
-        <li data-product="adpluck"><a href="adpluck.html" aria-label="AdPluck: Download buttons and days running for Meta Ad Library">
-          <img class="adds-icon" src="img/adpluck.png" alt="" width="40" height="40">
-          <span><span class="adds-name">AdPluck</span><span class="adds-site">Meta Ad Library</span></span>
-          <span class="adds-ui" aria-hidden="true"><span class="mock mock-adpluck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg>Download</span><span class="mock mock-days">202 days</span></span></a></li>
-        <li data-product="picshift"><a href="picshift.html" aria-label="PicShift: Save as PNG, JPG or WebP for any image">
-          <img class="adds-icon" src="img/picshift.png" alt="" width="40" height="40">
-          <span><span class="adds-name">PicShift</span><span class="adds-site">Any image, right-clicked</span></span>
-          <span class="adds-ui" aria-hidden="true"><span class="mock mock-picshift"><img src="img/picshift.png" alt="" width="16" height="16">Save image as PNG</span></span></a></li>
-        <li data-product="bubbleboost"><a href="bubbleboost.html" aria-label="BubbleBoost: a Copy tags button for Redbubble and TeePublic">
-          <img class="adds-icon" src="img/bubbleboost.png" alt="" width="40" height="40">
-          <span><span class="adds-name">BubbleBoost</span><span class="adds-site">Redbubble and TeePublic</span></span>
-          <span class="adds-ui" aria-hidden="true"><span class="mock mock-bubbleboost"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>Copy tags</span></span></a></li>
+      <ul class="sites" aria-label="The extensions">
+        <li data-product="docshift"><a href="#docshift"><img src="img/docshift.png" alt="" width="40" height="40"><span><b>DocShift</b><small>Export AI chats to Word</small></span></a></li>
+        <li data-product="adpluck"><a href="#adpluck"><img src="img/adpluck.png" alt="" width="40" height="40"><span><b>AdPluck</b><small>Download Meta ads</small></span></a></li>
+        <li data-product="picshift"><a href="#picshift"><img src="img/picshift.png" alt="" width="40" height="40"><span><b>PicShift</b><small>Save images as PNG or JPG</small></span></a></li>
+        <li data-product="bubbleboost"><a href="#bubbleboost"><img src="img/bubbleboost.png" alt="" width="40" height="40"><span><b>BubbleBoost</b><small>Upload designs, copy tags</small></span></a></li>
       </ul>
     </div>
   </section>
 
-  <section class="products" id="extensions" aria-label="Extensions">
-    <div class="container">
-      <div class="picker" data-picker hidden><span class="picker-label" id="picker-label">Install in</span><div class="seg" role="radiogroup" aria-labelledby="picker-label"><label><input type="radio" name="browser" value="chrome" autocomplete="off"><span>Chrome</span></label><label><input type="radio" name="browser" value="edge" autocomplete="off"><span>Edge</span></label><label><input type="radio" name="browser" value="firefox" autocomplete="off"><span>Firefox</span></label></div><p class="picker-note" aria-live="polite"><span data-note="chrome" hidden>The buttons open the Chrome Web Store, which Brave uses too.</span><span data-note="edge" hidden>The buttons open Microsoft Edge Add-ons.</span><span data-note="firefox" hidden>The buttons open Firefox Add-ons. DocShift for Firefox is coming soon.</span><span data-note="safari" hidden>These don’t run in Safari. Pick the browser you’ll install them in.</span></p></div><p class="touch-note picker-touch">Extensions install on a computer, in Chrome, Edge, Brave or Firefox. Send yourself the link of the one you want.</p>
-      <div class="pgrid">
-        <article class="pcard" data-product="docshift">
-          <a class="pcard-shot" href="docshift.html" tabindex="-1" aria-hidden="true"><img class="detail" src="img/docshift-detail.webp" width="504" height="94" alt=""></a>
-          <div class="pcard-body">
-            <div class="pcard-head"><img src="img/docshift.png" alt="" width="48" height="48"><div><h2><a href="docshift.html">DocShift</a></h2><p class="for">For ChatGPT, Gemini, Claude and DeepSeek</p></div></div>
+  <section class="scenes" id="extensions" aria-label="Extensions">
+    <div class="container"><div class="picker" data-picker hidden><span class="picker-label" id="picker-label">Install in</span><div class="seg" role="radiogroup" aria-labelledby="picker-label"><label><input type="radio" name="browser" value="chrome" autocomplete="off"><span>Chrome</span></label><label><input type="radio" name="browser" value="edge" autocomplete="off"><span>Edge</span></label><label><input type="radio" name="browser" value="firefox" autocomplete="off"><span>Firefox</span></label></div><p class="picker-note" aria-live="polite"><span data-note="chrome" hidden>The buttons open the Chrome Web Store, which Brave uses too.</span><span data-note="edge" hidden>The buttons open Microsoft Edge Add-ons.</span><span data-note="firefox" hidden>The buttons open Firefox Add-ons. DocShift for Firefox is coming soon.</span><span data-note="safari" hidden>These don’t run in Safari. Pick the browser you’ll install them in.</span></p></div><p class="touch-note picker-touch">Extensions install on a computer, in Chrome, Edge, Brave or Firefox. Send yourself the link of the one you want.</p></div>
+      <span class="anchor" id="docshift"></span>
+      <article class="scene" data-product="docshift" data-scene>
+        <div class="coat" aria-hidden="true"><img src="img/plumage/docshift.webp" alt="" width="2000" height="1180" loading="lazy"></div>
+        <div class="container scene-in">
+          <div class="scene-text">
+            <div class="scene-head"><img src="img/docshift.png" alt="" width="56" height="56" loading="lazy"><div><h2><a href="docshift.html">DocShift</a></h2><p class="for">The Export button for ChatGPT, Gemini, Claude and DeepSeek</p></div></div>
             <p class="pitch">Export a chat to a Word document in which formulas become real, editable equations, tables stay tables and code keeps its spacing. Pictures and cited sources come along. PDF and Markdown too.</p>
             <dl class="plan-sum"><div><dt>Free</dt><dd>5 Word or PDF exports a week; Markdown, web page and text without a limit</dd></div><div><dt>Pro</dt><dd>$3.99 a month or $19.99 once</dd></div><div><dt>Rating</dt><dd><a href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba/reviews?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index" aria-label="Rated 5.0 out of 5 from 4 ratings in the Chrome Web Store"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>5.0 · 4 ratings in the Chrome Web Store</a></dd></div></dl>
-            <div class="pcard-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><span class="status" data-store="firefox">Firefox version coming soon</span><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="docshift.html">How DocShift works</a></div>
+            <div class="scene-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/chatgpt-gemini-to-word-pd/jgfbbnekgjebhpeganjdichbadmenfba?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/olfjiagdddmgflhhmaaglpbchipcanph?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><span class="status" data-store="firefox">Firefox version coming soon</span><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/docshift.html" data-share-title="DocShift" href="mailto:?subject=DocShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fdocshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="docshift.html">How DocShift works</a></div>
           </div>
-        </article>
-
-        <article class="pcard" data-product="adpluck">
-          <a class="pcard-shot" href="adpluck.html" tabindex="-1" aria-hidden="true"><img class="detail" src="img/adpluck-detail.webp" width="524" height="275" alt=""></a>
-          <div class="pcard-body">
-            <div class="pcard-head"><img src="img/adpluck.png" alt="" width="48" height="48"><div><h2><a href="adpluck.html">AdPluck</a></h2><p class="for">For Meta Ad Library</p></div></div>
+          <div class="window" aria-hidden="true" data-window>
+            <div class="tabs"><span class="tab tab-on"><i class="tab-dot tab-docshift"></i><b>Range of a projectile</b></span><span class="tab"><i class="tab-dot tab-adpluck"></i><b>Ad Library</b></span><span class="tab"><i class="tab-dot tab-picshift"></i><b>Fern &amp; Moss</b></span><span class="tab"><i class="tab-dot tab-bubbleboost"></i><b>Desert Bloom</b></span></div>
+            <div class="bar"><i class="bar-back"></i><i class="bar-next"></i><span class="bar-url">chatgpt.com</span></div>
+            <div class="page page-docshift">
+              <div class="chat-top"><b>Range of a projectile</b><span class="hole" data-hole><span class="mock mock-docshift" data-item><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>Export</span></span></div>
+              <p class="ask">How far does a ball fly at 20 m/s? Show the formula and three angles.</p>
+              <div class="reply"><p>It lands at the height it left, so the range is</p><span class="eq"><i>R</i> = <span class="frac"><span><i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i></span><span><i>g</i></span></span></span><table><tr><th><i>θ</i></th><th>sin 2<i>θ</i></th><th><i>R</i></th></tr><tr><td>30°</td><td>0.866</td><td>35.3 m</td></tr><tr><td>45°</td><td>1.000</td><td>40.8 m</td></tr><tr><td>60°</td><td>0.866</td><td>35.3 m</td></tr></table><p class="said">So it flies furthest at 45°.</p></div>
+              <div class="sheet" data-result><p class="sheet-h">Range of a projectile</p><p>It lands at the height it left, so the range is</p><span class="eq-box"><span class="eq"><i>R</i> = <span class="frac"><span><i>v</i><sub>0</sub><sup>2</sup> sin 2<i>θ</i></span><span><i>g</i></span></span></span></span><table><tr><th><i>θ</i></th><th>sin 2<i>θ</i></th><th><i>R</i></th></tr><tr><td>30°</td><td>0.866</td><td>35.3 m</td></tr><tr><td>45°</td><td>1.000</td><td>40.8 m</td></tr><tr><td>60°</td><td>0.866</td><td>35.3 m</td></tr></table><p class="said">So it flies furthest at 45°.</p></div>
+              <span class="file" data-file><i class="file-doc">W</i><span><b>Range of a projectile.docx</b><small>The formula stays editable</small></span></span></div>
+          </div>
+        </div>
+      </article>
+      <span class="anchor" id="adpluck"></span>
+      <article class="scene" data-product="adpluck" data-scene>
+        <div class="coat" aria-hidden="true"><img src="img/plumage/adpluck.webp" alt="" width="2000" height="1180" loading="lazy"></div>
+        <div class="container scene-in">
+          <div class="scene-text">
+            <div class="scene-head"><img src="img/adpluck.png" alt="" width="56" height="56" loading="lazy"><div><h2><a href="adpluck.html">AdPluck</a></h2><p class="for">The Download button for Meta Ad Library</p></div></div>
             <p class="pitch">Download any ad in HD, find the likely winners, see how many days an ad has run, its reach and, with Pro, an estimated EU spend, watch competitors’ new and stopped ads, and export what you find to CSV.</p>
-            <dl class="plan-sum"><div><dt>Free</dt><dd>Unlimited single downloads</dd></div><div><dt>Pro</dt><dd>$9.99 a month or $49 once</dd></div><div><dt>Rating</dt><dd><a href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf/reviews?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index" aria-label="Rated 5.0 out of 5 from 3 ratings in the Chrome Web Store"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>5.0 · 3 ratings in the Chrome Web Store</a></dd></div><div><dt>Chrome</dt><dd>EU reach, spend and the watch list come with the next update</dd></div></dl>
-            <div class="pcard-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="adpluck.html">How AdPluck works</a></div>
+            <dl class="plan-sum"><div><dt>Free</dt><dd>Unlimited single downloads</dd></div><div><dt>Pro</dt><dd>$9.99 a month or $49 once</dd></div><div><dt>Rating</dt><dd><a href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf/reviews?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index" aria-label="Rated 5.0 out of 5 from 3 ratings in the Chrome Web Store"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>5.0 · 3 ratings in the Chrome Web Store</a></dd></div></dl>
+            <div class="scene-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/adpluck-ad-library-downlo/dppehnajeaghaacdkebgghagoennnngf?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/hdljloiebmnegcmpmajjkajalfaamncd?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/adpluck/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/adpluck.html" data-share-title="AdPluck" href="mailto:?subject=AdPluck%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fadpluck.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="adpluck.html">How AdPluck works</a></div>
           </div>
-        </article>
-
-        <article class="pcard" data-product="picshift">
-          <a class="pcard-shot" href="picshift.html" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="img/picshift-detail-phone.webp" width="318" height="306"><img class="detail" src="img/picshift-detail.webp" width="600" height="306" alt="" loading="lazy"></picture></a>
-          <div class="pcard-body">
-            <div class="pcard-head"><img src="img/picshift.png" alt="" width="48" height="48"><div><h2><a href="picshift.html">PicShift</a></h2><p class="for">For images on any website</p></div></div>
+          <div class="window" aria-hidden="true" data-window>
+            <div class="tabs"><span class="tab"><i class="tab-dot tab-docshift"></i><b>Range of a projectile</b></span><span class="tab tab-on"><i class="tab-dot tab-adpluck"></i><b>Ad Library</b></span><span class="tab"><i class="tab-dot tab-picshift"></i><b>Fern &amp; Moss</b></span><span class="tab"><i class="tab-dot tab-bubbleboost"></i><b>Desert Bloom</b></span></div>
+            <div class="bar"><i class="bar-back"></i><i class="bar-next"></i><span class="bar-url">facebook.com/ads/library</span></div>
+            <div class="page page-adpluck">
+              <div class="find"><b>Ad Library</b><span>trail</span></div>
+              <div class="ads"><div class="ad ad-main"><div class="ad-top"><span class="hole" data-hole><span class="mock mock-adpluck" data-item><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg>Download</span></span><span class="ad-days" data-result><span class="mock mock-days">202 days</span></span></div><p class="ad-meta">Active · since 8 June</p><p class="ad-who"><i style="background:#3f7f7a">D</i><b>Dunlin Pace</b></p><p class="ad-line">Our lightest daily trainer yet: 214 grams.</p><img src="img/scenes/01-running-shoes.svg" alt="" width="360" height="360" loading="lazy"><p class="ad-foot"><span>dunlin.example</span><em>Shop now</em></p></div><div class="ad"><div class="ad-top"><span class="ad-days" data-result><span class="mock mock-days">47 days</span></span></div><p class="ad-meta">Active · since 10 Nov</p><p class="ad-who"><i style="background:#2f5b55">F</i><b>Fellwether Wool</b></p><p class="ad-line">Warm feet all winter.</p><img src="img/scenes/08-wool-socks.svg" alt="" width="360" height="360" loading="lazy"><p class="ad-foot"><span>wool.example</span><em>Shop now</em></p></div><div class="ad"><div class="ad-top"><span class="ad-days" data-result><span class="mock mock-days">128 days</span></span></div><p class="ad-meta">Active · since 21 Aug</p><p class="ad-who"><i style="background:#7a4a3a">R</i><b>Ridgewren Outdoor</b></p><p class="ad-line">Carry less. Climb further.</p><img src="img/scenes/04-hiking-backpack.svg" alt="" width="360" height="360" loading="lazy"><p class="ad-foot"><span>ridge.example</span><em>Shop now</em></p></div></div>
+              <span class="file" data-file><i class="file-mp4">HD</i><span><b>Dunlin Pace, 202 days.jpg</b><small>In the size it was uploaded</small></span></span></div>
+          </div>
+        </div>
+      </article>
+      <span class="anchor" id="picshift"></span>
+      <article class="scene" data-product="picshift" data-scene>
+        <div class="coat" aria-hidden="true"><img src="img/plumage/picshift.webp" alt="" width="2000" height="1180" loading="lazy"></div>
+        <div class="container scene-in">
+          <div class="scene-text">
+            <div class="scene-head"><img src="img/picshift.png" alt="" width="56" height="56" loading="lazy"><div><h2><a href="picshift.html">PicShift</a></h2><p class="for">The “Save image as PNG” for any website</p></div></div>
             <p class="pitch">Right-click an image and save it in the format you need, at the largest size the page has. WebP and AVIF files are converted on your computer, so they open in the app you actually use.</p>
             <dl class="plan-sum"><div><dt>Free</dt><dd>Unlimited single images</dd></div><div><dt>Pro</dt><dd>$6.99 once, for batches and PDFs with no limit</dd></div></dl>
-            <div class="pcard-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/picshift.html" data-share-title="PicShift" href="mailto:?subject=PicShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fpicshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="picshift.html">How PicShift works</a></div>
+            <div class="scene-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/picshift-save-image-as-pn/mkkhjecdbdeinbmbemkjoiodalaffmfo?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/nkanpfcajilcmpdfeikeaceghdfdlncm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/picshift/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/picshift.html" data-share-title="PicShift" href="mailto:?subject=PicShift%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fpicshift.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="picshift.html">How PicShift works</a></div>
           </div>
-        </article>
-
-        <article class="pcard" data-product="bubbleboost">
-          <a class="pcard-shot" href="bubbleboost.html" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="img/bubbleboost-detail-phone.webp" width="504" height="296"><img class="detail" src="img/bubbleboost-detail.webp" width="650" height="296" alt="" loading="lazy"></picture></a>
-          <div class="pcard-body">
-            <div class="pcard-head"><img src="img/bubbleboost.png" alt="" width="48" height="48"><div><h2><a href="bubbleboost.html">BubbleBoost</a></h2><p class="for">For Redbubble and TeePublic sellers</p></div></div>
+          <div class="window" aria-hidden="true" data-window>
+            <div class="tabs"><span class="tab"><i class="tab-dot tab-docshift"></i><b>Range of a projectile</b></span><span class="tab"><i class="tab-dot tab-adpluck"></i><b>Ad Library</b></span><span class="tab tab-on"><i class="tab-dot tab-picshift"></i><b>Fern &amp; Moss</b></span><span class="tab"><i class="tab-dot tab-bubbleboost"></i><b>Desert Bloom</b></span></div>
+            <div class="bar"><i class="bar-back"></i><i class="bar-next"></i><span class="bar-url">fernandmoss.example</span></div>
+            <div class="page page-picshift">
+              <p class="shop-h">Fern &amp; Moss</p>
+              <div class="shop"><img src="img/scenes/14-trailing-plant-shelf.svg" alt="" width="360" height="360" loading="lazy"><div class="shop-text"><b>Trailing pothos on an oak shelf</b><p>$34.00</p><em>Add to basket</em><span></span><span></span><span></span></div></div>
+              <div class="menu"><span>Open image in new tab</span><span>Save image as…</span><span>Copy image</span><hr><span class="hole" data-hole><span class="mock mock-picshift" data-item><img src="img/picshift.png" alt="" width="16" height="16">Save image as PNG</span></span></div>
+              <span class="file" data-file data-result><i class="file-png">PNG</i><span><b>trailing-pothos.png</b><small>Was trailing-pothos.webp</small></span></span></div>
+          </div>
+        </div>
+      </article>
+      <span class="anchor" id="bubbleboost"></span>
+      <article class="scene" data-product="bubbleboost" data-scene>
+        <div class="coat" aria-hidden="true"><img src="img/plumage/bubbleboost.webp" alt="" width="2000" height="1180" loading="lazy"></div>
+        <div class="container scene-in">
+          <div class="scene-text">
+            <div class="scene-head"><img src="img/bubbleboost.png" alt="" width="56" height="56" loading="lazy"><div><h2><a href="bubbleboost.html">BubbleBoost</a></h2><p class="for">The Copy tags button for Redbubble and TeePublic sellers</p></div></div>
             <p class="pitch">Upload a folder of designs to Redbubble and TeePublic in one run, within each site’s daily limit. Copy any design’s tags in one click and see the most used tags of a search or a shop.</p>
             <dl class="plan-sum"><div><dt>Free</dt><dd>Tag copying, the top 10 tags, and 3 uploads and 25 favorites a day</dd></div><div><dt>Pro</dt><dd>$4.99 a month or $29 once</dd></div><div><dt>Rating</dt><dd><a href="https://chromewebstore.google.com/detail/redbubble-bulk-upload-cop/meecmjdgiakkppbmgbffjhpkhngngnmm/reviews?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index" aria-label="Rated 5.0 out of 5 from 5 ratings in the Chrome Web Store"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>5.0 · 5 ratings in the Chrome Web Store</a></dd></div></dl>
-            <div class="pcard-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/redbubble-bulk-upload-cop/meecmjdgiakkppbmgbffjhpkhngngnmm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/chpllnkjobmpbddmhdodikolmcbagepp?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/bubbleboost/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/bubbleboost.html" data-share-title="BubbleBoost" href="mailto:?subject=BubbleBoost%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fbubbleboost.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="bubbleboost.html">How BubbleBoost works</a></div>
+            <div class="scene-actions"><div class="stores stores-one"><a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/redbubble-bulk-upload-cop/meecmjdgiakkppbmgbffjhpkhngngnmm?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Chrome</span></a><a class="btn btn-ghost" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/chpllnkjobmpbddmhdodikolmcbagepp?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Edge</span></a><a class="btn btn-ghost" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/bubbleboost/?utm_source=tabfinch_site&amp;utm_medium=website&amp;utm_campaign=index"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>Add to Firefox</span></a><a class="btn btn-ghost phone-only" data-share="https://tabfinch.com/bubbleboost.html" data-share-title="BubbleBoost" href="mailto:?subject=BubbleBoost%2C%20to%20install%20on%20my%20computer&amp;body=https%3A%2F%2Ftabfinch.com%2Fbubbleboost.html"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link<span class="btn-sweep" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.25 1.75 1.75 7.1l5.1 2.05 2.05 5.1z"/><path d="m14.25 1.75-7.4 7.4"/></svg>Send yourself the link</span></a></div><a class="arrow-link" href="bubbleboost.html">How BubbleBoost works</a></div>
           </div>
-        </article>
+          <div class="window" aria-hidden="true" data-window>
+            <div class="tabs"><span class="tab"><i class="tab-dot tab-docshift"></i><b>Range of a projectile</b></span><span class="tab"><i class="tab-dot tab-adpluck"></i><b>Ad Library</b></span><span class="tab"><i class="tab-dot tab-picshift"></i><b>Fern &amp; Moss</b></span><span class="tab tab-on"><i class="tab-dot tab-bubbleboost"></i><b>Desert Bloom</b></span></div>
+            <div class="bar"><i class="bar-back"></i><i class="bar-next"></i><span class="bar-url">redbubble.com</span></div>
+            <div class="page page-bubbleboost">
+              <div class="art"><span class="art-pic"><img src="img/scenes/08-cactus.svg" alt="" width="360" height="360" loading="lazy"></span>
+              <div class="art-text"><p class="art-h">Desert Bloom</p><p class="art-by">Designed and sold by marlowprints</p><div class="hole hole-wide" data-hole><span class="mock mock-bubbleboost" data-item><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>Copy tags</span></div><p class="art-label">Tags</p><div class="tags"><span data-result>cactus</span><span data-result>desert</span><span data-result>botanical</span><span data-result>succulent</span><span data-result>plant lover</span><span data-result>boho</span><span data-result>terracotta</span><span data-result>house plant</span></div><dl class="goods"><div><dt>Sticker</dt><dd>$2.84</dd></div><div><dt>Classic T-shirt</dt><dd>$22.10</dd></div><div><dt>Art print</dt><dd>$14.70</dd></div></dl></div></div>
+              <span class="file" data-file><i class="file-tag">8</i><span><b>8 tags copied</b><small>Ready to paste into your design</small></span></span></div>
+          </div>
+        </div>
+      </article>
+  </section>
+
+  <section class="flock" aria-labelledby="flock-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="flock-h">The rest of the flock</h2>
+        <p>The same idea in other places you work: <a href="figma.html">Figma</a>, <a href="shopify.html">Shopify</a>, Grafana, SketchUp and your <a href="desktop.html">Windows desktop</a>.</p>
       </div>
-      <p class="next-line"><strong>Also from Tabfinch:</strong> four <a href="figma.html">Figma plugins</a> and <a href="desktop.html">Hourbough</a>, a bonsai for your Windows desktop, and <a href="shopify.html">Finch Estimated Delivery Date</a> for Shopify stores.</p>
-      <p class="next-line"><strong>Nothing to install:</strong> <a href="free-tools.html">free online tools</a> that turn Markdown and LaTeX into Word, put tables into Excel and save videos from the Ad Library.</p>
+    </div>
+    <div class="wire" data-wire>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 100 100 0"/></svg>
+      <ul>
+        <li><a href="figma.html"><img src="img/figma-formshift.png" alt="" width="72" height="72" loading="lazy"><i class="legs"></i><b>FormShift</b><small>Fillable PDF forms from Figma</small></a></li>
+        <li><a href="figma.html"><img src="img/figma-varshift.png" alt="" width="72" height="72" loading="lazy"><i class="legs"></i><b>VarShift</b><small>Moves Figma variables between collections</small></a></li>
+        <li><a href="figma.html"><img src="img/figma-tokenshift.png" alt="" width="72" height="72" loading="lazy"><i class="legs"></i><b>TokenShift</b><small>Design tokens in and out of Figma</small></a></li>
+        <li><a href="shopify.html"><img src="img/delivery-date.png" alt="" width="72" height="72" loading="lazy"><i class="legs"></i><b>Finch Estimated Delivery Date</b><small>For Shopify stores</small></a></li>
+        <li><a href="reportshift.html"><img src="files/reportshift/icon.svg" alt="" width="72" height="72" loading="lazy"><i class="legs"></i><b>ReportShift</b><small>PDF reports from Grafana OSS</small></a></li>
+        <li><a href="wall-framing.html"><img src="files/wall-framing/icon.svg" alt="" width="72" height="72" loading="lazy"><i class="legs"></i><b>Wall Framing</b><small>Metal studs in SketchUp</small></a></li>
+        <li><a href="desktop.html"><img src="img/hourbough.png" alt="" width="72" height="72" loading="lazy"><i class="legs"></i><b>Hourbough</b><small>A bonsai on your Windows desktop</small></a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section band">
+  <section class="tools" aria-labelledby="tools-h">
+    <div class="container">
+      <h2 class="tools-h" id="tools-h">Nothing to install: <a href="free-tools.html">free online tools</a></h2>
+    </div>
+    <div class="lines" data-lines>
+      <div class="line"><ul>
+          <li><a href="markdown-to-word-converter.html">Markdown to Word</a></li>
+          <li><a href="latex-to-word-equation-converter.html">LaTeX to Word</a></li>
+          <li><a href="markdown-table-to-excel-converter.html">Markdown table to Excel</a></li>
+          <li><a href="chatgpt-export-viewer.html">ChatGPT export viewer</a></li>
+          <li><a href="word-equation-to-latex.html">Word equation to LaTeX</a></li>
+          <li><a href="avif-to-jpg-converter.html">AVIF to JPG</a></li>
+      </ul></div>
+      <div class="line line-back"><ul>
+          <li><a href="docx-to-markdown.html">DOCX to Markdown</a></li>
+          <li><a href="facebook-ad-library-video-downloader.html">Ad Library video downloader</a></li>
+          <li><a href="latex-to-google-docs.html">LaTeX to Google Docs</a></li>
+          <li><a href="jfif-to-jpg-converter.html">JFIF to JPG</a></li>
+          <li><a href="redbubble-image-size-checker.html">Redbubble image sizes</a></li>
+          <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="section rules">
     <div class="container">
       <div class="section-head">
         <h2>The same rules for every extension</h2>
         <p>An extension gets access to the sites you work on. This is what ours do with it.</p>
+      </div>
+      <div class="route" aria-hidden="true" data-route>
+        <span class="leg"><span class="stop"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9z"/></svg><b>The site you work on</b></span><i class="beam"></i></span>
+        <span class="leg"><span class="stop stop-main" data-perch><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg><b>Your browser</b></span><i class="beam"></i></span>
+        <span class="leg"><span class="stop"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2.5 2.5h7A2.5 2.5 0 0 1 21 10v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17z"/><path d="M12 11v5M9.7 13.8 12 16l2.3-2.2"/></svg><b>Your Downloads folder</b></span></span>
+        <span class="stop stop-none"><b>Our servers</b><small>There are none</small></span>
       </div>
       <ul class="principles">
         <li>
@@ -188,12 +282,19 @@
       </div>
     </div>
   </section>
+  <section class="wanted">
+    <div class="container">
+      <h2>Which button is your site missing?</h2>
+      <p><a class="wanted-slot" href="mailto:support@tabfinch.com"><span>Tell us</span></a></p>
+      <p class="wanted-note">Name the site and what you do there by hand. The next extension may start with your e-mail.</p>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-about">
       <a class="brand" href="./"><svg class="brand-mark" viewBox="7 6 50 50" aria-hidden="true"><rect class="body" x="23.6" y="47.2" width="29.8" height="4.8" rx="2.4" fill="#17181b"/><path class="beak" fill="#f97316" d="M43 15L55 20.6L43 26.2Z"/><path class="body" fill="#17181b" d="M46.6 15.6C44.6 11.6 40.6 9.6 36 9.6C30.6 9.6 26.6 13.4 25.8 18.5C25 23 23 30 19.6 37.6L9.7 48.1L13.4 48.6L13.9 52.3L25 44.5C27.5 46 30 47.2 33 47.2C41 47 47.2 42 47.6 35C47.9 31 47.6 28 46.6 25.6C48 23 48.2 18.5 46.6 15.6Z"/><circle class="eye" fill="#faf9f7" cx="40.2" cy="18.2" r="2.5"/></svg>Tabfinch</a>
-      <p>Small tools that add what websites and apps left out: browser extensions, <a href="figma.html">Figma plugins</a>, <a href="shopify.html">Shopify apps</a>, <a href="wall-framing.html">a SketchUp extension</a>, <a href="desktop.html">desktop apps</a> and <a href="reportshift.html">reports from Grafana OSS</a>.</p>
+      <p>Small tools that add what websites and apps left out.</p>
     </div>
     <nav aria-label="Extensions">
       <h2 class="footer-h">Extensions</h2>
@@ -204,55 +305,16 @@
         <li><a class="footer-product" href="bubbleboost.html"><img src="img/bubbleboost.png" alt="" width="18" height="18" loading="lazy">BubbleBoost</a></li>
       </ul>
     </nav>
-    <nav aria-label="Guides">
-      <h2 class="footer-h">Guides</h2>
+    <nav aria-label="More tools">
+      <h2 class="footer-h">More tools</h2>
       <ul>
         <li><a href="free-tools.html">Free online tools</a></li>
-        <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
-        <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
-        <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
-        <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
-        <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
-        <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
-        <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
-        <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
-        <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
-        <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
-        <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
-        <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
-        <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
-        <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
-        <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
-        <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
-        <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
-        <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
-        <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
-        <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
-        <li><a href="redbubble-tags.html">Redbubble tags</a></li>
-        <li><a href="redbubble-image-size-checker.html">Redbubble image sizes</a></li>
-        <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
-        <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
-        <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
-        <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
-        <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
-        <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
-        <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
-        <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
-        <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
-        <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
-        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
-        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
-        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
-        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
-        <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
-        <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
-        <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
-        <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
-        <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
-        <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
-        <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
-        <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
-        <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li><li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        <li><a href="figma.html">Figma plugins</a></li>
+        <li><a href="shopify.html">Shopify apps</a></li>
+        <li><a href="desktop.html">Desktop apps</a></li>
+        <li><a href="reportshift.html">Reports from Grafana OSS</a></li>
+        <li><a href="wall-framing.html">Wall Framing for SketchUp</a></li>
+        
       </ul>
     </nav>
     <nav aria-label="Tabfinch">
@@ -264,12 +326,91 @@
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="terms.html">Terms of sale</a></li>
         <li lang="pl"><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Prywatność</a> (PL)</li>
+        
       </ul>
     </nav>
   </div>
+  <nav class="container footer-guides" aria-label="Guides">
+    <h2 class="footer-h">Guides</h2>
+    <div class="footer-topics">
+      <div>
+        <h3 class="footer-h">Chats to Word</h3>
+        <ul>
+          <li><a href="chatgpt-equations-to-word.html">ChatGPT equations in Word</a></li>
+          <li><a href="chatgpt-to-word-exporters-compared.html">ChatGPT to Word exporters compared</a></li>
+          <li><a href="export-claude-to-word.html">Export a Claude or DeepSeek chat</a></li>
+          <li><a href="save-chatgpt-chat-as-pdf.html">Save a ChatGPT chat as PDF</a></li>
+          <li lang="es"><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a> (ES)</li>
+          <li lang="pt-BR"><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a> (PT)</li>
+          <li lang="de"><a href="chatgpt-chat-exportieren.html">ChatGPT-Chat exportieren</a> (DE)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Meta Ad Library</h3>
+        <ul>
+          <li><a href="download-meta-ad-library-videos.html">Download Meta Ad Library videos</a></li>
+          <li><a href="meta-ad-library-downloader-extensions-compared.html">Ad Library downloaders compared</a></li>
+          <li><a href="meta-ad-library-long-running-ads-csv.html">Long-running ads to CSV</a></li>
+          <li><a href="facebook-ad-library-not-showing-ads.html">Ad Library not showing ads</a></li>
+          <li><a href="facebook-ad-library-reach-and-spend.html">Ad Library reach and spend</a></li>
+          <li lang="pt-BR"><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a> (PT)</li>
+          <li lang="pt-BR"><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a> (PT)</li>
+          <li lang="es"><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a> (ES)</li>
+          <li lang="de"><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a> (DE)</li>
+          <li lang="fr"><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a> (FR)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Images and prints</h3>
+        <ul>
+          <li><a href="webp-to-png-chrome.html">Save WebP as PNG or JPG</a></li>
+          <li><a href="save-image-as-type-removed.html">Where “Save image as Type” went</a></li>
+          <li><a href="redbubble-bulk-upload.html">Bulk upload to Redbubble</a></li>
+          <li><a href="redbubble-tags.html">Redbubble tags</a></li>
+          <li><a href="redbubble-image-size-checker.html">Redbubble image sizes</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Grafana reports</h3>
+        <ul>
+          <li><a href="grafana-oss-pdf-reports.html">PDF reports in Grafana OSS</a></li>
+          <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
+          <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
+          <li lang="de"><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a> (DE)</li>
+          <li lang="fr"><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a> (FR)</li>
+          <li lang="es"><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a> (ES)</li>
+          <li lang="pt-BR"><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a> (PT)</li>
+          <li lang="ja"><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a> (JA)</li>
+          <li lang="pl"><a href="grafana-raport-pdf-e-mail.html">Raport PDF z Grafany e-mailem</a> (PL)</li>
+          <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
+          <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
+          <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
+          <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
+          <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
+          <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
+          <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Shops, documents, walls</h3>
+        <ul>
+          <li><a href="shopify-estimated-delivery-date.html">Delivery dates on Shopify</a></li>
+          <li><a href="order-cutoff-time.html">Cutoff times on Shopify</a></li>
+          <li><a href="estimated-delivery-date-calculator.html">Delivery date calculator</a></li>
+          <li><a href="estimated-delivery-date-code.html">Delivery date code for Shopify</a></li>
+          <li><a href="confluence-document-control.html">Document control in Confluence</a></li>
+          <li lang="de"><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a> (DE)</li>
+          <li lang="fr"><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a> (FR)</li>
+          <li><a href="sketchup-metal-stud-framing.html">Metal stud framing in SketchUp</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
   <div class="container footer-legal">
     <p>© 2026 Tabfinch. Independent software, not affiliated with OpenAI, Google, Anthropic, DeepSeek, Microsoft, Meta, Mozilla, Brave, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Grafana Labs, Trimble or Apple. ChatGPT, Gemini, Claude, DeepSeek, Chrome, Chrome Web Store, Word, Edge, Windows, Meta Ad Library, Firefox, Brave, Safari, Redbubble, TeePublic, Shopify, Figma, itch.io, Atlassian, Confluence, Grafana, SketchUp and macOS are trademarks of their owners.</p>
   </div>
+  <p class="wordmark" aria-hidden="true" data-wordmark><i></i>Tabfinch</p>
 </footer>
 <script>
 // Puts the visitor's own browser first among the store buttons. A set of buttons without that browser keeps its first

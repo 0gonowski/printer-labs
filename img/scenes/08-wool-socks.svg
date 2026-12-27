@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <!-- one sock, cuff at 0,0 and toe to the right -->
+    <path id="a08-outline" d="M0 0 L150 0 L152 230 C154 262 176 280 210 284 L300 292 C356 298 392 330 392 372 C392 414 360 440 310 440 L110 440 C40 440 -2 400 -2 330 Z"/>
+    <clipPath id="a08-clip"><use href="#a08-outline"/></clipPath>
+    <g id="a08-sock">
+      <use href="#a08-outline" fill="#1B3835" opacity=".55" transform="translate(14 16)"/>
+      <use href="#a08-outline" fill="#F4EDDD"/>
+      <g clip-path="url(#a08-clip)">
+        <g fill="#CDBFA5">
+          <circle cx="30" cy="176" r="3"/><circle cx="74" cy="200" r="2.6"/><circle cx="118" cy="170" r="3"/>
+          <circle cx="50" cy="236" r="2.6"/><circle cx="104" cy="252" r="3"/><circle cx="26" cy="290" r="2.6"/>
+          <circle cx="140" cy="300" r="3"/><circle cx="180" cy="340" r="2.6"/><circle cx="224" cy="316" r="3"/>
+          <circle cx="262" cy="356" r="2.6"/><circle cx="150" cy="392" r="3"/><circle cx="206" cy="408" r="2.6"/>
+          <circle cx="250" cy="418" r="3"/><circle cx="86" cy="316" r="2.6"/><circle cx="276" cy="312" r="2.6"/>
+        </g>
+        <rect x="-10" y="-10" width="180" height="76" fill="#C8633E"/>
+        <g stroke="#F4EDDD" stroke-width="4" stroke-linecap="round" opacity=".3">
+          <path d="M15 6 V56 M30 6 V56 M45 6 V56 M60 6 V56 M75 6 V56 M90 6 V56 M105 6 V56 M120 6 V56 M135 6 V56"/>
+        </g>
+        <rect x="-10" y="92" width="180" height="18" fill="#E2B157"/>
+        <rect x="-10" y="126" width="180" height="18" fill="#E2B157"/>
+        <path d="M-20 312 C44 318 112 372 126 460 L-20 460 Z" fill="#C8633E"/>
+        <path d="M306 280 C290 330 290 400 306 450 L420 450 L420 280 Z" fill="#C8633E"/>
+        <use href="#a08-outline" fill="none" stroke="#2A1608" stroke-opacity=".16" stroke-width="14" transform="translate(-7 -7)"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1080" height="1080" fill="#2F5552"/>
+
+  <!-- a little snow in the air -->
+  <g fill="#F4EDDD" opacity=".3">
+    <circle cx="820" cy="150" r="5"/><circle cx="930" cy="230" r="4"/><circle cx="1000" cy="120" r="4"/>
+    <circle cx="880" cy="330" r="6"/><circle cx="980" cy="420" r="5"/><circle cx="1010" cy="620" r="4"/>
+    <circle cx="950" cy="540" r="3.5"/><circle cx="130" cy="560" r="4"/><circle cx="230" cy="700" r="5"/>
+    <circle cx="96" cy="800" r="3.5"/><circle cx="300" cy="520" r="4"/><circle cx="960" cy="800" r="5"/>
+    <circle cx="1000" cy="930" r="4"/><circle cx="190" cy="880" r="4"/><circle cx="640" cy="1010" r="4"/>
+  </g>
+
+  <!-- the pair: one sock tucked behind the other -->
+  <use href="#a08-sock" transform="translate(398 500) rotate(-16)"/>
+  <use href="#a08-sock" transform="translate(492 470)"/>
+
+  <!-- type -->
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#F4EDDD">
+    <text x="80" y="116" font-size="28" font-weight="700" letter-spacing="6">FELLWETHER WOOL</text>
+    <text x="74" y="266" font-size="126" font-weight="700" letter-spacing="-3">Warm feet</text>
+    <text x="74" y="394" font-size="126" font-weight="700" letter-spacing="-3">all winter.</text>
+  </g>
+  <rect x="80" y="956" width="424" height="66" rx="33" fill="#E2B157"/>
+  <text x="292" y="1000" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="600" fill="#1B3835" text-anchor="middle">Buy 3 pairs, get 1 free</text>
+</svg>
