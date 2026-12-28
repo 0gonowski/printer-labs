@@ -149,7 +149,7 @@
 <pre>git clone https://github.com/tabfinch/reportshift
 cd reportshift/examples/sla-dashboard
 docker compose up -d</pre>
-<p>Grafana is then at <code>http://localhost:3000</code> (admin, admin), ReportShift at <code>http://localhost:8686</code> and the mailbox at <code>http://localhost:8025</code>. The <a href="https://github.com/tabfinch/reportshift/tree/main/examples/sla-dashboard">notes beside the file</a> say how to send the first report; <code>docker compose down -v</code> removes everything.</p>
+<p>Grafana is then at <code>http://localhost:3000</code> (admin, admin), ReportShift at <code>http://localhost:8686</code> and the mailbox at <code>http://localhost:8025</code>. ReportShift is already connected to both: choose a password, press <strong>Create a report</strong> and choose the dashboard <strong>Monthly availability report</strong> (<a href="https://github.com/tabfinch/reportshift/tree/main/examples/sla-dashboard">notes beside the file</a>). <code>docker compose down -v</code> removes everything.</p>
 <p>With your own Prometheus instead, <a href="files/prometheus-sla-report/demo-data.sh" download><code>demo-data.sh</code></a> writes the same data in a form that <code>promtool</code> loads; the command is in its first lines.</p>
 
 <h2 id="send">Send it every month as a PDF</h2>
