@@ -1,7 +1,7 @@
 // The same light rig for the plumage, horn, skin and eyes. Work in linear light and put the
 // highlights through a soft shoulder before writing the transparent canvas.
 import { Color, DoubleSide, ShaderMaterial, Vector3 } from './vendor/three-0.188.0/three.js';
-import { NECK } from './shape.js?v=fd3f922bc9';
+import { NECK } from './shape.js?v=01653f8f9a';
 
 export const LOOKS = {
   day: { sun: '#ffefd9', sky: '#c4e1ff', ground: '#ffc79a', rim: '#fff3cd', strength: 1.54, fill: 0.53, edge: 0.75, under: '#142139', feet: '#cd6b36' },

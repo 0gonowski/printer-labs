@@ -17,7 +17,7 @@ const top = () => root.classList.toggle('top', scrollY < 12);
 addEventListener('scroll', top, { passive: true }); top();
 
 // ---- The places the finch stands on ----
-const { LEFT, RIGHT, Actor } = root.classList.contains('live') ? await import('./actor.js?v=fd3f922bc9').catch(() => ({})) : {};
+const { LEFT, RIGHT, Actor } = root.classList.contains('live') ? await import('./actor.js?v=01653f8f9a').catch(() => ({})) : {};
 const sky = one('[data-sky]'), slot = one('.slot', sky), pill = one('.pill', sky), wire = one('[data-wire]'), mainStop = one('[data-perch]'), name = one('[data-wordmark]');
 const size = () => parseFloat(getComputedStyle(one('h1', sky)).fontSize);
 const phone = () => innerWidth < 760;
@@ -43,7 +43,7 @@ function placeOnWire() {
 if (wire) { wire.append(onWire); placeOnWire(); addEventListener('resize', placeOnWire); }
 
 const places = [
-  { el: sky, watch: sky, side: 1, reach: [0.45, 1], perch: () => ({ el: slot, at: 0.52, host: sky, unit: size() * (phone() ? 1.04 : 1.16), yaw: LEFT }) },
+  { el: sky, watch: sky, side: 1, reach: [0.45, 1], perch: () => ({ el: slot, at: phone() ? 0.44 : 0.52, host: sky, unit: size() * (phone() ? 1.04 : 1.16), yaw: LEFT }) },
   ...scenes,
   wire && { el: wire, watch: wire, side: 1, reach: [0.22, 0.84], narrow: false, perch: () => ({ el: onWire, host: wire, unit: 44, yaw: RIGHT }) },
   mainStop && { el: mainStop, watch: mainStop, side: -1, perch: () => ({ el: mainStop, at: 0.8, host: mainStop, unit: 34, yaw: LEFT }) },
@@ -59,7 +59,9 @@ function wave() {
     const r = word.getBoundingClientRect(), far = Math.min(1, Math.hypot(r.left + r.width / 2 - x, (r.top + r.height / 2 - y) * 1.4) / innerWidth);
     dip(word, step * 0.05 * (1.1 - far), far * 260);
   }
-  dip(pill, step * 0.045, 0);
+  // Match the bend of the button to the leg compression, keeping the claws on its edge.
+  const contact = [{ translate: 'none', easing: 'ease-out' }, { translate: `0 ${step * 0.045}px`, offset: 0.32, easing: 'ease-in-out' }, { translate: 'none' }];
+  for (const el of [pill, finch.canvas]) el.animate(contact, { duration: 330, easing: 'linear' });
 }
 
 // ---- What a pressed button does ----
@@ -129,7 +131,10 @@ async function start() {
   if (here() === places[0] && scrollY < innerHeight * 0.4) {
     place = places[0]; const mine = ++turn, perch = place.perch();
     // Under the header, in from the side: the button is in its place a second and a half after the finch is ready.
-    const landed = await finch.fly(perch, { from: { x: innerWidth + perch.unit * 1.5, y: slot.getBoundingClientRect().top + perch.unit * 0.25 }, item: pill, time: 1.5, high: 0.35 });
+    const top = slot.getBoundingClientRect().top, room = (top - one('header').getBoundingClientRect().bottom) / perch.unit;
+    const tight = Math.min(1, Math.max(0, (3.02 - room) / 0.9));
+    const startScale = Math.min(0.87, Math.max(0.60, (room - 0.36) / 3.2));
+    const landed = await finch.fly(perch, { from: { x: innerWidth + perch.unit * 1.5, y: top + perch.unit * 0.25 }, item: pill, time: 1.5, high: 0.35 - 0.14 * tight, startScale, tight });
     root.classList.add('landed'); if (landed && mine === turn) wave();
   }
   root.classList.add('landed');
@@ -137,7 +142,7 @@ async function start() {
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look();
   // The flock comes last, once everything else is there, and only where there is a sky to fill.
   if (innerWidth >= 1000) (window.requestIdleCallback || setTimeout)(async () => {
-    const { flock } = await import('./art.js?v=fd3f922bc9'), birds = flock(one('.air', sky), { night: night.matches });
+    const { flock } = await import('./art.js?v=01653f8f9a'), birds = flock(one('.air', sky), { night: night.matches });
     night.addEventListener('change', () => birds.night(night.matches));
   });
 }

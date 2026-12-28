@@ -1,6 +1,6 @@
 // The interactive finch. Coordinates are in perch units, +x towards the bill, +y up.
-import { PARTS, BEAK, EYE, TAIL_TIP, flank, normal, smooth, clamp, mix } from './shape.js?v=fd3f922bc9';
-import { materials, LOOKS } from './materials.js?v=fd3f922bc9';
+import { PARTS, BEAK, EYE, TAIL_TIP, flank, normal, smooth, clamp, mix } from './shape.js?v=01653f8f9a';
+import { materials, LOOKS } from './materials.js?v=01653f8f9a';
 import { Group, Mesh, BufferGeometry, InstancedBufferGeometry, InstancedBufferAttribute, BufferAttribute, SphereGeometry, Vector3, Quaternion, Color, DynamicDrawUsage } from './vendor/three-0.188.0/three.js';
 
 const vec = (x, y, z) => new Vector3(x, y, z);
@@ -68,18 +68,67 @@ const SHOULDER = vec(0.15, 1.075, 0.32), SIDE = vec(0, 0, 1);
 const TAIL_ROOT = vec(-0.635, 0.626, 0), TAIL_WAY = vec(...TAIL_TIP).sub(TAIL_ROOT).normalize();
 const TAIL_UP = vec(TAIL_WAY.y, -TAIL_WAY.x, 0);
 
+// The leading edge is a chain measured out from the shoulder. Each joint has its own
+// elevation, sweep (positive aft) and pitch of the feather bed. The two sides share
+// these frames; roll of the trunk banks the bird as a unit.
+const SPAN = [0, 0.36, 0.78, 1.22, 2.10]; // shoulder, elbow, wrist, hand, longest primary
+function binding([span, aft, height]) {
+  const i = span < SPAN[1] ? 0 : span < SPAN[2] ? 1 : span < SPAN[3] ? 2 : 3;
+  return { i, t: (span - SPAN[i]) / (SPAN[i + 1] - SPAN[i]), aft, height };
+}
+
+class Wing {
+  constructor() {
+    this.joints = SPAN.map(() => ({ at: vec(), aft: vec(), up: vec() }));
+    this.radial = vec();
+  }
+  joint(i, angle, sweep, twist) {
+    const { at, aft, up } = this.joints[i];
+    const radial = this.radial.copy(SIDE).multiplyScalar(Math.cos(angle)).addScaledVector(DORSAL, Math.sin(angle));
+    if (i === 0) at.copy(SHOULDER);
+    else {
+      const length = SPAN[i] - SPAN[i - 1];
+      at.copy(this.joints[i - 1].at).addScaledVector(radial, length * Math.cos(sweep))
+        .addScaledVector(SPINE, -length * Math.sin(sweep));
+    }
+    // Rotate the trailing edge about the span. Keep the secondaries together at the elbow.
+    up.copy(DORSAL).multiplyScalar(Math.cos(angle)).addScaledVector(SIDE, -Math.sin(angle));
+    const yaw = i < 2 ? 0 : sweep * (i === 2 ? 0.22 : 0.73);
+    aft.copy(SPINE).multiplyScalar(-Math.cos(yaw)).addScaledVector(radial, -Math.sin(yaw));
+    const c = Math.cos(twist), s = Math.sin(twist);
+    radial.copy(aft);
+    aft.multiplyScalar(c).addScaledVector(up, -s);
+    up.multiplyScalar(c).addScaledVector(radial, s);
+  }
+  pose({ shoulder, forearm, hand, tip, flex, sweep, twist }) {
+    this.joint(0, shoulder, 0, twist * 0.15);
+    this.joint(1, shoulder, 0.48 * flex + sweep, twist * 0.35);
+    this.joint(2, forearm, -0.46 * flex + sweep, twist * 0.60);
+    this.joint(3, hand, 0.65 * flex + sweep, twist);
+    this.joint(4, tip, 0.97 * flex + sweep, twist * 1.21);
+  }
+  // Sample the same articulated surface for the root and tip of every quill. Primaries
+  // span multiple joints, so their tips can keep moving as the wrist reverses.
+  sample(out, { i, t, aft, height }, normal) {
+    const a = this.joints[i], b = this.joints[i + 1];
+    out.lerpVectors(a.at, b.at, t)
+      .addScaledVector(a.aft, aft * (1 - t)).addScaledVector(b.aft, aft * t)
+      .addScaledVector(a.up, height * (1 - t)).addScaledVector(b.up, height * t);
+    if (normal) normal.lerpVectors(a.up, b.up, t);
+  }
+}
+
 // Match the root AND the tip of each flight feather between the flank and the spread wing.
 // On the spread wing, coordinates run out from the shoulder and aft from the leading edge.
 function quills() {
   const list = [];
-  const spread = (s, aft, height) => SHOULDER.clone().addScaledVector(SIDE, s).addScaledVector(SPINE, -aft).addScaledVector(DORSAL, height);
   const row = (count, kind, colorAt, at) => {
     for (let i = 0; i < count; i++) {
       const t = i / (count - 1);
       const [root, tip, arm, end, width, arc] = at(t);
       const s = arm[0];
       const nor = vec(-0.20, (0.5 - t) * 0.75, 1).normalize();
-      list.push({ root: vec(...root), tip: vec(...tip), nor, arm: spread(...arm), end: spread(...end),
+      list.push({ root: vec(...root), tip: vec(...tip), nor, arm: binding(arm), end: binding(end),
         width, arc, kind, tint: colorAt(t), s, seed: (list.length * 0.618) % 1 });
     }
   };
@@ -188,7 +237,7 @@ export class Finch {
     Object.assign(this, materials());
 
     this.mesh(feathers(blade(4, 0.42, true), coat), this.skin);
-    this.wing = quills();
+    this.wing = quills(); this.rig = new Wing();
     const half = this.wing.length, count = 2 * half + 12;
     const mark = new Float32Array(count * 4), tint = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -204,7 +253,7 @@ export class Finch {
     this.head = new Group(); this.tilt.add(this.head); this.head.position.copy(this.uniforms.uNeck.value);
     this.colored = [];
     this.buildHead(); this.buildFeet(); this.buildCore();
-    this.quillsAt({ open: 0, flap: 0, lag: 0, fan: 0, tail: 0 });
+    this.quillsAt({ open: 0, fan: 0, tail: 0 });
   }
   mesh(geometry, material, parent = this.tilt) {
     const m = new Mesh(geometry, material);
@@ -264,13 +313,15 @@ export class Finch {
   buildFeet() {
     this.feet = [];
     for (const side of [1, -1]) {
-      const foot = new Group();
+      const foot = new Group(), toes = [];
       foot.position.set(0.056 + side * 0.03, 0, side * 0.18); this.group.add(foot);
       // Three toes forward, one opposing toe. The centre toe reaches furthest over the lip.
       const palm = [0, 0.025, 0];
       const toe = (reach, spread) => {
         const points = [palm, [reach * 0.87, 0.060, spread * 0.75], [reach, -0.057, spread]];
-        this.paint(this.mesh(digit(points, 0.024, false), this.dull, foot), (look, x, y) => {
+        const finger = this.mesh(digit(points, 0.024, false), this.dull, foot);
+        toes.push({ finger, direction: Math.sign(reach) });
+        this.paint(finger, (look, x, y) => {
           const t = x / reach;
           return color(look.feet).lerp(color('#ffe3a3'), smooth(0, 0.05, y) * 0.29)
             .lerp(color('#321e28'), smooth(0.79, 0.92, t));
@@ -278,20 +329,26 @@ export class Finch {
       };
       toe(0.242, 0.009 * side); toe(0.184, 0.115 * side); toe(0.177, -0.096 * side); toe(-0.152, -0.011 * side);
       // Hock behind the foot, feathered tibia above it.
-      const ankle = this.paint(this.mesh(digit([palm, [-0.117, 0.21, 0], [-0.166, 0.47, 0]], 0.024, true), this.dull, foot),
+      const ankle = this.paint(this.mesh(digit([palm, [-0.117, 0.21, 0], [-0.166, 0.47, 0]], 0.024, true).rotateZ(-Math.atan2(0.166, 0.47)), this.dull, foot),
         (look, _, y) => color(look.feet).lerp(color('#4d2530'), smooth(0.05, 0.31, y)).multiplyScalar(0.89 + 0.11 * Math.cos(y * 145)));
-      this.feet.push({ foot, ankle });
+      this.feet.push({ foot, ankle, toes, x: foot.position.x });
     }
   }
-  setFeet(pitch, extension, carry) {
-    // The body pitches about the feet. Follow the moving hock without sliding the toes on the
-    // perch or letting go of a button. Tuck both legs when flying empty.
-    const tuck = carry ? 0 : smooth(0.02, 0.56, -pitch) * (1 - extension);
-    for (const { foot, ankle } of this.feet) {
-      foot.position.y = -0.17 * extension + 0.29 * tuck;
-      foot.rotation.z = -1.02 * tuck;
-      ankle.rotation.z = pitch - foot.rotation.z;
-      ankle.scale.y = 1 + 0.41 * extension - 0.53 * tuck;
+  setFeet({ pitch, height, tuck, reach, grip = 0 }, yaw = 0) {
+    // Solve the shank between the planted toes and the moving hock. Extend the toes
+    // on approach, curl them in free flight and hold a carried object throughout.
+    const c = Math.cos(pitch), s = Math.sin(pitch);
+    for (const { foot, ankle, toes, x } of this.feet) {
+      foot.position.x = x + 0.14 * reach - 0.19 * tuck;
+      const across = Math.cos(yaw) * x + Math.sin(yaw) * foot.position.z;
+      foot.position.y = -height + 0.44 * tuck - Math.tan(grip) * across;
+      foot.rotation.z = -1.32 * tuck + 0.14 * reach - grip * Math.cos(yaw);
+      for (const { finger, direction } of toes) finger.rotation.z = direction * (0.25 * reach - 0.62 * tuck);
+      const dx = (x - 0.166) * c - 0.47 * s - foot.position.x;
+      const dy = (x - 0.166) * s + 0.47 * c - foot.position.y;
+      ankle.rotation.z = Math.atan2(dy, dx) - Math.PI / 2 - foot.rotation.z;
+      const length = Math.hypot(dx, dy) / Math.hypot(0.166, 0.47);
+      ankle.scale.y = length;
     }
   }
   look(name) {
@@ -308,7 +365,7 @@ export class Finch {
     }
   }
 
-  quillsAt({ open, flap, lag, fan, tail }) {
+  quillsAt({ open, stroke, fan, tail }) {
     this.uniforms.uFold.value = 1 - open;
     const { iPos, iDir, iNor, iSize } = this.quill, half = this.wing.length;
     const p = vec(), d = vec(), n = vec(), end = vec(), turn = new Quaternion();
@@ -318,20 +375,26 @@ export class Finch {
       iDir.setXYZ(i, d.x, d.y, d.z * side);
       iSize.setXYZW(i, length, width, arc, arc);
     };
-    const o = smooth(0, 1, open), bow = Math.sin(o * Math.PI);
-    this.wing.forEach((q, i) => {
-      turn.setFromAxisAngle(SPINE, -(flap - lag * q.s * q.s * 0.48));
-      p.copy(q.arm).sub(SHOULDER).applyQuaternion(turn).add(SHOULDER);
-      end.copy(q.end).sub(SHOULDER).applyQuaternion(turn).add(SHOULDER);
-      p.lerp(q.root, 1 - o); end.lerp(q.tip, 1 - o);
-      p.z += bow * 0.10; end.z += bow * (0.20 + q.s * 0.20);
+    const o = open, bow = Math.sin(o * Math.PI);
+    if (o > 0) this.rig.pose(stroke);
+    // Closed wings need no resampling while the bird looks about or flicks its tail.
+    if (o > 0 || !this.folded) this.wing.forEach((q, i) => {
+      if (o > 0) {
+        this.rig.sample(p, q.arm, n);
+        this.rig.sample(end, q.end);
+        p.lerp(q.root, 1 - o); end.lerp(q.tip, 1 - o);
+        p.z += bow * 0.11; end.z += bow * (0.25 + q.s * 0.22);
+        n.lerp(q.nor, 1 - o);
+      } else {
+        p.copy(q.root); end.copy(q.tip); n.copy(q.nor);
+      }
       d.subVectors(end, p);
       const length = d.length(); d.normalize();
-      n.copy(DORSAL).applyQuaternion(turn).lerp(q.nor, 1 - o);
       n.addScaledVector(d, -n.dot(d)).normalize();
-      const arc = mix(q.arc, 0.11, o), width = q.width * (0.73 + 0.35 * o);
+      const arc = mix(q.arc, stroke?.camber ?? 0.11, o), width = q.width * (0.73 + (q.kind === 1 ? 0.51 : 0.55) * o);
       put(i, 1, length, width, arc); put(i + half, -1, length, width, arc);
     });
+    this.folded = o === 0;
     turn.setFromAxisAngle(SIDE, tail);
     const way = TAIL_WAY.clone().applyQuaternion(turn), up = TAIL_UP.clone().applyQuaternion(turn);
     for (let k = 0; k < 12; k++) {

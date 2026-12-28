@@ -4,8 +4,9 @@
 // A place to stand is { el, at, host, unit, yaw }: the top edge of `el`, `at` (0…1) along it, the positioned box
 // `host` the canvas goes into, the bird's size there (px for 1 unit; it is 1.9 units tall) and the way it faces.
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, MeshBasicMaterial, SphereGeometry, Vector3 } from './vendor/three-0.188.0/three.js';
-import { Finch, unpack } from './bird.js?v=fd3f922bc9';
-import { clamp, mix, smooth } from './shape.js?v=fd3f922bc9';
+import { Finch, unpack } from './bird.js?v=01653f8f9a';
+import { flightPath, touchdown, stroke, SETTLE, REST } from './flight.js?v=01653f8f9a';
+import { clamp, mix, smooth } from './shape.js?v=01653f8f9a';
 
 const TAU = Math.PI * 2, BOX = 5.6, FEET = 0.66, FOV = 22;
 export const RIGHT = -0.42, LEFT = -Math.PI + 0.42;            // facing right or left, turned a little to the viewer
@@ -34,7 +35,7 @@ export class Actor {
     const canvas = this.canvas = document.createElement('canvas'); canvas.className = 'finch'; canvas.setAttribute('aria-hidden', 'true');
     this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
     this.scene = new Scene(); this.scene.add(bird.group); this.camera = new PerspectiveCamera(FOV, 1, 10, 20000);
-    // The front of what it stands on: draws nothing, only hides the tail behind it.
+    // Hide the tail or the far wing behind the front face of the perch, even in flight.
     this.front = new Mesh(new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(18), 3)), new MeshBasicMaterial({ colorWrite: false, side: 2 }));
     this.front.renderOrder = -1; this.front.frustumCulled = false; this.scene.add(this.front);
     this.shade = new Mesh(new SphereGeometry(1, 20, 12), new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uPower: { value: 0 } },
@@ -43,10 +44,10 @@ export class Actor {
     this.scene.add(this.shade);
     this.ratio = 2; this.speed = { sum: 0, count: -20 };                                    // drawn at twice the size for smooth edges, unless that is too slow
     this.at = { x: -9999, y: -9999 }; this.perch = null; this.flight = null; this.item = null; this.asleep = false; this.input = performance.now();
-    this.yaw = new Spring(LEFT, 9); this.pitch = new Spring(0, 11, 0.8); this.open = new Spring(0, 15); this.fan = new Spring(0, 12, 0.7); this.legs = new Spring(0, 16);
+    this.yaw = new Spring(LEFT, 9);
     this.look = { yaw: new Spring(0, 24, 0.9), pitch: new Spring(0, 24, 0.9), roll: new Spring(0, 18, 0.8) };
-    this.bounce = new Spring(0, 24, 0.32); this.tail = new Spring(0, 26, 0.35); this.puff = new Spring(0, 14, 0.75); this.lids = new Spring(0, 60); this.swing = new Spring(0, 7, 0.22);
-    this.beat = 0; this.shake = 0; this.clock = 0; this.next = { glance: 1, blink: 2, ruffle: random(7, 12) }; this.gaze = null; this.touch = { power: 0, at: new Vector3(9, 9, 9) }; this.pointer = null;
+    this.tail = new Spring(0, 26, 0.35); this.puff = new Spring(0, 14, 0.75); this.lids = new Spring(0, 60); this.swing = new Spring(0, 7, 0.22);
+    this.landing = null; this.shake = 0; this.clock = 0; this.next = { glance: 1, blink: 2, ruffle: random(7, 12) }; this.gaze = null; this.touch = { power: 0, at: new Vector3(9, 9, 9) }; this.pointer = null;
     this.size(unit);
     addEventListener('pointermove', e => {
       const now = performance.now();
@@ -73,8 +74,14 @@ export class Actor {
   spot({ el, at = 0.5 }) { const r = el.getBoundingClientRect(); return { x: r.left + r.width * at, y: r.top }; }
   // Where a standing bird is in the window now.
   now() { if (this.perch && !this.flight) return this.spot(this.perch); return this.at; }
-  show(x, y) { this.at = { x, y }; this.canvas.style.transform = `translate3d(${(x - this.side / 2).toFixed(1)}px, ${(y - this.side * FEET).toFixed(1)}px, 0)`; }
+  show(x, y, scale = 1) {
+    this.at = { x, y };
+    // Scale about the feet so the approaching cargo and its carrier share a depth.
+    const top = y - this.side * (0.5 + (FEET - 0.5) * scale);
+    this.canvas.style.transform = `translate3d(${(x - this.side / 2).toFixed(1)}px, ${top.toFixed(1)}px, 0) scale(${scale})`;
+  }
   release() {
+    for (const motion of this.canvas.getAnimations()) motion.cancel();
     const now = this.now(); if (this.canvas.parentNode !== document.body) document.body.append(this.canvas);
     this.canvas.style.position = 'fixed'; this.perch = null; this.edge(null); this.show(now.x, now.y);
   }
@@ -99,34 +106,47 @@ export class Actor {
   stand(perch) { this.yaw.set(perch.yaw ?? LEFT); this.dock(perch); this.draw(0); this.run(); }
   // Flies to a place, from another one (`from`, in the window) if given, carrying `item` by its top edge if given. Resolves
   // true when it has landed, false when something else was asked of it on the way.
-  fly(perch, { from, item, time, high = 1 } = {}) {
-    this.cancel(); this.stir();
-    if (from) { this.canvas.style.visibility = ''; this.at = { ...from }; if (this.canvas.parentNode !== document.body) document.body.append(this.canvas); this.canvas.style.position = 'fixed'; this.perch = null; this.edge(null); this.open.set(1); }
+  fly(perch, { from, item, time, high = 1, startScale = 1, tight = 0 } = {}) {
+    this.cancel(); this.stir(); this.hop = this.landing = null;
+    if (from) { this.canvas.style.visibility = ''; this.at = { ...from }; if (this.canvas.parentNode !== document.body) document.body.append(this.canvas); this.canvas.style.position = 'fixed'; this.perch = null; this.edge(null); }
     else this.release();
     this.size(perch.unit); const start = { ...this.at }, end = this.spot(perch), far = Math.hypot(end.x - start.x, end.y - start.y);
-    if (from) this.yaw.set(end.x < start.x ? LEFT : RIGHT);
-    if (item) { this.item = item; item.style.transformOrigin = '50% 0'; item.style.willChange = 'transform'; this.swing.set(0); }
-    return new Promise(done => { this.flight = { perch, start, item, high, far, entering: !!from, t: 0, time: time || clamp(0.55 + far / 900, 0.6, 1.9), done, last: { ...this.at } }; this.run(); });
+    const heading = end.x < start.x ? LEFT : RIGHT;
+    if (from) this.yaw.set(heading);
+    if (item) {
+      this.item = item; this.edge(perch);
+      const r = item.getBoundingClientRect();
+      item.style.transformOrigin = `${end.x - r.left}px ${end.y - r.top}px`;
+      item.style.willChange = 'transform'; this.swing.set(0);
+    }
+    return new Promise(done => { this.flight = { perch, start, item, high, startScale, tight, far, heading, initialYaw: this.yaw.value, entering: !!from, t: 0, time: time || clamp(0.55 + far / 900, 0.6, 1.9), done, last: { ...this.at } }; this.run(); });
   }
   // Leaves the window upwards, towards the side its next place is on.
   async leave(side = 1) {
     if (!this.perch && !this.flight) return true;
     const now = this.now(), u = this.unit, away = { x: now.x + side * Math.max(260, innerWidth * 0.18), y: -3.2 * u };
     if (now.y < -u || now.y > innerHeight + 2.2 * u) { this.cancel(); this.release(); this.canvas.style.visibility = 'hidden'; return true; }
-    this.cancel(); this.release(); const start = { ...this.at };
-    const ok = await new Promise(done => { this.flight = { away, start, t: 0, time: clamp(Math.hypot(away.x - start.x, away.y - start.y) / 1100, 0.45, 0.8), done, last: { ...this.at }, high: 1 }; this.run(); });
+    const entering = !!this.flight, heading = side > 0 ? RIGHT : LEFT;
+    this.cancel(); this.release(); this.hop = this.landing = null;
+    const start = { ...this.at }, far = Math.hypot(away.x - start.x, away.y - start.y);
+    const ok = await new Promise(done => { this.flight = { away, start, far, heading, entering, initialYaw: this.yaw.value, t: 0, time: clamp(far / 1100, 0.58, 0.92), done, last: { ...this.at }, high: 1 }; this.run(); });
     if (ok) this.canvas.style.visibility = 'hidden';
     return ok;
   }
   // Jumps on the spot; `pressed` is called when it lands, which presses the button it stands on.
-  jump(height = 0.42, pressed) { if (this.flight || !this.perch) return pressed?.(); this.stir(); this.hop = { t: 0, time: 0.34, height, pressed }; this.open.to = 0.55; this.run(); }
+  jump(height = 0.42, pressed) {
+    if (this.flight || !this.perch) return pressed?.();
+    this.stir();
+    if (this.hop) { this.hop.pressed ||= pressed; return; }
+    this.hop = { t: 0, time: 0.39, height, pressed }; this.run();
+  }
   startle() { this.jump(0.5); this.puff.pace = 9; this.next.ruffle = this.clock + 0.4; }
   lookAt(el, seconds = 1.6) { this.gaze = { el, until: this.clock + seconds }; this.next.glance = 0; }
   cancel() {
     const f = this.flight; this.flight = null; if (!f) return;
     if (f.item) this.drop(f.item); f.done(false);
   }
-  drop(item) { item.style.transform = ''; item.style.willChange = ''; if (this.item === item) this.item = null; }
+  drop(item) { item.style.transform = ''; item.style.transformOrigin = ''; item.style.willChange = ''; if (this.item === item) this.item = null; }
   near(e) { const s = this.now(); return Math.hypot(e.clientX - s.x, (e.clientY - (s.y - 0.95 * this.unit)) * 0.9) / this.unit; }
   pet(e) {   // the pointer parts the feathers it touches
     if (e.pointerType === 'touch' && !e.isPrimary) return;
@@ -140,7 +160,7 @@ export class Actor {
   // ---- every frame ----
   run() { if (this.going || document.hidden || (!this.seen && !this.flight)) return; this.going = true; this.time = performance.now(); requestAnimationFrame(this.frame); }
   frame(time) {
-    this.going = false; const idle = time - this.input, dt = Math.min(0.05, (time - this.time) / 1000);
+    this.going = false; const idle = time - this.input, dt = clamp((time - this.time) / 1000, 0, 0.05);
     if (still.matches) { this.draw(0); return; }
     const calm = !this.flight && !this.hop && idle > 26000;
     if (calm && !this.asleep) this.asleep = true;
@@ -155,59 +175,104 @@ export class Actor {
     s.sum = s.count = 0;
   }
   draw(dt) {
-    this.clock += dt; const { bird } = this, u = this.unit, c = this.clock; let lift = 0, flap = 0, lag = 0;
-    if (this.flight) [flap, lag] = this.travel(dt); else [lift, flap, lag] = this.rest(dt);
-    const yaw = this.yaw.step(dt), pitch = this.pitch.step(dt), legs = this.legs.step(dt), squash = this.bounce.step(dt), puff = clamp(this.puff.step(dt), 0, 1.2);
+    this.clock += dt;
+    const { bird } = this, u = this.unit, c = this.clock;
+    const pose = this.flight ? this.travel(dt) : this.rest(dt);
+    const { pitch, height, bank = 0, lift = 0 } = pose;
+    const yaw = this.yaw.step(dt), puff = clamp(this.puff.step(dt), 0, 1.2);
     if (this.shake > 0) this.shake = Math.max(0, this.shake - dt * 1.9);
     const shiver = Math.sin(c * 74) * this.shake * 0.075, u1 = bird.uniforms;
-    bird.group.position.set(0, this.side * (FEET - 0.5) * -1 + (legs * 0.17 + lift) * u, 0); bird.group.rotation.set(0, yaw + shiver, 0);
-    bird.tilt.rotation.set(0, 0, pitch); bird.tilt.scale.set(1 - squash * 0.5, 1 + squash, 1 - squash * 0.5); bird.tilt.position.y = 0;
-    bird.setFeet(pitch, legs, !!this.item);
-    bird.turnHead(this.look.yaw.step(dt) + shiver * 2, this.look.pitch.step(dt), this.look.roll.step(dt));
+    const base = this.side * (0.5 - FEET);
+    bird.group.position.set(0, base + (height + lift) * u, 0);
+    bird.group.rotation.set(0, yaw + shiver, 0);
+    // Bank about the body centre. The feet have their own transforms under the root,
+    // so the breast can dip over planted toes without deforming the skull and ribcage.
+    bird.tilt.rotation.set(bank, 0, pitch, 'ZXY');
+    bird.tilt.position.z = -0.86 * Math.sin(bank);
+    bird.setFeet(pose, yaw);
+    bird.turnHead(this.look.yaw.step(dt) + shiver * 2, this.look.pitch.step(dt) - pitch * 0.88, this.look.roll.step(dt) - bank * 0.75);
     u1.uTime.value = c; u1.uPuff.value = puff; u1.uBreath.value = (Math.sin(c * (this.asleep ? 1.9 : 4.4)) * 0.5 + 0.5) * (this.asleep ? 0.035 : 0.014); u1.uWind.value = this.flight ? 1 : 0.22;
     if (!this.touch.over) this.touch.power = Math.max(0, this.touch.power - dt * 2.4); else this.touch.power = Math.max(0, this.touch.power - dt * 0.5);
     u1.uTouch.value.copy(this.touch.at); u1.uTouchPower.value = this.touch.power;
-    bird.blink(clamp(this.lids.step(dt))); const open = clamp(this.open.step(dt));
-    bird.quillsAt({ open, flap: flap * open, lag: lag * open, fan: clamp(this.fan.step(dt), -0.1, 1), tail: this.tail.step(dt) * 0.4 - Math.max(0, pitch) * 0.85 });
-    const base = this.side * (FEET - 0.5) * -1; this.front.position.set(0, base, 0); this.shade.position.set(0.10 * Math.cos(yaw) * u, base - 0.006 * u, 0.26 * u); this.shade.scale.set(0.64 * u, 0.105 * u, 1);
+    bird.blink(clamp(this.lids.step(dt)));
+    bird.quillsAt({ ...pose, tail: pose.tail + this.tail.step(dt) * 0.4 });
+    this.front.position.set(0, base, 0);
+    this.front.rotation.z = -(pose.grip || 0);
+    this.shade.position.set(0.10 * Math.cos(yaw) * u, base - 0.006 * u, 0.26 * u);
+    this.shade.rotation.z = -(pose.grip || 0);
+    this.shade.scale.set(0.64 * u, 0.105 * u, 1);
     this.shade.material.uniforms.uPower.value = (this.held || this.item) ? 0.61 * (1 - clamp(lift * 2)) : 0;
     this.renderer.render(this.scene, this.camera);
   }
+
   travel(dt) {
-    const f = this.flight; f.t = Math.min(1, f.t + dt / f.time); const u = this.unit, t = f.t, end = f.away || this.spot(f.perch), dx = end.x - f.start.x, dy = end.y - f.start.y, way = Math.sign(dx) || -1;
-    // Up from the perch, over, and down onto the next one from above.
-    const s = f.away ? t * t * (1.6 - 0.6 * t) : f.entering ? 1 - (1 - t) ** 2.1 : smooth(0, 1, t) * 0.55 + (1 - (1 - t) ** 2) * 0.45, q = 1 - s;
-    const rise = f.away ? 0 : clamp(Math.abs(dx) * 0.22, 0.5 * u, 2.4 * u) * f.high, b1 = [f.start.x + dx * 0.22, f.start.y + Math.min(0, dy) * 0.45 - rise], b2 = f.away ? [end.x - dx * 0.35, end.y - dy * 0.5] : [end.x - way * Math.min(Math.abs(dx) * 0.22, 1.5 * u), end.y - 1.25 * u * f.high];
-    const wave = Math.sin(t * TAU * (f.far > 500 ? 2 : 1)) * (f.away ? 0 : 0.10 * u) * (1 - t) * (f.item ? 0.8 : 1.6);
-    const x = q ** 3 * f.start.x + 3 * q * q * s * b1[0] + 3 * q * s * s * b2[0] + s ** 3 * end.x, y = q ** 3 * f.start.y + 3 * q * q * s * b1[1] + 3 * q * s * s * b2[1] + s ** 3 * end.y + wave;
-    const vx = dt ? (x - f.last.x) / dt : 0, vy = dt ? (y - f.last.y) / dt : 0, ax = vx - (f.vx ?? vx); f.vx = vx; f.last = { x, y }; this.show(x, y);
-    const landing = f.away ? 0 : smooth(0.70, 0.95, t), speed = clamp(Math.abs(vx) / (4.5 * u));
-    this.yaw.to = f.away ? (dx > 0 ? RIGHT : LEFT) : landing > 0.6 ? (f.perch.yaw ?? LEFT) : dx > 0 ? RIGHT : LEFT;
-    this.pitch.to = mix(-0.30 - 0.40 * speed, 0.26, landing); this.look.pitch.to = mix(0.34 + 0.2 * speed, -0.32, landing); this.look.yaw.to = landing * (way > 0 ? -0.10 : 0.10); this.look.roll.to = 0; this.look.yaw.speed = this.look.pitch.speed = 14;
-    this.open.to = 1; this.fan.to = mix(0.25, 1, landing); this.legs.to = f.item || landing > 0.1 ? 1 : 0.1; this.lids.to = 0;
-    const beats = mix(f.item ? 8.6 : 7.6, 10.5, landing); this.beat += dt * beats * TAU;
-    // Finches fly in bounds: a few wing beats up, then a short glide down. Not with something in its feet.
-    const glide = f.item || f.away ? 0 : smooth(0.25, 0.9, Math.sin(t * TAU * (f.far > 500 ? 2 : 1) - 0.6)) * (1 - landing) * smooth(0.1, 0.3, t);
-    this.open.to = 1 - glide * 0.55; const reach = mix(mix(0.92, 0.70, landing), 0.12, glide);
+    const f = this.flight;
+    f.t += dt / f.time;
+    if (f.t > 1 - 1e-8) f.t = 1;
+    const end = f.away || this.spot(f.perch);
+    const pose = flightPath(f, end, this.unit);
+    const { x, y, t, brake, airborne } = pose;
+    const vx = dt ? (x - f.last.x) / dt : 0, ax = vx - (f.vx ?? vx);
+    const scale = mix(f.startScale ?? 1, 1, smooth(0.55, 1, t));
+    f.vx = vx; f.last = { x, y }; this.show(x, y, scale);
+
+    // Begin a turn before the flare. A slight bank shows the span of both wings,
+    // with the head staying level while the body rolls and pitches under it.
+    const facing = f.heading === LEFT ? 1 : -1;
+    const target = f.perch?.yaw ?? f.heading;
+    const yaw = mix(f.initialYaw, f.heading, smooth(0, 0.34, t));
+    const turn = f.away ? 0 : smooth(0.54, 0.96, t);
+    this.yaw.set(mix(yaw, target, turn) + facing * 0.22 * airborne);
+    pose.bank = facing * airborne * (0.085 + 0.07 * Math.sin(TAU * t)) + 0.085 * (target - f.heading) * Math.sin(Math.PI * turn);
+    this.look.pitch.to = -0.065 - 0.11 * Math.sin(Math.PI * brake);
+    this.look.yaw.to = (target - f.heading) * 0.13 * Math.sin(Math.PI * turn) + brake * (target === LEFT ? 0.10 : -0.10);
+    this.look.roll.to = 0; this.look.yaw.speed = this.look.pitch.speed = 14; this.lids.to = 0;
     if (f.item) {
-      this.swing.pace += clamp(-ax * 0.0016, -0.5, 0.5); this.swing.to = clamp(-vx * 0.00022, -0.22, 0.22) * (1 - landing); this.swing.damp = mix(0.22, 0.9, landing); const a = this.swing.step(dt);
-      f.item.style.transform = `translate3d(${(x - end.x).toFixed(1)}px, ${(y - end.y).toFixed(1)}px, 0) rotate(${(a * (1 - smooth(0.93, 1, t))).toFixed(4)}rad)`;
+      this.swing.pace += clamp(-ax * 0.0016, -0.5, 0.5);
+      this.swing.to = clamp(-vx * 0.00015, -0.145, 0.145) * (1 - brake);
+      this.swing.damp = mix(0.38, 0.95, brake);
+      const angle = pose.grip = this.swing.step(dt) * (1 - smooth(0.79, 1, t));
+      f.item.style.transform = `translate3d(${(x - end.x).toFixed(1)}px, ${(y - end.y).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad) scale(${scale})`;
     }
-    if (t >= 1) {
+    if (f.t >= 1) {
       this.flight = null;
       if (f.item) this.drop(f.item);
-      if (!f.away) { this.dock(f.perch); this.bounce.pace = -5.2; this.pitch.to = 0; this.open.to = 0; this.fan.to = 0; this.legs.to = 0; this.look.pitch.to = 0; this.look.yaw.speed = this.look.pitch.speed = 24; this.tail.pace = 9; this.next.glance = this.clock + (this.pointer ? 0.32 : 1.32); this.next.ruffle = this.clock + random(1.0, 1.4); }
+      if (!f.away) {
+        this.dock(f.perch); this.land(!!f.item, false, f.tight);
+        this.look.yaw.speed = this.look.pitch.speed = 24;
+        this.next.glance = this.clock + (this.pointer ? 0.32 : 1.32);
+        this.next.ruffle = this.clock + random(1.0, 1.4);
+      }
       f.done(true);
     }
-    return [Math.sin(this.beat) * reach + 0.18, Math.cos(this.beat) * 0.34 * reach];
+    return pose;
+  }
+
+  land(loaded, hop = false, tight = 0) {
+    this.landing = { at: this.clock, loaded, hop, tight };
+    this.look.pitch.to = 0;
+    this.puff.pace += 2.1;
   }
   rest(dt) {
-    const c = this.clock, n = this.next; let lift = 0, flap = 0.1, lag = 0; this.yaw.to = this.perch?.yaw ?? LEFT; this.pitch.to = 0; this.legs.to = 0;
+    const c = this.clock, n = this.next;
+    this.yaw.to = this.perch?.yaw ?? LEFT;
     if (this.hop) {
-      const h = this.hop; h.t = Math.min(1, h.t + dt / h.time); lift = 4 * h.t * (1 - h.t) * h.height; this.beat += dt * 11 * TAU; flap = 0.2 + Math.sin(this.beat) * 0.6; this.fan.to = 0.5;
-      if (h.t >= 1) { this.hop = null; this.open.to = 0; this.fan.to = 0; this.bounce.pace = -5.5; this.tail.pace = 8; h.pressed?.(); }
-    } else { this.open.to = 0; this.fan.to = 0; }
-    if (this.asleep) { this.lids.to = 1; this.puff.to = 0.62; this.look.pitch.to = -0.30; this.look.yaw.to = 0.25; this.look.roll.to = 0.12; this.look.pitch.speed = this.look.yaw.speed = 3; return [lift, flap, lag]; }
+      const h = this.hop;
+      h.t = Math.min(1, h.t + dt / h.time);
+      const push = smooth(0, 0.19, h.t), air = clamp((h.t - 0.19) / 0.81);
+      if (h.t < 1) return {
+        lift: 4 * air * (1 - air) * h.height, height: 0.0896 * push - 0.106 * Math.sin(Math.PI * push),
+        open: 0.57 * push, stroke: stroke(2 * air, smooth(0.60, 1, air)),
+        fan: 0.64 * push, tail: -0.096 * push, pitch: 0.1056 * push, tuck: 0, reach: 0,
+      };
+      this.hop = null; this.land(false, true); h.pressed?.();
+    }
+    if (this.landing) {
+      const { at, loaded, hop, tight } = this.landing;
+      if (c - at < SETTLE) return touchdown(c - at, loaded, hop, tight);
+      this.landing = null;
+    }
+    if (this.asleep) { this.lids.to = 1; this.puff.to = 0.62; this.look.pitch.to = -0.30; this.look.yaw.to = 0.25; this.look.roll.to = 0.12; this.look.pitch.speed = this.look.yaw.speed = 3; return REST; }
     this.look.pitch.speed = this.look.yaw.speed = 24; this.puff.to = 0.04; this.lids.to = c > n.blink && c < n.blink + 0.09 ? 1 : 0; if (c > n.blink + 0.09) n.blink = c + (Math.random() < 0.2 ? 0.16 : random(1.8, 5));
     if (c > n.ruffle) { n.ruffle = c + random(11, 19); this.puff.pace = 17; this.shake = 1; }
     // A bird does not follow things smoothly: it looks, holds still, and looks again.
@@ -216,7 +281,7 @@ export class Actor {
     if (watched) { const r = watched.getBoundingClientRect(); to = this.towards(r.left + r.width / 2, r.top + r.height / 2); } else if (mouse) to = this.towards(this.pointer.x, this.pointer.y);
     if (to) { if (c > n.glance && Math.hypot(to[0] - this.look.yaw.to, to[1] - this.look.pitch.to) > 0.11) { [this.look.yaw.to, this.look.pitch.to] = to; this.look.roll.to = random(-0.10, 0.10) + (this.touch.over ? 0.28 : 0); n.glance = c + random(0.10, 0.26); if (Math.random() < 0.10) this.tail.pace += 7; } }
     else if (c > n.glance) { this.look.yaw.to = random(-0.46, 0.59) * (Math.cos(this.yaw.value) < 0 ? 1 : -1); this.look.pitch.to = random(-0.20, 0.22); this.look.roll.to = Math.random() < 0.3 ? random(-0.34, 0.34) : 0; n.glance = c + random(0.6, 2.6); if (Math.random() < 0.35) this.tail.pace += 8; }
-    return [lift, flap, lag];
+    return REST;
   }
   // The turn of the head towards a point of the window, as seen from the bird.
   towards(px, py) {
