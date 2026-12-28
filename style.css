@@ -450,13 +450,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .steps li::before { content: counter(step); display: block; margin-bottom: 10px; color: var(--accent-text); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .steps h3 { margin-bottom: 8px; font: 620 1.4rem/1.2 var(--display); letter-spacing: 0; word-spacing: .05em; }
 .steps p { color: var(--muted); font-size: 15.5px; }
-.film-fold { margin-top: 32px; }
-.film-fold summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; }
-.film-fold summary::-webkit-details-marker { display: none; }
-.film-fold summary::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--i-play) center / contain no-repeat; mask: var(--i-play) center / contain no-repeat; }
-.film-fold summary:hover { text-decoration: underline; text-underline-offset: .2em; }
-.film-fold[open] summary { margin-bottom: 18px; }
-.film-fold > p { margin: 14px 0 0; color: var(--muted); font-size: 14.5px; text-align: center; }
+.steps + .film { margin-top: 44px; }
 @media (max-width: 860px) {
   .facts, .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .container:has(> .facts > :nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
