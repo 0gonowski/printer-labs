@@ -4,11 +4,11 @@
 // A place to stand is { el, at, host, unit, yaw }: the top edge of `el`, `at` (0…1) along it, the positioned box
 // `host` the canvas goes into, the bird's size there (px for 1 unit; it is 1.9 units tall) and the way it faces.
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, MeshBasicMaterial, SphereGeometry, Vector3 } from './vendor/three-0.188.0/three.js';
-import { Finch, unpack } from './bird.js?v=1d4c1a1e59';
-import { clamp, mix, smooth } from './shape.js?v=1d4c1a1e59';
+import { Finch, unpack } from './bird.js?v=fd3f922bc9';
+import { clamp, mix, smooth } from './shape.js?v=fd3f922bc9';
 
 const TAU = Math.PI * 2, BOX = 5.6, FEET = 0.66, FOV = 22;
-export const RIGHT = -0.55, LEFT = -Math.PI + 0.55;            // facing right or left, turned a little to the viewer
+export const RIGHT = -0.42, LEFT = -Math.PI + 0.42;            // facing right or left, turned a little to the viewer
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const random = (a, b) => a + Math.random() * (b - a);
 
@@ -48,7 +48,12 @@ export class Actor {
     this.bounce = new Spring(0, 24, 0.32); this.tail = new Spring(0, 26, 0.35); this.puff = new Spring(0, 14, 0.75); this.lids = new Spring(0, 60); this.swing = new Spring(0, 7, 0.22);
     this.beat = 0; this.shake = 0; this.clock = 0; this.next = { glance: 1, blink: 2, ruffle: random(7, 12) }; this.gaze = null; this.touch = { power: 0, at: new Vector3(9, 9, 9) }; this.pointer = null;
     this.size(unit);
-    addEventListener('pointermove', e => { this.pointer = { x: e.clientX, y: e.clientY, time: performance.now(), kind: e.pointerType }; this.stir(); if (!this.flight) this.pet(e); }, { passive: true });
+    addEventListener('pointermove', e => {
+      const now = performance.now();
+      if (!this.pointer || now - this.pointer.time > 500) this.next.glance = this.clock + 0.06;
+      this.pointer = { x: e.clientX, y: e.clientY, time: now, kind: e.pointerType };
+      this.stir(); if (!this.flight) this.pet(e);
+    }, { passive: true });
     addEventListener('pointerdown', e => { this.pointer = { x: e.clientX, y: e.clientY, time: performance.now(), kind: e.pointerType }; this.stir(); if (!this.flight && this.near(e) < 1.05) this.startle(); }, { passive: true });
     addEventListener('scroll', () => this.stir(), { passive: true });
     addEventListener('resize', () => { if (this.perch && !this.flight) this.dock(this.perch); });
@@ -157,15 +162,15 @@ export class Actor {
     const shiver = Math.sin(c * 74) * this.shake * 0.075, u1 = bird.uniforms;
     bird.group.position.set(0, this.side * (FEET - 0.5) * -1 + (legs * 0.17 + lift) * u, 0); bird.group.rotation.set(0, yaw + shiver, 0);
     bird.tilt.rotation.set(0, 0, pitch); bird.tilt.scale.set(1 - squash * 0.5, 1 + squash, 1 - squash * 0.5); bird.tilt.position.y = 0;
-    for (const foot of bird.feet) foot.position.y = -0.17 * legs * (this.flight ? 1 : 0);
+    bird.setFeet(pitch, legs, !!this.item);
     bird.turnHead(this.look.yaw.step(dt) + shiver * 2, this.look.pitch.step(dt), this.look.roll.step(dt));
     u1.uTime.value = c; u1.uPuff.value = puff; u1.uBreath.value = (Math.sin(c * (this.asleep ? 1.9 : 4.4)) * 0.5 + 0.5) * (this.asleep ? 0.035 : 0.014); u1.uWind.value = this.flight ? 1 : 0.22;
     if (!this.touch.over) this.touch.power = Math.max(0, this.touch.power - dt * 2.4); else this.touch.power = Math.max(0, this.touch.power - dt * 0.5);
     u1.uTouch.value.copy(this.touch.at); u1.uTouchPower.value = this.touch.power;
     bird.blink(clamp(this.lids.step(dt))); const open = clamp(this.open.step(dt));
-    bird.quillsAt({ open, flap: flap * open, lag: lag * open, fan: clamp(this.fan.step(dt), -0.1, 1), tail: this.tail.step(dt) * 0.4 });
-    const base = this.side * (FEET - 0.5) * -1; this.front.position.set(0, base, 0); this.shade.position.set(0, base - 0.015 * u, 0.26 * u); this.shade.scale.set(0.80 * u, 0.16 * u, 1);
-    this.shade.material.uniforms.uPower.value = this.held && !this.flight ? 0.55 * (1 - clamp(lift * 2)) : 0;
+    bird.quillsAt({ open, flap: flap * open, lag: lag * open, fan: clamp(this.fan.step(dt), -0.1, 1), tail: this.tail.step(dt) * 0.4 - Math.max(0, pitch) * 0.85 });
+    const base = this.side * (FEET - 0.5) * -1; this.front.position.set(0, base, 0); this.shade.position.set(0.10 * Math.cos(yaw) * u, base - 0.006 * u, 0.26 * u); this.shade.scale.set(0.64 * u, 0.105 * u, 1);
+    this.shade.material.uniforms.uPower.value = (this.held || this.item) ? 0.61 * (1 - clamp(lift * 2)) : 0;
     this.renderer.render(this.scene, this.camera);
   }
   travel(dt) {
@@ -178,7 +183,7 @@ export class Actor {
     const vx = dt ? (x - f.last.x) / dt : 0, vy = dt ? (y - f.last.y) / dt : 0, ax = vx - (f.vx ?? vx); f.vx = vx; f.last = { x, y }; this.show(x, y);
     const landing = f.away ? 0 : smooth(0.70, 0.95, t), speed = clamp(Math.abs(vx) / (4.5 * u));
     this.yaw.to = f.away ? (dx > 0 ? RIGHT : LEFT) : landing > 0.6 ? (f.perch.yaw ?? LEFT) : dx > 0 ? RIGHT : LEFT;
-    this.pitch.to = mix(-0.30 - 0.40 * speed, 0.26, landing); this.look.pitch.to = mix(0.34 + 0.2 * speed, -0.32, landing); this.look.yaw.to = 0; this.look.roll.to = 0; this.look.yaw.speed = this.look.pitch.speed = 14;
+    this.pitch.to = mix(-0.30 - 0.40 * speed, 0.26, landing); this.look.pitch.to = mix(0.34 + 0.2 * speed, -0.32, landing); this.look.yaw.to = landing * (way > 0 ? -0.10 : 0.10); this.look.roll.to = 0; this.look.yaw.speed = this.look.pitch.speed = 14;
     this.open.to = 1; this.fan.to = mix(0.25, 1, landing); this.legs.to = f.item || landing > 0.1 ? 1 : 0.1; this.lids.to = 0;
     const beats = mix(f.item ? 8.6 : 7.6, 10.5, landing); this.beat += dt * beats * TAU;
     // Finches fly in bounds: a few wing beats up, then a short glide down. Not with something in its feet.
@@ -191,7 +196,7 @@ export class Actor {
     if (t >= 1) {
       this.flight = null;
       if (f.item) this.drop(f.item);
-      if (!f.away) { this.dock(f.perch); this.bounce.pace = -5.2; this.pitch.to = 0; this.open.to = 0; this.fan.to = 0; this.legs.to = 0; this.look.pitch.to = 0; this.look.yaw.speed = this.look.pitch.speed = 24; this.tail.pace = 9; this.next.glance = this.clock + 0.45; this.next.ruffle = this.clock + random(1.0, 1.4); }
+      if (!f.away) { this.dock(f.perch); this.bounce.pace = -5.2; this.pitch.to = 0; this.open.to = 0; this.fan.to = 0; this.legs.to = 0; this.look.pitch.to = 0; this.look.yaw.speed = this.look.pitch.speed = 24; this.tail.pace = 9; this.next.glance = this.clock + (this.pointer ? 0.32 : 1.32); this.next.ruffle = this.clock + random(1.0, 1.4); }
       f.done(true);
     }
     return [Math.sin(this.beat) * reach + 0.18, Math.cos(this.beat) * 0.34 * reach];
@@ -210,12 +215,12 @@ export class Actor {
     let to = null;
     if (watched) { const r = watched.getBoundingClientRect(); to = this.towards(r.left + r.width / 2, r.top + r.height / 2); } else if (mouse) to = this.towards(this.pointer.x, this.pointer.y);
     if (to) { if (c > n.glance && Math.hypot(to[0] - this.look.yaw.to, to[1] - this.look.pitch.to) > 0.11) { [this.look.yaw.to, this.look.pitch.to] = to; this.look.roll.to = random(-0.10, 0.10) + (this.touch.over ? 0.28 : 0); n.glance = c + random(0.10, 0.26); if (Math.random() < 0.10) this.tail.pace += 7; } }
-    else if (c > n.glance) { this.look.yaw.to = random(-0.75, 0.5); this.look.pitch.to = random(-0.20, 0.22); this.look.roll.to = Math.random() < 0.3 ? random(-0.34, 0.34) : 0; n.glance = c + random(0.6, 2.6); if (Math.random() < 0.35) this.tail.pace += 8; }
+    else if (c > n.glance) { this.look.yaw.to = random(-0.46, 0.59) * (Math.cos(this.yaw.value) < 0 ? 1 : -1); this.look.pitch.to = random(-0.20, 0.22); this.look.roll.to = Math.random() < 0.3 ? random(-0.34, 0.34) : 0; n.glance = c + random(0.6, 2.6); if (Math.random() < 0.35) this.tail.pace += 8; }
     return [lift, flap, lag];
   }
   // The turn of the head towards a point of the window, as seen from the bird.
   towards(px, py) {
     const s = this.now(), u = this.unit, dx = px - s.x, dy = s.y - 1.4 * u - py, dz = 3.2 * u, a = this.yaw.value, x = dx * Math.cos(a) - dz * Math.sin(a), z = dx * Math.sin(a) + dz * Math.cos(a);
-    return [clamp(Math.atan2(-z, x), -1.75, 1.75), clamp(Math.atan2(dy, Math.hypot(x, z)), -0.55, 0.6)];
+    return [clamp(Math.atan2(-z, x), -1.64, 1.64), clamp(Math.atan2(dy, Math.hypot(x, z)), -0.55, 0.6)];
   }
 }

@@ -1,25 +1,24 @@
-// The finch's body: the bird of the logo (site/_brand/mark.svg) in three dimensions, as a few smoothly joined
-// ellipsoids. tools/finch/grow.mjs grows the feathers on this surface when the site is built; bird.js lays the folded
-// wings on it. Units: 1 is 20 units of the logo's drawing. x points where the bird looks, y up from the perch, z to its
-// left side.
+// The finch's body is a set of smoothly joined ellipsoids. tools/finch/grow.mjs grows feathers on
+// this surface at build time. The bird looks along +x, y is height above the perch, z points to its left.
 const { hypot, min, max, cos, sin } = Math;
 export const clamp = (v, a = 0, b = 1) => min(b, max(a, v));
 export const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const mix = (a, b, t) => a + (b - a) * t;
 export const norm = v => { const l = hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 
-// Centre, half axes and turn (around z) of each part, read off the logo's outline.
+// Long axis of the body runs from rump to breast. Keep the keel clear of the perch, with the
+// hocks tucked up under the plumage. The eyes and bill move about the base of the skull.
 export const PARTS = {
-  head: { c: [0.17, 1.35, 0], r: [0.50, 0.485, 0.45], a: 0 },
-  neck: { c: [0.14, 0.98, 0], r: [0.49, 0.46, 0.44], a: 0 },
-  breast: { c: [0.22, 0.62, 0], r: [0.485, 0.50, 0.47], a: 0 },
-  belly: { c: [0.04, 0.44, 0], r: [0.54, 0.42, 0.47], a: 0 },
-  back: { c: [-0.14, 0.72, 0], r: [0.43, 0.60, 0.41], a: -0.32 },
-  rump: { c: [-0.44, 0.37, 0], r: [0.38, 0.19, 0.22], a: 0.765 },
+  head: { c: [0.40, 1.405, 0], r: [0.43, 0.40, 0.405], a: 0.05 },
+  neck: { c: [0.255, 1.12, 0], r: [0.45, 0.42, 0.405], a: 0.48 },
+  breast: { c: [0.245, 0.875, 0], r: [0.54, 0.50, 0.48], a: 0.74 },
+  belly: { c: [-0.07, 0.765, 0], r: [0.615, 0.45, 0.465], a: 0.32 },
+  back: { c: [-0.15, 0.925, 0], r: [0.64, 0.345, 0.41], a: 0.48 },
+  rump: { c: [-0.50, 0.655, 0], r: [0.435, 0.225, 0.285], a: 0.345 },
 };
 const LIST = Object.values(PARTS);
-const JOIN = 0.13;
-export const BEAK = [0.56, 1.33, 0], TAIL_TIP = [-1.12, -0.22, 0], EYE = [0.375, 1.44];
+const JOIN = 0.155;
+export const NECK = [0.37, 1.345, 0], BEAK = [0.71, 1.387, 0], TAIL_TIP = [-1.735, 0.145, 0], EYE = [0.56, 1.46];
 
 export function distance(x, y, z) {
   let d = 9;
@@ -37,7 +36,7 @@ export const normal = (x, y, z) => {
   const e = 0.004;
   return norm([distance(x + e, y, z) - distance(x - e, y, z), distance(x, y + e, z) - distance(x, y - e, z), distance(x, y, z + e) - distance(x, y, z - e)]);
 };
-// The surface seen from the bird's left at (x, y): used to lay the folded wing on the flank.
+// The surface seen from the bird's left at (x, y): used to seat the eyes in the skull.
 export function flank(x, y) {
   let z = 0.75;
   for (let i = 0; i < 40; i++) { const d = distance(x, y, z); if (d < 0.002) return z; z -= max(d * 0.7, 0.004); if (z < 0.05) break; }

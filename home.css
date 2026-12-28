@@ -28,8 +28,8 @@
 .live .slot::before { content: "buttons"; position: absolute; inset: 0; display: grid; place-content: center; padding-bottom: .34em; font: 620 .82em/1 var(--display); letter-spacing: -.012em; transition: opacity .1s; }
 .landed .slot::before { opacity: 0; }
 /* The finch as a picture, where it cannot fly in. --u is the bird's unit of finch/actor.js; the cut is tools/finch/pictures.mjs's. */
-.finch-still { --u: 1.16em; position: absolute; left: calc(52% - .781 * var(--u)); bottom: calc(100% - .188 * var(--u)); width: calc(1.623 * var(--u)); pointer-events: none; }
-.finch-still img { width: 100%; }
+.finch-still { --u: 1.16em; position: absolute; left: calc(52% - 1.25 * var(--u)); bottom: calc(100% - .2 * var(--u)); width: calc(3.1 * var(--u)); max-width: none; line-height: 0; pointer-events: none; }
+.finch-still img { display: block; width: 100%; height: auto; }
 .live .finch-still { display: none; }
 .sky-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 56px; margin-top: clamp(20px, 3.4svh, 36px); }
 .sky .lead { max-width: 33em; margin: 0; color: color-mix(in srgb, var(--ink) 88%, transparent); font-size: clamp(1.06rem, .98rem + .4vw, 1.25rem); line-height: 1.5; }
@@ -275,6 +275,7 @@
   .sky h1 { margin-top: calc(var(--size) * .95); line-height: 1; }
   .h1-the { display: block !important; }
   .sky h1 .h1-b { width: 5.4em; white-space: normal; }
+  .finch-still { --u: 1.04em; }
   .slot { margin-left: .02em; border-radius: .11em; }
   .pill { padding-inline: .28em; font-size: .64em; }
   .live .slot::before { font-size: .72em; }

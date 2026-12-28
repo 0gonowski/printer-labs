@@ -7,7 +7,7 @@ const place = document.querySelector('[data-visit]'), button = document.querySel
 // Where along the edge it sits: at the marked spot, or at the nearest one with no words right above it. Null when there is
 // no room at all, under the header or between the lines: then it stays away.
 function seat() {
-  const edge = place.getBoundingClientRect(), high = unit * 2.1, wide = unit * 1.45, want = +place.dataset.visit, words = [];
+  const edge = place.getBoundingClientRect(), high = unit * 2.1, bill = unit * 1.22, tail = unit * 1.72, want = +place.dataset.visit, words = [];
   if (edge.top - document.querySelector('header').getBoundingClientRect().bottom < high) return null;
   const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), line = document.createRange();
   while (walk.nextNode()) {
@@ -15,13 +15,13 @@ function seat() {
     line.selectNodeContents(walk.currentNode);
     for (const r of line.getClientRects()) if (r.bottom > edge.top - high && r.top < edge.top) words.push(r);
   }
-  const free = at => { const x = edge.left + edge.width * at; return x > wide && x < innerWidth - wide && !words.some(r => r.right > x - wide && r.left < x + wide); };
+  const free = at => { const x = edge.left + edge.width * at; return x > bill && x < innerWidth - tail && !words.some(r => r.right > x - bill && r.left < x + tail); };
   for (let step = 0; step < 0.9; step += 0.02) for (const at of [want + step, want - step]) if (at > 0.06 && at < 0.94 && free(at)) return at;
   return null;
 }
 
 async function visit(at) {
-  const { Actor, LEFT } = await import('./actor.js?v=1d4c1a1e59'), night = matchMedia('(prefers-color-scheme: dark)');
+  const { Actor, LEFT } = await import('./actor.js?v=fd3f922bc9'), night = matchMedia('(prefers-color-scheme: dark)');
   const finch = await Actor.create({ unit, look: night.matches ? 'night' : 'day' });
   night.addEventListener('change', () => { finch.bird.look(night.matches ? 'night' : 'day'); finch.stir(); });
   // A card cuts off what sticks out of it, so there the finch belongs to the row of cards.

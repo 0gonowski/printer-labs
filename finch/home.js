@@ -17,7 +17,7 @@ const top = () => root.classList.toggle('top', scrollY < 12);
 addEventListener('scroll', top, { passive: true }); top();
 
 // ---- The places the finch stands on ----
-const { LEFT, RIGHT, Actor } = root.classList.contains('live') ? await import('./actor.js?v=1d4c1a1e59').catch(() => ({})) : {};
+const { LEFT, RIGHT, Actor } = root.classList.contains('live') ? await import('./actor.js?v=fd3f922bc9').catch(() => ({})) : {};
 const sky = one('[data-sky]'), slot = one('.slot', sky), pill = one('.pill', sky), wire = one('[data-wire]'), mainStop = one('[data-perch]'), name = one('[data-wordmark]');
 const size = () => parseFloat(getComputedStyle(one('h1', sky)).fontSize);
 const phone = () => innerWidth < 760;
@@ -137,7 +137,7 @@ async function start() {
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look();
   // The flock comes last, once everything else is there, and only where there is a sky to fill.
   if (innerWidth >= 1000) (window.requestIdleCallback || setTimeout)(async () => {
-    const { flock } = await import('./art.js?v=1d4c1a1e59'), birds = flock(one('.air', sky), { night: night.matches });
+    const { flock } = await import('./art.js?v=fd3f922bc9'), birds = flock(one('.air', sky), { night: night.matches });
     night.addEventListener('change', () => birds.night(night.matches));
   });
 }
