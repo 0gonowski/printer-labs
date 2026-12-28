@@ -1,12 +1,16 @@
 // Code shared by the content script, the swipe file, the watch report, the options page and the service worker:
 // ad normalisation, reach and spend formatting, CSV/JSON building, file names, settings and plan limits.
 (() => {
-  // reach: ads per search whose reach is revealed automatically; watch: advertisers a free user can watch;
+  // The first 60 ads of a search are free, for everything that counts ads: the page starts with 30, so nobody meets a
+  // limit at the first click. reach: ads per search whose reach is revealed automatically; spend: those of them with an
+  // estimated spend;
+  // reports: advertiser reports, once and for all; watch: advertisers a free user can watch;
   // winners: likely winners listed per search; rank: loaded ads that sorting and the days and versions filters cover.
-  const FREE = { csvRows: 25, bulkAds: 10, swipe: 25, loadAds: 60, reach: 10, watch: 1, winners: 3, rank: 60 };
+  const FREE = { csvRows: 60, bulkAds: 60, swipe: 25, loadAds: 60, reach: 60, spend: 3, reports: 1, watch: 1, winners: 3, rank: 60 };
   // The library also opens as /ads/library, with or without a question mark: the same addresses as in the manifest.
   const LIBRARY_PAGES = 'https://www.facebook.com/ads/library*';
-  const LOAD_TARGETS = [100, 250, 500, 1000]; // choices for "Ads to load"; free is capped at FREE.loadAds
+  const LOAD_TARGETS = [100, 250, 500, 1000]; // choices for "Ads to load" on Pro; free has FREE.loadAds before them
+  const MOST_ADS = Math.max(...LOAD_TARGETS);
   const WATCH_CAP = 300; // ads kept per snapshot of a watched advertiser
   // Spend estimate defaults: a typical cost per 1,000 impressions on Facebook and Instagram in the EU, and how many
   // times an average person sees the same ad. The user replaces both with their own numbers in the settings.
@@ -82,9 +86,9 @@
   // ---------- likely winners ----------
   // An advertiser keeps paying for an ad that works and makes more versions of it. Meta publishes no sales, so this is
   // a sign, not proof. An ad can count when it is active and has run 30 days, or 7 days with at least 5 versions;
-  // of those, the list keeps the best fifth of the ads searched (at least 10), because in most searches nearly every
+  // of those, the list keeps the best fifth of the ads searched (at least 3), because in most searches nearly every
   // ad Meta shows first has run for a month.
-  const WIN = { days: 30, earlyDays: 7, earlyVersions: 5, share: 0.2, least: 10 };
+  const WIN = { days: 30, earlyDays: 7, earlyVersions: 5, share: 0.2, least: 3 };
 
   function isWinner(ad) {
     const days = daysRunning(ad) ?? 0;
@@ -111,19 +115,39 @@
   // Meta counts days in Pacific time, so the start date is shown the same way.
   const dateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
   const formatDate = sec => (sec ? dateFmt.format(new Date(sec * 1000)) : '');
+  // The user's own date, for what is made now: a report, the name of a file.
+  const today = () => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
   const domainOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   const adUrl = id => 'https://www.facebook.com/ads/library/?id=' + id;
   const advertiserUrl = pageId => 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id='
     + encodeURIComponent(pageId) + '&search_type=page&media_type=all';
 
-  // A ready search, for a first look at AdPluck: Meta's own start page has no ads on it, and its search box stays off
-  // until the user picks an ad category. The word is an everyday product in the user's language.
-  const exampleUrl = () => 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=' + exampleCountry()
-    + '&media_type=all&search_type=keyword_unordered&q=' + encodeURIComponent(t('exampleWord'));
+  // The library's results for a brand or a keyword. Meta's start page has no ads on it, and its search box stays off
+  // until the user picks an ad category; an address with words goes past both. Without a country Meta takes the one the
+  // user is in, which the browser's language does not tell: many people in Poland use an English browser.
+  const searchUrl = (words, country) => 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all'
+    + (country ? '&country=' + country : '') + '&media_type=all&search_type=keyword_unordered&q=' + encodeURIComponent(words);
+
+  // A ready search, for a first look at AdPluck. The word is an everyday product in the user's language, so the search is
+  // about that language's country.
+  const exampleUrl = () => searchUrl(t('exampleWord'), homeCountry());
+
+  // The search box of the welcome page and the popup: a form with a label, a field and a button. `open` gets the address.
+  function searchBox(form, open) {
+    const field = form.querySelector('input');
+    form.querySelector('label').textContent = t('searchWords');
+    form.querySelector('button').textContent = t('searchShow');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const words = field.value.trim();
+      if (words) open(searchUrl(words)); else field.focus();
+    });
+    field.focus();
+  }
 
   // The country in the browser's language ("pt-BR"), or the one its language is most spoken in ("pl" is PL).
-  function exampleCountry() {
+  function homeCountry() {
     let region;
     try {
       const ui = new Intl.Locale(chrome.i18n.getUILanguage());
@@ -201,7 +225,10 @@
     return eu.top.map(([c, n]) => `${c} ${Math.round(n / total * 100)}%`).join(', ');
   }
 
-  // The Pro list of the upgrade dialog, with the line about what the user just ran into moved to the top.
+  // The Pro list of the upgrade dialog, with the line about what the user just ran into moved to the top. Its lines
+  // name what is free as well, from the same limits the code keeps.
+  const BULLET_NUMBERS = { pwB1: [FREE.reach, FREE.spend], pwB2: [FREE.watch], pwB3: [FREE.csvRows, FREE.bulkAds, FREE.swipe],
+    pwB4: [MOST_ADS, FREE.loadAds], pwB6: [MOST_ADS, FREE.winners] };
   const BULLET_OF = { report: 'pwB5', reach: 'pwB1', watch: 'pwB2', rows: 'pwB3', load: 'pwB4', winners: 'pwB6' };
   // Meta publishes reach for the EU, the UK and Brazil only. A search with no such ads puts what Pro does for it
   // (every ad downloaded and exported) higher. Finding winning ads works for every search and comes first.
@@ -209,7 +236,7 @@
   function proBullets(first, reach = true) {
     const keys = reach ? ['pwB6', 'pwB5', 'pwB1', 'pwB2', 'pwB3'] : ['pwB6', 'pwB3', 'pwB2', 'pwB5', 'pwB1'];
     const top = BULLET_OF[first];
-    return (top ? [top, ...keys.filter(k => k !== top)].slice(0, 3) : keys).map(k => t(k));
+    return (top ? [top, ...keys.filter(k => k !== top)].slice(0, 3) : keys).map(k => t(k, ...(BULLET_NUMBERS[k] || [])));
   }
 
   // Age and gender of the people an ad reached in a region, as whole percentages of everyone in Meta's breakdown.
@@ -247,9 +274,15 @@
   // The mark after it keeps the "$" of "US$" on its side in a right-to-left line.
   const amount = (currency, digits, v) => new Intl.NumberFormat(uiLang(), { style: 'currency', currency, ...digits }).format(v)
     + (XP.dir() === 'rtl' ? '\u200e' : '');
-  // short: compact (€164K); otherwise whole amounts, or the given number of decimal places (a CPM such as €7.00).
-  const money = (v, currency, short, digits = 0) => amount(currency,
-    short ? { notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 } : { minimumFractionDigits: digits, maximumFractionDigits: digits }, v);
+  // Whole amounts, or the given number of decimal places (a CPM such as €7.00).
+  const money = (v, currency, digits = 0) => amount(currency, { minimumFractionDigits: digits, maximumFractionDigits: digits }, v);
+  // A short amount for a chip: €164K, €1.6M, €783, €7.8. A decimal stands only where it says something: below 10, and in
+  // front of a word for thousands or millions, which some languages do not use for every size (German writes 23.895 €).
+  function shortMoney(v, currency) {
+    const short = { style: 'currency', currency, notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 };
+    const worded = new Intl.NumberFormat(uiLang(), short).formatToParts(v).some(p => p.type === 'compact');
+    return amount(currency, { ...short, maximumFractionDigits: worded || v < 10 ? 1 : 0 }, v);
+  }
   // An estimate shown to two significant digits (€7,800 rather than €7,843), so it does not look more exact than it is.
   const roughMoney = (v, currency) => amount(currency, { maximumSignificantDigits: 2 }, v);
 
@@ -278,29 +311,39 @@
       ...aud('eu'), reach('br'), ...aud('br'), reach('uk'), ...aud('uk')];
   }
 
+  // Excel splits a CSV that is opened with a double click at the list separator of the computer's region: a semicolon
+  // where the decimal mark is a comma. The browser's own language tells which region that is.
+  const SEPARATOR = (() => {
+    try { return new Intl.NumberFormat(navigator.language).formatToParts(1.5).some(p => p.type === 'decimal' && p.value === ',') ? ';' : ','; } catch { return ','; }
+  })();
+  const SPECIAL = new RegExp(`["${SEPARATOR}\\r\\n]`);
+
   // RFC 4180 quoting; a leading = + - @ is neutralised so spreadsheets do not run ad text as a formula.
   function cell(v) {
     let s = String(v == null ? '' : v);
     if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
-    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    return SPECIAL.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  // A plain CSV from a header and rows. Excel would take a Library ID for a number, show it as 1.55E+15 and keep 15 of its
+  // 16 digits: a tab in front of it makes it text there. The quotes keep the tab in its cell in programs that split at tabs.
+  function csvOf(head, rows) {
+    const id = head.indexOf('library_id');
+    const line = r => r.map((v, i) => (i === id ? `"\t${v}"` : cell(v))).join(SEPARATOR);
+    return '\ufeff' + [head.map(cell).join(SEPARATOR), ...rows.map(line)].join('\r\n') + '\r\n';
   }
 
   // `extra` adds columns: { column_name: ad => value }.
   function toCsv(ads, extra = {}, est = null) {
     const now = Date.now() / 1000;
     const head = COLUMNS.concat(Object.keys(extra));
-    const lines = [head.map(cell).join(',')];
-    for (const ad of ads) lines.push(rowOf(ad, now, est).concat(Object.values(extra).map(f => f(ad))).map(cell).join(','));
-    return '﻿' + lines.join('\r\n') + '\r\n';
+    return csvOf(head, ads.map(ad => rowOf(ad, now, est).concat(Object.values(extra).map(f => f(ad)))));
   }
 
   function toJson(ads, est = null) {
     const now = Date.now() / 1000;
     return JSON.stringify(ads.map(ad => Object.fromEntries(rowOf(ad, now, est).map((v, i) => [COLUMNS[i], v]))), null, 2);
   }
-
-  // A plain CSV from a header and rows (the watch history).
-  const csvOf = (head, rows) => '﻿' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
 
   // File and folder names: no characters Windows rejects, no path tricks, bounded length.
   function sanitize(name, max = 60) {
@@ -349,8 +392,8 @@
   }
 
   self.AP = {
-    FREE, LIBRARY_PAGES, LOAD_TARGETS, WATCH_CAP, DEFAULTS, CURRENCIES, t, normalizeAd, versionsOf, daysRunning, WIN, winnersOf, audience, proBullets, formatDate,
-    adUrl, advertiserUrl, exampleUrl, creativeKey, named, REGIONS, regionOf, reachBy, regionsIn, hasReach, reachLabels, reachRank, tRegion, topCountries, estimate,
-    compact, whole, decimal, money, roughMoney, toCsv, toJson, csvOf, sanitize, mediaFiles, loadSettings, swipeKeys, watchKeys, saveTextFile,
+    FREE, LIBRARY_PAGES, LOAD_TARGETS, MOST_ADS, WATCH_CAP, DEFAULTS, CURRENCIES, t, normalizeAd, versionsOf, daysRunning, WIN, winnersOf, audience, proBullets, formatDate, today,
+    adUrl, advertiserUrl, searchUrl, exampleUrl, searchBox, creativeKey, named, REGIONS, regionOf, reachBy, regionsIn, hasReach, reachLabels, reachRank, tRegion, topCountries, estimate,
+    compact, whole, decimal, money, shortMoney, roughMoney, toCsv, toJson, csvOf, sanitize, mediaFiles, loadSettings, swipeKeys, watchKeys, saveTextFile,
   };
 })();
