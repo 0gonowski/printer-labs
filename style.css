@@ -332,7 +332,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 /* They fill the width of a phone; on a tablet, and on a phone on its side, they stand in a row. */
 @media (hover: none) and (pointer: coarse) and (max-width: 620px) { .stores:not(.stores-one) { flex-direction: column; align-items: stretch; } }
 .store-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
-/* On touch screens, where "Send yourself the link" comes first, a line above the buttons says why. */
+/* On touch screens, where "Send the link to my computer" comes first, a line above the buttons says why. */
 .touch-note { display: none; }
 @media (hover: none) and (pointer: coarse) {
   .touch-note, .stores-one > .touch-note { display: block; }
@@ -450,6 +450,13 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .steps li::before { content: counter(step); display: block; margin-bottom: 10px; color: var(--accent-text); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .steps h3 { margin-bottom: 8px; font: 620 1.4rem/1.2 var(--display); letter-spacing: 0; word-spacing: .05em; }
 .steps p { color: var(--muted); font-size: 15.5px; }
+.film-fold { margin-top: 32px; }
+.film-fold summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; }
+.film-fold summary::-webkit-details-marker { display: none; }
+.film-fold summary::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--i-play) center / contain no-repeat; mask: var(--i-play) center / contain no-repeat; }
+.film-fold summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.film-fold[open] summary { margin-bottom: 18px; }
+.film-fold > p { margin: 14px 0 0; color: var(--muted); font-size: 14.5px; text-align: center; }
 @media (max-width: 860px) {
   .facts, .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .container:has(> .facts > :nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
@@ -538,11 +545,20 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .phero-grid:not(:has(.ui-tall)) .phero-text { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); align-content: start; column-gap: clamp(40px, 6.5vw, 92px); }
 .phero-grid:not(:has(.ui-tall)) .phero-text > * { grid-column: 2; }
 .phero-grid:not(:has(.ui-tall)) .phero-text > .pchip { grid-column: 1 / -1; }
-.phero-grid:not(:has(.ui-tall)) .phero-text > h1 { grid-area: 2 / 1; }
-.phero-grid:not(:has(.ui-tall)) .phero-text > .lead { grid-area: 2 / 2; align-self: end; margin-top: 4px; }
-.phero-grid:not(:has(.ui-tall)) .phero-text > :is(.stores, div) { grid-area: 3 / 1; align-self: start; margin-top: 44px; }
-.phero-grid:not(:has(.ui-tall)) .phero-text > .price-line { grid-area: 3 / 2; margin-top: 44px; }
+.phero-grid:not(:has(.ui-tall)) .phero-text { grid-template-rows: auto auto 1fr auto; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > h1 { grid-area: 2 / 1 / span 2; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > .lead { grid-area: 2 / 2; align-self: start; margin-top: 10px; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > :is(.stores, div) { grid-area: 4 / 1; align-self: start; margin-top: 36px; }
+.phero-grid:not(:has(.ui-tall)) .phero-text > .price-line { grid-area: 3 / 2 / span 2; align-self: start; margin-top: 26px; }
 .phero-media { position: relative; margin-top: clamp(36px, 4.4vw, 64px); }
+/* A laptop's low window: smaller words, so that the picture begins in the first view. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .phero-grid:not(:has(.ui-tall)) { padding-top: 30px; }
+  .phero-grid:not(:has(.ui-tall)) .pchip { margin-bottom: 18px; }
+  .phero .phero-grid:not(:has(.ui-tall)) h1 { font-size: clamp(2.4rem, 1.2rem + 2.6vw, 3.4rem); }
+  .phero-grid:not(:has(.ui-tall)) .lead { font-size: 1.04rem; line-height: 1.5; }
+  .phero-grid:not(:has(.ui-tall)) .phero-media { margin-top: 34px; }
+}
 .phero-media .ui { margin-inline: auto; }
 /* On a phone the picture is a small one: it lies on the feathers whole. */
 @media (max-width: 600px) { .phero { --cut: 0px; } }
@@ -555,6 +571,65 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
   .phero-grid:not(:has(.ui-tall)) .phero-text > .lead { margin-top: 20px; }
   .phero-grid:not(:has(.ui-tall)) .phero-text > .price-line { margin-top: 18px; }
 }
+/* AdPluck's first screen: what it does in words, beside it the ad with its bar, as large as the library shows it. */
+.phero-grid.phero-ask { grid-template: ". media" 1fr "say media" auto "get media" auto ". media" 1fr / minmax(0, 1fr) minmax(0, 500px); gap: 0 clamp(40px, 5vw, 72px); }
+.phero-ask > .phero-text { grid-area: get; }
+.phero-ask > .phero-text:first-child { grid-area: say; }
+.phero-ask > .phero-media { grid-area: media; }
+.phero-ask > .phero-media .ui { width: 100%; }
+.phero-grid.phero-ask h1 { font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.5rem); }
+.phero-send { display: none; }
+/* A question about three ads, and an empty place. A guess shows the days on each ad and puts the extension's own bar
+   into the place. Radio buttons, so it works by keyboard and without JavaScript. */
+.guess { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.guess legend, .guess input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.guess-ad { position: relative; display: block; overflow: hidden; border-radius: 10px; background: var(--bg); cursor: pointer; }
+.guess-ad img { display: block; width: 100%; height: auto; transition: opacity .25s; }
+/* The ring says that a picture can be chosen. */
+.guess-ad::after { content: ""; position: absolute; bottom: 7px; right: 7px; width: 22px; height: 22px; border: 2.5px solid #fff; border-radius: 50%; background: rgb(14 22 38 / .38); }
+.guess-ad:hover::after, .guess-ad:has(:checked)::after { background: #fff; box-shadow: inset 0 0 0 4px #0e1626; }
+.guess-ad:has(:focus-visible) { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.guess-ad:has(:checked) { box-shadow: 0 0 0 3px var(--accent-text); }
+.guess:has(:checked) .guess-ad:not(:has([value="right"])) img { opacity: .5; }
+.guess-days { position: absolute; left: 4%; bottom: 6%; padding: .2em .72em; border-radius: 99px; background: #e2e8f0; color: #334155; font: 700 clamp(12px, 1.1vw, 15px)/1.35 var(--font); visibility: hidden; }
+.guess-ad:nth-of-type(2) .guess-days { bottom: auto; top: 44%; background: #15803d; color: #fff; }
+.guess-ad:nth-of-type(3) .guess-days { background: #f59e0b; color: #1c1917; }
+.guess:has(:checked) .guess-days { visibility: visible; }
+.guess-place { position: relative; display: grid; place-items: center; margin: 0; padding: 0 9%; border: 2px dashed var(--accent-text); border-radius: 10px; color: var(--ink); font: 560 17px/1.4 var(--font); text-align: center; }
+.guess-bar { position: absolute; inset: -2px; display: none; align-content: center; padding: 8px 12px; border-radius: 10px; background: #fff; color: #0e1626; font-size: 15px; }
+.guess-bar img { display: block; width: 100%; max-width: 212px; height: auto; margin: 0 auto 8px; }
+.guess-bar b { display: block; }
+.guess:has([value="right"]:checked) .guess-no, .guess:not(:has([value="right"]:checked)) .guess-yes { display: none; }
+.guess:has(:checked) .guess-ask { visibility: hidden; }
+.guess:has(:checked) .guess-bar { display: grid; animation: guess-bar .35s cubic-bezier(.2, .8, .3, 1); }
+@keyframes guess-bar { from { transform: translateY(-14px); opacity: 0; } }
+@media (max-width: 1000px) {
+  .phero .phero-grid.phero-ask { grid-template: "say" "media" "send" "get" / minmax(0, 1fr); gap: 0; }
+  .phero-grid.phero-ask > .phero-media { width: 100%; max-width: 640px; margin-top: 28px; }
+  .phero-ask > .phero-text:not(:first-child) { margin-top: 22px; }
+}
+/* On a phone the words, the ad and the one button a phone can use are the whole first view. A tablet held sideways has
+   the wide layout, and that button among the stores. */
+@media (max-width: 1000px) and (hover: none) and (pointer: coarse) {
+  .phero-send { grid-area: send; display: block; position: sticky; bottom: 10px; z-index: 5; margin-top: 14px; }
+  .phero-send .stores { margin: 0; }
+  .phero-send .stores > .phone-only { width: 100%; max-width: 640px; --face: #fff; --face-ink: #0e1626; --bezel: #a9c6ff; }
+  .phero-ask .get .phone-only { display: none; }
+}
+@media (max-width: 600px) {
+  .phero-grid.phero-ask { padding-top: 11px; }
+  .phero-ask .pchip { gap: 9px; margin-bottom: 6px; font-size: 1.1rem; }
+  .phero-ask .pchip img { width: 28px; height: 28px; padding: 3px; border-radius: 8px; }
+  .phero-ask .pchip span { display: inline; padding-bottom: 5px; font-size: 13.5px; }
+  .phero-grid.phero-ask h1 { font-size: min(2.3rem, calc((100vw - 40px) / 10.6)); line-height: 1.03; } /* three lines on every phone */
+  .phero-grid.phero-ask .lead { margin-top: 8px; font-size: 1rem; line-height: 1.42; text-wrap: balance; }
+  .phero-grid.phero-ask > .phero-media { margin-top: 11px; }
+  .guess { gap: 9px; }
+  .guess-place { font-size: 15px; }
+  .guess-bar { padding: 4px 7px; font-size: 12.5px; line-height: 1.32; }
+  .guess-bar img { margin-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .guess-bar { animation: none !important; } }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
 .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .55; }
 .crumbs a, .prose .crumbs a { color: inherit; text-decoration: none; }
@@ -622,6 +697,13 @@ main { overflow-x: clip; }
 .frow:not(:has(.ui-tall)) .frow-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 64px; }
 .frow:not(:has(.ui-tall)) .frow-media { margin-top: 40px; }
 .frow .ui-wide { max-width: 1080px; }
+/* An ad's card as large as the library shows it, and the file that a click on Download leaves in the folder. */
+.saved { width: 100%; max-width: 392px; margin-inline: auto; }
+.saved > .ui { display: block; width: 100%; height: auto; border-radius: 4px 4px 8px 8px; }
+.saved-file { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 10px 14px 10px 10px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--edge), var(--shadow-lg); color: #5c6068; font-size: 13px; line-height: 1.4; }
+.saved-file img { flex: none; border-radius: 6px; }
+.saved-file b { display: block; color: #1b1d21; font-size: 14px; font-weight: 600; }
+.saved-list { display: block; width: 100%; max-width: 336px; height: auto; }
 .frow:has(.ui-tall) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); align-items: center; gap: 72px; }
 .frow:has(.ui-tall) .frow-text > div { margin-top: 18px; }
 .frow:has(.ui-tall):nth-child(even) { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); }

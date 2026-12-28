@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/piazzolla-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=86926ef2de">
+<link rel="stylesheet" href="style.css?v=1d4c1a1e59">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0d131d" media="(prefers-color-scheme: dark)">
 <title>Shopify apps: Finch Estimated Delivery Date — Tabfinch</title>
 <meta name="description" content="Finch Estimated Delivery Date shows shoppers when their order will arrive, under the buy button of every product page. Free plan with no view limit; Pro $6.99 a month with a 14-day free trial.">
-<script type="module" src="finch/visit.js?v=86926ef2de"></script>
+<script type="module" src="finch/visit.js?v=1d4c1a1e59"></script>
 <link rel="canonical" href="https://tabfinch.com/shopify.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tabfinch">
@@ -45,8 +45,8 @@
 
 <main id="main">
   <section class="container intro">
-    <h1>Apps for your Shopify store</h1>
-    <p class="lead">Each does one job your store’s admin leaves out, the way our extensions do in the browser. The first answers the question shoppers ask most: when will it arrive?</p>
+    <h1>What your Shopify store’s admin leaves out</h1>
+    <p class="lead">Our app answers the question shoppers ask most, when will it arrive?, on the product page itself. It does that one job, the way our extensions do theirs in the browser.</p>
   </section>
 
   <section class="products" aria-label="Shopify apps">
@@ -318,7 +318,7 @@
     for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
   }
   choose(mine);
-  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // "Send the link to my computer" opens the device's share sheet where the browser has one; without it, or if sharing
   // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
   for (const link of document.querySelectorAll('a[data-share]')) {
     link.addEventListener('click', event => {

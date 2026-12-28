@@ -63,7 +63,7 @@
 .anchor { position: relative; display: block; height: 0; scroll-margin-top: calc(var(--head) - 40px); }
 /* The space above a window is the height of the finch on its tab and of the header. */
 .scene { --unit: 44; position: relative; padding-top: clamp(96px, 10vw, 144px); }
-.scenes-head + .anchor + .scene { padding-top: 56px; }
+.scenes-head + .anchor + .scene { padding-top: 104px; }
 .scene-in { position: relative; display: grid; width: min(100% - 64px, var(--max)); margin-inline: auto; }
 .scene-head { display: flex; align-items: center; gap: 14px; }
 .scene-head img { width: 48px; height: 48px; flex: none; }
@@ -99,6 +99,13 @@
 .window { position: relative; display: flex; flex-direction: column; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgb(14 22 38 / .18); color: #1b1d21; font-size: 14px; line-height: 1.5; cursor: default; -webkit-user-select: none; user-select: none; }
 .tabs { display: flex; align-items: flex-end; gap: 2px; height: 46px; padding: 0 12px; border-radius: 14px 14px 0 0; background: #d7e1e8; }
 .tab { position: relative; display: flex; flex: 0 1 176px; align-items: center; gap: 8px; min-width: 0; height: 36px; padding: 0 14px; border-radius: 10px 10px 0 0; color: #4d535c; font-size: 12.5px; }
+/* The browser wears the product's colour, so that the four windows are four products from afar. */
+[data-product="docshift"] .tabs { background: #0f766e; }
+[data-product="adpluck"] .tabs { background: #0866ff; }
+[data-product="picshift"] .tabs { background: #4f46e5; }
+[data-product="bubbleboost"] .tabs { background: #e41321; }
+.scene .tab:not(.tab-on) { color: #fff; }
+.scene .tab:not(.tab-on) .tab-dot { box-shadow: 0 0 0 1.5px rgb(255 255 255 / .9); }
 .tab b { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .tab-on { flex-shrink: 0; background: #fff; color: #111215; }
 .tab-dot { flex: none; width: 14px; height: 14px; border-radius: 4px; }
@@ -304,7 +311,7 @@
 .wire ul { position: relative; display: flex; width: min(100% - 64px, 1440px); margin: 0 auto; padding: 0 0 var(--sag); list-style: none; }
 .wire li { flex: 1 1 0; min-width: 0; }
 /* Between the third and the fourth the wire is free for the finch and its wings. */
-.wire li:nth-child(4) { margin-left: 12.5%; }
+.live .wire li:nth-child(4) { margin-left: 12.5%; }
 .wire a { display: grid; justify-items: center; padding: 0 10px; text-align: center; text-decoration: none; }
 .wire img { position: relative; z-index: 1; width: 66px; height: 66px; border-radius: 15px; transition: transform .16s cubic-bezier(.22, 1, .36, 1); }
 /* Orange legs, as the finch has, that begin behind the icon: a product stands up when one points at it. */

@@ -17,7 +17,7 @@ const top = () => root.classList.toggle('top', scrollY < 12);
 addEventListener('scroll', top, { passive: true }); top();
 
 // ---- The places the finch stands on ----
-const { LEFT, RIGHT, Actor } = root.classList.contains('live') ? await import('./actor.js?v=86926ef2de').catch(() => ({})) : {};
+const { LEFT, RIGHT, Actor } = root.classList.contains('live') ? await import('./actor.js?v=1d4c1a1e59').catch(() => ({})) : {};
 const sky = one('[data-sky]'), slot = one('.slot', sky), pill = one('.pill', sky), wire = one('[data-wire]'), mainStop = one('[data-perch]'), name = one('[data-wordmark]');
 const size = () => parseFloat(getComputedStyle(one('h1', sky)).fontSize);
 const phone = () => innerWidth < 760;
@@ -27,6 +27,8 @@ const scenes = all('[data-scene]').map((el, index) => {
     el, watch: frame, unit, side: index % 2 ? 1 : -1, name: el.dataset.product, item: one('[data-item]', el), results: all('[data-result]', el), file: one('[data-file]', el),
     hole: () => { const place = one('[data-hole]', el); return { el: place, at: Number(place.dataset.hole) || 0.5, host: frame, unit: unit(), yaw: LEFT }; },
     perch: () => ({ el: one('.tab-on', el), host: frame, unit: unit(), yaw: index % 2 ? RIGHT : LEFT }),
+    // Lower in the same window, for when the tab goes up under the header.
+    low: () => ({ el: scene.file || one('[data-hole]', el), at: 0.5, host: frame, unit: unit(), yaw: LEFT }),
   };
   return scene;
 });
@@ -43,7 +45,7 @@ if (wire) { wire.append(onWire); placeOnWire(); addEventListener('resize', place
 const places = [
   { el: sky, watch: sky, side: 1, reach: [0.45, 1], perch: () => ({ el: slot, at: 0.52, host: sky, unit: size() * (phone() ? 1.04 : 1.16), yaw: LEFT }) },
   ...scenes,
-  wire && { el: wire, watch: wire, side: 1, narrow: false, perch: () => ({ el: onWire, host: wire, unit: 44, yaw: RIGHT }) },
+  wire && { el: wire, watch: wire, side: 1, reach: [0.22, 0.84], narrow: false, perch: () => ({ el: onWire, host: wire, unit: 44, yaw: RIGHT }) },
   mainStop && { el: mainStop, watch: mainStop, side: -1, perch: () => ({ el: mainStop, at: 0.8, host: mainStop, unit: 34, yaw: LEFT }) },
   name && { el: name, watch: name, side: 1, reach: [0.05, 0.92], sleepy: true, perch: () => ({ el: one('i', name), at: 0.52, host: name, unit: parseFloat(getComputedStyle(name).fontSize) * 0.27, yaw: RIGHT }) },
 ].filter(Boolean);
@@ -70,7 +72,7 @@ function finish(scene, played) {
 }
 
 // ---- The finch's way through the page ----
-let finch, place = null, turn = 0;
+let finch, place = null, turn = 0, seat = null;
 // Which place is the visitor looking at? The last one that has come far enough into the window.
 function here() {
   const tall = innerHeight; let found = null;
@@ -82,13 +84,14 @@ const entrance = (perch, side) => { const r = perch.el.getBoundingClientRect(); 
 // Every step asks whether it is still wanted: a visitor who scrolls on takes the finch with them.
 async function visit(next) {
   if (place === next || !finch) return;
-  const was = place; place = next; const mine = ++turn, wanted = () => mine === turn;
+  const was = place; place = next; seat = null; const mine = ++turn, wanted = () => mine === turn;
   if (was?.item && !was.done) finish(was);                                       // left behind unfinished: put in place at once
   await wait(130); if (!wanted()) return;
   if (!await finch.leave(next?.side ?? 1) || !wanted() || !next) return;
   if (!next.item || next.done) {
     const perch = next.perch();
-    if (!await finch.fly(perch, { from: entrance(perch, next.side), time: 1.05 }) || !wanted() || !next.sleepy) return;
+    if (!await finch.fly(perch, { from: entrance(perch, next.side), time: 1.05 }) || !wanted()) return;
+    seat = perch; if (!next.sleepy) return stay();
     await wait(3200); if (wanted()) finch.doze(); return;
   }
   next.el.classList.add('has'); const hole = next.hole();
@@ -98,7 +101,15 @@ async function visit(next) {
   await wait(900); if (!wanted()) return;
   if (next.results[0]) finch.lookAt(next.results[0], 1.2);
   await wait(500); if (!wanted()) return;
-  await finch.fly(next.perch(), { time: 0.85, high: 1.1 });
+  const perch = next.perch(); if (await finch.fly(perch, { time: 0.85, high: 1.1 }) && wanted()) { seat = perch; stay(); }
+}
+// The header would cut off its head: it moves to a lower place in the same window while there is still time.
+function stay() {
+  if (!seat || !place?.low || seat.low) return;
+  const under = one('header').getBoundingClientRect().bottom, top = seat.el.getBoundingClientRect().top;
+  if (top > under + seat.unit * 1.9) return;
+  const low = place.low(), room = low.el.getBoundingClientRect().top;
+  if (room > under + low.unit * 2.4 && room < innerHeight) { seat = { ...low, low: true }; finch.fly(low, { time: 0.85, high: 1.1 }); }
 }
 
 async function start() {
@@ -122,11 +133,11 @@ async function start() {
     root.classList.add('landed'); if (landed && mine === turn) wave();
   }
   root.classList.add('landed');
-  const look = () => visit(here());
+  const look = () => { visit(here()); stay(); };
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look();
   // The flock comes last, once everything else is there, and only where there is a sky to fill.
   if (innerWidth >= 1000) (window.requestIdleCallback || setTimeout)(async () => {
-    const { flock } = await import('./art.js?v=86926ef2de'), birds = flock(one('.air', sky), { night: night.matches });
+    const { flock } = await import('./art.js?v=1d4c1a1e59'), birds = flock(one('.air', sky), { night: night.matches });
     night.addEventListener('change', () => birds.night(night.matches));
   });
 }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/piazzolla-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=86926ef2de">
+<link rel="stylesheet" href="style.css?v=1d4c1a1e59">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0d131d" media="(prefers-color-scheme: dark)">
 <title>Word-Formel in LaTeX umwandeln, online und kostenlos</title>
 <meta name="description" content="Eine .docx öffnen und ihre Formeln als LaTeX kopieren oder das ganze Dokument als .tex-Datei herunterladen. Alles im Browser, ohne Upload und ohne Konto.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UIe2qdOkWF0ZUVJ/Vr0xmxfgYqvJRmogpYVvAj5I+0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-H6Emr2plaewHuJfca/H4vu4+7nZaYrybqtJEHq5lkK4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="alternate" hreflang="en" href="https://tabfinch.com/word-equation-to-latex.html">
 <link rel="alternate" hreflang="de" href="https://tabfinch.com/word-formel-in-latex-umwandeln.html">
 <link rel="alternate" hreflang="x-default" href="https://tabfinch.com/word-equation-to-latex.html">
@@ -363,7 +363,7 @@
     for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
   }
   choose(mine);
-  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // "Send the link to my computer" opens the device's share sheet where the browser has one; without it, or if sharing
   // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
   for (const link of document.querySelectorAll('a[data-share]')) {
     link.addEventListener('click', event => {
@@ -433,15 +433,15 @@
   "not_other": "{name} ist keine Word-Datei. Diese Seite liest .docx."
 }
 </script>
-<script src="files/latex-to-word-equation-converter/temml.js?v=86926ef2de" defer></script>
-<script src="files/latex-to-word-equation-converter/mhchem.js?v=86926ef2de" defer></script>
-<script src="files/latex-to-word-equation-converter/math.js?v=86926ef2de" defer></script>
-<script src="files/latex-to-word-equation-converter/formats.js?v=86926ef2de" defer></script>
-<script src="files/word-equation-to-latex/symbols.js?v=86926ef2de" defer></script>
-<script src="files/word-equation-to-latex/read-linear.js?v=86926ef2de" defer></script>
-<script src="files/word-equation-to-latex/read-equation.js?v=86926ef2de" defer></script>
-<script src="files/word-equation-to-latex/read-docx.js?v=86926ef2de" defer></script>
-<script src="files/word-equation-to-latex/write-latex.js?v=86926ef2de" defer></script>
-<script src="files/word-equation-to-latex/convert-word.js?v=86926ef2de" defer></script>
+<script src="files/latex-to-word-equation-converter/temml.js?v=1d4c1a1e59" defer></script>
+<script src="files/latex-to-word-equation-converter/mhchem.js?v=1d4c1a1e59" defer></script>
+<script src="files/latex-to-word-equation-converter/math.js?v=1d4c1a1e59" defer></script>
+<script src="files/latex-to-word-equation-converter/formats.js?v=1d4c1a1e59" defer></script>
+<script src="files/word-equation-to-latex/symbols.js?v=1d4c1a1e59" defer></script>
+<script src="files/word-equation-to-latex/read-linear.js?v=1d4c1a1e59" defer></script>
+<script src="files/word-equation-to-latex/read-equation.js?v=1d4c1a1e59" defer></script>
+<script src="files/word-equation-to-latex/read-docx.js?v=1d4c1a1e59" defer></script>
+<script src="files/word-equation-to-latex/write-latex.js?v=1d4c1a1e59" defer></script>
+<script src="files/word-equation-to-latex/convert-word.js?v=1d4c1a1e59" defer></script>
 </body>
 </html>

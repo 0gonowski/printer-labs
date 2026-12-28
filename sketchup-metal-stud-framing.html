@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/piazzolla-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=86926ef2de">
+<link rel="stylesheet" href="style.css?v=1d4c1a1e59">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
@@ -398,7 +398,7 @@
     for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
   }
   choose(mine);
-  // "Send yourself the link" opens the device's share sheet where the browser has one; without it, or if sharing
+  // "Send the link to my computer" opens the device's share sheet where the browser has one; without it, or if sharing
   // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
   for (const link of document.querySelectorAll('a[data-share]')) {
     link.addEventListener('click', event => {

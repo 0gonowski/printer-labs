@@ -4,8 +4,8 @@
 // A place to stand is { el, at, host, unit, yaw }: the top edge of `el`, `at` (0…1) along it, the positioned box
 // `host` the canvas goes into, the bird's size there (px for 1 unit; it is 1.9 units tall) and the way it faces.
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, MeshBasicMaterial, SphereGeometry, Vector3 } from './vendor/three-0.188.0/three.js';
-import { Finch, unpack } from './bird.js?v=86926ef2de';
-import { clamp, mix, smooth } from './shape.js?v=86926ef2de';
+import { Finch, unpack } from './bird.js?v=1d4c1a1e59';
+import { clamp, mix, smooth } from './shape.js?v=1d4c1a1e59';
 
 const TAU = Math.PI * 2, BOX = 5.6, FEET = 0.66, FOV = 22;
 export const RIGHT = -0.55, LEFT = -Math.PI + 0.55;            // facing right or left, turned a little to the viewer
@@ -76,8 +76,11 @@ export class Actor {
   dock(perch) {
     this.perch = perch; this.size(perch.unit);
     const host = perch.host, s = this.spot(perch), box = host.getBoundingClientRect(), css = this.canvas.style;
+    // Everything is measured before the canvas moves. A measurement in between would lay out the page with the canvas already
+    // in its host and still at its place in the window: on a tablet, a page wider than the screen for a moment.
+    const x = Math.round(s.x - box.left - host.clientLeft - this.side / 2), y = Math.round(s.y - box.top - host.clientTop - this.side * FEET);
     if (this.canvas.parentNode !== host) host.append(this.canvas);
-    css.position = 'absolute'; css.transform = `translate3d(${Math.round(s.x - box.left - host.clientLeft - this.side / 2)}px, ${Math.round(s.y - box.top - host.clientTop - this.side * FEET)}px, 0)`;
+    css.position = 'absolute'; css.transform = `translate3d(${x}px, ${y}px, 0)`;
     this.edge(perch);
   }
   edge(perch) {
