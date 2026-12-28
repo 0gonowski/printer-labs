@@ -9,8 +9,6 @@
 .top .home :is(.nav-support, .site-nav a:not([aria-current]), .soon) { color: color-mix(in srgb, var(--ink) 78%, transparent); }
 
 /* ---- The sky ---- */
-/* What flies in from beyond the edge must not make the page wider. */
-.home main { overflow-x: clip; }
 .sky { position: relative; isolation: isolate; display: grid; min-height: calc(100svh - var(--head)); }
 .sky::before { content: ""; position: absolute; inset: -180px 0 0; z-index: -2; background: var(--sky); }
 .air { position: absolute; inset: calc(-1 * var(--head)) 0 0; z-index: -1; overflow: hidden; pointer-events: none; }

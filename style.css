@@ -589,6 +589,8 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
    and nowhere else. It comes out at the right; under the words the colour is calm. */
 /* The finch itself, in its own small canvas (finch/actor.js) */
 .finch { left: 0; top: 0; z-index: 26; pointer-events: none; }
+/* Its canvas is far wider than the bird, and near the edge of a tablet it made the page wider than the screen. */
+main { overflow-x: clip; }
 .coat { --calm: linear-gradient(180deg, color-mix(in srgb, var(--ground) 78%, transparent) 54%, color-mix(in srgb, var(--ground) 18%, transparent)); --veil: linear-gradient(97deg, var(--ground) 34%, color-mix(in srgb, var(--ground) 66%, transparent) 68%, color-mix(in srgb, var(--ground) 22%, transparent)); position: absolute; inset: 0 0 var(--cut); z-index: -1; background: var(--veil), var(--coat) 100% 0 / cover no-repeat var(--accent-deep); pointer-events: none; }
 /* With words over the whole width the feathers keep quiet behind them and come out lower down, around the picture. */
 .phero:not(:has(.ui-tall)) .coat { --veil: var(--calm); }

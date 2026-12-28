@@ -4,8 +4,8 @@
 // A place to stand is { el, at, host, unit, yaw }: the top edge of `el`, `at` (0…1) along it, the positioned box
 // `host` the canvas goes into, the bird's size there (px for 1 unit; it is 1.9 units tall) and the way it faces.
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, MeshBasicMaterial, SphereGeometry, Vector3 } from './vendor/three-0.188.0/three.js';
-import { Finch, unpack } from './bird.js?v=9bce67a160';
-import { clamp, mix, smooth } from './shape.js?v=9bce67a160';
+import { Finch, unpack } from './bird.js?v=86926ef2de';
+import { clamp, mix, smooth } from './shape.js?v=86926ef2de';
 
 const TAU = Math.PI * 2, BOX = 5.6, FEET = 0.66, FOV = 22;
 export const RIGHT = -0.55, LEFT = -Math.PI + 0.55;            // facing right or left, turned a little to the viewer
