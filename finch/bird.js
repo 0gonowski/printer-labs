@@ -1,7 +1,7 @@
 // The finch: a small bird of a few thousand feathers, drawn by three.js. tools/finch/grow.mjs worked out where every
 // feather of its body grows; the wings, the tail and everything that moves are here.
 // 1 unit is 20 units of the logo's drawing: the bird stands on y = 0, looks along x and is about 1.9 tall.
-import { flank, normal, smooth, clamp, mix } from './shape.js?v=556d9e71c7';
+import { flank, normal, smooth, clamp, mix } from './shape.js?v=9bce67a160';
 import { Group, Mesh, BufferGeometry, InstancedBufferGeometry, InstancedBufferAttribute, BufferAttribute, ShaderMaterial, SphereGeometry, Vector3, Quaternion, Matrix4, Euler, Color, DynamicDrawUsage, DoubleSide } from './vendor/three-0.188.0/three.js';
 
 const vec = (x, y, z) => new Vector3(x, y, z);
