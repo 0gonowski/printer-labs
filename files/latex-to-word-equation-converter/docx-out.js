@@ -192,10 +192,11 @@
         const [[side, bar]] = Object.entries(p.border || { none: null });
         return { ...p, alignment: D.AlignmentType.CENTER, ...(bar && { border: { [side]: { ...bar, space: 0 } } }) };
       };
+      const takeNumber = () => { if (first && props.keepEmpty) out.push(new D.Paragraph({ ...paraProps(), children: [] })); };
       for (const line of lines) {
         if (!Array.isArray(line)) {
           const table = this.linedArray(line.latex);
-          if (table) { this.addTable(table, out); continue; }
+          if (table) { takeNumber(); this.addTable(table, out); continue; }
           const steps = this.opts.forGoogleDocs && this.equationLines(line.latex);
           if (steps) { for (const children of steps) out.push(new D.Paragraph({ ...formulaProps(), children })); continue; }
           out.push(new D.Paragraph({ ...formulaProps(), children: [this.math(line.latex, true)] }));
@@ -204,7 +205,7 @@
         const children = this.inlineChildren(line, props.side, props.rtl);
         if (children.length) out.push(new D.Paragraph({ ...paraProps(), children }));
       }
-      if (first && props.keepEmpty) out.push(new D.Paragraph({ ...paraProps(), children: [] }));
+      takeNumber();
     }
 
     inlineChildren(segs, side, rtl) {
@@ -279,9 +280,10 @@
       return ctx.quote ? LIST_INDENT * ctx.around + QUOTE_INDENT * ctx.quote + MARK * (lists - ctx.around) : LIST_INDENT * lists;
     }
 
+    // The number of a list item that begins with a quote stands left of where the bar would be: the bar then goes before it.
     bar(ctx, start) {
       const at = LIST_INDENT * ctx.around + QUOTE_INDENT * (ctx.quote - 1);
-      return { [ctx.rtl ? 'right' : 'left']: { style: D.BorderStyle.SINGLE, size: 18, color: 'CBD5E1', space: Math.min(31, Math.round((start - at) / 20)) } };
+      return { [ctx.rtl ? 'right' : 'left']: { style: D.BorderStyle.SINGLE, size: 18, color: 'CBD5E1', space: Math.max(0, Math.min(31, Math.round((start - at) / 20))) } };
     }
 
     baseProps(ctx) {
@@ -335,8 +337,13 @@
         else if (n.nodeType === 1 || n.nodeType === 3) pending.push(n);
       }
       flush();
-      if (ctx.bullet && !ctx.bullet.used && ctx.ownsBullet) this.paragraphs([], this.propsFor(ctx), out);
+      if (ctx.ownsBullet) this.ownLine(ctx, out);
       this.indent = outer;
+    }
+
+    // The number of a list item that begins with a table, a rule or another list stands in a line of its own above it.
+    ownLine(ctx, out) {
+      if (ctx.bullet && !ctx.bullet.used) this.paragraphs([], this.propsFor(ctx), out);
     }
 
     block(n, ctx, out) {
@@ -351,6 +358,7 @@
         const title = n.previousElementSibling?.localName === 'hr' && n.childNodes.length === 1 && n.firstChild.localName === 'strong';
         this.paragraphs(this.segments(n, ctx.fmt || {}, []), this.propsFor(ctx, title ? { keepNext: true } : {}), out);
       } else if (tag === 'ul' || tag === 'ol') {
+        this.ownLine(ctx, out);
         this.list(n, ctx, out);
       } else if (tag === 'li') {
         this.blocks(n, ctx, out);
@@ -359,8 +367,10 @@
       } else if (tag === 'blockquote') {
         this.blocks(n, { ...ctx, quote: (ctx.quote || 0) + 1, around: ctx.quote ? ctx.around : (ctx.level ?? -1) + 1 }, out);
       } else if (tag === 'table') {
+        this.ownLine(ctx, out);
         this.addTable(this.table(n), out);
       } else if (tag === 'hr') {
+        this.ownLine(ctx, out);
         out.push(new D.Paragraph({ children: [], keepNext: !!n.nextElementSibling || undefined, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: 'BFBFBF', space: 1 } } }));
       } else {
         this.blocks(n, ctx, out);
@@ -393,7 +403,9 @@
       delete p.style; delete p.border;
       // The frame and the shade go 4 points beyond the text; with this they end where the paragraphs do.
       if (!p.numbering) p.indent = { left: (p.indent?.left || 0) + 80, right: 80 };
-      out.push(new D.Paragraph({
+      // Word draws one frame around two pieces of code that touch, so a line of one point goes between them.
+      if (this.lastCode && out[out.length - 1] === this.lastCode) out.push(new D.Paragraph({ children: [], spacing: { before: 0, after: 0, line: 20, lineRule: D.LineRuleType.EXACT } }));
+      out.push(this.lastCode = new D.Paragraph({
         ...p, style: 'DSCode', children,
         shading: { type: D.ShadingType.CLEAR, color: 'auto', fill: 'F3F4F6' },
         border: ['top', 'bottom', 'left', 'right'].reduce((b, k) => (b[k] = { style: D.BorderStyle.SINGLE, size: 4, color: 'E5E7EB', space: 4 }, b), {}),
