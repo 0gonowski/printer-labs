@@ -1,6 +1,6 @@
 // The interactive finch. Coordinates are in perch units, +x towards the bill, +y up.
-import { PARTS, BEAK, EYE, TAIL_TIP, flank, normal, smooth, clamp, mix } from './shape.js?v=01653f8f9a';
-import { materials, LOOKS } from './materials.js?v=01653f8f9a';
+import { PARTS, BEAK, EYE, TAIL_TIP, flank, normal, smooth, clamp, mix } from './shape.js?v=7bccd72c3a';
+import { materials, LOOKS } from './materials.js?v=7bccd72c3a';
 import { Group, Mesh, BufferGeometry, InstancedBufferGeometry, InstancedBufferAttribute, BufferAttribute, SphereGeometry, Vector3, Quaternion, Color, DynamicDrawUsage } from './vendor/three-0.188.0/three.js';
 
 const vec = (x, y, z) => new Vector3(x, y, z);
@@ -299,7 +299,9 @@ export class Finch {
 
       const [x, y] = EYE, z = flank(x, y), socket = new Group();
       place(socket, [x, y, side * z]); this.head.add(socket);
-      socket.quaternion.setFromUnitVectors(SIDE, vec(...normal(x, y, side * z)));
+      // Keep both lid seams level and the inner corner of each eye towards the bill.
+      const [nx, ny, nz] = normal(x, y, side * z);
+      socket.rotation.set(-Math.asin(ny), Math.atan2(nx, nz), 0, 'YXZ');
       // Aim the eye a little forward, keeping its rim in the plumage.
       socket.translateZ(-0.034);
       socket.rotateY(side * 0.08);
@@ -307,7 +309,7 @@ export class Finch {
         color('#112038').lerp(color('#a6baba'), smooth(-0.15, -0.84, y) * 0.64));
       rim.scale.set(0.104, 0.101, 0.053);
       const eye = this.mesh(new SphereGeometry(1, 36, 24), this.eye, socket);
-      eye.scale.set(0.091, 0.088, 0.053); eye.position.z = 0.020;
+      eye.scale.set(side * 0.091, 0.088, 0.053); eye.position.z = 0.020;
     }
   }
   buildFeet() {
@@ -365,7 +367,7 @@ export class Finch {
     }
   }
 
-  quillsAt({ open, stroke, fan, tail }) {
+  quillsAt({ open, stroke, fan, tail, sway = 0, tailLag = 0, ruffle = 0 }) {
     this.uniforms.uFold.value = 1 - open;
     const { iPos, iDir, iNor, iSize } = this.quill, half = this.wing.length;
     const p = vec(), d = vec(), n = vec(), end = vec(), turn = new Quaternion();
@@ -378,7 +380,7 @@ export class Finch {
     const o = open, bow = Math.sin(o * Math.PI);
     if (o > 0) this.rig.pose(stroke);
     // Closed wings need no resampling while the bird looks about or flicks its tail.
-    if (o > 0 || !this.folded) this.wing.forEach((q, i) => {
+    if (o > 0 || ruffle || !this.folded) this.wing.forEach((q, i) => {
       if (o > 0) {
         this.rig.sample(p, q.arm, n);
         this.rig.sample(end, q.end);
@@ -387,6 +389,10 @@ export class Finch {
         n.lerp(q.nor, 1 - o);
       } else {
         p.copy(q.root); end.copy(q.tip); n.copy(q.nor);
+        // Lift the closed wing off the expanding coat, hinged at the shoulder.
+        p.z += 0.046 * ruffle;
+        end.z += 0.102 * ruffle;
+        end.y += 0.041 * ruffle;
       }
       d.subVectors(end, p);
       const length = d.length(); d.normalize();
@@ -394,11 +400,14 @@ export class Finch {
       const arc = mix(q.arc, stroke?.camber ?? 0.11, o), width = q.width * (0.73 + (q.kind === 1 ? 0.51 : 0.55) * o);
       put(i, 1, length, width, arc); put(i + half, -1, length, width, arc);
     });
-    this.folded = o === 0;
-    turn.setFromAxisAngle(SIDE, tail);
-    const way = TAIL_WAY.clone().applyQuaternion(turn), up = TAIL_UP.clone().applyQuaternion(turn);
+    this.folded = o === 0 && !ruffle;
+    // The longer outside vanes trail a flick. Sweep the fan sideways from its
+    // root while keeping each quill at its full length.
+    const way = vec(), up = vec();
     for (let k = 0; k < 12; k++) {
-      const side = (k - 5.5) / 5.5, angle = side * (0.049 + fan * 0.60);
+      const side = (k - 5.5) / 5.5, angle = sway + side * (0.049 + fan * 0.60);
+      turn.setFromAxisAngle(SIDE, tail + tailLag * (0.16 + 0.63 * Math.abs(side)));
+      way.copy(TAIL_WAY).applyQuaternion(turn); up.copy(TAIL_UP).applyQuaternion(turn);
       d.copy(way).multiplyScalar(Math.cos(angle)).addScaledVector(SIDE, Math.sin(angle));
       n.copy(up).addScaledVector(SIDE, side * (0.50 - 0.34 * fan)).normalize();
       p.copy(TAIL_ROOT).addScaledVector(SIDE, side * 0.094).addScaledVector(up, 0.025 - side * side * 0.056);
@@ -406,11 +415,17 @@ export class Finch {
     }
     iPos.needsUpdate = iNor.needsUpdate = iDir.needsUpdate = iSize.needsUpdate = true;
   }
-  turnHead(yaw, pitch, roll) {
+  turnHead(yaw, pitch, roll, forward = 0, rise = 0) {
+    const { uNeck, uHeadOffset } = this.uniforms;
+    uHeadOffset.value.set(forward, rise, 0);
+    this.head.position.copy(uNeck.value).add(uHeadOffset.value);
     this.head.rotation.set(roll, yaw, pitch, 'YZX');
     this.head.quaternion.toArray(this.uniforms.uHead.value);
   }
-  blink(closed) { this.eye.uniforms.uLid.value = closed; }
+  blink(closed, membrane = 0, gaze = 0) {
+    const u = this.eye.uniforms;
+    u.uLid.value = closed; u.uMembrane.value = membrane; u.uGaze.value = gaze;
+  }
   gape(open) { this.lower.rotation.z = -open * 0.32; this.upper.rotation.z = open * 0.05; }
 }
 

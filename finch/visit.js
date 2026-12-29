@@ -21,7 +21,7 @@ function seat() {
 }
 
 async function visit(at) {
-  const { Actor, LEFT } = await import('./actor.js?v=01653f8f9a'), night = matchMedia('(prefers-color-scheme: dark)');
+  const { Actor, LEFT } = await import('./actor.js?v=7bccd72c3a'), night = matchMedia('(prefers-color-scheme: dark)');
   const finch = await Actor.create({ unit, look: night.matches ? 'night' : 'day' });
   night.addEventListener('change', () => { finch.bird.look(night.matches ? 'night' : 'day'); finch.stir(); });
   // A card cuts off what sticks out of it, so there the finch belongs to the row of cards.

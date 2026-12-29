@@ -1,6 +1,6 @@
 // Kinematics in perch units, seconds and radians. Evaluate from flight time, so the wrist,
 // the tail and contact with the perch stay in sync even if a phone skips a frame.
-import { clamp, mix, smooth } from './shape.js?v=01653f8f9a';
+import { clamp, mix, smooth } from './shape.js?v=7bccd72c3a';
 
 const { sin, cos, PI, min, max, abs } = Math;
 const TAU = 2 * PI;

@@ -4,14 +4,14 @@
 // A place to stand is { el, at, host, unit, yaw }: the top edge of `el`, `at` (0…1) along it, the positioned box
 // `host` the canvas goes into, the bird's size there (px for 1 unit; it is 1.9 units tall) and the way it faces.
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, MeshBasicMaterial, SphereGeometry, Vector3 } from './vendor/three-0.188.0/three.js';
-import { Finch, unpack } from './bird.js?v=01653f8f9a';
-import { flightPath, touchdown, stroke, SETTLE, REST } from './flight.js?v=01653f8f9a';
-import { clamp, mix, smooth } from './shape.js?v=01653f8f9a';
+import { Finch, unpack } from './bird.js?v=7bccd72c3a';
+import { flightPath, touchdown, stroke, SETTLE, REST } from './flight.js?v=7bccd72c3a';
+import { PerchMotion } from './perch.js?v=7bccd72c3a';
+import { clamp, mix, smooth } from './shape.js?v=7bccd72c3a';
 
 const TAU = Math.PI * 2, BOX = 5.6, FEET = 0.66, FOV = 22;
 export const RIGHT = -0.42, LEFT = -Math.PI + 0.42;            // facing right or left, turned a little to the viewer
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const random = (a, b) => a + Math.random() * (b - a);
 
 class Spring {   // follows `to`; `speed` in 1/s, `damp` below 1 swings past it
   constructor(value, speed, damp = 1) { this.value = this.to = value; this.speed = speed; this.damp = damp; this.pace = 0; }
@@ -46,12 +46,14 @@ export class Actor {
     this.at = { x: -9999, y: -9999 }; this.perch = null; this.flight = null; this.item = null; this.asleep = false; this.input = performance.now();
     this.yaw = new Spring(LEFT, 9);
     this.look = { yaw: new Spring(0, 24, 0.9), pitch: new Spring(0, 24, 0.9), roll: new Spring(0, 18, 0.8) };
-    this.tail = new Spring(0, 26, 0.35); this.puff = new Spring(0, 14, 0.75); this.lids = new Spring(0, 60); this.swing = new Spring(0, 7, 0.22);
-    this.landing = null; this.shake = 0; this.clock = 0; this.next = { glance: 1, blink: 2, ruffle: random(7, 12) }; this.gaze = null; this.touch = { power: 0, at: new Vector3(9, 9, 9) }; this.pointer = null;
+    this.idle = new PerchMotion();
+    this.lean = new Spring(0, 15); this.bank = new Spring(0, 15);
+    this.forward = new Spring(0, 28); this.stretch = new Spring(0, 24);
+    this.tail = new Spring(0, 62, 0.88); this.puff = new Spring(0, 14, 0.75); this.lids = new Spring(0, 18); this.swing = new Spring(0, 7, 0.22);
+    this.landing = null; this.clock = 0; this.gaze = null; this.touch = { power: 0, at: new Vector3(9, 9, 9) }; this.pointer = null;
     this.size(unit);
     addEventListener('pointermove', e => {
       const now = performance.now();
-      if (!this.pointer || now - this.pointer.time > 500) this.next.glance = this.clock + 0.06;
       this.pointer = { x: e.clientX, y: e.clientY, time: now, kind: e.pointerType };
       this.stir(); if (!this.flight) this.pet(e);
     }, { passive: true });
@@ -140,8 +142,8 @@ export class Actor {
     if (this.hop) { this.hop.pressed ||= pressed; return; }
     this.hop = { t: 0, time: 0.39, height, pressed }; this.run();
   }
-  startle() { this.jump(0.5); this.puff.pace = 9; this.next.ruffle = this.clock + 0.4; }
-  lookAt(el, seconds = 1.6) { this.gaze = { el, until: this.clock + seconds }; this.next.glance = 0; }
+  startle() { this.jump(0.5); this.puff.pace = 9; }
+  lookAt(el, seconds = 1.6) { this.gaze = { el, until: this.clock + seconds }; this.idle.nextLook = 0; }
   cancel() {
     const f = this.flight; this.flight = null; if (!f) return;
     if (f.item) this.drop(f.item); f.done(false);
@@ -155,7 +157,7 @@ export class Actor {
     this.touch.at.set(x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)); this.touch.over = true; this.touch.power = Math.min(1, this.touch.power + 0.22);
   }
   doze() { this.input = performance.now() - 27000; this.pointer = null; this.run(); }
-  stir() { this.input = performance.now(); if (this.asleep) { this.asleep = false; this.puff.pace = 5; this.next.blink = this.clock + 0.5; } this.run(); }
+  stir() { this.input = performance.now(); if (this.asleep) { this.asleep = false; this.puff.pace = 5; this.idle.reset(this.clock); } this.run(); }
 
   // ---- every frame ----
   run() { if (this.going || document.hidden || (!this.seen && !this.flight)) return; this.going = true; this.time = performance.now(); requestAnimationFrame(this.frame); }
@@ -165,7 +167,7 @@ export class Actor {
     const calm = !this.flight && !this.hop && idle > 26000;
     if (calm && !this.asleep) this.asleep = true;
     if (calm && idle > 34000) { this.draw(dt); return; }                                  // asleep: no more frames until something stirs
-    if (!this.flight && !this.hop && idle > 6000 && dt < 0.030) { this.going = true; requestAnimationFrame(this.frame); return; }   // half the frames when nobody moves
+    if (!this.flight && !this.hop && idle > 6000 && dt < 0.030 && !this.idle.moving(this.clock)) { this.going = true; requestAnimationFrame(this.frame); return; }   // half the frames when nobody moves
     this.time = time; if (idle < 6000) this.measure(dt); this.draw(dt); this.going = true; if (document.hidden || (!this.seen && !this.flight)) { this.going = false; return; } requestAnimationFrame(this.frame);
   }
   // Too few frames a second: a smaller picture. The first twenty do not count, the page is still loading then.
@@ -178,24 +180,38 @@ export class Actor {
     this.clock += dt;
     const { bird } = this, u = this.unit, c = this.clock;
     const pose = this.flight ? this.travel(dt) : this.rest(dt);
-    const { pitch, height, bank = 0, lift = 0 } = pose;
+    const rest = pose.rest;
+    this.lean.to = rest?.lean ?? 0; this.bank.to = rest?.bank ?? 0;
+    this.forward.to = rest?.forward ?? 0; this.stretch.to = rest?.stretch ?? 0;
+    this.tail.to = rest?.tail ?? 0;
+    const shake = rest?.shake ?? 0, fluff = rest?.fluff ?? 0;
+    const lean = this.lean.step(dt), pitch = pose.pitch + lean + shake * 0.018;
+    const bank = (pose.bank ?? 0) + this.bank.step(dt) + shake * 0.068;
+    const breath = 0.5 - 0.5 * Math.cos(c * (this.asleep ? 1.9 : 4.4) + 0.23 * Math.sin(c * 1.3));
+    const height = pose.height + (rest ? 0.009 * breath - 0.022 * fluff : 0);
+    const lift = pose.lift ?? 0;
     const yaw = this.yaw.step(dt), puff = clamp(this.puff.step(dt), 0, 1.2);
-    if (this.shake > 0) this.shake = Math.max(0, this.shake - dt * 1.9);
-    const shiver = Math.sin(c * 74) * this.shake * 0.075, u1 = bird.uniforms;
+    const u1 = bird.uniforms;
     const base = this.side * (0.5 - FEET);
     bird.group.position.set(0, base + (height + lift) * u, 0);
-    bird.group.rotation.set(0, yaw + shiver, 0);
+    bird.group.rotation.set(0, yaw, 0);
     // Bank about the body centre. The feet have their own transforms under the root,
     // so the breast can dip over planted toes without deforming the skull and ribcage.
     bird.tilt.rotation.set(bank, 0, pitch, 'ZXY');
     bird.tilt.position.z = -0.86 * Math.sin(bank);
-    bird.setFeet(pose, yaw);
-    bird.turnHead(this.look.yaw.step(dt) + shiver * 2, this.look.pitch.step(dt) - pitch * 0.88, this.look.roll.step(dt) - bank * 0.75);
-    u1.uTime.value = c; u1.uPuff.value = puff; u1.uBreath.value = (Math.sin(c * (this.asleep ? 1.9 : 4.4)) * 0.5 + 0.5) * (this.asleep ? 0.035 : 0.014); u1.uWind.value = this.flight ? 1 : 0.22;
+    bird.setFeet({ ...pose, pitch, height }, yaw);
+    const turn = this.look.yaw.step(dt), nod = this.look.pitch.step(dt);
+    bird.turnHead(turn, nod - pitch * 0.88, this.look.roll.step(dt) - bank * 0.75,
+      this.forward.step(dt), this.stretch.step(dt) - fluff * 0.032);
+    u1.uTime.value = c; u1.uPuff.value = puff + 0.49 * fluff;
+    u1.uBreath.value = breath * (this.asleep ? 0.035 : 0.017); u1.uWind.value = this.flight ? 1 : 0.22;
     if (!this.touch.over) this.touch.power = Math.max(0, this.touch.power - dt * 2.4); else this.touch.power = Math.max(0, this.touch.power - dt * 0.5);
     u1.uTouch.value.copy(this.touch.at); u1.uTouchPower.value = this.touch.power;
-    bird.blink(clamp(this.lids.step(dt)));
-    bird.quillsAt({ ...pose, tail: pose.tail + this.tail.step(dt) * 0.4 });
+    bird.blink(Math.max(rest?.lid ?? 0, clamp(this.lids.step(dt))), rest?.membrane ?? 0,
+      clamp(this.look.pitch.to - nod, -0.5, 0.5) * 0.24 + nod * 0.11);
+    const tip = this.tail.step(dt);
+    bird.quillsAt({ ...pose, tail: pose.tail + this.tail.to - lean * 0.9,
+      fan: pose.fan + (rest?.fan ?? 0), sway: rest?.sway, tailLag: tip - this.tail.to, ruffle: fluff + 0.24 * shake });
     this.front.position.set(0, base, 0);
     this.front.rotation.z = -(pose.grip || 0);
     this.shade.position.set(0.10 * Math.cos(yaw) * u, base - 0.006 * u, 0.26 * u);
@@ -240,8 +256,6 @@ export class Actor {
       if (!f.away) {
         this.dock(f.perch); this.land(!!f.item, false, f.tight);
         this.look.yaw.speed = this.look.pitch.speed = 24;
-        this.next.glance = this.clock + (this.pointer ? 0.32 : 1.32);
-        this.next.ruffle = this.clock + random(1.0, 1.4);
       }
       f.done(true);
     }
@@ -250,11 +264,13 @@ export class Actor {
 
   land(loaded, hop = false, tight = 0) {
     this.landing = { at: this.clock, loaded, hop, tight };
+    this.idle.reset(this.clock);
+    if (hop) this.idle.nextRuffle = this.clock + 0.46;
     this.look.pitch.to = 0;
     this.puff.pace += 2.1;
   }
   rest(dt) {
-    const c = this.clock, n = this.next;
+    const c = this.clock;
     this.yaw.to = this.perch?.yaw ?? LEFT;
     if (this.hop) {
       const h = this.hop;
@@ -272,16 +288,27 @@ export class Actor {
       if (c - at < SETTLE) return touchdown(c - at, loaded, hop, tight);
       this.landing = null;
     }
-    if (this.asleep) { this.lids.to = 1; this.puff.to = 0.62; this.look.pitch.to = -0.30; this.look.yaw.to = 0.25; this.look.roll.to = 0.12; this.look.pitch.speed = this.look.yaw.speed = 3; return REST; }
-    this.look.pitch.speed = this.look.yaw.speed = 24; this.puff.to = 0.04; this.lids.to = c > n.blink && c < n.blink + 0.09 ? 1 : 0; if (c > n.blink + 0.09) n.blink = c + (Math.random() < 0.2 ? 0.16 : random(1.8, 5));
-    if (c > n.ruffle) { n.ruffle = c + random(11, 19); this.puff.pace = 17; this.shake = 1; }
-    // A bird does not follow things smoothly: it looks, holds still, and looks again.
-    const mouse = this.pointer && performance.now() - this.pointer.time < 5000 && this.pointer.kind !== 'touch', watched = this.gaze && c < this.gaze.until ? this.gaze.el : null;
-    let to = null;
-    if (watched) { const r = watched.getBoundingClientRect(); to = this.towards(r.left + r.width / 2, r.top + r.height / 2); } else if (mouse) to = this.towards(this.pointer.x, this.pointer.y);
-    if (to) { if (c > n.glance && Math.hypot(to[0] - this.look.yaw.to, to[1] - this.look.pitch.to) > 0.11) { [this.look.yaw.to, this.look.pitch.to] = to; this.look.roll.to = random(-0.10, 0.10) + (this.touch.over ? 0.28 : 0); n.glance = c + random(0.10, 0.26); if (Math.random() < 0.10) this.tail.pace += 7; } }
-    else if (c > n.glance) { this.look.yaw.to = random(-0.46, 0.59) * (Math.cos(this.yaw.value) < 0 ? 1 : -1); this.look.pitch.to = random(-0.20, 0.22); this.look.roll.to = Math.random() < 0.3 ? random(-0.34, 0.34) : 0; n.glance = c + random(0.6, 2.6); if (Math.random() < 0.35) this.tail.pace += 8; }
-    return REST;
+    const facing = Math.cos(this.yaw.value) < 0 ? 1 : -1;
+    if (this.asleep) {
+      this.lids.to = 1; this.puff.to = 0.62;
+      this.look.pitch.to = -0.30; this.look.yaw.to = facing * 0.25; this.look.roll.to = facing * 0.12;
+      this.look.pitch.speed = this.look.yaw.speed = 3;
+      return REST;
+    }
+    const watching = this.gaze && c < this.gaze.until;
+    const mouse = this.pointer && this.pointer.kind !== 'touch' && performance.now() - this.pointer.time < 1650;
+    let target = null;
+    if (watching) {
+      const r = this.gaze.el.getBoundingClientRect();
+      target = this.towards(r.left + r.width / 2, r.top + r.height / 2);
+    } else if (mouse) target = this.towards(this.pointer.x, this.pointer.y);
+    if (target) target[0] *= facing;
+    const rest = this.idle.update(c, target, mouse && this.touch.over);
+    this.look.yaw.speed = 44; this.look.pitch.speed = 40;
+    this.look.yaw.to = rest.yaw * facing; this.look.pitch.to = rest.pitch;
+    this.look.roll.to = rest.roll * facing;
+    this.lids.to = 0; this.puff.to = 0.04;
+    return { ...REST, rest };
   }
   // The turn of the head towards a point of the window, as seen from the bird.
   towards(px, py) {

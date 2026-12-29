@@ -1,7 +1,7 @@
 // The same light rig for the plumage, horn, skin and eyes. Work in linear light and put the
 // highlights through a soft shoulder before writing the transparent canvas.
 import { Color, DoubleSide, ShaderMaterial, Vector3 } from './vendor/three-0.188.0/three.js';
-import { NECK } from './shape.js?v=01653f8f9a';
+import { NECK } from './shape.js?v=7bccd72c3a';
 
 export const LOOKS = {
   day: { sun: '#ffefd9', sky: '#c4e1ff', ground: '#ffc79a', rim: '#fff3cd', strength: 1.54, fill: 0.53, edge: 0.75, under: '#142139', feet: '#cd6b36' },
@@ -27,7 +27,7 @@ const FEATHER_VERTEX = /* glsl */`
   attribute vec4 iSize; // length, width, lift, curl
   attribute vec4 iMark; // openness, sunshine, variation, tract (body, flight, bar, covert, tail)
   uniform vec4 uHead;
-  uniform vec3 uNeck, uTouch;
+  uniform vec3 uNeck, uHeadOffset, uTouch;
   uniform float uFold, uPuff, uTime, uBreath, uTouchPower, uWind;
   varying vec3 vNor, vDir, vEye, vColor;
   varying vec2 vUv;
@@ -64,7 +64,7 @@ const FEATHER_VERTEX = /* glsl */`
     // Weight each vertex independently so feathers bend across the joint.
     float w = smoothstep(1.15, 1.405, at.y + 0.26 * at.x) * body * step(-0.5, iMark.w);
     vec4 joint = normalize(mix(vec4(0.0, 0.0, 0.0, 1.0), uHead, w));
-    at = rotateJoint(at - uNeck, joint) + uNeck;
+    at = rotateJoint(at - uNeck, joint) + uNeck + w * uHeadOffset;
     nor = rotateJoint(nor, joint);
     d = rotateJoint(d, joint);
     vec4 eye = modelViewMatrix * vec4(at, 1.0);
@@ -153,13 +153,14 @@ const SOLID_FRAGMENT = /* glsl */`
 
 const EYE_FRAGMENT = /* glsl */`
   varying vec3 vNor, vEye, vLocal;
-  uniform float uLid;
+  uniform float uLid, uMembrane, uGaze;
   ${LIGHT}
   void main() {
     // Radial iris behind a curved, wet cornea. Reflections stay in world space as the bird looks about.
     vec2 p = vLocal.xy;
-    float r = length(p);
-    float angle = atan(p.y, p.x);
+    vec2 pupil = p - vec2(max(0.0, -uGaze) * 0.3, uGaze);
+    float r = length(pupil);
+    float angle = atan(pupil.y, pupil.x);
     float fiber = 0.83 + 0.10 * sin(angle * 41.0 + r * 9.0) + 0.07 * sin(angle * 77.0);
     vec3 iris = mix(vec3(0.092, 0.027, 0.009), vec3(0.36, 0.15, 0.032), 0.5 - p.y * 0.5);
     float aperture = smoothstep(0.63, 0.68, r) * (1.0 - smoothstep(0.77, 0.87, r));
@@ -171,11 +172,25 @@ const EYE_FRAGMENT = /* glsl */`
     c += uGround * 0.047 * smoothstep(0.65, 1.0, -refl.y);
     c += vec3(3.0) * (1.0 - smoothstep(0.19, 0.28, length(refl - uSun)));
     c += uSky * 1.6 * (1.0 - smoothstep(0.064, 0.115, length(refl - normalize(vec3(0.36, 0.57, 0.75)))));
-    float line = p.y + 0.16 * (1.0 - p.x * p.x);
-    float lid = smoothstep(1.10, 1.20, abs(line) + 1.20 * uLid);
-    vec3 skin = lit(vec3(0.028, 0.054, 0.11), n, 1.0, 0.7);
-    skin *= 0.24 + 0.76 * smoothstep(0.02, 0.13, abs(line));
-    gl_FragColor = finish(mix(c, skin, lid));
+    // Clear the cornea from the bill outwards, then draw the upper lid down.
+    // The glints disappear under the membrane before the lids meet.
+    float sweep = p.x + 0.21 * p.y - 0.16 * p.y * p.y;
+    float film = smoothstep(1.09, 1.24, sweep + 2.64 * uMembrane);
+    vec3 veil = lit(vec3(0.14, 0.22, 0.27), n, 0.86, 0.78);
+    c = mix(c, veil * 0.63 + min(c, vec3(0.18)) * 0.37, film);
+    float arch = 1.0 - p.x * p.x;
+    float seam = -0.22 * arch + 0.05 * p.x;
+    float upper = mix(1.10 - 0.30 * p.x * p.x, seam, uLid);
+    float lower = mix(-1.10 + 0.30 * p.x * p.x, seam, uLid);
+    float gap = min(upper - p.y, p.y - lower);
+    float aa = clamp(fwidth(gap), 0.025, 0.18);
+    float lid = 1.0 - smoothstep(-aa, aa, gap + 0.02);
+    vec3 skin = lit(vec3(0.012, 0.036, 0.069), n, 0.87, 0.58);
+    float creases = sin(45.0 * gap + 1.8 * sin(7.0 * p.x)) * (1.0 - smoothstep(0.04, 0.15, aa));
+    skin *= 0.89 + 0.085 * creases + 0.075 * smoothstep(0.0, 0.24, abs(gap));
+    skin *= 0.18 + 0.82 * smoothstep(0.01, 0.19, abs(gap));
+    skin += uSky * 0.013 * smoothstep(0.03, 0.16, p.y - upper);
+    gl_FragColor = finish(mix(c, skin, max(lid, smoothstep(0.91, 1.0, uLid))));
   }`;
 
 export function materials() {
@@ -186,11 +201,11 @@ export function materials() {
   };
   const uniforms = {
     ...light, uHead: { value: new Float32Array([0, 0, 0, 1]) },
-    uFold: { value: 1 }, uNeck: { value: new Vector3(...NECK) }, uTouch: { value: new Vector3(9, 9, 9) }, uTouchPower: { value: 0 },
+    uFold: { value: 1 }, uHeadOffset: { value: new Vector3() }, uNeck: { value: new Vector3(...NECK) }, uTouch: { value: new Vector3(9, 9, 9) }, uTouchPower: { value: 0 },
     uPuff: { value: 0 }, uBreath: { value: 0 }, uWind: { value: 0.25 }, uTime: { value: 0 },
   };
   const solid = gloss => new ShaderMaterial({ uniforms: { ...light, uGloss: { value: gloss } }, vertexShader: SOLID_VERTEX, fragmentShader: SOLID_FRAGMENT, side: DoubleSide });
-  const eye = new ShaderMaterial({ uniforms: { ...light, uLid: { value: 0 } }, vertexShader: SOLID_VERTEX, fragmentShader: EYE_FRAGMENT });
+  const eye = new ShaderMaterial({ uniforms: { ...light, uLid: { value: 0 }, uMembrane: { value: 0 }, uGaze: { value: 0 } }, vertexShader: SOLID_VERTEX, fragmentShader: EYE_FRAGMENT });
   const skin = new ShaderMaterial({ uniforms, vertexShader: FEATHER_VERTEX, fragmentShader: FEATHER_FRAGMENT, side: DoubleSide });
   return { uniforms, skin, eye, solid: solid(0.62), dull: solid(0.065) };
 }
