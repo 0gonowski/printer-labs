@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="fr" href="https://tabfinch.com/telecharger-video-facebook-ad-library-en-ligne.html">
 <link rel="alternate" hreflang="x-default" href="https://tabfinch.com/facebook-ad-library-video-downloader.html">
 <meta name="referrer" content="same-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-H6Emr2plaewHuJfca/H4vu4+7nZaYrybqtJEHq5lkK4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.fbcdn.net; media-src https://*.fbcdn.net; connect-src https://*.fbcdn.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fRZZrdC29aeNg2URGNFCDQXRPyHxGoimhqH1Jf0Q+Kk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.fbcdn.net; media-src https://*.fbcdn.net; connect-src https://*.fbcdn.net; form-action 'none'; base-uri 'none'">
 <link rel="canonical" href="https://tabfinch.com/tai-video-thu-vien-quang-cao-online.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
@@ -345,11 +345,13 @@
   const ua = navigator.userAgent;
   const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
   const safari = /\bSafari\//.test(ua) && !/\b(Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Firefox|FxiOS)\//.test(ua);
+  const opera = /\bOPR\//.test(ua); // runs the Chrome packages and counts as Chrome, except for what its own store has
   const groups = [...document.querySelectorAll('.stores')].map(group => [group, [...group.children]]);
   const choose = id => {
     for (const [group, items] of groups) {
       const buttons = items.filter(item => item.matches('a.btn:not(.phone-only)'));
-      const pick = items.find(item => item.dataset.store === id) || buttons[0];
+      const pick = opera && id === 'chrome' && items.find(item => item.dataset.store === 'opera')
+        || items.find(item => item.dataset.store === id) || buttons[0];
       if (!pick) continue;
       for (const button of buttons) {
         button.classList.toggle('btn-primary', button === pick);
@@ -368,18 +370,18 @@
     picker.hidden = false;
   }
   // Edge installs from the Chrome Web Store: where a product has no Edge listing, its hidden "Add to Edge" (leading
-  // there) takes the place of "Add to Chrome". The line for the visitor's browser under a product's buttons shows on a
+  // there) takes the place of "Add to Chrome", as "Add to Opera" does in Opera. The line for the visitor's browser under a product's buttons shows on a
   // computer: in Edge what to answer on the Chrome Web Store, in Safari which browsers run the extensions. Touch
   // screens have a line of their own in the stylesheet.
-  if (mine === 'edge') {
-    for (const button of document.querySelectorAll('.stores > a[data-store="edge"][hidden]')) {
+  if (mine === 'edge' || opera) {
+    for (const button of document.querySelectorAll(`.stores > a[data-store="${opera ? 'opera' : 'edge'}"][hidden]`)) {
       button.hidden = false;
       const chrome = button.parentElement.querySelector('[data-store="chrome"]');
       if (chrome) chrome.hidden = true;
     }
   }
   if (!matchMedia('(hover: none) and (pointer: coarse)').matches) {
-    for (const line of document.querySelectorAll(`[data-browser="${safari ? 'safari' : mine}"]`)) line.hidden = false;
+    for (const line of document.querySelectorAll(`[data-browser="${opera ? 'opera' : safari ? 'safari' : mine}"]`)) line.hidden = false;
   }
   choose(mine);
   // "Send the link to my computer" opens the device's share sheet where the browser has one; without it, or if sharing
