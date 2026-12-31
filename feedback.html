@@ -21,13 +21,20 @@
 .ask fieldset { margin: 0 0 16px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px 20px; }
 .ask fieldset[hidden] { display: none; }
 .ask fieldset label[hidden] { display: none; }
+.ask legend { margin: 0 0 4px; padding: 0; font-weight: 600; }
+.ask #ask-details { grid-template-columns: 1fr; }
 .ask fieldset label { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
-.ask input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.ask input[type="radio"] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
 .ask textarea { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 16px; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; resize: vertical; }
 .ask textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .ask-trap { position: absolute; left: -9999px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #ask-status:empty { display: none; }
+/* The question can stand in the visitor's language on this English page. Its headings then get what style.css gives a
+   whole page in that language: the text's typeface where Piazzolla lacks the letters, and more air between lines. */
+:is(#title, #ask):is(:lang(ar), :lang(ja), :lang(ko), :lang(ru), :lang(zh)) { --display: var(--font); }
+:is(#title, #ask h2):is(:lang(ar), :lang(ja), :lang(ko), :lang(ru), :lang(vi), :lang(zh)) { line-height: 1.3; letter-spacing: 0; }
+:is(#title, #ask h2):lang(ja) { word-break: auto-phrase; }
 </style>
 </head>
 <body>
@@ -52,20 +59,23 @@
 <form id="ask" class="ask" hidden>
 <h2 id="ask-title">What made you remove it?</h2>
 <fieldset id="ask-reasons">
-<legend class="sr-only">Reason</legend>
-<label hidden><input type="radio" name="reason" value="enough"> The free plan is enough for me</label>
-<label><input type="radio" name="reason" value="broken"> It did not work</label>
-<label><input type="radio" name="reason" value="missing"> It lacks something I need</label>
-<label><input type="radio" name="reason" value="once"> I only needed it once</label>
-<label><input type="radio" name="reason" value="limit"> The free plan was too small</label>
-<label><input type="radio" name="reason" value="price"> Pro costs too much</label>
-<label><input type="radio" name="reason" value="other-tool"> I use another tool</label>
-<label><input type="radio" name="reason" value="other"> Something else</label>
+<legend class="sr-only" data-w="reasons">Reason</legend>
+<label hidden><input type="radio" name="reason" value="enough"> <span data-w="enough">The free plan is enough for me</span></label>
+<label><input type="radio" name="reason" value="broken"> <span data-w="broken">It did not work</span></label>
+<label><input type="radio" name="reason" value="missing"> <span data-w="missing">It lacks something I need</span></label>
+<label><input type="radio" name="reason" value="once"> <span data-w="once">I only needed it once</span></label>
+<label><input type="radio" name="reason" value="limit"> <span data-w="limit">The free plan was too small</span></label>
+<label><input type="radio" name="reason" value="price"> <span data-w="price">Pro costs too much</span></label>
+<label><input type="radio" name="reason" value="other-tool"> <span data-w="other-tool">I use another tool</span></label>
+<label><input type="radio" name="reason" value="other"> <span data-w="other">Something else</span></label>
 </fieldset>
-<label for="ask-text" id="ask-label">What should it have done? (optional)</label>
+<fieldset id="ask-details" hidden>
+<legend data-w="details">What went wrong?</legend>
+</fieldset>
+<label for="ask-text" id="ask-label"></label>
 <textarea id="ask-text" rows="3" maxlength="1000"></textarea>
 <p class="ask-trap" aria-hidden="true"><label>Website <input id="ask-website" tabindex="-1" autocomplete="off"></label></p>
-<div class="cta"><button class="btn btn-primary" id="ask-send" type="submit">Send</button><span class="muted">Anonymous: only your answer is sent. We cannot reply here, so for help use the e-mail below.</span></div>
+<div class="cta"><button class="btn btn-primary" id="ask-send" type="submit" data-w="send">Send</button><span class="muted" data-w="anonymous">Anonymous: only your answer is sent. We cannot reply here, so for help use the e-mail below.</span></div>
 <p id="ask-status" role="status"></p>
 </form>
 
@@ -375,7 +385,75 @@
   const q = new URLSearchParams(location.search);
   const id = q.get('p');
   const p = PRODUCTS[id] && document.querySelector(`.fixes[data-for="${id}"]`) ? PRODUCTS[id] : null;
-  const removed = q.get('from') === 'uninstall';
+  const place = q.get('from');
+  const removed = place === 'uninstall';
+
+  // The question speaks the visitor's language where files/feedback/ has it; the rest of the page stays in English.
+  // A key without a translation keeps the English words from here or from the form itself.
+  const WORDS = {
+    'title-uninstall': '{name} was removed',
+    'lead-uninstall': 'Sorry it did not work out. If something went wrong, the fixes below may help, and a short report helps us make {name} better.',
+    'ask-uninstall': 'What made you remove {name}?',
+    'title-question': 'One question about {name}',
+    'lead-question': 'We read every answer, and the next version starts from them.',
+    'ask-question': 'What keeps you from getting Pro?',
+    'title-note': 'Something missing or not working in {name}?',
+    'lead-note': 'Tell us in one sentence. For a problem, look at the quick fixes below first.',
+    'ask-note': 'What should {name} do that it does not do yet?',
+    // The line over the text field asks for the one thing the picked reason leaves out.
+    'say-uninstall': 'What should it have done? (optional)',
+    'say-question': 'What would make it worth it? One sentence is enough, in any language (optional)',
+    'say-note': 'One sentence is enough, in any language',
+    'say-broken': 'Where was it, and what happened? One sentence is enough, in any language (optional)',
+    'say-missing': 'What is missing? One sentence is enough, in any language (optional)',
+    'say-once': 'What did you need it for? (optional)',
+    'say-limit': 'What ran out too soon? (optional)',
+    'say-price': 'What would be a fair price for you? (optional)',
+    'say-other-tool': 'Which one, and what does it do better? (optional)',
+    'say-other': 'What was it? One sentence is enough, in any language (optional)',
+    pick: 'Pick a reason or write a few words first.',
+    write: 'Write a few words first.',
+    sending: 'Sending…',
+    failed: 'It could not be sent. Your text is still here: try again, or use the e-mail below.',
+    thanks: 'Thank you. We read every answer.',
+    'thanks-broken': 'Thank you. We read every answer. If you give it another try, the fixes below may help.',
+    reinstall: 'Changed your mind? Reinstall {name}',
+    'detail-else': 'Something else',
+  };
+  // What goes wrong most often, product by product, offered after "It did not work". The English words are what is
+  // sent, so that one answer counts as the same answer in every language.
+  const DETAILS = {
+    adpluck: {
+      buttons: 'I saw no AdPluck buttons on the ads',
+      elsewhere: 'I wanted it on Facebook or Instagram, not in the Ad Library',
+      file: 'A file did not save, or it was the wrong one',
+      numbers: 'EU reach or other numbers were missing',
+    },
+    docshift: {
+      buttons: 'I saw no Export button in the chat',
+      parts: 'Parts of the chat were missing from the file',
+      looks: 'Formulas, tables or pictures came out wrong',
+      error: 'It stopped with an error',
+    },
+    picshift: {
+      menu: 'I could not find it after installing it',
+      save: 'The picture did not save',
+      format: 'The picture was too small or in the wrong format',
+      site: 'It worked on some websites, but not on mine',
+    },
+    bubbleboost: {
+      buttons: 'I saw no BubbleBoost buttons on Redbubble',
+      upload: 'The upload stopped or did not start',
+      tags: 'The tags were missing or not useful',
+      favorites: 'The favorites stopped',
+    },
+  };
+  const LANGS = ['ar', 'de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW'];
+  const wanted = navigator.language.toLowerCase();
+  const lang = /^zh/.test(wanted) ? (/tw|hk|mo|hant/.test(wanted) ? 'zh-TW' : 'zh-CN') : LANGS.find((l) => l === wanted.split('-')[0]);
+  const words = !p || !lang || !['uninstall', 'question', 'note'].includes(place) ? null
+    : Promise.race([fetch(`files/feedback/${lang}.json`).then((r) => (r.ok ? r.json() : {})), new Promise((r) => { setTimeout(r, 2000, {}); })]).catch(() => ({}));
+
   if (p) {
     for (const group of document.querySelectorAll('.fixes')) group.hidden = group.dataset.for !== id;
     document.querySelector(`.fixes[data-for="${id}"] h3`).hidden = true;
@@ -393,50 +471,65 @@
       a.textContent = `Changed your mind? Reinstall ${p.name}`;
       document.getElementById('reinstall').append(a);
     }
-    ask(p.name);
+    if (words) words.then((own) => ask(p.name, own)); else ask(p.name, {});
   }
 
   // The one question: after removing an extension (?from=uninstall), from its upgrade dialog (?from=question) or from the
   // note that asks for a rating (?from=note).
   // Only the product, the place, the reason and the sentence are sent (answers/worker.js).
-  function ask(name) {
-    const place = q.get('from');
+  function ask(name, own) {
     if (!['uninstall', 'question', 'note'].includes(place)) return;
     const $ = (part) => document.getElementById('ask' + part);
+    const say = (key) => (own[key] || WORDS[key]).replaceAll('{name}', name);
     const form = $('');
     const status = $('-status');
-    form.hidden = false;
-    if (place === 'question') {
-      document.getElementById('title').textContent = `One question about ${name}`;
-      document.getElementById('lead').textContent = 'We read every answer, and the next version starts from them.';
-      $('-title').textContent = 'What keeps you from getting Pro?';
-      // The reasons of someone who still uses the free plan, not of someone who removed the extension.
-      for (const [value, shown] of [['enough', true], ['broken', false], ['limit', false]]) form.querySelector(`[value="${value}"]`).parentElement.hidden = !shown;
-      $('-label').textContent = 'What would make it worth it? One sentence is enough, in any language (optional)';
-    } else if (place === 'note') {
-      document.getElementById('title').textContent = `Something missing or not working in ${name}?`;
-      document.getElementById('lead').textContent = 'Tell us in one sentence. For a problem, look at the quick fixes below first.';
-      $('-title').textContent = `What should ${name} do that it does not do yet?`;
-      $('-reasons').hidden = true;
-      $('-label').textContent = 'One sentence is enough, in any language';
-    } else {
-      $('-title').textContent = `What made you remove ${name}?`;
+    const details = $('-details');
+    const picked = (field) => form.querySelector(`[name="${field}"]:checked`)?.value || '';
+
+    for (const [key, text] of [...Object.entries(DETAILS[id] || {}), ['else', '']]) {
+      const label = document.createElement('label');
+      const input = Object.assign(document.createElement('input'), { type: 'radio', name: 'detail', value: text });
+      const caption = document.createElement('span');
+      caption.textContent = key === 'else' ? say('detail-else') : own[`detail-${id}-${key}`] || text;
+      label.append(input, ' ', caption);
+      details.append(label);
     }
+    for (const el of form.querySelectorAll('[data-w]')) el.textContent = own[el.dataset.w] || el.textContent;
+    document.getElementById('title').textContent = say(`title-${place}`);
+    document.getElementById('lead').textContent = say(`lead-${place}`);
+    $('-title').textContent = say(`ask-${place}`);
+    const back = document.querySelector('#reinstall a');
+    if (back) back.textContent = say('reinstall');
+    if (Object.keys(own).length) {
+      for (const el of [form, document.getElementById('title'), document.getElementById('lead'), ...(back ? [back] : [])]) Object.assign(el, { lang, dir: lang === 'ar' ? 'rtl' : 'ltr' });
+    }
+    // The reasons of someone who still uses the free plan, not of someone who removed the extension.
+    if (place === 'question') for (const [value, shown] of [['enough', true], ['broken', false], ['limit', false]]) form.querySelector(`[value="${value}"]`).parentElement.hidden = !shown;
+    if (place === 'note') $('-reasons').hidden = true;
+    const follow = () => {
+      const reason = picked('reason');
+      details.hidden = reason !== 'broken';
+      $('-label').textContent = say(WORDS[`say-${reason}`] ? `say-${reason}` : `say-${place}`);
+    };
+    follow();
+    form.addEventListener('change', follow);
+    form.hidden = false;
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const reason = form.querySelector('[name="reason"]:checked')?.value || '';
-      const text = $('-text').value.trim();
-      if (!reason && !text) { status.textContent = place === 'note' ? 'Write a few words first.' : 'Pick a reason or write a few words first.'; return; }
+      const reason = picked('reason');
+      const text = [reason === 'broken' && picked('detail'), $('-text').value.trim()].filter(Boolean).join(' | ');
+      if (!reason && !text) { status.textContent = say(place === 'note' ? 'write' : 'pick'); return; }
       $('-send').disabled = true;
-      status.textContent = 'Sending…';
+      status.textContent = say('sending');
       const sent = await fetch('https://answers.tabfinch.com/answer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product: id, place, reason, text, website: $('-website').value }),
       }).then((r) => r.ok, () => false);
       $('-send').disabled = false;
-      if (!sent) { status.textContent = 'It could not be sent. Your text is still here: try again, or use the e-mail below.'; return; }
-      form.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Thank you. We read every answer.' }));
+      if (!sent) { status.textContent = say('failed'); return; }
+      form.replaceChildren(Object.assign(document.createElement('p'), { textContent: say(reason === 'broken' ? 'thanks-broken' : 'thanks') }));
       form.firstChild.setAttribute('role', 'status');
     });
   }
