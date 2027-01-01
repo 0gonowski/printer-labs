@@ -276,10 +276,11 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 }
 /* Four tabs fill the header: below 1100 px it has no room for the install button beside them (the page's own buttons
    are a short scroll away), below 930 px the tabs keep only the first word of their names ("Figma", "Shopify",
-   "Desktop") and below 840 px they lose their icons. */
+   "Desktop") and below 840 px they lose their icons. On a tablet held sideways the button says "Send the link to my
+   computer", in French and German too long for whole names beside it. */
 @media (max-width: 1100px) { .header-cta { display: none; } }
 .header-cta .stores > .touch-note { display: none; }
-@media (max-width: 930px) { .tab-rest { display: none; } }
+@media (max-width: 930px), (max-width: 1280px) and (hover: none) and (pointer: coarse) { .tab-rest { display: none; } }
 @media (max-width: 840px) { .tab-icon { display: none; } }
 /* Phones spread the tabs over the width. */
 @media (max-width: 480px) {
@@ -628,6 +629,10 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math; 
 .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .55; }
 .crumbs a, .prose .crumbs a { color: inherit; text-decoration: none; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
+/* The same page in the visitor's own language, put there by the footer's script. */
+:is(.crumbs, .prose .crumbs) .yours { margin-left: auto; }
+.crumbs .yours::before { content: none; }
+.crumbs .yours a { color: var(--ink); font-weight: 560; text-decoration: underline; text-underline-offset: 3px; }
 .pchip { display: flex; align-items: center; gap: 13px; margin: 0 0 clamp(20px, 2.4vw, 32px); font: 620 1.55rem/1.1 var(--display); letter-spacing: -.003em; }
 /* On its own colour a product's icon stands on a white tile, or its shape would be lost. */
 .pchip img { width: 46px; height: 46px; padding: 6px; border-radius: 12px; background: #fff; }
@@ -1235,6 +1240,37 @@ ul#pictures li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto;
 .pic-shown { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 8px; background: var(--surface-2); }
 .pic-shown canvas { max-width: 72px; max-height: 72px; border-radius: 4px; box-shadow: 0 0 0 1px var(--edge); background: repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
 .pic-about { min-width: 0; font-size: 15px; line-height: 1.45; }
+/* The small picture opens the large one, which takes the whole window. */
+button.pic-shown { position: relative; padding: 0; border: 0; }
+button.pic-shown:enabled { cursor: zoom-in; }
+button.pic-shown:enabled::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px; border-radius: 6px; background: #0e1626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+button.pic-shown:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pic-large { box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
+.pic-large[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+html:has(.pic-large[open]) { overflow: hidden; }
+.pic-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.pic-bar p { flex: 1; min-width: 0; margin: 0; font-size: 15px; line-height: 1.35; }
+.pic-bar strong { display: block; overflow: hidden; font-weight: 560; text-overflow: ellipsis; white-space: nowrap; }
+.pic-bar span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.pic-bar .mini { display: grid; place-items: center; flex: none; width: 44px; padding: 0; }
+.pic-bar .mini[hidden] { display: none; }
+.pic-bar .mini[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.pic-bar .mini:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pic-bar :is(.pic-back, .pic-on, .pic-close)::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; }
+.pic-bar .pic-back::before { transform: scaleX(-1); }
+.pic-bar .pic-close::before { -webkit-mask-image: var(--i-cross); mask-image: var(--i-cross); }
+.pic-view { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: auto; }
+.pic-view img { max-width: 100%; max-height: 100%; margin: auto; background: repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+.pic-view.more img { cursor: zoom-in; }
+.actual .pic-view { grid-template: auto / auto; }
+.actual .pic-view img { max-width: none; max-height: none; cursor: zoom-out; }
+@media (max-width: 480px) { .pic-bar { gap: 4px; padding: 8px 12px; } }
+/* A picture alone in the list is shown as large as its small copy is. */
+@media (min-width: 481px) {
+  ul#pictures li:only-child:not(.failed) { grid-column: 1 / -1; grid-template-columns: 160px minmax(0, 1fr) auto; }
+  ul#pictures li:only-child:not(.failed) .pic-shown { width: 160px; height: 160px; }
+  ul#pictures li:only-child:not(.failed) .pic-shown canvas { max-width: 160px; max-height: 160px; }
+}
 .pic-about strong { display: -webkit-box; overflow: hidden; font-weight: 560; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .pic-about p { margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .pic-about p span { display: block; }

@@ -2,7 +2,8 @@
  * The page of the AVIF to JPG converter (avif-to-jpg-converter.html), of the JFIF to JPG converter
  * (jfif-to-jpg-converter.html) and of their versions in other languages.
  * picture-core.js converts one picture, zip-out.js packs the finished ones; this script takes the files, sends them to
- * the converter one at a time, so that a hundred large photos never sit in memory together, and shows the results.
+ * the converter one at a time, so that a hundred large photos never sit in memory together, and shows the results, each
+ * picture large too when its small one is clicked.
  * It sends nothing and stores nothing. The words shown are in the page itself, in #conv-words.
  */
 (() => {
@@ -85,6 +86,7 @@
       item.error = error;
       if (result) item.kind = result.kind; // stays while the file waits to be converted again
       showItem(item);
+      showTurns();
     }
     name();
     showFields();
@@ -120,7 +122,10 @@
   function makeRow(item) {
     const row = element('li'), about = element('div', '', 'pic-about'), button = element('button', say('download'), 'mini');
     item.row = row;
-    item.shown = element('span', '', 'pic-shown');
+    item.shown = element('button', '', 'pic-shown');
+    item.shown.type = 'button';
+    item.shown.setAttribute('aria-label', say('see', { name: item.file.name }));
+    item.shown.addEventListener('click', () => see(item));
     item.facts = element('p');
     button.type = 'button';
     button.setAttribute('aria-label', say('downloadOne', { name: item.file.name }));
@@ -137,6 +142,7 @@
     row.className = state;
     button.hidden = state === 'failed';
     button.disabled = state !== 'done';
+    item.shown.disabled = !seeable(item);
     if (state === 'waiting') facts.textContent = say('waiting', { size: size(item.file.size) });
     if (state === 'failed') { facts.textContent = reason(item.error); item.shown.replaceChildren(); list.prepend(row); }
     if (state !== 'done') return;
@@ -154,6 +160,84 @@
     item.shown.replaceChildren(preview);
     result.preview = null;
   }
+
+  // ---- one picture large ---------------------------------------------------------------------------------------------------
+  // The file itself is shown, not what it became, so that an animated one plays. A photo that only the page's other way of
+  // reading opens (HEIC in Safari, perhaps) is shown as it became.
+  const large = element('dialog', '', 'pic-large'), view = element('div', '', 'pic-view'), sight = new Image();
+  const title = element('strong'), measure = element('span');
+  let seen = null, address = '', made = false;
+  const seeable = item => item.state === 'done' && !item.result.unseen;
+  const action = (word, look, act) => {
+    const button = element('button', word === 'actual' ? '1:1' : '', `mini ${look}`);
+    button.type = 'button';
+    button.title = say(word);
+    button.setAttribute('aria-label', say(word));
+    button.addEventListener('click', act);
+    return button;
+  };
+  const turns = [action('previous', 'pic-back', () => turn(-1)), action('next', 'pic-on', () => turn(1))];
+  const actual = action('actual', 'pic-actual', () => zoom(!large.classList.contains('actual'))), shut = action('close', 'pic-close', () => large.close());
+
+  function load(blob) {
+    URL.revokeObjectURL(address);
+    sight.src = address = URL.createObjectURL(blob);
+  }
+  function see(item) {
+    seen = item;
+    made = false;
+    zoom(false);
+    actual.hidden = true; // until its size is known
+    title.textContent = sight.alt = item.file.name;
+    measure.textContent = `${item.result.width} × ${item.result.height}`;
+    load(item.file);
+    showTurns();
+    if (!large.open) large.showModal();
+  }
+  function showTurns() { for (const button of turns) button.hidden = items.filter(seeable).length < 2; }
+  function turn(by) {
+    const all = items.filter(seeable);
+    if (all.length > 1) see(all[(all.indexOf(seen) + by + all.length) % all.length]);
+  }
+  // A picture larger than the window is made to fit; a click on it, or 1:1, shows it pixel for pixel around that point.
+  function zoom(on, x = .5, y = .5) {
+    large.classList.toggle('actual', on);
+    actual.setAttribute('aria-pressed', String(on));
+    view.scrollTo(x * sight.offsetWidth - view.clientWidth / 2, y * sight.offsetHeight - view.clientHeight / 2);
+  }
+  function compare() {
+    if (!large.classList.contains('actual')) actual.hidden = sight.naturalWidth <= view.clientWidth && sight.naturalHeight <= view.clientHeight;
+    view.classList.toggle('more', !actual.hidden);
+  }
+
+  sight.draggable = false;
+  sight.addEventListener('load', compare);
+  addEventListener('resize', () => { if (large.open) compare(); });
+  sight.addEventListener('error', () => { if (address && !made && seen?.result) { made = true; load(seen.result.blob); } });
+  sight.addEventListener('click', event => { if (!actual.hidden) zoom(!large.classList.contains('actual'), event.offsetX / sight.offsetWidth, event.offsetY / sight.offsetHeight); });
+  view.addEventListener('click', event => { if (event.target === view) large.close(); });
+  large.addEventListener('keydown', event => {
+    const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!way || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    if (large.classList.contains('actual')) view.scrollBy(way[0] * 120, way[1] * 120);
+    else if (way[0]) turn(way[0]);
+  });
+  // Back in the list, the picture seen last has the focus.
+  large.addEventListener('close', () => {
+    URL.revokeObjectURL(address);
+    address = '';
+    sight.removeAttribute('src');
+    if (items.includes(seen)) seen.shown.focus();
+    seen = null;
+  });
+  shut.autofocus = true;
+  const bar = element('div', '', 'pic-bar'), about = element('p');
+  about.append(title, measure);
+  bar.append(about, ...turns, actual, shut);
+  view.append(sight);
+  large.append(bar, view);
+  document.body.append(large);
 
   let was = '';
   function showProgress() {
@@ -248,6 +332,7 @@
   addEventListener('drop', event => {
     if (!brings(event)) return;
     event.preventDefault();
+    large.close();
     over = 0;
     mark(0);
     const { files } = event.dataTransfer;
@@ -258,6 +343,7 @@
   });
   addEventListener('paste', event => {
     const files = [...event.clipboardData?.files || []];
+    large.close();
     if (files.length) { event.preventDefault(); add(files); } else said.textContent = say('noPaste');
   });
 

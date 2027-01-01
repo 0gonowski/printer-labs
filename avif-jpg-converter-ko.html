@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1d4c1a1e59">
+<link rel="stylesheet" href="style.css?v=c6080eaaef">
 <link rel="icon" href="favicon-96.png?v=31b1c9f01c" type="image/png" sizes="96x96">
 <link rel="icon" href="favicon.svg?v=31b1c9f01c" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=31b1c9f01c" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=31b1c9f01c">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d131d" media="(prefers-color-scheme: dark)">
-<title>AVIF JPG 변환: 무료 온라인 변환기, 여러 장 한 번에</title>
-<meta name="description" content="AVIF를 JPG, PNG, WebP로 바꾸는 무료 온라인 변환기예요. 여러 장을 한 번에 변환하고, 브라우저 안에서만 처리해 업로드가 없어요. 화질을 고르고 ZIP으로 받으세요.">
+<title>AVIF JPG 변환, AVIF 파일 열기: 무료 온라인 변환기</title>
+<meta name="description" content="AVIF 파일을 열고 JPG, PNG, WebP로 바꾸는 무료 온라인 변환기예요. 여러 장을 한 번에 변환하고, 브라우저 안에서만 처리해 업로드가 없어요. ZIP으로 받으세요.">
 <link rel="alternate" hreflang="en" href="https://tabfinch.com/avif-to-jpg-converter.html">
 <link rel="alternate" hreflang="de" href="https://tabfinch.com/avif-in-jpg-umwandeln.html">
 <link rel="alternate" hreflang="es" href="https://tabfinch.com/avif-a-jpg.html">
@@ -21,13 +21,13 @@
 <link rel="alternate" hreflang="ja" href="https://tabfinch.com/avif-jpg-converter-ja.html">
 <link rel="alternate" hreflang="ko" href="https://tabfinch.com/avif-jpg-converter-ko.html">
 <link rel="alternate" hreflang="x-default" href="https://tabfinch.com/avif-to-jpg-converter.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fRZZrdC29aeNg2URGNFCDQXRPyHxGoimhqH1Jf0Q+Kk='; worker-src blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-084n0vL6D30awk8VnbJe/n2JcOqTmlqdhoD1b3/Hm14='; worker-src blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
 <link rel="canonical" href="https://tabfinch.com/avif-jpg-converter-ko.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tabfinch">
 <meta property="og:url" content="https://tabfinch.com/avif-jpg-converter-ko.html">
-<meta property="og:title" content="AVIF JPG 변환: 무료 온라인 변환기, 여러 장 한 번에">
-<meta property="og:description" content="AVIF를 JPG, PNG, WebP로 바꾸는 무료 온라인 변환기예요. 여러 장을 한 번에 변환하고, 브라우저 안에서만 처리해 업로드가 없어요. 화질을 고르고 ZIP으로 받으세요.">
+<meta property="og:title" content="AVIF JPG 변환, AVIF 파일 열기: 무료 온라인 변환기">
+<meta property="og:description" content="AVIF 파일을 열고 JPG, PNG, WebP로 바꾸는 무료 온라인 변환기예요. 여러 장을 한 번에 변환하고, 브라우저 안에서만 처리해 업로드가 없어요. ZIP으로 받으세요.">
 <meta property="og:image" content="https://tabfinch.com/img/og/avif-jpg-converter-ko.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,8 +36,8 @@
 <meta name="twitter:image" content="https://tabfinch.com/img/og/avif-jpg-converter-ko.png">
 <meta name="twitter:image:alt" content="AVIF에서 JPG로 변환된 이미지 두 장. 각각 용량과 다운로드 버튼이 표시되어 있다.">
 <meta property="og:locale" content="ko_KR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이미지가 업로드되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 저희 사이트에서 불러오는 것은 변환 코드뿐이고, 나머지는 브라우저가 처리해요. 페이지의 보안 정책이 업로드와 다른 사이트로의 연결을 막고 있고, 페이지에는 아무것도 저장되지 않아요. 가입할 필요가 없고 워터마크도 들어가지 않아요."}},{"@type":"Question","name":"한 번에 몇 장까지 변환할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"정해진 제한은 없어요. 한 장씩 차례로 변환하며, 테스트에서는 1200만 화소 사진 100장을 변환했어요. 완성된 파일은 ‘비우기’를 누르거나 페이지를 닫을 때까지 메모리에 남아 있어요. PNG가 메모리를 가장 많이 쓰니 이미지가 아주 많으면 나눠서 변환하세요. ZIP 파일 하나에는 4 GB까지 들어가요."}},{"@type":"Question","name":"AVIF를 PNG로 바꾸려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"‘저장 형식’에서 PNG를 고르세요. 이미 목록에 있는 이미지도 자동으로 다시 변환돼요."}},{"@type":"Question","name":"HEIC 사진도 되나요?","acceptedAnswer":{"@type":"Answer","text":"Safari에서만 돼요. 이 페이지는 브라우저가 열 수 있는 형식만 열 수 있거든요. Chromium과 Firefox는 저희 HEIC 파일을 열지 못했어요. Safari에서는 테스트해 보지 않았어요."}},{"@type":"Question","name":"확장자를 .avif에서 .jpg로 바꾸기만 하면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"안 돼요. 이름만 바뀌고 안에 든 것은 여전히 AVIF예요. 그래도 여는 프로그램이 있고, 열지 못하는 프로그램도 있어요."}},{"@type":"Question","name":"Windows에서 AVIF 파일이 왜 안 열리나요?","acceptedAnswer":{"@type":"Answer","text":"Microsoft의 무료 확장 두 가지, AV1 Video Extension 과 HEIF 이미지 확장 이 필요해요. 이미 설치된 컴퓨터도 많아요. 이 페이지는 둘 다 없어도 작동해요."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"확장 프로그램","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"AVIF JPG 변환","item":"https://tabfinch.com/avif-jpg-converter-ko.html"}]},{"@type":"Article","headline":"AVIF JPG 변환","description":"AVIF를 JPG, PNG, WebP로 바꾸는 무료 온라인 변환기예요. 여러 장을 한 번에 변환하고, 브라우저 안에서만 처리해 업로드가 없어요. 화질을 고르고 ZIP으로 받으세요.","image":["https://tabfinch.com/img/og/avif-jpg-converter-ko.png"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/avif-jpg-converter-ko.html","inLanguage":"ko"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이미지가 업로드되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 저희 사이트에서 불러오는 것은 변환 코드뿐이고, 나머지는 브라우저가 처리해요. 페이지의 보안 정책이 업로드와 다른 사이트로의 연결을 막고 있고, 페이지에는 아무것도 저장되지 않아요. 가입할 필요가 없고 워터마크도 들어가지 않아요."}},{"@type":"Question","name":"한 번에 몇 장까지 변환할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"정해진 제한은 없어요. 한 장씩 차례로 변환하며, 테스트에서는 1200만 화소 사진 100장을 변환했어요. 완성된 파일은 ‘비우기’를 누르거나 페이지를 닫을 때까지 메모리에 남아 있어요. PNG가 메모리를 가장 많이 쓰니 이미지가 아주 많으면 나눠서 변환하세요. ZIP 파일 하나에는 4 GB까지 들어가요."}},{"@type":"Question","name":"AVIF를 PNG로 바꾸려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"‘저장 형식’에서 PNG를 고르세요. 이미 목록에 있는 이미지도 자동으로 다시 변환돼요."}},{"@type":"Question","name":"HEIC 사진도 되나요?","acceptedAnswer":{"@type":"Answer","text":"Safari에서만 돼요. 이 페이지는 브라우저가 열 수 있는 형식만 열 수 있거든요. Chromium과 Firefox는 저희 HEIC 파일을 열지 못했어요. Safari에서는 테스트해 보지 않았어요."}},{"@type":"Question","name":"확장자를 .avif에서 .jpg로 바꾸기만 하면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"안 돼요. 이름만 바뀌고 안에 든 것은 여전히 AVIF예요. 그래도 여는 프로그램이 있고, 열지 못하는 프로그램도 있어요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"확장 프로그램","item":"https://tabfinch.com/"},{"@type":"ListItem","position":2,"name":"PicShift","item":"https://tabfinch.com/picshift.html"},{"@type":"ListItem","position":3,"name":"AVIF JPG 변환","item":"https://tabfinch.com/avif-jpg-converter-ko.html"}]},{"@type":"Article","headline":"AVIF JPG 변환","description":"AVIF 파일을 열고 JPG, PNG, WebP로 바꾸는 무료 온라인 변환기예요. 여러 장을 한 번에 변환하고, 브라우저 안에서만 처리해 업로드가 없어요. ZIP으로 받으세요.","image":["https://tabfinch.com/img/og/avif-jpg-converter-ko.png"],"datePublished":"2026-12-23","dateModified":"2027-01-01","author":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/about.html"},"publisher":{"@type":"Organization","name":"Tabfinch","url":"https://tabfinch.com/","logo":{"@type":"ImageObject","url":"https://tabfinch.com/img/logo.png"}},"mainEntityOfPage":"https://tabfinch.com/avif-jpg-converter-ko.html","inLanguage":"ko"}]}</script>
 </head>
 <body data-section="extensions">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -57,7 +57,7 @@
 <header class="calc-head">
 <ol class="crumbs"><li><a href="./">확장 프로그램</a></li><li><a href="picshift.html">PicShift</a></li><li aria-current="page">AVIF JPG 변환</li></ol>
 <h1>AVIF JPG 변환</h1>
-<p class="lead">AVIF 이미지를 JPG, PNG, WebP로 변환하세요. 한 장이든 백 장이든 한 번에 되고, 무료이며 가입할 필요가 없어요. 변환은 내 브라우저가 하기 때문에 이미지는 내 기기를 벗어나지 않아요.</p>
+<p class="lead">AVIF 이미지를 열어 보고 JPG, PNG, WebP로 변환하세요. 한 장이든 백 장이든 한 번에 되고, 무료이며 가입할 필요가 없어요. 변환은 내 브라우저가 하기 때문에 이미지는 내 기기를 벗어나지 않아요.</p>
 </header>
 
 <noscript><p class="calc-js">변환은 브라우저 안에서 이루어지기 때문에 JavaScript가 필요해요. 이 페이지에서 켜고 새로고침해 주세요.</p></noscript>
@@ -84,6 +84,15 @@
 </section>
 
 <article class="prose calc-prose">
+<h2 id="open">AVIF 파일 여는 방법</h2>
+<p>요즘 브라우저에서는 모두 AVIF를 볼 수 있어요. 다른 프로그램에서는 안 열릴 때가 많아요.</p>
+<ul>
+<li><strong>이 페이지에서:</strong> 위에 파일을 추가하고 썸네일을 클릭하세요. 설치나 업로드 없이 크게 열려요.</li>
+<li><strong>브라우저에서:</strong> 파일을 Chrome, Edge, Firefox의 빈 탭으로 끌어다 놓으세요.</li>
+<li><strong>Windows에서:</strong> 파일을 마우스 오른쪽 버튼으로 클릭하고 <strong>연결 프로그램 → 그림판</strong>을 고르세요. 안 열리면 Microsoft의 무료 확장 두 가지, <a href="https://apps.microsoft.com/detail/9mvzqvxjbq9v">AV1 Video Extension</a>과 <a href="https://apps.microsoft.com/detail/9pmmsr1cgpwg">HEIF 이미지 확장</a>을 설치하세요. 이미 설치된 컴퓨터도 많아요.</li>
+<li><strong>Mac에서:</strong> macOS 13 Ventura부터는 미리보기 앱에서 열려요.</li>
+</ul>
+
 <h2 id="formats">JPG, PNG, WebP 중 무엇을 고를까요?</h2>
 <p>AVIF 파일이 작은 것은 대개 만들 때 세부 정보를 일부 버렸기 때문이에요. 어떤 변환기도 그 정보를 되살리지는 못해요. 다만 여기서 더 잃을지는 어떤 형식을 고르느냐에 달려 있어요.</p>
 <div class="table-wrap"><table>
@@ -125,7 +134,7 @@
 </ul>
 
 <h2 id="test">이렇게 테스트했어요</h2>
-<p>2026년 12월 23일에 8비트, 10비트, 12비트 AVIF와 투명한 이미지, 애니메이션, 회전 정보가 있는 이미지를 변환하고 픽셀을 비교했어요. Windows에서 Chromium 159(Chrome과 Edge의 기반)와 Firefox 159로 했어요. 1200만 화소 사진 100장을 변환하는 데 저희 컴퓨터에서 Chromium은 40초, Firefox는 34초가 걸렸어요. 복사한 이미지 붙여넣기는 Chromium에서만 테스트했어요. Safari와 휴대폰에서는 테스트하지 않았어요.</p>
+<p>2026년 12월 23일에 8비트, 10비트, 12비트 AVIF와 투명한 이미지, 애니메이션, 회전 정보가 있는 이미지를 변환하고 픽셀을 비교했어요. Windows에서 Chromium 159(Chrome과 Edge의 기반)와 Firefox 159로 했어요. 1200만 화소 사진 100장을 변환하는 데 저희 컴퓨터에서 Chromium은 40초, Firefox는 34초가 걸렸어요. 빈 탭에서 AVIF가 열리는 것은 2027년 1월 1일에 Chrome 159와 Firefox 159에서 확인했어요. 복사한 이미지 붙여넣기는 Chromium에서만 테스트했어요. Safari와 휴대폰에서는 테스트하지 않았어요.</p>
 
 <section>
 <h2>자주 묻는 질문</h2>
@@ -150,13 +159,9 @@
 <summary>확장자를 .avif에서 .jpg로 바꾸기만 하면 안 되나요?</summary>
 <div class="answer"><p>안 돼요. 이름만 바뀌고 안에 든 것은 여전히 AVIF예요. 그래도 여는 프로그램이 있고, 열지 못하는 프로그램도 있어요.</p></div>
 </details>
-<details>
-<summary>Windows에서 AVIF 파일이 왜 안 열리나요?</summary>
-<div class="answer"><p>Microsoft의 무료 확장 두 가지, <a href="https://apps.microsoft.com/detail/9mvzqvxjbq9v">AV1 Video Extension</a>과 <a href="https://apps.microsoft.com/detail/9pmmsr1cgpwg">HEIF 이미지 확장</a>이 필요해요. 이미 설치된 컴퓨터도 많아요. 이 페이지는 둘 다 없어도 작동해요.</p></div>
-</details>
 </div>
 </section>
-<p class="meta">2026년 12월 23일 업데이트. 만든 곳: Tabfinch(PicShift 개발사). <a href="avif-to-jpg-converter.html" hreflang="en" lang="en">In English</a> · <a href="avif-in-jpg-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="avif-a-jpg.html" hreflang="es" lang="es">En español</a> · <a href="converter-avif-para-jpg.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="convertir-avif-en-jpg.html" hreflang="fr" lang="fr">En français</a> · <a href="avif-jpg-converter-ja.html" hreflang="ja" lang="ja">日本語</a>. 독립 소프트웨어이며 Google, Mozilla, Microsoft, Apple과 관계가 없어요. 틀린 내용이 있으면 <a href="mailto:support@tabfinch.com">알려 주세요</a>. 바로잡을게요.</p>
+<p class="meta">2027년 1월 1일 업데이트. 만든 곳: Tabfinch(PicShift 개발사). <a href="avif-to-jpg-converter.html" hreflang="en" lang="en">In English</a> · <a href="avif-in-jpg-umwandeln.html" hreflang="de" lang="de">Auf Deutsch</a> · <a href="avif-a-jpg.html" hreflang="es" lang="es">En español</a> · <a href="converter-avif-para-jpg.html" hreflang="pt-BR" lang="pt-BR">Em português</a> · <a href="convertir-avif-en-jpg.html" hreflang="fr" lang="fr">En français</a> · <a href="avif-jpg-converter-ja.html" hreflang="ja" lang="ja">日本語</a>. 독립 소프트웨어이며 Google, Mozilla, Microsoft, Apple과 관계가 없어요. 틀린 내용이 있으면 <a href="mailto:support@tabfinch.com">알려 주세요</a>. 바로잡을게요.</p>
 </article>
 </div>
 </main>
@@ -200,8 +205,19 @@
       </ul>
     </nav>
   </div>
-  <nav class="container footer-grid footer-guides" aria-label="Guides">
-    <h2 class="footer-title">Guides</h2>
+  <nav class="container footer-grid footer-guides" aria-label="Tools and guides">
+    <h2 class="footer-title">Tools and guides</h2>
+    <div>
+      <h3 class="footer-h">Open and convert files</h3>
+      <ul>
+        <li><a href="avif-to-jpg-converter.html">Open AVIF or save it as JPG</a></li>
+        <li><a href="jfif-to-jpg-converter.html">JFIF to JPG</a></li>
+        <li><a href="markdown-to-word-converter.html">Markdown to Word</a></li>
+        <li><a href="latex-to-word-equation-converter.html">LaTeX to Word</a></li>
+        <li><a href="markdown-table-to-excel-converter.html">Markdown table to Excel</a></li>
+        <li><a href="chatgpt-export-viewer.html">ChatGPT export viewer</a></li>
+      </ul>
+    </div>
     <div>
       <h3 class="footer-h">Chats to Word</h3>
       <ul>
@@ -239,15 +255,6 @@
         <li><a href="export-grafana-dashboard-to-pdf.html">Export a Grafana dashboard to PDF</a></li>
         <li><a href="grafana-email-dashboard-pdf-schedule.html">Email a Grafana dashboard</a></li>
         <li><a href="grafana-table-export-csv-excel.html">Grafana tables to CSV or Excel</a></li>
-        <li><a href="grafana-reports-per-client.html">Grafana reports per client</a></li>
-        <li><a href="prometheus-sla-report.html">Monthly SLA report (Prometheus)</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="footer-h">Grafana setup and costs</h3>
-      <ul>
-        <li><a href="grafana-enterprise-reporting-cost.html">What Grafana reporting costs</a></li>
-        <li><a href="grafana-reports-kubernetes.html">Grafana reports in Kubernetes</a></li>
         <li><a href="grafana-13-image-renderer-plugin.html">Image renderer on Grafana 13</a></li>
         <li><a href="grafana-reporter-alternative.html">grafana-reporter on Grafana 13</a></li>
       </ul>
@@ -275,6 +282,7 @@
             <li><a href="facebook-werbebibliothek-video-download.html">Videos aus der Werbebibliothek herunterladen</a></li>
             <li><a href="grafana-dashboard-pdf-per-e-mail.html">Grafana-Dashboard als PDF per E-Mail</a></li>
             <li><a href="dokumentenlenkung-confluence.html">Dokumentenlenkung in Confluence</a></li>
+            <li><a href="avif-in-jpg-umwandeln.html">AVIF in JPG umwandeln</a></li>
           </ul>
         </div>
         <div lang="es">
@@ -282,6 +290,7 @@
           <ul>
             <li><a href="pasar-chatgpt-a-word.html">Pasar ChatGPT a Word</a></li>
             <li><a href="descargar-videos-biblioteca-de-anuncios.html">Descargar videos de la Biblioteca de Anuncios</a></li>
+            <li><a href="avif-a-jpg.html">Convertir AVIF a JPG</a></li>
             <li><a href="grafana-dashboard-pdf-por-correo.html">Dashboard de Grafana en PDF por correo</a></li>
           </ul>
         </div>
@@ -291,6 +300,7 @@
             <li><a href="telecharger-video-bibliotheque-publicitaire-facebook.html">Télécharger une vidéo de la bibliothèque publicitaire</a></li>
             <li><a href="grafana-tableau-de-bord-pdf-email.html">Tableau de bord Grafana en PDF</a></li>
             <li><a href="maitrise-des-documents-confluence.html">Maîtrise des documents dans Confluence</a></li>
+            <li><a href="convertir-avif-en-jpg.html">Convertir AVIF en JPG</a></li>
           </ul>
         </div>
         <div lang="pt-BR">
@@ -299,6 +309,7 @@
             <li><a href="exportar-conversa-chatgpt.html">Exportar conversa do ChatGPT</a></li>
             <li><a href="como-baixar-video-da-biblioteca-de-anuncios.html">Baixar vídeo da Biblioteca de Anúncios</a></li>
             <li><a href="anuncios-escalados-biblioteca-de-anuncios.html">Anúncios escalados na Biblioteca</a></li>
+            <li><a href="converter-avif-para-jpg.html">Converter AVIF para JPG</a></li>
             <li><a href="enviar-dashboard-grafana-pdf-email.html">Dashboard do Grafana em PDF por e-mail</a></li>
           </ul>
         </div>
@@ -306,6 +317,7 @@
           <h3 class="footer-h">日本語</h3>
           <ul>
             <li><a href="grafana-dashboard-pdf-ja.html">GrafanaをPDFでメール送信</a></li>
+            <li><a href="avif-jpg-converter-ja.html">AVIFをJPGに変換</a></li>
           </ul>
         </div>
         <div lang="pl">
@@ -327,6 +339,7 @@
 // store. On the home page the browser picker starts on the visitor's browser (in Safari, which runs none of them, on
 // nothing, with a line asking for the browser to install them in), and choosing another one brings that browser's
 // button (or its "coming soon" chip) to the front of every card.
+// A page that exists in the visitor's own language says so at the end of the line above its heading.
 (() => {
   const ua = navigator.userAgent;
   const mine = /\bEdg(e|A|iOS)?\//.test(ua) ? 'edge' : /\b(Firefox|FxiOS)\//.test(ua) ? 'firefox' : 'chrome';
@@ -370,6 +383,21 @@
     for (const line of document.querySelectorAll(`[data-browser="${opera ? 'opera' : safari ? 'safari' : mine}"]`)) line.hidden = false;
   }
   choose(mine);
+  // The first of the visitor's languages that the page has counts. Its link stands among the page's last lines already; most
+  // people never get that far. Readers of Simplified Chinese are not led to a page in Traditional Chinese.
+  const crumbs = document.querySelector('.crumbs'), address = link => link.href.split('/').pop();
+  const language = tag => (/^zh-(?:tw|hk|mo|hant)/i.test(tag) ? 'zh-tw' : tag.split('-')[0].toLowerCase());
+  for (const tag of crumbs ? navigator.languages : []) {
+    if (language(tag) === language(document.documentElement.lang)) break;
+    const twin = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].find(link => language(link.hreflang) === language(tag));
+    const link = twin && [...document.querySelectorAll('main a[hreflang][lang]')].find(link => address(link) === address(twin));
+    if (!link) continue;
+    const item = document.createElement('li');
+    item.className = 'yours';
+    item.append(link.cloneNode(true));
+    crumbs.append(item);
+    break;
+  }
   // "Send the link to my computer" opens the device's share sheet where the browser has one; without it, or if sharing
   // fails, the button's own e-mail link does the job. Closing the sheet is not a failure.
   for (const link of document.querySelectorAll('a[data-share]')) {
@@ -400,6 +428,11 @@
   "moves": "애니메이션: 첫 프레임만 저장돼요.",
   "download": "다운로드",
   "downloadOne": "{name} 다운로드",
+  "see": "{name} 크게 보기",
+  "previous": "이전 이미지",
+  "next": "다음 이미지",
+  "actual": "실제 크기",
+  "close": "닫기",
   "all": "모두 다운로드(ZIP)",
   "saved": "완료: {name} 파일을 다운로드했어요.",
   "savedAll": { "other": "완료: 이미지 {n}장이 든 {name} 파일을 다운로드했어요." },
@@ -421,8 +454,8 @@
   "failed": "이 이미지는 변환하지 못했어요. 이 이미지만 따로 시도하거나 다른 브라우저를 써 보세요."
 }
 </script>
-<script src="files/avif-to-jpg-converter/picture-core.js?v=1d4c1a1e59" defer></script>
-<script src="files/avif-to-jpg-converter/zip-out.js?v=1d4c1a1e59" defer></script>
-<script src="files/avif-to-jpg-converter/convert-pictures.js?v=1d4c1a1e59" defer></script>
+<script src="files/avif-to-jpg-converter/picture-core.js?v=c6080eaaef" defer></script>
+<script src="files/avif-to-jpg-converter/zip-out.js?v=c6080eaaef" defer></script>
+<script src="files/avif-to-jpg-converter/convert-pictures.js?v=c6080eaaef" defer></script>
 </body>
 </html>
