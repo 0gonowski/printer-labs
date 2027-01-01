@@ -6,6 +6,8 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   const parse = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content; };
+  // White space counts as one space, but not the wide one with which Chinese and Japanese paragraphs begin.
+  const oneSpace = s => s.replace(/[^\S\u3000]+/g, ' ');
   const isBlockMath = n => n.nodeType === 1 && n.localName === 'span' && n.getAttribute('data-display') === 'block';
 
   // ---- Markdown ---------------------------------------------------------------------------------------------
@@ -53,7 +55,7 @@
   function mdInline(node, plain) {
     let s = '';
     for (const n of node.childNodes) {
-      if (n.nodeType === 3) { s += plain ? n.nodeValue.replace(/\s+/g, ' ') : mdEscape(n.nodeValue.replace(/\s+/g, ' ')); continue; }
+      if (n.nodeType === 3) { s += plain ? oneSpace(n.nodeValue) : mdEscape(oneSpace(n.nodeValue)); continue; }
       if (n.nodeType !== 1) continue;
       const tag = n.localName;
       if (tag === 'span' && n.hasAttribute('data-latex')) {
@@ -120,7 +122,7 @@
 
   function mdList(list, plain) {
     const ordered = list.localName === 'ol';
-    let k = parseInt(list.getAttribute('start') || '1', 10) || 1;
+    let k = Number(list.getAttribute('start') ?? 1);
     const items = [];
     for (const li of list.children) {
       if (li.localName !== 'li') continue;
@@ -143,7 +145,7 @@
     // no other name, so it is written \| like one in the text.
     if (!plain) c.querySelectorAll('span[data-latex]').forEach(n => n.setAttribute('data-latex', n.getAttribute('data-latex').replace(/(\\\\)|\\\|/g, (all, row) => row || '\\Vert ')
       .replace(/(\{array\}\s*(?:\[\w\]\s*)?\{[^{}]*\}|\\text\w*\s*\{[^{}]*\})|\|/g, (all, kept) => kept || '\\vert ')));
-    const s = mdInline(c, plain).replace(/\s+/g, ' ').replace(new RegExp(`(?:\\s*${BREAK})+\\s*`, 'g'), BREAK);
+    const s = oneSpace(mdInline(c, plain)).replace(new RegExp(`(?:\\s*${BREAK})+\\s*`, 'g'), BREAK);
     return s.replace(new RegExp(`^${BREAK}|${BREAK}$`, 'g'), '').trim().replaceAll(BREAK, plain ? ' ' : '<br>');
   }
 
@@ -194,6 +196,37 @@
   const count = (text, pattern) => (text.match(pattern) || []).length;
   const share = text => count(text, THEIR_LETTERS) / count(text, LETTERS); // NaN for a text without letters
   const isRightToLeft = text => share(text) > 0.3;
+
+  // ---- Chinese, Japanese and Korean ---------------------------------------------------------------------------------
+  // They share signs but draw them differently, so a file says which of them its text is in. Without that Word and the
+  // browser take some signs from a font for another language, often in the middle of a word.
+  // Common signs that only one way of writing Chinese has, and Japanese hardly ever. About every tenth sign of a Chinese text.
+  const TRADITIONAL = /[們這對會來說國發關應實體學點數變當兩單證邊從經與樣麼總圖嗎沒讓譯讀寫聽賣區處據參權觀轉帶專傳價團廣斷氣滿狀獨稱續聲號覺輕顯驗灣臺錢擇擔擴檢歡歷歲營爭產盡稅舊裝豐醫險隱靜餘齊齡]/g;
+  const SIMPLIFIED = /[们这个时对说发为过还进动关应开实现变设计题长两无则义单线类证结论边么吗让给请译语习读问间见样从经规标转专传价组统维编网记词试该调质资输运选错难项预验务场处头导总换构检测环电码确]/g;
+  const EAST_ASIAN = '\\u3041-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7a3', EAST_ASIAN_LETTERS = new RegExp(`[${EAST_ASIAN}]`, 'g');
+  // Words in other letters. Thai, Lao, Khmer and Burmese have no spaces between them: there four signs count as one.
+  const OTHER_WORDS = new RegExp(`[\\u0e00-\\u0eff\\u1000-\\u109f\\u1780-\\u17ff]{1,4}|(?:(?![${EAST_ASIAN}])[\\p{L}\\p{M}])+`, 'gu');
+  function eastAsianLanguage(text) {
+    const kana = count(text, /[\u3041-\u30ff]/g), hangul = count(text, /[\uac00-\ud7a3]/g), han = count(text, /[\u3400-\u9fff]/g);
+    if (!kana && !hangul && !han) return '';
+    if (hangul > kana + han) return 'ko-KR';
+    const traditional = text.match(TRADITIONAL) || [], simplified = text.match(SIMPLIFIED) || [], chinese = [...traditional, ...simplified, ...(text.match(/[你您很吧呢哪她它吃找怎跟另啊]/g) || [])];
+    // Chinese may quote more Japanese than it has text of its own, and Japanese names keep some old signs (國學院). What
+    // can be either follows the browser, which knows what its owner reads.
+    const own = String(navigator.language).slice(0, 2), few = kana > 10 * chinese.length;
+    const japanese = own === 'zh' ? few && kana * 2 > han : few || (kana * 7 > han && (new Set(chinese).size < 4 || (own === 'ja' && kana > 3 * chinese.length)));
+    if (japanese || (!chinese.length && own === 'ja')) return 'ja-JP';
+    return traditional.length > simplified.length || (traditional.length === simplified.length && /^zh-(?:TW|HK|MO|Hant)/.test(navigator.language)) ? 'zh-TW' : 'zh-CN';
+  }
+  // Whether a text is mainly in these letters, each of which is a word or a good part of one.
+  const isEastAsian = text => count(text, EAST_ASIAN_LETTERS) > count(text, OTHER_WORDS);
+  // The language of these letters in a conversation, '' when it has none, and whether it is mainly written in them, its
+  // code and addresses aside.
+  function eastAsian(conv) {
+    const text = [conv.title, conv.dateText, ...Object.values(conv.names || {}), ...conv.messages.map(m => m.html), conv.appendix].join('\n');
+    const language = eastAsianLanguage(text), words = text.replace(/<(pre|code)\b[^>]*>[^]*?<\/\1>|<[^>]*>|https?:\/\/[!-~]+|&\w+;/g, ' ');
+    return { language, mainly: !!language && isEastAsian(words) };
+  }
 
   // The words of a block without its code and its addresses, which are written from left to right in every language.
   function wordsOf(node) {
@@ -357,10 +390,11 @@
       fallbacks += r.fallbacks;
       body.push(`<section class="appendix"${dirOf(r.rtl)}>${r.html}</section>`);
     }
-    const html = `<!doctype html>\n<html lang="${esc(lang || 'en')}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n` +
+    const { language, mainly } = eastAsian(conv);
+    const html = `<!doctype html>\n<html lang="${esc((mainly && language) || lang || 'en')}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n` +
       `<title>${esc(conv.title)}</title>\n<style>${DOC_CSS}</style>\n</head>\n<body>\n${body.join('\n')}\n</body>\n</html>\n`;
     return { html, fallbacks };
   }
 
-  DS.formats = { toMarkdown, toText, toHtml, withMathml, isRightToLeft, direct, dirOf, pieces, DOC_CSS, MATH_CSS };
+  DS.formats = { toMarkdown, toText, toHtml, withMathml, oneSpace, isRightToLeft, isEastAsian, eastAsian, direct, dirOf, pieces, DOC_CSS, MATH_CSS };
 })();

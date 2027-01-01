@@ -45,7 +45,7 @@
         const href = n.getAttribute('href') || '';
         if (/^(https?:|mailto:)/i.test(href)) el.setAttribute('href', href);
       }
-      if (name === 'ol' && /^\d+$/.test(n.getAttribute('start') || '')) el.setAttribute('start', n.getAttribute('start'));
+      if (name === 'ol' && /^\d{1,9}$/.test(n.getAttribute('start') || '')) el.setAttribute('start', n.getAttribute('start'));
       if (name === 'li' && startsWithBox(n)) el.setAttribute('data-task', '');
       // The side a table column is set to (|---:| in Markdown). Without one, a cell stands on the left.
       if (name === 'th' || name === 'td') {
@@ -94,6 +94,18 @@
     return img;
   }
 
+  // What stands in a list between its items belongs to the item before it, under which browsers show it.
+  function intoItems(root) {
+    for (const list of root.querySelectorAll('ul, ol')) {
+      for (const n of [...list.childNodes]) {
+        if (n.localName === 'li' || (n.nodeType === 3 && !n.data.trim())) continue;
+        const before = n.previousElementSibling;
+        if (n.localName === 'br') n.remove();
+        else (before || list.insertBefore(root.ownerDocument.createElement('li'), n)).append(n);
+      }
+    }
+  }
+
   // HTML string -> cleaned HTML string. All of it happens in the inert document of a template, so nothing runs or loads.
   function sanitize(html) {
     const tpl = document.createElement('template');
@@ -101,6 +113,7 @@
     const doc = tpl.content.ownerDocument;
     const box = doc.createElement('div');
     box.append(cleanNode(tpl.content, doc));
+    intoItems(box);
     return box.innerHTML;
   }
 

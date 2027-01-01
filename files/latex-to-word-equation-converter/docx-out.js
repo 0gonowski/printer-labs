@@ -46,10 +46,23 @@
     return v;
   }
 
+  // The fonts to choose from have no Chinese, Japanese or Korean letters. Word would take them from whatever it finds: Chinese
+  // from a Japanese font, titles without bold, two fonts in one line. So they get the font that Windows itself uses for the
+  // language of the text, one with serifs if the rest has them, and Word is told the language, for its rules of breaking lines.
+  const EAST_ASIAN = {
+    'ja-JP': ['Yu Gothic', 'Yu Mincho'], 'ko-KR': ['Malgun Gothic', 'Batang'],
+    'zh-TW': ['Microsoft JhengHei', 'PMingLiU'], 'zh-CN': ['Microsoft YaHei', 'SimSun'],
+  };
+  const WITH_SERIFS = /^(?:Cambria|Georgia|Times New Roman)$/;
+  // Signs that Chinese and Japanese share with Latin letters but draw as wide as a letter of their own: “ ” —— …… ※ ①. Not
+  // the one in "don’t".
+  const WIDE_SIGNS = /((?:[·—―‘“”‥…※①-⓿■-☆]|(?<![a-z])’|’(?![a-z]))+)/i;
+
+  // Neither letters nor Roman numbers have a 0, so a list that begins there has figures on every level.
   function listLevels(ordered, start = 1) {
     return Array.from({ length: 9 }, (_, l) => ({
       level: l,
-      format: ordered ? D.LevelFormat[NUM_FORMATS[l % 3]] : D.LevelFormat.BULLET,
+      format: ordered ? D.LevelFormat[start ? NUM_FORMATS[l % 3] : 'DECIMAL'] : D.LevelFormat.BULLET,
       text: ordered ? `%${l + 1}.` : BULLETS[l % 3],
       start: ordered ? start : 1,
       alignment: D.AlignmentType.LEFT,
@@ -139,7 +152,7 @@
     // Collects runs as plain segments first so that whitespace can be trimmed and paragraphs split at display math.
     segments(node, fmt, out) {
       for (const n of node.childNodes) {
-        if (n.nodeType === 3) { out.push({ t: 'text', text: n.nodeValue.replace(/\s+/g, ' '), fmt }); continue; }
+        if (n.nodeType === 3) { out.push({ t: 'text', text: DS.formats.oneSpace(n.nodeValue), fmt }); continue; }
         if (n.nodeType !== 1) continue;
         const tag = n.localName;
         if (tag === 'span' && n.hasAttribute('data-latex')) {
@@ -161,15 +174,20 @@
       return out;
     }
 
-    // Word asks every piece of a text which way it is written. rtl: its paragraph goes from right to left.
-    runs(text, fmt, brk, rtl) {
-      return (fmt.code ? [[text, false]] : DS.formats.pieces(text, !!rtl)).map(([piece, right], i) => new D.TextRun({
-        text: piece, break: i ? 0 : brk || 0, rightToLeft: right || undefined,
+    // Word asks every piece of a text which way it is written. rtl: its paragraph goes from right to left. wide: it is in
+    // Chinese or Japanese, and Word asks of the signs above whether they are, too.
+    runs(text, fmt, brk, rtl, wide) {
+      const cut = ([piece, right]) => (wide && !right ? piece.split(WIDE_SIGNS).map((part, i) => [part, false, i % 2]).filter(([part]) => part) : [[piece, right]]);
+      const pieces = fmt.code ? [[text, false]] : DS.formats.pieces(text, !!rtl).flatMap(cut);
+      return pieces.map(([piece, right, sign], i) => new D.TextRun({
+        text: piece, break: i ? 0 : brk || 0, rightToLeft: right || undefined, font: sign ? { hint: 'eastAsia' } : undefined,
         bold: fmt.bold || undefined, italics: fmt.italics || undefined, strike: fmt.strike || undefined,
         superScript: fmt.sup || undefined, subScript: fmt.sub || undefined,
         style: fmt.link ? 'Hyperlink' : fmt.code ? 'DSInlineCode' : undefined,
       }));
     }
+
+    hasWideSigns(text) { return /^(?:ja|zh)/.test(this.language) && DS.formats.isEastAsian(text); }
 
     // Segments -> one or more paragraphs (display math always gets a paragraph of its own).
     paragraphs(segs, props, out) {
@@ -217,7 +235,7 @@
       for (let i = 0; i < s.length; i++) {
         if (s[i].t !== 'text') continue;
         const prev = s[i - 1], next = s[i + 1];
-        if (!prev || prev.t === 'br' || (prev.t === 'text' && /\s$/.test(prev.text))) s[i].text = s[i].text.replace(/^\s+/, '');
+        if (!prev || prev.t === 'br' || (prev.t === 'text' && /\s$/.test(prev.text))) s[i].text = s[i].text.replace(/^[^\S\u3000]+/, '');
         if (!next || next.t === 'br') s[i].text = s[i].text.replace(/\s+$/, '');
       }
       s = s.filter(x => x.t !== 'text' || x.text);
@@ -225,6 +243,7 @@
       // Word centres a formula that has a line to itself, too. Google Docs does not. In a quote (no side) a character
       // that does not show keeps such a formula a part of the text, and with it the bar of the quote in its place.
       const ends = x => !x || (x.t === 'br' && !this.opts.forGoogleDocs);
+      const wide = this.hasWideSigns(s.map(x => (x.t === 'text' ? x.text : '')).join(''));
       let brk = 0;
       let link = null;
       const flushLink = () => { if (link) { out.push(new D.ExternalHyperlink({ link: link.href, children: link.runs })); link = null; } };
@@ -238,7 +257,7 @@
           if (alone && !side) out.push(new D.TextRun('\u200b'));
           continue;
         }
-        const r = this.runs(x.text, x.fmt, brk, rtl);
+        const r = this.runs(x.text, x.fmt, brk, rtl, wide);
         brk = 0;
         if (x.fmt.link) {
           if (link && link.href !== x.fmt.link) flushLink();
@@ -326,7 +345,7 @@
         if (!pending.length) return;
         const segs = [];
         for (const n of pending) {
-          if (n.nodeType === 3) segs.push({ t: 'text', text: n.nodeValue.replace(/\s+/g, ' '), fmt: ctx.fmt || {} });
+          if (n.nodeType === 3) segs.push({ t: 'text', text: DS.formats.oneSpace(n.nodeValue), fmt: ctx.fmt || {} });
           else this.segments({ childNodes: [n] }, ctx.fmt || {}, segs);
         }
         pending = [];
@@ -380,7 +399,7 @@
     list(n, ctx, out) {
       const ordered = n.localName === 'ol';
       const level = Math.min((ctx.level ?? -1) + 1, 8);
-      const reference = ordered ? this.numRef(parseInt(n.getAttribute('start') || '1', 10) || 1) : 'ds-bullet';
+      const reference = ordered ? this.numRef(Number(n.getAttribute('start') ?? 1)) : 'ds-bullet';
       const instance = ++this.instance;
       for (const li of n.children) {
         if (li.localName !== 'li') continue;
@@ -437,6 +456,7 @@
             children: out.length ? out : [new D.Paragraph({ children: [], spacing: { after: 0 } })],
             width: { size: widths[i], type: D.WidthType.DXA }, shading,
             margins: { top: 80, bottom: 80, left: CELL_SIDES / 2, right: CELL_SIDES / 2 },
+            verticalAlign: this.eastAsian ? D.VerticalAlignTable.CENTER : undefined, // a number's line is lower than one in these letters
           });
         });
         while (cells.length < cols) cells.push(new D.TableCell({ children: [new D.Paragraph({ children: [], spacing: { after: 0 } })], width: { size: widths[cells.length], type: D.WidthType.DXA }, shading }));
@@ -479,8 +499,11 @@
     // ---- document -----------------------------------------------------------------------------------------------
     build(conv) {
       const o = this.opts;
+      const { language, mainly } = o.forGoogleDocs ? {} : DS.formats.eastAsian(conv);
+      this.language = language;
+      this.eastAsian = mainly;
       const children = [];
-      const line = (text, props, rtl = DS.formats.isRightToLeft(text)) => new D.Paragraph({ ...props, bidirectional: rtl || undefined, children: this.runs(text, {}, 0, rtl) });
+      const line = (text, props, rtl = DS.formats.isRightToLeft(text)) => new D.Paragraph({ ...props, bidirectional: rtl || undefined, children: this.runs(text, {}, 0, rtl, this.hasWideSigns(text)) });
       const message = html => { const root = parse(html); return { root, rtl: DS.formats.direct(root) }; };
       if (o.includeTitle) {
         children.push(line(conv.title, { heading: D.HeadingLevel.TITLE }));
@@ -499,11 +522,10 @@
         this.blocks(root, { level: -1, rtl }, children);
       }
 
-      const font = o.style?.font || 'Calibri';
-      const size = this.bodySize;
+      const latin = o.style?.font || 'Calibri', size = this.bodySize;
+      const fonts = own => (this.language ? { ascii: own, hAnsi: own, cs: own, eastAsia: EAST_ASIAN[this.language][+WITH_SERIFS.test(latin)] } : own);
+      const font = fonts(latin), mono = fonts(MONO);
       const head = { font, color: '1F2937', bold: true };
-      // Chinese in code: from the same font as in the text, when the caller names one for it.
-      const mono = typeof font === 'object' ? { ...font, ascii: MONO, hAnsi: MONO, cs: MONO } : MONO;
       // A heading never ends a page on its own: it stays with the paragraph after it.
       const keep = { keepNext: true, keepLines: true };
       const section = {
@@ -523,7 +545,8 @@
         creator: 'DocShift', title: conv.title,
         styles: {
           default: {
-            document: { run: { font, size }, paragraph: { spacing: { after: 120, line: 276 } } },
+            // Word sets the lines of East Asian fonts far apart by itself.
+            document: { run: { font, size, language: this.language ? { eastAsia: this.language } : undefined }, paragraph: { spacing: { after: 120, line: this.eastAsian ? 240 : 276 } } },
             title: { run: { font, size: 44, bold: true, color: '0F172A' }, paragraph: { spacing: { after: 60 } } },
             heading1: { run: { ...head, size: Math.round(size * LARGER.h1) }, paragraph: { ...keep, spacing: { before: 320, after: 120 } } },
             heading2: { run: { ...head, size: Math.round(size * LARGER.h2) }, paragraph: { ...keep, spacing: { before: 280, after: 100 } } },
@@ -559,5 +582,6 @@
     return { blob, equations: w.equations, fallbacks: w.fallbacks, pictures: w.pictures };
   }
 
-  DS.docx = { toDocx };
+  // The text of an element as pieces with their formatting, for word-paste.js too.
+  DS.docx = { toDocx, segments: node => Writer.prototype.segments(node, {}, []) };
 })();

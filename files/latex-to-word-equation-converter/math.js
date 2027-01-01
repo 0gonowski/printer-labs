@@ -212,26 +212,121 @@
       .replaceAll(LT, '&lt;').replaceAll(encodeURI(LT), '%3C');
   }
 
+  // Letters whose words have no space between them: Chinese, Japanese, Korean (its endings), Thai, Lao, Khmer and Burmese.
+  const UNSPACED = '\\u0e00-\\u0eff\\u1000-\\u109f\\u1780-\\u17ff\\u3000-\\u31ff\\u3400-\\u9fff\\uac00-\\ud7a3\\uf900-\\ufaff\\uff01-\\uff9f\\u{20000}-\\u{3ffff}';
+  const HAS_UNSPACED = new RegExp(`[${UNSPACED}]`, 'u'), SPACED = `(?:(?![${UNSPACED}])\\p{L})`;
+
   // Marks that would run values together: 10*20*30, a*b*c and 2**10 have no italics or bold in them (ba*na*na has), and
-  // 10~20, 30~40 nothing struck out.
+  // 10~20, 30~40 nothing struck out. A letter alone is a variable, but not 第 in 第**3**章.
+  const VARIABLE = new RegExp(`(?<!${SPACED})${SPACED}$`, 'u'), TIMES = new RegExp(`^\\*${SPACED}(?!${SPACED}|\\*${SPACED}{2})`, 'u');
   const isProduct = (src, before) => /[\w)]$/.test(before) && /^\*[\w(]/.test(src) && (/[\d)]$/.test(before) || /^\*[\d(]/.test(src)
-    || (/(?<!\p{L})\p{L}$/u.test(before) && /^\*\p{L}(?!\p{L}|\*\p{L}{2})/u.test(src)));
-  const isPower = (src, before) => /(?:[\d)]|(?<!\p{L})\p{L})$/u.test(before) && /^\*\*[\d(]/.test(src);
+    || (VARIABLE.test(before) && TIMES.test(src)));
+  const lastOf = (text, at = text.length, count = 4) => text.slice(Math.max(0, at - count), at);
+  const BASE = new RegExp(`(?:\\d|(?<![${UNSPACED}])\\)|(?<!${SPACED})${SPACED})$`, 'u'), EXPONENT = new RegExp(`^\\*\\*(?:\\d|\\((?![${UNSPACED}]))`, 'u');
+  const raises = (text, at) => BASE.test(lastOf(text, at)) && EXPONENT.test(text.slice(at, at + 5));
+  // Where words have no spaces, two marks after a value may begin a bold text: 方案A**100元**, 见(2)**3.5%**。 They do when
+  // the marks up to the next value leave one over to end it, and 2**10は**1024**です leaves none.
+  function isPower(masked, at) {
+    if (!raises(masked, at)) return false;
+    const from = Math.max(masked.lastIndexOf('\n', at) + 1, at - 8), rest = masked.slice(at + 2, at + 2000).split('\n', 1)[0];
+    if (!HAS_UNSPACED.test(masked.slice(from, at) + rest.slice(0, 40))) return true;
+    let others = 0;
+    for (const m of rest.matchAll(/(?<!\*)\*\*(?!\*)/g)) {
+      if (raises(masked, at + 2 + m.index)) break;
+      others++;
+    }
+    return others % 2 === 0;
+  }
+  // Nor do the stars that a note explains (***、**、*分别表示1%、5%、10%显著, ***：1%), those that hide a part of a number
+  // (138****5678, 010-****-1234) and those behind two values (0.42**和0.31*均显著) mark a text.
+  const LEGEND = new RegExp(`^(\\*+)\\s?(?:：(?!\\1)|[、，；,;]\\s?(?!\\1(?!\\*))\\*|p\\s?[<＜≤${LT}]\\s?[\\d.]+\\s?[、，；,;]\\s?\\*+\\s?p)`, 'i'), HIDDEN = /^\*{4,}(?!\*)(?=(-)[\d*]|\d)/;
+  const VALUE = new RegExp(`[\\d%％${PH_CLOSE}]$`), BOTH = new RegExp(`^(\\*{1,3})(?:[和与與及或而跟とや와과]|및)[^*\\n]*[\\d%％${PH_CLOSE}]\\*{1,3}(?!\\*)`);
+  function noMarks(src, before) {
+    const [hidden, hyphen] = HIDDEN.exec(src) || [];
+    return hidden && (hyphen || /[\d-]$/.test(before)) ? hidden : (VALUE.test(before) && BOTH.exec(src)?.[1]) || LEGEND.exec(src)?.[1];
+  }
+
+  // **「重點」**是: Markdown reads a bold text that ends in a sign only with a space or another sign after it, and one that
+  // starts with a sign only with such a thing before it. Chinese, Japanese and Korean put no space there, and the answers
+  // of AI models are full of such text, so there the marks work all the same. So they do beside a formula or a "<", which
+  // are signs where they were written and letters while they are set aside, and around other marks, which the library
+  // counts wrong when no space stands beside them: *注：来自**国家统计局**。*
+  const LETTER = /[^\s\p{P}\p{S}]/u, SIGN = /[\p{P}\p{S}]/u, SET_ASIDE = new RegExp(`[${PH_OPEN}${PH_CLOSE}${LT}]`);
+  const BOLD = /^(\*{2,3})(?![\s*])(?:[^*\n]|\*(?!\*))+(?<!\s)\1(?!\*)/, ITALIC = /^(\*)(?!\s|\*(?!\*[^\s*]))(?:[^*\n]|\*\*(?![\s*])[^*\n]+(?<!\s)\*\*(?!\*))+(?<!\s)\*(?!\*)/, STRUCK = /^(~~)(?![\s~])(?:[^~\n]|~(?!~))+(?<!\s)~~(?!~)/;
+  const CLOSED = /^[\p{Ps}\p{Pi}].*[\p{Pe}\p{Pf}]$/u, IN_QUOTES = /^(?![([{（［｛])[\p{Ps}\p{Pi}].*[\p{Pe}\p{Pf}]$/u;
+  // Not the marks of a text: a bracket that only opens where it would end, or only closes where it would begin (f（**a）と
+  // g（**b）), a sign that only follows a word (価格**、送料**、…, \(0.4\)**. The other is \(0.3\)**), and **/*.js.
+  const NO_TEXT = /[\p{Ps}\p{Pi}]$|^[\p{Pe}\p{Pf},;、。，．：；！？]|^[.:!?](?!\S)|^\/(?:.*\*|.*\/$)/u;
+  const ENDS = /[)\]）］%％]/;
+  // The mark left over on the rest of the line when each that is no power is paired with the next: what stands before it and
+  // after it.
+  function markLeft(masked, from, marks) {
+    let at = -1;
+    for (const m of masked.slice(from, from + 2000).split('\n', 1)[0].matchAll(/\*+/g)) {
+      if (m[0] === marks && (at >= 0 || marks !== '**' || !isPower(masked, from + m.index))) at = at < 0 ? from + m.index : -1;
+    }
+    return at < 0 ? null : [lastOf(masked, at), masked.slice(at + marks.length, at + marks.length + 2)];
+  }
+  // Stars of significance or a footnote behind a value or a name, which mark nothing after them: 0.42**（0.11）、0.31**（0.09）,
+  // 年齢**（.42）、性別**（.31）, and 係数は0.42**で、**有意**です, where the marks of the line would not pair up. When the one
+  // left over stands behind a value itself, a whole word or quotation is marked all the same: \(p\)**值**小于0.05，系数0.42**。
+  // True: they stay as they are. False: the library decides. Otherwise they may mark the text.
+  const OPENS = /^[([（［]/, CLOSES = /[)\]）］]$/, NUMBERED = /^[(（][^()（）]*\d[^()（）]*[)）]([、，；,;])?(?=.)/;
+  const STATISTICS = new RegExp(`^[(（][^()（）]*(?:\\.\\d|[<＜≤=${LT}${PH_CLOSE}])[^()（）]*[)）](?=.)`);
+  const FRACTION = new RegExp(`(?:\\.\\d+[%％]?|${PH_CLOSE})$`), P_VALUE = new RegExp(`^p\\s?[<＜≤=${LT}]`, 'i'), PARTICLE = /^[和与與及或而跟とやはがでも와과은는이가]$/;
+  function belongToValue(masked, at, marks, text, after, unspaced) {
+    const before = lastOf(masked, at, 8), value = VALUE.test(before), fraction = FRACTION.test(before);
+    const opens = OPENS.test(text), numbered = NUMBERED.exec(text), named = numbered && LETTER.test([...before].at(-1) || '');
+    if ((fraction && STATISTICS.test(text)) || (value && opens && VALUE.test(text))) return true;
+    if ((opens && OPENS.test(after) && !CLOSES.test(text)) || (named && numbered[1])) return false;
+    const left = unspaced && (value || named || P_VALUE.test(text)) && markLeft(masked, at + text.length + 2 * marks.length, marks);
+    if (!left) return undefined;
+    const whole = !numbered && !VALUE.test(text) && (CLOSED.test(text) ? !(fraction && opens && /\d/.test(text)) : LETTER.test(text.at(-1)) && !PARTICLE.test(text));
+    return whole && VALUE.test(left[0]) && !LETTER.test(left[1][0] || '') ? undefined : fraction;
+  }
+  function besideSigns(lexer, src, masked, previous) {
+    // In the masked text the code, links and escaped signs hide their own asterisks.
+    const rest = masked.slice(-src.length), [all, marks] = (src[0] === '~' ? STRUCK.exec(rest) : BOLD.exec(rest) || ITALIC.exec(rest)) || [];
+    const at = masked.length - src.length, left = lastOf(masked, at), before = [...left].at(-1) || '';
+    // ***p<0.01，**p<0.05，*p<0.1: the last two of three stars open nothing, nor does the last one: 0.31***（t=3.1）。*注…*
+    if (!all || /(?:^|[^*\p{L}])\*$/u.test(left) || (marks === '*' && previous === '*' && left.endsWith('**'))) return false;
+    const raw = src.slice(0, all.length), text = raw.slice(marks.length, -marks.length), after = [...src.slice(all.length, all.length + 2)][0] || '';
+    const unspaced = HAS_UNSPACED.test(left + src.slice(0, all.length + 8));
+    const stay = src[0] === '*' ? belongToValue(masked, at, marks, text, after, unspaced) : undefined;
+    if (stay !== undefined) return stay && { type: 'text', raw: marks, text: marks };
+    const lost = (sign, beside) => SIGN.test(sign) && (SET_ASIDE.test(beside) || (unspaced && LETTER.test(beside)));
+    const begins = lost([...text.slice(0, 2)][0], before), ends = lost([...text.slice(-2)].at(-1), after);
+    if (NO_TEXT.test(text) || !(begins || ends || (unspaced && text.includes('*')))) return false;
+    // One star is a footnote or a product as well (A社*、B社*は, *为必填，*号后…, 単価*（1-割引）*数量), so its text has no comma at
+    // its end and stands in quotes or not behind a word or a value. One that begins in bold ends its line: ***注意：**…。*
+    if (marks === '*' && (/[、，；,;]$/.test(text) || (text[0] === '*' && LETTER.test(after)) || (!IN_QUOTES.test(text) && (LETTER.test(before) || ENDS.test(before)))
+      || (begins && !HAS_UNSPACED.test(before)) || (ends && !HAS_UNSPACED.test(after)))) return false;
+    // Two tildes behind a word are a smile (好的~~！谢谢~~！), unless a price, a quotation or a remark stands between them.
+    if (marks === '~~' && LETTER.test(before) && !/^(?:[\d\p{Sc}\p{Pi}「『《]|[(（].*[)）]$)/u.test(text)) return false;
+    // Three marks: italic, with the bold text inside.
+    const inside = marks === '***' ? `**${text}**` : text;
+    return { type: marks === '~~' ? 'del' : marks === '**' ? 'strong' : 'em', raw, text: inside, tokens: lexer.inlineTokens(inside) };
+  }
   const VALUES = { tokenizer: {
-    emStrong(src, masked) {
-      const before = masked.slice(0, -src.length), signs = isProduct(src, before) ? '*' : isPower(src, before) ? '**' : '';
-      return signs ? { type: 'text', raw: signs, text: signs } : false;
+    emStrong(src, masked, previous) {
+      if (src[0] !== '*') return false;
+      const at = masked.length - src.length, before = lastOf(masked, at), signs = isProduct(src, before) ? '*' : isPower(masked, at) ? '**' : noMarks(src, before);
+      return signs ? { type: 'text', raw: signs, text: signs } : besideSigns(this.lexer, src, masked, previous);
     },
-    del: src => (src.startsWith('~~') ? false : undefined),
+    del(src, masked) { return src.startsWith('~~') ? besideSigns(this.lexer, src, masked) : undefined; },
   } };
   let ready = false;
 
+  // Markdown, its formulas set aside already, by all the rules above.
+  function parseMarkdown(text, options) {
+    if (!ready) { self.marked.use(VALUES); ready = true; }
+    return self.marked.parse(showTags(text), { gfm: true, breaks: false, async: false, ...options });
+  }
+
   // Markdown (as written by the assistant) -> semantic HTML with math spans.
   function markdownToHtml(md) {
-    if (!ready) { self.marked.use(VALUES); ready = true; }
     const { text, math } = protectMath(md);
-    const html = self.marked.parse(showTags(text), { gfm: true, breaks: false, async: false });
-    return restoreMath(html, math);
+    return restoreMath(parseMarkdown(text), math);
   }
 
   // ---- LaTeX -> MathML ------------------------------------------------------------------------------------
@@ -948,5 +1043,5 @@
     return lines && (lines.length > 1 || lines[0]?.number) ? lines.map(({ xml, number }) => ({ omml: `<m:oMath>${xml}</m:oMath>`, number })) : null;
   }
 
-  DS.math = { protectMath, showTags, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, linedArray, equationLines, mathSpan };
+  DS.math = { protectMath, parseMarkdown, restoreMath, markdownToHtml, latexToMathml, mathmlToOmml, latexToOmml, linedArray, equationLines, mathSpan };
 })();

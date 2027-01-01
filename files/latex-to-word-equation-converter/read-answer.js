@@ -357,7 +357,7 @@
     }).join('');
 
     const walkTokens = how.breaks === undefined && !latexText ? lineKeeper(out, math, !!notes) : null;
-    const page = parse(window.marked.parse(DS.math.showTags(out), { gfm: true, breaks: !!how.breaks, async: false, walkTokens }), picture, how.image);
+    const page = parse(DS.math.parseMarkdown(out, { breaks: !!how.breaks, walkTokens }), picture, how.image);
     notes?.finish(page.content);
     page.content.querySelectorAll('p').forEach(p => {
       for (const n of p.childNodes) if (n.nodeType === 3) n.data = n.data.replace(n.previousSibling ? /(\n)[ \t]+/g : /(^|\n)[ \t]+/g, '$1');
