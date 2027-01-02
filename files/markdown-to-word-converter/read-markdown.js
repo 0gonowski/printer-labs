@@ -120,9 +120,12 @@ window.ReadMarkdown = (() => {
     }
   }
 
-  // The finished page: what the engine has no form for gets the nearest one it has.
-  function finish(content) {
+  // The finished page: what the engine has no form for gets the nearest one it has. Links to a heading of the same text,
+  // as in a README's list of contents, are kept if inside is set: the engine lets only addresses of the web through, so
+  // they pass as https:#name.
+  function finish(content, inside) {
     joinLines(content);
+    if (inside) content.querySelectorAll('a[href^="#"]').forEach(a => a.setAttribute('href', `https:${a.getAttribute('href')}`));
     const become = (n, tag, bold) => {
       const next = document.createElement(tag), inner = bold ? next.appendChild(document.createElement('strong')) : next;
       inner.append(...n.childNodes);

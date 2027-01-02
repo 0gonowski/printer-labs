@@ -316,7 +316,8 @@
 
   // Markdown -> { html, formulas: [{ latex, display }], loose: LaTeX left in the text, front: settings above the text were
   // left out }. how: { breaks: every line break is kept, or none is; without it lineKeeper decides, image(img): see
-  // parse }. A page that loads read-markdown.js reads the Markdown of notes and READMEs too.
+  // parse, inside: see finish in read-markdown.js }. A page that loads read-markdown.js reads the Markdown of notes and
+  // READMEs too.
   function read(markdown, picture, how = {}) {
     const latexText = window.ReadLatex.is(markdown), notes = latexText ? null : window.ReadMarkdown;
     const { text: source, front } = notes ? notes.open(clean(markdown), splitCode) : { text: clean(markdown) };
@@ -358,7 +359,7 @@
 
     const walkTokens = how.breaks === undefined && !latexText ? lineKeeper(out, math, !!notes) : null;
     const page = parse(DS.math.parseMarkdown(out, { breaks: !!how.breaks, walkTokens }), picture, how.image);
-    notes?.finish(page.content);
+    notes?.finish(page.content, how.inside);
     page.content.querySelectorAll('p').forEach(p => {
       for (const n of p.childNodes) if (n.nodeType === 3) n.data = n.data.replace(n.previousSibling ? /(\n)[ \t]+/g : /(^|\n)[ \t]+/g, '$1');
     });

@@ -1,10 +1,11 @@
 /*
  * The LaTeX to Word converter (latex-to-word-equation-converter.html and its versions in other languages) and the
  * Markdown to Word converter (markdown-to-word-converter.html and its versions in other languages), where files can be
- * opened too: open-files.js, loaded before this script, does that part. On latex-to-google-docs.html, the page with the
- * words for it, the file is made for Google Docs, and the formulas that Google Docs will change are named. What is
- * pasted or opened is read by read-answer.js, shown as it will look and turned into a .docx by the engine of the
- * DocShift extension (math.js, normalize.js, formats.js and docx-out.js, copied from it by the site's build).
+ * opened, read and printed too: open-files.js and reading-view.js, loaded before this script, do those parts. On
+ * latex-to-google-docs.html, the page with the words for it, the file is made for Google Docs, and the formulas that
+ * Google Docs will change are named. What is pasted or opened is read by read-answer.js, shown as it will look and
+ * turned into a .docx by the engine of the DocShift extension (math.js, normalize.js, formats.js and docx-out.js, copied
+ * from it by the site's build).
  * Everything happens in the page: it sends nothing and stores nothing. The words shown are in the page itself, in
  * #conv-words, so the pages in other languages share this script.
  */
@@ -17,11 +18,13 @@
   const box = $('answer'), preview = $('preview'), status = $('conv-status'), notes = $('conv-notes'), save = $('save'), done = $('conv-done'), clear = $('clear');
   const hint = preview.firstElementChild;
   const files = window.OpenFiles || null; // only where files can be opened
+  const view = window.ReadingView || null; // and read there
   const forGoogleDocs = 'lostRows' in WORDS;
   const HERE = document.currentScript.src.replace(/[^/]*$/, '');
   const VERSION = new URL(document.currentScript.src).search;
-  // The preview draws the start of a very long text; the file always gets all of it.
-  const PREVIEW_BLOCKS = 250;
+  // The preview draws the start of a very long text; the file always gets all of it. The reading view draws the rest too,
+  // as far as a browser still scrolls through it with ease. (Every other block is the line end between two of them.)
+  const PREVIEW_BLOCKS = 250, READING_BLOCKS = 20000;
   const say = (key, values = {}) => {
     const word = typeof WORDS[key] === 'string' ? WORDS[key] : WORDS[key][values.n === 1 ? 'one' : 'other'];
     return word.replace(/\{(\w+)\}/g, (all, name) => values[name]);
@@ -121,63 +124,96 @@
 
   // The document as Word will get it.
   let shownPictures = [];
-  async function draw({ html, how, images }, run) {
+  let drawRest = null; // draws what follows the end of the preview, where the text can be read here too
+  async function draw({ html, shown = html, how, images }, run) {
     const addresses = [];
     const page = document.createElement('template');
-    page.innerHTML = html;
+    page.innerHTML = shown;
     DS.formats.direct(page.content);
     const blocks = [...page.content.childNodes];
-    const shown = document.createDocumentFragment();
     let last = performance.now();
+    // The page answers in between; false once the text has changed.
+    const goOn = async () => { if (performance.now() - last > 30) { await pause(); last = performance.now(); } return run === latest; };
     // Past the end of the preview, the blocks with a formula to correct in Google Docs still come.
     const isLost = block => [...(block.querySelectorAll?.('span[data-latex]') || [])].some(({ dataset }) => check({ latex: dataset.latex, display: dataset.display === 'block' }).mathml && lostIn({ latex: dataset.latex, display: dataset.display === 'block' }).length);
     const later = forGoogleDocs ? blocks.slice(PREVIEW_BLOCKS).filter(isLost) : [];
-    const ending = () => element('p', say(later.length ? 'moreLost' : 'more'), 'conv-more');
-    for (const [i, block] of [...blocks.slice(0, PREVIEW_BLOCKS), ...later].entries()) {
-      if (i === PREVIEW_BLOCKS) shown.append(ending());
-      const holder = document.createElement('div');
-      holder.append(block);
-      for (const span of holder.querySelectorAll('span[data-latex]')) {
-        const latex = span.dataset.latex, display = span.dataset.display === 'block', result = check({ latex, display });
-        if (result.mathml) {
-          const t = document.createElement('template');
-          t.innerHTML = result.mathml;
-          if (forGoogleDocs && lostIn({ latex, display }).length) t.content.firstElementChild.classList.add('lost');
-          span.replaceWith(t.content);
+    // The blocks as the preview shows them, or null if the text has changed meanwhile.
+    async function drawn(some) {
+      const part = document.createDocumentFragment();
+      for (const block of some) {
+        if (!await goOn()) return null;
+        const holder = document.createElement('div');
+        holder.append(block);
+        for (const span of holder.querySelectorAll('span[data-latex]')) {
+          const latex = span.dataset.latex, display = span.dataset.display === 'block', result = check({ latex, display });
+          if (result.mathml) {
+            const t = document.createElement('template');
+            t.innerHTML = result.mathml;
+            if (forGoogleDocs && lostIn({ latex, display }).length) t.content.firstElementChild.classList.add('lost');
+            span.replaceWith(t.content);
+          }
+          else span.replaceWith(element('code', latex, 'kept'));
+          if (!await goOn()) return null;
         }
-        else span.replaceWith(element('code', latex, 'kept'));
-        if (performance.now() - last > 30) { await pause(); if (run !== latest) return; last = performance.now(); }
+        for (const img of holder.querySelectorAll('img')) {
+          const picture = images.get(img.getAttribute('src'));
+          addresses.push(img.src = URL.createObjectURL(new Blob([picture.data], { type: picture.mime })));
+          img.width = picture.width;
+        }
+        // A link opens beside this page, which would lose the text. One whose address was left out is only words.
+        holder.querySelectorAll('a').forEach(a => { if (a.getAttribute('href')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.replaceWith(...a.childNodes); });
+        // A wide table scrolls inside the page instead of stretching it.
+        holder.querySelectorAll('table').forEach(table => { const frame = element('div', '', 'conv-table'); table.replaceWith(frame); frame.append(table); });
+        part.append(...holder.childNodes);
       }
-      for (const img of holder.querySelectorAll('img')) {
-        const picture = images.get(img.getAttribute('src'));
-        addresses.push(img.src = URL.createObjectURL(new Blob([picture.data], { type: picture.mime })));
-        img.width = picture.width;
-      }
-      // A wide table scrolls inside the page instead of stretching it.
-      holder.querySelectorAll('table').forEach(table => { const frame = element('div', '', 'conv-table'); table.replaceWith(frame); frame.append(table); });
-      shown.append(...holder.childNodes);
+      return part;
     }
-    if (blocks.length > PREVIEW_BLOCKS && !later.length) shown.append(ending());
-    preview.replaceChildren(shown);
+    const start = await drawn(blocks.slice(0, PREVIEW_BLOCKS)), lost = start && await drawn(later);
+    if (!lost) return;
+    const ending = blocks.length > PREVIEW_BLOCKS && element('p', say(later.length ? 'moreLost' : 'more'), 'conv-more');
+    if (ending) start.append(ending);
+    start.append(lost);
+    preview.replaceChildren(start);
     shownPictures.forEach(address => URL.revokeObjectURL(address));
     shownPictures = addresses;
+    if (!view) return;
+    let rest = null;
+    const end = Math.min(blocks.length, READING_BLOCKS);
+    drawRest = () => (rest ||= (async () => {
+      if (ending) ending.textContent = say('reading');
+      // Every part makes the browser lay out the whole page again, so each is twice as long as the one before.
+      for (let at = PREVIEW_BLOCKS, size = 2 * PREVIEW_BLOCKS; at < end; at += size, size *= 2) {
+        await pause();
+        const next = await drawn(blocks.slice(at, Math.min(at + size, end)));
+        if (!next) return;
+        ending.before(next);
+      }
+      if (ending && end < blocks.length) ending.textContent = say('more'); else if (ending) ending.remove();
+      view.drawn(true);
+    })());
+    view.drawn(false);
+    if (view.isWide()) drawRest();
   }
 
   // The text as the engine takes it, with the pictures that were opened along with it.
   async function convert(text) {
     const how = files?.reading();
+    if (view) how.inside = true;
     const next = read(text, WORDS.picture, how);
     if (!how) return next;
     const images = await files.load(how);
-    const html = next.html.replace(/<img src="(asset:\d+)"(?: alt="([^"]*)")?>/g, (all, address, name) => (images.has(address) ? all : `<em>[${name || WORDS.picture}]</em>`));
-    return { ...next, html, how, images };
+    const shown = next.html.replace(/<img src="(asset:\d+)"(?: alt="([^"]*)")?>/g, (all, address, name) => (images.has(address) ? all : `<em>[${name || WORDS.picture}]</em>`));
+    // Links inside the text work in the reading view; Word gets their words.
+    return { ...next, html: shown.replace(/<a href="https:#[^"]*">([\s\S]*?)<\/a>/g, '$1'), shown, how, images };
   }
 
   async function update() {
     const run = ++latest;
     answer = null;
+    drawRest = null;
     done.replaceChildren();
     const text = box.value;
+    view?.arrange(!!text.trim());
     // Arabic and Hebrew start on the right. Not dir="auto", with which Chrome takes seconds to show a long text.
     box.dir = DS.formats.isRightToLeft(text.slice(0, 5000)) ? 'rtl' : 'ltr';
     if (!text.trim()) { showEmpty(); return; }
@@ -190,6 +226,7 @@
     } catch (error) {
       console.error(error);
       if (run !== latest) return;
+      view?.arrange(false);
       showEmpty();
       showNotes([[say('failed'), 'bad']]);
       return;
@@ -305,6 +342,7 @@
   // ---- the controls ---------------------------------------------------------------------------------------------------
   // On a phone the result starts below the box, so its first line and the button come into view.
   function showResult() {
+    if (view?.isWide()) return; // it comes to the top by itself, once the document is drawn
     if (matchMedia('(max-width: 860px)').matches) document.querySelector('.conv-out .conv-bar').scrollIntoView({ block: 'nearest' });
   }
   // What the box holds, with the opened files, for Undo.
@@ -361,9 +399,10 @@
   save.addEventListener('click', download);
 
   for (const control of [box, save, $('example'), clear]) control.disabled = false;
+  view?.start({ say, files, drawAll: async () => { if (!answer) await update(); await drawRest?.(); }, name: () => files.name() || titleOf(answer?.html || '') });
   files?.start({
     box, say, finish,
-    show(text, undo) { showText(text, undo); showResult(); },
+    show(text, undo) { view?.arrive(); showText(text, undo); showResult(); },
     refresh: update,
     async saveAs(text, name) { const next = await convert(text); await loadWriter(); await saveWord(next, name); },
   });

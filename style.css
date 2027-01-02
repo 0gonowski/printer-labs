@@ -1144,6 +1144,83 @@ kbd { margin: 0 1px; padding: .2em .5em .22em; border: 1px solid var(--line-stro
 .conv-open + .conv #answer { flex: none; }
 .conv-option { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; }
 .conv-option input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+/* An opened file is read across the whole page, in the page's own colours, with its headings on the left. What can be
+   done with it stays under the header. */
+.conv-md .conv-bar > :first-child { flex: 1 1 100%; }
+.conv-read { display: grid; gap: 12px 40px; min-width: 0; }
+.conv-read > #preview { min-width: 0; }
+.conv.wide { display: block; margin-top: 12px; }
+.conv.wide .conv-bar > :first-child { flex: 1; }
+.conv.wide > .conv-in, #outline[hidden], .conv-after[hidden], .conv-bar > [hidden] { display: none; }
+.conv.wide .conv-out .conv-bar { position: sticky; top: var(--header-h); z-index: 2; padding: 8px 0; background: var(--bg); scroll-margin-top: -24px; }
+.conv.wide .conv-option { align-items: center; margin-right: 8px; }
+.conv.wide .conv-option input { margin: 0; }
+.conv.wide .conv-read { align-items: start; margin-top: 4px; }
+.conv.wide #preview { height: auto; max-height: none; padding: 44px max(28px, calc((100% - 50em) / 2)) 52px; overflow: visible; background: var(--surface); color: var(--ink); font-size: 16px; line-height: 1.65; }
+.conv.wide #preview :is(h1, h2, h3, h4, h5, h6) { margin: 1.7em 0 .6em; font-size: 1.05rem; scroll-margin-top: 76px; }
+.conv.wide #preview h1 { font-size: 1.95rem; line-height: 1.2; letter-spacing: -.02em; }
+.conv.wide #preview h2 { font-size: 1.45rem; letter-spacing: -.01em; }
+.conv.wide #preview h3 { font-size: 1.18rem; }
+.conv.wide #preview > :first-child { margin-top: 0; }
+.conv.wide #preview :is(p, ul, ol, pre, blockquote, .conv-table) { margin-bottom: 1em; }
+.conv.wide #preview pre { background: var(--surface-2); font-size: 14px; }
+.conv.wide #preview :not(pre) > code { padding: .1em .35em; border-radius: 5px; background: var(--surface-2); }
+.conv.wide #preview a { color: var(--accent-text); }
+.conv.wide #preview :is(th, td), .conv.wide #preview blockquote, .conv.wide #preview .conv-more { border-color: var(--line-strong); }
+.conv.wide #preview th { background: var(--surface-2); }
+.conv.wide #preview .conv-more { color: var(--muted); }
+.conv.wide #preview hr { margin: 2em 0; border: 0; border-top: 1px solid var(--line-strong); }
+#outline { min-width: 0; font-size: 14px; line-height: 1.4; }
+#outline summary { padding: 8px 10px; }
+#outline ol { display: grid; gap: 1px; margin: 4px 0 0; padding: 0; list-style: none; }
+#outline a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+#outline a:hover { background: var(--seg); color: var(--ink); }
+#outline li[data-depth="1"] { padding-left: 12px; }
+#outline li[data-depth="2"] { padding-left: 24px; }
+#outline li[data-depth="3"] { padding-left: 36px; }
+#outline :is(a, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.conv-after { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+.conv-after p { margin: 0; }
+.conv-after a { color: var(--accent-text); }
+@media (min-width: 1001px) {
+  .conv.wide .conv-read:has(> #outline:not([hidden])) { grid-template-columns: 15rem minmax(0, 1fr); }
+  #outline { position: sticky; top: calc(var(--header-h) + 80px); max-height: calc(100vh - var(--header-h) - 100px); overflow-y: auto; }
+}
+@media (max-width: 860px) {
+  .conv-md .conv-out .conv-bar { flex-direction: row; align-items: center; }
+  .conv-md .conv-out #conv-status { order: 2; flex: 1 1 100%; }
+  .conv-md .conv-bar .conv-option { order: 2; }
+  .conv-md #save { flex: 1 1 100%; order: -1; }
+  .conv-md :is(#view, #print) { flex: 1 1 0; height: auto; min-height: 44px; padding: 8px 10px; }
+  .conv.wide #preview { padding: 28px 22px 32px; }
+  .conv.wide #preview h1 { font-size: 1.6rem; }
+  .conv.wide #preview h2 { font-size: 1.3rem; }
+}
+@media (max-width: 760px) { .conv.wide .conv-out .conv-bar { position: static; } .conv.wide #preview :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: -64px; } }
+/* On paper, and in a PDF, the document alone, black on white. The line that says "the preview ends here" is printed too. */
+@page reading { margin: 16mm 18mm; }
+@media print {
+  .prints body { page: reading; }
+  .prints :is(.skip, .site-header, .section-nav, .site-footer, .conv-in, #outline, .conv-after), .prints .conv-page > :not(.conv), .prints .conv-out > :not(.conv-read) { display: none !important; }
+  .prints :is(body, main, .conv-page, .conv, .conv-out, .conv-read) { display: block !important; width: auto; max-width: none; margin: 0; padding: 0; background: none; }
+  .prints .conv #preview { display: block; height: auto; max-height: none; margin: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; color: #000; font-size: 11pt; line-height: 1.5; }
+  .prints .conv #preview h1 { font-size: 20pt; }
+  .prints .conv #preview h2 { font-size: 15pt; }
+  .prints .conv #preview h3 { font-size: 12.5pt; }
+  .prints .conv #preview :is(h4, h5, h6) { font-size: 11pt; }
+  .prints .conv #preview :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
+  .prints .conv #preview pre { overflow: visible; border: 1px solid #d0d0cc; background: none; color: #000; font-size: 9pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .prints .conv #preview :not(pre) > code { padding: 0; background: none; }
+  .prints .conv #preview :is(p, li, pre) { orphans: 3; widows: 3; }
+  .prints .conv #preview :is(tr, img, math) { break-inside: avoid; }
+  .prints .conv #preview a { color: #0b4f9c; }
+  .prints .conv #preview .conv-table, .prints .conv #preview math[display="block"] { overflow: visible; }
+  .prints .conv #preview table { font-size: 10pt; }
+  .prints .conv #preview th { background: #f0f0ee; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .prints .conv #preview :is(th, td) { border-color: #999; }
+  .prints .conv #preview .broad table { font-size: 8pt; }
+  .prints .conv #preview .broad :is(th, td) { padding: 4px 6px; overflow-wrap: anywhere; }
+}
 /* The converter of tables to Excel: how numbers are written is chosen under the box, and each table found stands on the
    right as the sheet it will become. Blue values are the ones Excel gets as numbers. */
 .conv-tables.over #answer { border: 2px dashed var(--accent); }
