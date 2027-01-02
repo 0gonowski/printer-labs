@@ -162,6 +162,7 @@
 [data-product] { --bezel-tone: #000; --ground: color-mix(in srgb, var(--accent) 62%, var(--accent-deep)); }
 [data-product="docshift"] { --accent: #0f766e; --accent-deep: #0b3d39; --accent-text: #0f766e; --on-accent: #fff; --tint: #e5f1ee; --coat: url(img/plumage/docshift.webp); }
 [data-product="adpluck"] { --accent: #0866ff; --accent-deep: #07204e; --accent-text: #0045d0; --on-accent: #fff; --tint: #ebf3ff; --coat: url(img/plumage/adpluck.webp); }
+[data-product="adpluck-google"] { --accent: #15803d; --accent-deep: #0c3d1f; --accent-text: #15803d; --on-accent: #fff; --tint: #e7f5ec; --coat: url(img/plumage/sla-reports.webp); }
 [data-product="picshift"] { --accent: #4f46e5; --accent-deep: #1e1b4b; --accent-text: #4338ca; --on-accent: #fff; --tint: #ecebfb; --coat: url(img/plumage/picshift.webp); }
 [data-product="bubbleboost"] { --accent: #e41321; --accent-deep: #6b0a12; --accent-text: #c4101c; --on-accent: #fff; --tint: #fce9ea; --coat: url(img/plumage/bubbleboost.webp); }
 /* The Figma plugins and Hourbough: their icons' colours, a shade deeper where white text has to be read on them. */
@@ -180,6 +181,7 @@
 @media (prefers-color-scheme: dark) {
   [data-product="docshift"] { --accent-text: #5eead4; --tint: #0f2724; }
   [data-product="adpluck"] { --accent-text: #92baff; --tint: #0d1d38; }
+  [data-product="adpluck-google"] { --accent-text: #86efac; --tint: #0f2617; }
   [data-product="picshift"] { --accent-text: #a5b4fc; --tint: #19183a; }
   [data-product="bubbleboost"] { --accent-text: #fca5a5; --tint: #2b1115; }
   [data-product="formshift"] { --accent-text: #fca5a5; --tint: #2b1213; }
@@ -742,6 +744,15 @@ main { overflow-x: clip; }
 .plan .alt strong { color: var(--ink); }
 .plan > .trial { grid-row: 4; margin: -6px 0 24px; padding: 11px 14px; border-radius: 12px; background: var(--tint); font-size: 15px; font-weight: 560; }
 .plan > .ticks { grid-row: 5; align-content: start; font-size: 15.5px; }
+/* The plans under the two of the table, which hold something more: a heading and a row for each. */
+/* A product's photo beside the ad made of it. */
+.photo-ad { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.8vw, 24px); }
+.photo-ad figure { margin: 0; }
+.photo-ad .ui { display: block; width: 100%; height: auto; }
+.photo-ad figcaption { margin-top: 12px; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.plans-more { margin: clamp(56px, 6vw, 80px) 0 28px; }
+.plans-more h3 { font: 620 clamp(1.6rem, 1.2rem + 1.2vw, 2.15rem)/1.14 var(--display); letter-spacing: -.003em; word-spacing: .05em; }
+.plans-more + .plan-sum { max-width: 44em; font-size: 16px; }
 .plan-cta { grid-row: 6; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 30px; }
 .plan-cta .btn { width: 100%; }
 .plan:not(.plan-pro) .btn-primary { --face: var(--plain); --face-ink: var(--ink); --sweep: var(--accent); --sweep-ink: var(--on-accent); --bezel: var(--plain-bezel); }
